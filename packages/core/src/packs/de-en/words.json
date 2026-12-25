@@ -2493,9 +2493,7 @@
     ],
     "tier": 1,
     "everyday": true,
-    "topics": [
-      "travel"
-    ]
+    "topics": ["travel", "town"]
   },
   {
     "id": "das-flugzeug.airplane",
@@ -2930,9 +2928,7 @@
       "office"
     ],
     "tier": 1,
-    "topics": [
-      "work"
-    ]
+    "topics": ["work", "town"]
   },
   {
     "id": "die-schule.school",
@@ -3590,7 +3586,8 @@
       "way",
       "path"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "der-ort.place",
@@ -3600,7 +3597,8 @@
     "base": [
       "place (location)"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "der-platz.square",
@@ -3613,7 +3611,8 @@
       "space (room)",
       "place (spot)"
     ],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "das-ziel.goal",
@@ -4540,9 +4539,7 @@
     ],
     "tier": 1,
     "everyday": true,
-    "topics": [
-      "travel"
-    ]
+    "topics": ["travel", "town"]
   },
   {
     "id": "das-restaurant.restaurant",
@@ -5246,7 +5243,8 @@
       "next to",
       "beside"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "hinter.behind",
@@ -5380,7 +5378,8 @@
       "near",
       "close"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "offen.open",
@@ -6315,9 +6314,7 @@
     ],
     "tier": 2,
     "everyday": true,
-    "topics": [
-      "travel"
-    ]
+    "topics": ["travel", "town"]
   },
   {
     "id": "das-fahrrad.bicycle",
@@ -6505,9 +6502,7 @@
       "swimming pool"
     ],
     "tier": 2,
-    "topics": [
-      "free-time"
-    ]
+    "topics": ["free-time", "town"]
   },
   {
     "id": "der-supermarkt.supermarket",
@@ -7931,9 +7926,7 @@
       "thief"
     ],
     "tier": 2,
-    "topics": [
-      "people"
-    ]
+    "topics": ["people", "town"]
   },
   {
     "id": "der-fremde.stranger",
@@ -11657,9 +11650,7 @@
       "walk (stroll)"
     ],
     "tier": 3,
-    "topics": [
-      "free-time"
-    ]
+    "topics": ["free-time", "town"]
   },
   {
     "id": "die-strafe.punishment",
@@ -11733,9 +11724,7 @@
       "accident"
     ],
     "tier": 3,
-    "topics": [
-      "travel"
-    ]
+    "topics": ["travel"]
   },
   {
     "id": "das-verbrechen.crime",

@@ -2,7 +2,10 @@ import {
   letterCount,
   maskedAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
-import type { WordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
+import {
+  wordbiesHowToSteps,
+  type WordbiesMode,
+} from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import { withWordChoices } from "@fluency-arcade/core/game/minigames/multiple-choice/multipleChoiceRounds";
 import { wordStrikeRules } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type { Direction, Round } from "@fluency-arcade/core/game/types";
@@ -45,12 +48,16 @@ export function WordbiesSteps({
     difficulty: "normal",
   });
   const { prompt, reveal } = round;
+  const steps = wordbiesHowToSteps(mode);
+  const [walk, answer] = steps;
+  // The letters step, on NORMAL only.
+  const letters = steps.at(2);
 
   return (
     <>
       <HowToStep
         n={1}
-        text={t("wordbies.howTo.steps.0")}
+        text={t(walk)}
         visual={
           <span className={w.step} aria-hidden="true">
             <LangSpan t={prompt} className={w.tag} />
@@ -58,11 +65,17 @@ export function WordbiesSteps({
           </span>
         }
       />
-      <AnswerStep pack={pack} direction={direction} round={round} mode={mode} />
-      {mode.letters && (
+      <AnswerStep
+        pack={pack}
+        direction={direction}
+        round={round}
+        mode={mode}
+        text={t(answer)}
+      />
+      {letters && (
         <HowToStep
           n={3}
-          text={t("wordbies.howTo.steps.2")}
+          text={t(letters)}
           visual={
             <span className={w.step} aria-hidden="true">
               <span className={w.tag}>
@@ -90,11 +103,14 @@ function AnswerStep({
   direction,
   round,
   mode,
+  text,
 }: {
   pack: LanguagePack;
   direction: Direction;
   round: Round;
   mode: WordbiesMode;
+  /** The step's line, `wordbiesHowToSteps`' for the mode. */
+  text: string;
 }) {
   const t = useTranslations();
   const { reveal } = round;
@@ -110,7 +126,7 @@ function AnswerStep({
   return picked ? (
     <HowToStep
       n={2}
-      text={t("wordbies.howTo.pickStep")}
+      text={text}
       visual={
         <span
           lang={reveal.lang}
@@ -124,7 +140,7 @@ function AnswerStep({
   ) : (
     <HowToStep
       n={2}
-      text={t("wordbies.howTo.steps.1")}
+      text={text}
       visual={
         <>
           <span className={tm.stepInput} lang={reveal.lang} dir={reveal.dir}>

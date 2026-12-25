@@ -1,10 +1,13 @@
 import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import {
+  answerName,
+  LANGUAGE_STEPS,
+} from "@fluency-arcade/core/features/arcade/answerLanguage";
+import {
   type ArcadeGame,
   nextStep,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
-import type { Direction } from "@fluency-arcade/core/game/types";
-import type { LanguagePack, PackShell } from "@fluency-arcade/core/packs/types";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
@@ -35,20 +38,6 @@ export function useDifficultyChip(game: ArcadeGame) {
   };
 
   return { chip, value };
-}
-
-/** The directions in the language chip's order: answered in the base language, then the target. */
-const LANGUAGE_STEPS = [
-  "toBase",
-  "toTarget",
-] as const satisfies readonly Direction[];
-
-/** The language a direction is answered in, by its name in capitals: KOREAN. */
-export function answerName(pack: PackShell, direction: Direction): string {
-  const { base, target } = pack.meta;
-  const lang = direction === "toTarget" ? target : base;
-
-  return lang.name.toLocaleUpperCase(base.code);
 }
 
 /** Wordbies' language chip (#1252, round 75 option C): the language answered in, which sets Word Strike's direction. */

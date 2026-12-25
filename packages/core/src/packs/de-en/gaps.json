@@ -10,7 +10,8 @@
       "Der",
       "Die",
       "Das"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-cat-sleeps-on-the-sofa",
@@ -26,7 +27,8 @@
     ],
     "orders": [
       "Auf dem Sofa schläft die Katze."
-    ]
+    ],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.the-house-is-new",
@@ -39,7 +41,8 @@
       "Das",
       "Der",
       "Die"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-children-play-in-the-garden",
@@ -55,7 +58,8 @@
     ],
     "orders": [
       "Im Garten spielen die Kinder."
-    ]
+    ],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.the-man-is-very-tired",
@@ -68,7 +72,8 @@
       "Der",
       "Das",
       "Die"
-    ]
+    ],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.the-woman-reads-a-book",
@@ -81,7 +86,8 @@
       "Die",
       "Der",
       "Das"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.the-girl-laughs-loudly",
@@ -94,7 +100,8 @@
       "Das",
       "Die",
       "Der"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-table-is-brown",
@@ -107,7 +114,8 @@
       "Der",
       "Die",
       "Das"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-car-is-red",
@@ -136,7 +144,8 @@
     ],
     "orders": [
       "Heute scheint die Sonne."
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-moon-is-bright",
@@ -149,7 +158,8 @@
       "Der",
       "Das",
       "Die"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-water-is-cold",
@@ -162,7 +172,8 @@
       "Das",
       "Die",
       "Der"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-milk-is-fresh",
@@ -175,7 +186,8 @@
       "Die",
       "Das",
       "Der"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-bread-tastes-good",
@@ -188,7 +200,8 @@
       "Das",
       "Der",
       "Die"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.school-starts-at-eight",
@@ -204,7 +217,8 @@
     ],
     "orders": [
       "Um acht beginnt die Schule."
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-brother-lives-in-berlin",
@@ -217,7 +231,8 @@
       "Der",
       "Die",
       "Das"
-    ]
+    ],
+    "topics": ["people", "town"]
   },
   {
     "id": "gap.that-is-a-dog",
@@ -256,7 +271,8 @@
       "eine",
       "ein",
       "einen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-has-a-sister",
@@ -269,7 +285,8 @@
       "eine",
       "ein",
       "einen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-has-a-car",
@@ -282,7 +299,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.we-have-a-house",
@@ -295,7 +313,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-see-a-cat",
@@ -308,7 +327,8 @@
       "eine",
       "ein",
       "einen"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.there-is-a-door",
@@ -321,7 +341,8 @@
       "eine",
       "ein",
       "einen"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.that-is-a-book",
@@ -334,7 +355,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-need-a-lamp",
@@ -347,7 +369,8 @@
       "eine",
       "ein",
       "einen"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.here-is-a-table",
@@ -360,7 +383,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-eats-an-egg",
@@ -373,7 +397,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-reads-a-newspaper",
@@ -386,7 +411,8 @@
       "eine",
       "ein",
       "einen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-buy-a-loaf-of-bread",
@@ -399,7 +425,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.that-is-a-girl",
@@ -425,7 +452,8 @@
       "ein",
       "eine",
       "einen"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-am-tired",
@@ -438,7 +466,8 @@
       "bin",
       "bist",
       "ist"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.you-are-my-friend",
@@ -451,7 +480,8 @@
       "bist",
       "bin",
       "ist"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-is-a-teacher",
@@ -464,7 +494,8 @@
       "ist",
       "bin",
       "sind"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-are-at-home",
@@ -477,7 +508,8 @@
       "sind",
       "ist",
       "seid"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.you-are-very-nice",
@@ -503,7 +535,8 @@
       "sind",
       "ist",
       "bin"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-weather-is-nice",
@@ -516,7 +549,8 @@
       "ist",
       "sind",
       "bist"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-children-are-in-the-garden",
@@ -529,7 +563,8 @@
       "sind",
       "ist",
       "seid"
-    ]
+    ],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.i-am-from-germany",
@@ -568,7 +603,8 @@
       "bist",
       "ist",
       "bin"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.that-is-my-mother",
@@ -581,7 +617,8 @@
       "ist",
       "sind",
       "bin"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-are-free-today",
@@ -597,7 +634,8 @@
     ],
     "orders": [
       "Heute sind wir frei."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.you-are-too-late",
@@ -623,7 +661,8 @@
       "ist",
       "sind",
       "bin"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.what-is-that",
@@ -649,7 +688,8 @@
       "habe",
       "hast",
       "hat"
-    ]
+    ],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.you-have-a-dog",
@@ -662,7 +702,8 @@
       "hast",
       "habe",
       "hat"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.he-has-a-lot-of-time",
@@ -688,7 +729,8 @@
       "haben",
       "hat",
       "habt"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.you-are-lucky",
@@ -714,7 +756,8 @@
       "haben",
       "hat",
       "habe"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-aunt-has-a-cat",
@@ -727,7 +770,8 @@
       "hat",
       "hast",
       "haben"
-    ]
+    ],
+    "topics": ["people", "nature"]
   },
   {
     "id": "gap.you-have-a-lot-of-time",
@@ -753,7 +797,8 @@
       "habe",
       "habt",
       "hat"
-    ]
+    ],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.we-have-no-time",
@@ -779,7 +824,8 @@
       "hat",
       "haben",
       "hast"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-children-are-afraid",
@@ -792,7 +838,8 @@
       "haben",
       "hat",
       "habt"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.are-you-hungry",
@@ -805,7 +852,8 @@
       "Hast",
       "Habe",
       "Hat"
-    ]
+    ],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.my-parents-have-a-house",
@@ -818,7 +866,8 @@
       "haben",
       "hat",
       "habt"
-    ]
+    ],
+    "topics": ["people", "home"]
   },
   {
     "id": "gap.it-is-my-birthday-tomorrow",
@@ -834,7 +883,8 @@
     ],
     "orders": [
       "Morgen habe ich Geburtstag."
-    ]
+    ],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.he-has-a-fever",
@@ -847,7 +897,8 @@
       "hat",
       "hast",
       "haben"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-drink-coffee",
@@ -860,7 +911,8 @@
       "trinke",
       "trinkst",
       "trinkt"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.you-speak-german-well",
@@ -889,7 +941,8 @@
     ],
     "orders": [
       "Jeden Tag arbeitet er."
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-live-in-berlin",
@@ -902,7 +955,8 @@
       "wohnen",
       "wohnt",
       "wohne"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.you-work-too-much",
@@ -928,7 +982,8 @@
       "spielen",
       "spielt",
       "spiele"
-    ]
+    ],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.i-like-listening-to-music",
@@ -941,7 +996,8 @@
       "höre",
       "hört",
       "hörst"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.you-laugh-a-lot",
@@ -967,7 +1023,8 @@
       "liest",
       "lest",
       "lesen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-are-eating-pizza",
@@ -980,7 +1037,8 @@
       "essen",
       "esst",
       "esse"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.you-are-drinking-water",
@@ -993,7 +1051,8 @@
       "trinkst",
       "trinke",
       "trinkt"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-lives-in-the-city",
@@ -1006,7 +1065,8 @@
       "wohnt",
       "wohnst",
       "wohnen"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.i-am-staying-home-today",
@@ -1022,7 +1082,8 @@
     ],
     "orders": [
       "Heute bleibe ich zu Hause."
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-sister-cooks-every-evening",
@@ -1038,7 +1099,8 @@
     ],
     "orders": [
       "Jeden Abend kocht meine Schwester."
-    ]
+    ],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.you-run-very-fast",
@@ -1064,7 +1126,8 @@
       "arbeitet",
       "arbeitest",
       "arbeiten"
-    ]
+    ],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.that-is-my-dog",
@@ -1103,7 +1166,8 @@
       "seine",
       "sein",
       "seinen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-loves-her-husband",
@@ -1116,7 +1180,8 @@
       "ihren",
       "ihre",
       "ihrem"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.that-is-our-house",
@@ -1129,7 +1194,8 @@
       "unser",
       "unsere",
       "unseren"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.those-are-my-children",
@@ -1142,7 +1208,8 @@
       "meine",
       "mein",
       "meinen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-call-my-mother",
@@ -1155,7 +1222,8 @@
       "meine",
       "mein",
       "meinen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.where-does-your-brother-live",
@@ -1168,7 +1236,8 @@
       "dein",
       "deine",
       "deinem"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-has-lost-his-key",
@@ -1181,7 +1250,8 @@
       "seinen",
       "seinem",
       "sein"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-is-looking-for-her-mobile",
@@ -1207,7 +1277,8 @@
       "mein",
       "meine",
       "meinen"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.we-love-our-city",
@@ -1220,7 +1291,8 @@
       "unsere",
       "unser",
       "unseren"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.that-is-his-book",
@@ -1272,7 +1344,8 @@
       "seine",
       "sein",
       "seinen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.you-speak-german-very-well",
@@ -1298,7 +1371,8 @@
       "Sie",
       "du",
       "er"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.what-is-your-name-informal",
@@ -1324,7 +1398,8 @@
       "Sie",
       "du",
       "ich"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.do-you-come-from-vienna-to",
@@ -1337,7 +1412,8 @@
       "du",
       "Sie",
       "wir"
-    ]
+    ],
+    "topics": ["people", "travel"]
   },
   {
     "id": "gap.do-you-have-children-mrs-schmidt",
@@ -1350,7 +1426,8 @@
       "Sie",
       "du",
       "ich"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.what-would-you-like-to-drink",
@@ -1363,7 +1440,8 @@
       "du",
       "Sie",
       "ihr"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.what-would-you-like-to-drink-2",
@@ -1376,7 +1454,8 @@
       "Sie",
       "du",
       "ich"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.where-do-you-live-to-a",
@@ -1389,7 +1468,8 @@
       "du",
       "Sie",
       "ihr"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.can-you-help-me-please-to",
@@ -1432,7 +1512,8 @@
     "orders": [
       "Jetzt können Sie kommen, Frau Meier."
     ],
-    "keepCapital": true
+    "keepCapital": true,
+    "topics": ["people"]
   },
   {
     "id": "gap.you-can-come-now",
@@ -1461,7 +1542,8 @@
       "ihr",
       "Sie",
       "du"
-    ]
+    ],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.where-are-you-going-today-mrs",
@@ -1474,7 +1556,8 @@
       "Sie",
       "du",
       "ich"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.are-you-tired-boys",
@@ -1487,7 +1570,8 @@
       "ihr",
       "Sie",
       "du"
-    ]
+    ],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.i-have-no-dog",
@@ -1500,7 +1584,8 @@
       "keinen",
       "nicht",
       "kein"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-is-not-a-cat",
@@ -1513,7 +1598,8 @@
       "keine",
       "nicht",
       "kein"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-have-no-time",
@@ -1555,7 +1641,8 @@
     ],
     "orders": [
       "Heute gehen wir nicht ins Kino."
-    ]
+    ],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.that-is-no-problem",
@@ -1597,7 +1684,8 @@
       "kein",
       "nicht",
       "keine"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-film-is-not-good",
@@ -1610,7 +1698,8 @@
       "nicht",
       "kein",
       "keine"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-am-not-hungry",
@@ -1623,7 +1712,8 @@
       "keinen",
       "keine",
       "kein"
-    ]
+    ],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.we-have-no-children",
@@ -1636,7 +1726,8 @@
       "keine",
       "nicht",
       "kein"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-water-is-not-cold",
@@ -1649,7 +1740,8 @@
       "nicht",
       "kein",
       "keine"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.that-is-not-a-good-idea",
@@ -1736,7 +1828,8 @@
     ],
     "orders": [
       "Wir gehen morgen ins Kino."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.in-the-evening-he-reads-a",
@@ -1752,7 +1845,8 @@
     ],
     "orders": [
       "Er liest am Abend ein Buch."
-    ]
+    ],
+    "topics": ["free-time", "home"]
   },
   {
     "id": "gap.now-you-go-home",
@@ -1784,7 +1878,8 @@
     ],
     "orders": [
       "Sie trinkt dann Kaffee."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.we-like-living-here",
@@ -1817,7 +1912,8 @@
     ],
     "orders": [
       "Wir fahren im Sommer nach Italien."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.after-work-i-do-sport",
@@ -1833,7 +1929,8 @@
     ],
     "orders": [
       "Ich mache nach der Arbeit Sport."
-    ]
+    ],
+    "topics": ["work", "free-time"]
   },
   {
     "id": "gap.first-he-drinks-water",
@@ -1881,7 +1978,8 @@
     ],
     "orders": [
       "Wir haben am Montag frei."
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.my-brother-lives-over-there",
@@ -1961,7 +2059,8 @@
     ],
     "orders": [
       "Der Zug kommt bald."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-see-the-man",
@@ -1974,7 +2073,8 @@
       "den",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-loves-the-dog",
@@ -1987,7 +2087,8 @@
       "den",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["people", "nature"]
   },
   {
     "id": "gap.he-buys-the-table",
@@ -2000,7 +2101,8 @@
       "den",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["home", "shopping"]
   },
   {
     "id": "gap.we-know-the-teacher",
@@ -2026,7 +2128,8 @@
       "den",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-has-a-brother",
@@ -2039,7 +2142,8 @@
       "einen",
       "ein",
       "eine"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-am-eating-an-apple",
@@ -2052,7 +2156,8 @@
       "einen",
       "ein",
       "eine"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-reads-the-letter",
@@ -2078,7 +2183,8 @@
       "die",
       "der",
       "den"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-buys-the-newspaper",
@@ -2091,7 +2197,8 @@
       "die",
       "der",
       "den"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.we-see-the-child",
@@ -2104,7 +2211,8 @@
       "das",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-drinks-the-water",
@@ -2117,7 +2225,8 @@
       "das",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-take-the-train",
@@ -2130,7 +2239,8 @@
       "den",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.did-you-see-the-bus",
@@ -2143,7 +2253,8 @@
       "den",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-needs-the-lamp",
@@ -2156,7 +2267,8 @@
       "die",
       "der",
       "den"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-opens-the-window",
@@ -2169,7 +2281,8 @@
       "das",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-give-the-man-the-book",
@@ -2185,7 +2298,8 @@
     ],
     "orders": [
       "Ich gebe das Buch dem Mann."
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-gives-the-woman-a-flower",
@@ -2198,7 +2312,8 @@
       "der",
       "die",
       "dem"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-helps-the-child",
@@ -2211,7 +2326,8 @@
       "dem",
       "das",
       "den"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-thank-the-teacher",
@@ -2240,7 +2356,8 @@
     ],
     "orders": [
       "Ich zeige das Bild dem Mädchen."
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-answers-the-boss",
@@ -2253,7 +2370,8 @@
       "dem",
       "den",
       "der"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-book-belongs-to-the-brother",
@@ -2266,7 +2384,8 @@
       "dem",
       "den",
       "der"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.how-do-you-like-the-house",
@@ -2292,7 +2411,8 @@
       "mir",
       "mich",
       "ich"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-help-you-with-the-work",
@@ -2308,7 +2428,8 @@
     ],
     "orders": [
       "Bei der Arbeit helfe ich dir."
-    ]
+    ],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.he-gives-me-the-money",
@@ -2334,7 +2455,8 @@
       "ihm",
       "ihn",
       "er"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-explain-the-game-to-the",
@@ -2350,7 +2472,8 @@
     ],
     "orders": [
       "Ich erkläre das Spiel den Kindern."
-    ]
+    ],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.we-send-the-parents-a-photo",
@@ -2363,7 +2486,8 @@
       "den",
       "die",
       "dem"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.can-you-help-us",
@@ -2402,7 +2526,8 @@
       "Brüder",
       "Bruder",
       "Brüdern"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.three-houses-stand-there",
@@ -2418,7 +2543,8 @@
     ],
     "orders": [
       "Drei Häuser stehen dort."
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-children-are-playing-in-the",
@@ -2434,7 +2560,8 @@
     ],
     "orders": [
       "Im Park spielen die Kinder."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-buy-four-books",
@@ -2447,7 +2574,8 @@
       "Bücher",
       "Buch",
       "Büchern"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.i-see-many-dogs",
@@ -2460,7 +2588,8 @@
       "Hunde",
       "Hund",
       "Hunden"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.two-apples-lie-on-the-table",
@@ -2476,7 +2605,8 @@
     ],
     "orders": [
       "Zwei Äpfel liegen auf dem Tisch."
-    ]
+    ],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.the-men-are-old",
@@ -2489,7 +2619,8 @@
       "Männer",
       "Mann",
       "Manns"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-has-two-daughters",
@@ -2502,7 +2633,8 @@
       "Töchter",
       "Tochter",
       "Töchtern"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-have-three-cats",
@@ -2515,7 +2647,8 @@
       "Katzen",
       "Katze",
       "Katzes"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-doors-are-closed",
@@ -2528,7 +2661,8 @@
       "Türen",
       "Tür",
       "Türs"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-need-two-tickets",
@@ -2554,7 +2688,8 @@
       "Schuhe",
       "Schuh",
       "Schuhs"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.she-has-small-hands",
@@ -2567,7 +2702,8 @@
       "Hände",
       "Hand",
       "Handen"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.there-are-many-cars-in-the",
@@ -2584,7 +2720,8 @@
     "orders": [
       "In der Stadt gibt es viele Autos.",
       "Es gibt in der Stadt viele Autos."
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.the-flowers-are-red",
@@ -2597,7 +2734,8 @@
       "Blumen",
       "Blume",
       "Blumes"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.he-has-two-sons",
@@ -2610,7 +2748,8 @@
       "Söhne",
       "Sohn",
       "Söhnen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-can-swim-well",
@@ -2623,7 +2762,8 @@
       "kann",
       "kannst",
       "können"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.you-may-go-now",
@@ -2655,7 +2795,8 @@
     ],
     "orders": [
       "Heute müssen wir arbeiten."
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-wants-to-drive-home",
@@ -2668,7 +2809,8 @@
       "will",
       "willst",
       "wollen"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-would-like-a-coffee-please",
@@ -2681,7 +2823,8 @@
       "möchte",
       "möchtest",
       "möchten"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.you-must-be-quiet",
@@ -2805,7 +2948,8 @@
       "Kannst",
       "Kann",
       "Können"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-have-to-get-up-early",
@@ -2834,7 +2978,8 @@
       "wollen",
       "will",
       "willst"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-get-up-at-seven-oclock",
@@ -2866,7 +3011,8 @@
     ],
     "orders": [
       "Um acht Uhr kommt der Zug an."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-turns-the-light-on",
@@ -2879,7 +3025,8 @@
       "macht",
       "machst",
       "anmacht"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-are-going-out-tonight",
@@ -2895,7 +3042,8 @@
     ],
     "orders": [
       "Heute Abend gehen wir aus."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-calls-her-friend",
@@ -2924,7 +3072,8 @@
     ],
     "orders": [
       "Im Supermarkt kaufe ich ein."
-    ]
+    ],
+    "topics": ["shopping", "town"]
   },
   {
     "id": "gap.the-bus-is-leaving-right-away",
@@ -2953,7 +3102,8 @@
       "mache",
       "machst",
       "aufmache"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-closes-the-door",
@@ -2966,7 +3116,8 @@
       "macht",
       "machen",
       "zumacht"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-change-trains-in-berlin",
@@ -2982,7 +3133,8 @@
     ],
     "orders": [
       "In Berlin steigen wir um."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.the-concert-takes-place-tomorrow",
@@ -2998,7 +3150,8 @@
     ],
     "orders": [
       "Morgen findet das Konzert statt."
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.she-invites-me-to-the-party",
@@ -3011,7 +3164,8 @@
       "lädt",
       "lädst",
       "einlädt"
-    ]
+    ],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.i-pick-you-up-from-the",
@@ -3027,7 +3181,8 @@
     ],
     "orders": [
       "Vom Bahnhof hole ich dich ab."
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.you-look-tired",
@@ -3040,7 +3195,8 @@
       "siehst",
       "sehe",
       "aussiehst"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-take-my-keys-along",
@@ -3066,7 +3222,8 @@
       "macht",
       "machst",
       "ausmacht"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-present-is-for-you",
@@ -3079,7 +3236,8 @@
       "für",
       "mit",
       "von"
-    ]
+    ],
+    "topics": ["shopping", "people"]
   },
   {
     "id": "gap.we-walk-through-the-park",
@@ -3092,7 +3250,8 @@
       "durch",
       "aus",
       "bei"
-    ]
+    ],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.he-runs-into-the-wall",
@@ -3118,7 +3277,8 @@
       "ohne",
       "aus",
       "nach"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-train-goes-through-the-city",
@@ -3131,7 +3291,8 @@
       "durch",
       "von",
       "aus"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.we-sit-around-the-table",
@@ -3144,7 +3305,8 @@
       "um",
       "mit",
       "zu"
-    ]
+    ],
+    "topics": ["home", "food"]
   },
   {
     "id": "gap.she-buys-flowers-for-her-mother",
@@ -3160,7 +3322,8 @@
     ],
     "orders": [
       "Sie kauft für ihre Mutter Blumen."
-    ]
+    ],
+    "topics": ["shopping", "people"]
   },
   {
     "id": "gap.he-cannot-read-without-his-glasses",
@@ -3176,7 +3339,8 @@
     ],
     "orders": [
       "Ohne seine Brille kann er nicht lesen."
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-car-drives-into-the-tree",
@@ -3215,7 +3379,8 @@
       "gegen",
       "mit",
       "zu"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.that-is-a-letter-for-you",
@@ -3228,7 +3393,8 @@
       "für",
       "von",
       "aus"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.they-live-for-their-children",
@@ -3258,7 +3424,8 @@
     "orders": [
       "Ich kann ohne dich nicht leben.",
       "Ohne dich kann ich nicht leben."
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.we-walk-through-the-forest",
@@ -3271,7 +3438,8 @@
       "durch",
       "aus",
       "bei"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-book-is-for-my-brother",
@@ -3284,7 +3452,8 @@
       "für",
       "von",
       "mit"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-go-by-bus",
@@ -3297,7 +3466,8 @@
       "mit",
       "für",
       "durch"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-comes-out-of-the-school",
@@ -3310,7 +3480,8 @@
       "aus",
       "für",
       "ohne"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.she-goes-to-her-doctor",
@@ -3323,7 +3494,8 @@
       "zu",
       "für",
       "durch"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.we-live-with-my-parents",
@@ -3336,7 +3508,8 @@
       "bei",
       "durch",
       "für"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-come-after-the-meal",
@@ -3352,7 +3525,8 @@
     ],
     "orders": [
       "Nach dem Essen komme ich."
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-book-is-from-my-brother",
@@ -3365,7 +3539,8 @@
       "von",
       "für",
       "ohne"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-have-lived-here-for-three",
@@ -3396,7 +3571,8 @@
       "bei",
       "für",
       "gegen"
-    ]
+    ],
+    "topics": ["work", "town"]
   },
   {
     "id": "gap.he-speaks-with-his-father",
@@ -3409,7 +3585,8 @@
       "mit",
       "für",
       "durch"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-come-from-germany",
@@ -3435,7 +3612,8 @@
       "nach",
       "auf",
       "zu"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.i-eat-with-a-spoon",
@@ -3448,7 +3626,8 @@
       "mit",
       "für",
       "durch"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-present-is-from-my-mother",
@@ -3461,7 +3640,8 @@
       "von",
       "für",
       "ohne"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-goes-home-after-work",
@@ -3477,7 +3657,8 @@
     ],
     "orders": [
       "Nach der Arbeit geht er nach Hause."
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.i-go-on-holiday-with-my",
@@ -3493,7 +3674,8 @@
     ],
     "orders": [
       "Mit meinen Freunden fahre ich in den Urlaub."
-    ]
+    ],
+    "topics": ["travel", "people"]
   },
   {
     "id": "gap.we-are-at-my-aunts",
@@ -3506,7 +3688,8 @@
       "bei",
       "durch",
       "für"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.i-drank-coffee",
@@ -3519,7 +3702,8 @@
       "getrunken",
       "getrinkt",
       "trinken"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-read-a-book",
@@ -3532,7 +3716,8 @@
       "gelesen",
       "gelest",
       "lesen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.we-ate-pizza",
@@ -3545,7 +3730,8 @@
       "gegessen",
       "geesst",
       "essen"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-slept-for-a-long-time",
@@ -3561,7 +3747,8 @@
     ],
     "orders": [
       "Gestern hat er lange geschlafen."
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-did-not-hear-you",
@@ -3603,7 +3790,8 @@
     ],
     "orders": [
       "Den ganzen Tag haben wir gearbeitet."
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.she-phoned-me-yesterday",
@@ -3619,7 +3807,8 @@
     ],
     "orders": [
       "Gestern hat sie mich angerufen."
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-made-a-mistake",
@@ -3645,7 +3834,8 @@
       "gesehen",
       "sehen",
       "gesieht"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-waited-a-long-time",
@@ -3671,7 +3861,8 @@
       "gegessen",
       "essen",
       "geesst"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.they-bought-the-house",
@@ -3684,7 +3875,8 @@
       "gekauft",
       "kaufen",
       "kaufst"
-    ]
+    ],
+    "topics": ["shopping", "home"]
   },
   {
     "id": "gap.i-lost-my-phone",
@@ -3739,7 +3931,8 @@
     ],
     "orders": [
       "Gestern bin ich nach Hause gegangen."
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-went-by-train",
@@ -3752,7 +3945,8 @@
       "sind",
       "haben",
       "hat"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-flew-to-berlin",
@@ -3765,7 +3959,8 @@
       "ist",
       "hat",
       "haben"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.she-got-up-late",
@@ -3791,7 +3986,8 @@
       "bin",
       "habe",
       "hat"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-train-arrived-on-time",
@@ -3804,7 +4000,8 @@
       "ist",
       "hat",
       "haben"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.the-children-ran-fast",
@@ -3817,7 +4014,8 @@
       "sind",
       "haben",
       "hat"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.what-happened",
@@ -3846,7 +4044,8 @@
     ],
     "orders": [
       "Letztes Jahr ist mein Opa gestorben."
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.he-fell-asleep-at-school",
@@ -3859,7 +4058,8 @@
       "ist",
       "hat",
       "haben"
-    ]
+    ],
+    "topics": ["body", "work"]
   },
   {
     "id": "gap.she-drove-into-town",
@@ -3872,7 +4072,8 @@
       "ist",
       "hat",
       "haben"
-    ]
+    ],
+    "topics": ["town", "travel"]
   },
   {
     "id": "gap.we-went-for-a-walk-in",
@@ -3888,7 +4089,8 @@
     ],
     "orders": [
       "Im Park sind wir spazieren gegangen."
-    ]
+    ],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.you-came-too-late",
@@ -3959,7 +4161,8 @@
       "die",
       "den",
       "dem"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-am-in-the-kitchen",
@@ -3972,7 +4175,8 @@
       "der",
       "die",
       "den"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-book-lies-on-the-table",
@@ -3985,7 +4189,8 @@
       "dem",
       "den",
       "der"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-put-the-book-on-the",
@@ -3998,7 +4203,8 @@
       "den",
       "dem",
       "der"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-hangs-the-picture-on-the",
@@ -4011,7 +4217,8 @@
       "die",
       "der",
       "dem"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-picture-hangs-on-the-wall",
@@ -4024,7 +4231,8 @@
       "der",
       "die",
       "den"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-drive-into-the-city",
@@ -4037,7 +4245,8 @@
       "die",
       "den",
       "dem"
-    ]
+    ],
+    "topics": ["town", "travel"]
   },
   {
     "id": "gap.we-live-in-the-city",
@@ -4050,7 +4259,8 @@
       "der",
       "die",
       "dem"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.the-cat-jumps-onto-the-sofa",
@@ -4063,7 +4273,8 @@
       "das",
       "den",
       "der"
-    ]
+    ],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.the-cat-sits-on-the-sofa",
@@ -4076,7 +4287,8 @@
       "dem",
       "das",
       "den"
-    ]
+    ],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.i-put-the-bottle-on-the",
@@ -4089,7 +4301,8 @@
       "den",
       "dem",
       "der"
-    ]
+    ],
+    "topics": ["home", "food"]
   },
   {
     "id": "gap.the-bottle-stands-on-the-table",
@@ -4102,7 +4315,8 @@
       "dem",
       "den",
       "der"
-    ]
+    ],
+    "topics": ["home", "food"]
   },
   {
     "id": "gap.we-go-to-school",
@@ -4115,7 +4329,8 @@
       "die",
       "dem",
       "den"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-are-at-school",
@@ -4128,7 +4343,8 @@
       "der",
       "die",
       "dem"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.he-sits-down-on-the-chair",
@@ -4141,7 +4357,8 @@
       "den",
       "dem",
       "der"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-is-sitting-on-the-chair",
@@ -4154,7 +4371,8 @@
       "dem",
       "den",
       "der"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.that-is-a-big-dog",
@@ -4167,7 +4385,8 @@
       "großer",
       "große",
       "großes"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-is-a-small-cat",
@@ -4180,7 +4399,8 @@
       "kleine",
       "kleiner",
       "kleines"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.that-is-a-big-house",
@@ -4193,7 +4413,8 @@
       "großes",
       "großer",
       "große"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-old-man-is-tired",
@@ -4206,7 +4427,8 @@
       "alte",
       "alter",
       "altes"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-young-woman-laughs",
@@ -4219,7 +4441,8 @@
       "junge",
       "junger",
       "jungen"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.the-small-child-sleeps",
@@ -4232,7 +4455,8 @@
       "kleine",
       "kleinen",
       "kleiner"
-    ]
+    ],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.i-have-a-big-dog",
@@ -4245,7 +4469,8 @@
       "großen",
       "großer",
       "großes"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-see-the-old-man",
@@ -4258,7 +4483,8 @@
       "alten",
       "alte",
       "alter"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-wears-a-red-dress",
@@ -4271,7 +4497,8 @@
       "rotes",
       "roten",
       "roter"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.he-buys-a-new-bag",
@@ -4284,7 +4511,8 @@
       "neue",
       "neuen",
       "neues"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.we-live-in-a-small-house",
@@ -4297,7 +4525,8 @@
       "kleinen",
       "kleine",
       "kleines"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.that-is-a-beautiful-day",
@@ -4323,7 +4552,8 @@
       "großes",
       "großen",
       "großer"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.she-has-long-hair",
@@ -4336,7 +4566,8 @@
       "lange",
       "langen",
       "langer"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-small-children-play",
@@ -4349,7 +4580,8 @@
       "kleinen",
       "kleine",
       "kleiner"
-    ]
+    ],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.the-house-is-big",
@@ -4362,7 +4594,8 @@
       "groß",
       "große",
       "großes"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.the-dog-barks-loudly",
@@ -4375,7 +4608,8 @@
       "Hund",
       "Katze",
       "Tisch"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-cat-drinks-milk",
@@ -4388,7 +4622,8 @@
       "Katze",
       "Tür",
       "Blume"
-    ]
+    ],
+    "topics": ["nature", "food"]
   },
   {
     "id": "gap.we-live-in-a-big-house",
@@ -4401,7 +4636,8 @@
       "Haus",
       "Brot",
       "Buch"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-drink-a-glass-of-water",
@@ -4414,7 +4650,8 @@
       "Wasser",
       "Brot",
       "Auto"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.for-breakfast-i-eat-bread-with",
@@ -4427,7 +4664,8 @@
       "Brot",
       "Haus",
       "Auto"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-cat-likes-to-drink-milk",
@@ -4440,7 +4678,8 @@
       "Milch",
       "Bett",
       "Schuh"
-    ]
+    ],
+    "topics": ["nature", "food"]
   },
   {
     "id": "gap.he-eats-a-red-apple",
@@ -4453,7 +4692,8 @@
       "Apfel",
       "Tisch",
       "Hund"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-am-reading-a-good-book",
@@ -4466,7 +4706,8 @@
       "Buch",
       "Brot",
       "Fenster"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.the-food-is-on-the-table",
@@ -4479,7 +4720,8 @@
       "Tisch",
       "Brot",
       "Hund"
-    ]
+    ],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.sit-down-on-the-chair",
@@ -4492,7 +4734,8 @@
       "Stuhl",
       "Wald",
       "Bett"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-lie-down-in-bed",
@@ -4505,7 +4748,8 @@
       "Bett",
       "Brot",
       "Fleisch"
-    ]
+    ],
+    "topics": ["home", "body"]
   },
   {
     "id": "gap.please-close-the-door",
@@ -4531,7 +4775,8 @@
       "Fenster",
       "Bett",
       "Brot"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-drive-to-work-in-my",
@@ -4544,7 +4789,8 @@
       "Auto",
       "Katze",
       "Tür"
-    ]
+    ],
+    "topics": ["work", "travel"]
   },
   {
     "id": "gap.the-train-arrives-at-eight-oclock-2",
@@ -4557,7 +4803,8 @@
       "Zug",
       "Tür",
       "Milch"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.berlin-is-a-big-city",
@@ -4571,7 +4818,8 @@
       "Tür",
       "Milch"
     ],
-    "keepCapital": true
+    "keepCapital": true,
+    "topics": ["town"]
   },
   {
     "id": "gap.i-have-no-money-for-a",
@@ -4584,7 +4832,8 @@
       "Geld",
       "Haus",
       "Bett"
-    ]
+    ],
+    "topics": ["travel", "shopping"]
   },
   {
     "id": "gap.today-is-a-beautiful-day",
@@ -4597,7 +4846,8 @@
       "Tag",
       "Nacht",
       "Woche"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-moon-shines-at-night",
@@ -4610,7 +4860,8 @@
       "Nacht",
       "Sonne",
       "Woche"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-sun-shines-in-the-daytime",
@@ -4623,7 +4874,8 @@
       "Sonne",
       "Nacht",
       "Kuh"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.at-night-the-moon-shines-in",
@@ -4636,7 +4888,8 @@
       "Mond",
       "Hund",
       "Tisch"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-man-wears-a-hat",
@@ -4649,7 +4902,8 @@
       "Mann",
       "Frau",
       "Kind"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-woman-reads-a-newspaper",
@@ -4662,7 +4916,8 @@
       "Frau",
       "Mann",
       "Kind"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.the-child-plays-with-the-ball",
@@ -4675,7 +4930,8 @@
       "Kind",
       "Haus",
       "Wasser"
-    ]
+    ],
+    "topics": ["free-time", "people"]
   },
   {
     "id": "gap.my-friend-is-called-tom",
@@ -4688,7 +4944,8 @@
       "Freund",
       "Tisch",
       "Wald"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-mother-is-cooking-tonight",
@@ -4701,7 +4958,8 @@
       "Mutter",
       "Vater",
       "Bruder"
-    ]
+    ],
+    "topics": ["food", "people"]
   },
   {
     "id": "gap.my-father-works-in-an-office",
@@ -4714,7 +4972,8 @@
       "Vater",
       "Mutter",
       "Schwester"
-    ]
+    ],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.my-brother-is-ten-years-old",
@@ -4727,7 +4986,8 @@
       "Bruder",
       "Schwester",
       "Mutter"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-sister-has-long-hair",
@@ -4740,7 +5000,8 @@
       "Schwester",
       "Bruder",
       "Vater"
-    ]
+    ],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.the-children-go-to-school",
@@ -4753,7 +5014,8 @@
       "Schule",
       "Milch",
       "Zeit"
-    ]
+    ],
+    "topics": ["work", "people"]
   },
   {
     "id": "gap.i-am-an-engineer-and-love",
@@ -4766,7 +5028,8 @@
       "Arbeit",
       "Regen",
       "Wasser"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.the-food-is-ready",
@@ -4779,7 +5042,8 @@
       "Essen",
       "Suppe",
       "Kaffee"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-drink-coffee-every-morning",
@@ -4792,7 +5056,8 @@
       "Kaffee",
       "Brot",
       "Zug"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-would-like-a-sandwich-with",
@@ -4805,7 +5070,8 @@
       "Käse",
       "Auto",
       "Stuhl"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.on-friday-we-eat-fish",
@@ -4818,7 +5084,8 @@
       "Fisch",
       "Stuhl",
       "Schuh"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.he-eats-no-meat",
@@ -4831,7 +5098,8 @@
       "Fleisch",
       "Fenster",
       "Schuh"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-eat-the-soup-with-a",
@@ -4844,7 +5112,8 @@
       "Suppe",
       "Katze",
       "Tür"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.with-the-meal-she-drinks-a",
@@ -4857,7 +5126,8 @@
       "Wein",
       "Brot",
       "Fisch"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.in-the-beer-garden-he-drinks",
@@ -4870,7 +5140,8 @@
       "Bier",
       "Brot",
       "Zimmer"
-    ]
+    ],
+    "topics": ["food", "free-time"]
   },
   {
     "id": "gap.the-car-drives-on-the-road",
@@ -4883,7 +5154,8 @@
       "Straße",
       "Wand",
       "Tür"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.the-train-leaves-from-the-station",
@@ -4896,7 +5168,8 @@
       "Bahnhof",
       "Garten",
       "Stuhl"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.the-airplane-lands-in-munich",
@@ -4909,7 +5182,8 @@
       "Flugzeug",
       "Brot",
       "Hund"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.what-time-is-it",
@@ -4948,7 +5222,8 @@
       "Kopf",
       "Fuß",
       "Arm"
-    ]
+    ],
+    "topics": ["shopping", "body"]
   },
   {
     "id": "gap.give-me-your-hand",
@@ -4961,7 +5236,8 @@
       "Hand",
       "Nase",
       "Tür"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-see-badly-with-my-right",
@@ -4974,7 +5250,8 @@
       "Auge",
       "Fuß",
       "Ohr"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-smell-with-my-nose",
@@ -4987,7 +5264,8 @@
       "Nase",
       "Hand",
       "Zeit"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-shoe-does-not-fit-my",
@@ -5000,7 +5278,8 @@
       "Fuß",
       "Hand",
       "Bein"
-    ]
+    ],
+    "topics": ["body", "shopping"]
   },
   {
     "id": "gap.my-heart-beats-fast",
@@ -5013,7 +5292,8 @@
       "Herz",
       "Kopf",
       "Bein"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.a-tall-tree-stands-in-the",
@@ -5026,7 +5306,8 @@
       "Baum",
       "Blume",
       "Katze"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.she-gives-him-a-red-flower",
@@ -5039,7 +5320,8 @@
       "Blume",
       "Tisch",
       "Hund"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.she-rides-a-horse",
@@ -5052,7 +5334,8 @@
       "Pferd",
       "Auto",
       "Haus"
-    ]
+    ],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.the-bird-sings-in-the-tree",
@@ -5065,7 +5348,8 @@
       "Vogel",
       "Fisch",
       "Hund"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-sleep-in-my-room",
@@ -5078,7 +5362,8 @@
       "Zimmer",
       "Brot",
       "Wasser"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.my-mother-cooks-in-the-kitchen",
@@ -5091,7 +5376,8 @@
       "Küche",
       "Tür",
       "Katze"
-    ]
+    ],
+    "topics": ["food", "home"]
   },
   {
     "id": "gap.the-children-play-in-the-garden-2",
@@ -5104,7 +5390,8 @@
       "Garten",
       "Mond",
       "Kuchen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.my-family-consists-of-parents-and",
@@ -5117,7 +5404,8 @@
       "Familie",
       "Straße",
       "Tür"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.my-name-is-anna",
@@ -5130,7 +5418,8 @@
       "Name",
       "Tür",
       "Tisch"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.may-i-ask-you-a-question",
@@ -5182,7 +5471,8 @@
       "Brief",
       "Stuhl",
       "Hund"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-open-the-door-with-the",
@@ -5195,7 +5485,8 @@
       "Schlüssel",
       "Brief",
       "Zug"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.i-get-a-present-for-my",
@@ -5208,7 +5499,8 @@
       "Geschenk",
       "Wetter",
       "Regen"
-    ]
+    ],
+    "topics": ["people", "shopping"]
   },
   {
     "id": "gap.that-is-too-expensive-the-price",
@@ -5221,7 +5513,8 @@
       "Preis",
       "Name",
       "Fisch"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.the-weather-is-nice-today",
@@ -5234,7 +5527,8 @@
       "Wetter",
       "Geld",
       "Wort"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.we-are-staying-home-because-the",
@@ -5247,7 +5541,8 @@
       "Regen",
       "Fisch",
       "Name"
-    ]
+    ],
+    "topics": ["home", "nature"]
   },
   {
     "id": "gap.in-winter-a-lot-of-snow",
@@ -5260,7 +5555,8 @@
       "Schnee",
       "Hund",
       "Buch"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-food-tastes-good",
@@ -5273,7 +5569,8 @@
       "gut",
       "gestern",
       "schnell"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-train-goes-very-fast",
@@ -5299,7 +5596,8 @@
       "langsam",
       "schnell",
       "laut"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-elephant-does-not-fit-through",
@@ -5312,7 +5610,8 @@
       "groß",
       "klein",
       "kurz"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.the-mouse-fits-in-my-hand",
@@ -5325,7 +5624,8 @@
       "klein",
       "groß",
       "hoch"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.my-grandpa-is-already-old",
@@ -5338,7 +5638,8 @@
       "alt",
       "jung",
       "neu"
-    ]
+    ],
+    "topics": ["people"]
   },
   {
     "id": "gap.in-winter-it-is-cold",
@@ -5351,7 +5652,8 @@
       "kalt",
       "heiß",
       "warm"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.careful-the-coffee-is-hot",
@@ -5365,7 +5667,8 @@
       "müde",
       "jung"
     ],
-    "keepCapital": true
+    "keepCapital": true,
+    "topics": ["food"]
   },
   {
     "id": "gap.i-am-tired-and-go-to",
@@ -5378,7 +5681,8 @@
       "müde",
       "teuer",
       "billig"
-    ]
+    ],
+    "topics": ["body", "home"]
   },
   {
     "id": "gap.i-am-hungry-i-am-very",
@@ -5391,7 +5695,8 @@
       "hungrig",
       "schnell",
       "blau"
-    ]
+    ],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.he-lies-sick-in-bed",
@@ -5404,7 +5709,8 @@
       "krank",
       "billig",
       "rot"
-    ]
+    ],
+    "topics": ["body", "home"]
   },
   {
     "id": "gap.i-cant-pay-for-that-it",
@@ -5417,7 +5723,8 @@
       "teuer",
       "billig",
       "klein"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.it-costs-only-one-euro-it",
@@ -5430,7 +5737,8 @@
       "billig",
       "teuer",
       "rot"
-    ]
+    ],
+    "topics": ["shopping"]
   },
   {
     "id": "gap.without-milk-the-coffee-is-black",
@@ -5443,7 +5751,8 @@
       "schwarz",
       "weiß",
       "grün"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.blood-is-red",
@@ -5456,7 +5765,8 @@
       "rot",
       "blau",
       "grün"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.i-would-like-to-buy-a",
@@ -5469,7 +5779,8 @@
       "kaufen",
       "liegen",
       "regnen"
-    ]
+    ],
+    "topics": ["shopping", "food"]
   },
   {
     "id": "gap.we-are-hungry-and-would-like",
@@ -5482,7 +5793,8 @@
       "essen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["food", "body"]
   },
   {
     "id": "gap.i-would-like-to-drink-water",
@@ -5495,7 +5807,8 @@
       "trinken",
       "essen",
       "lesen"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.it-is-night-the-children-want",
@@ -5508,7 +5821,8 @@
       "schlafen",
       "kaufen",
       "regnen"
-    ]
+    ],
+    "topics": ["people", "body"]
   },
   {
     "id": "gap.i-would-like-to-read-a",
@@ -5521,7 +5835,8 @@
       "lesen",
       "trinken",
       "laufen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.he-wants-to-write-a-letter",
@@ -5534,7 +5849,8 @@
       "schreiben",
       "trinken",
       "essen"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.can-you-speak-german",
@@ -5560,7 +5876,8 @@
       "arbeiten",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.we-have-to-study-for-the",
@@ -5573,7 +5890,8 @@
       "lernen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.can-you-please-help-me",
@@ -5599,7 +5917,8 @@
       "warten",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.he-can-run-very-fast",
@@ -5639,7 +5958,8 @@
       "lesen",
       "kaufen"
     ],
-    "keepCapital": true
+    "keepCapital": true,
+    "topics": ["nature"]
   },
   {
     "id": "gap.do-you-want-to-come-to",
@@ -5652,7 +5972,8 @@
       "kommen",
       "essen",
       "lesen"
-    ]
+    ],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.we-want-to-go-to-the",
@@ -5665,7 +5986,8 @@
       "gehen",
       "trinken",
       "lesen"
-    ]
+    ],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.it-is-too-dark-i-cannot",
@@ -5704,7 +6026,8 @@
       "spielen",
       "brauchen",
       "regnen"
-    ]
+    ],
+    "topics": ["people", "free-time"]
   },
   {
     "id": "gap.can-you-please-open-the-door",
@@ -5743,7 +6066,8 @@
       "wohnen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.he-speaks-too-fast-i-cannot",
@@ -5795,7 +6119,8 @@
       "finden",
       "regnen",
       "schlafen"
-    ]
+    ],
+    "topics": ["home"]
   },
   {
     "id": "gap.we-have-to-look-for-the",
@@ -5808,7 +6133,8 @@
       "suchen",
       "trinken",
       "regnen"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.the-waiter-is-coming-i-would",
@@ -5821,7 +6147,8 @@
       "zahlen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.we-would-like-to-order-two",
@@ -5834,7 +6161,8 @@
       "bestellen",
       "schlafen",
       "landen"
-    ]
+    ],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.today-i-want-to-cook-soup",
@@ -5847,7 +6175,8 @@
       "kochen",
       "schlafen",
       "fliegen"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.she-can-sing-very-beautifully",
@@ -5860,7 +6189,8 @@
       "singen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.shall-we-dance-tonight",
@@ -5873,7 +6203,8 @@
       "tanzen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.in-summer-we-want-to-swim",
@@ -5886,7 +6217,8 @@
       "schwimmen",
       "regnen",
       "schneien"
-    ]
+    ],
+    "topics": ["free-time", "nature"]
   },
   {
     "id": "gap.i-have-a-fever-and-go",
@@ -5899,7 +6231,8 @@
       "Arzt",
       "Nase",
       "Katze"
-    ]
+    ],
+    "topics": ["body"]
   },
   {
     "id": "gap.the-doctors-work-in-the-hospital",
@@ -5912,7 +6245,8 @@
       "Krankenhaus",
       "Brot",
       "Käse"
-    ]
+    ],
+    "topics": ["work", "body"]
   },
   {
     "id": "gap.we-book-a-room-at-the",
@@ -5925,7 +6259,8 @@
       "Hotel",
       "Wasser",
       "Fleisch"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.we-order-from-the-waiter-at",
@@ -5938,7 +6273,8 @@
       "Restaurant",
       "Bett",
       "Fenster"
-    ]
+    ],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.we-would-like-to-pay-the",
@@ -5951,7 +6287,8 @@
       "Rechnung",
       "Katze",
       "Reise"
-    ]
+    ],
+    "topics": ["food", "town"]
   },
   {
     "id": "gap.i-pack-my-suitcase-for-the",
@@ -5964,7 +6301,8 @@
       "Koffer",
       "Tasche",
       "Mond"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.the-trip-to-spain-was-long",
@@ -5977,7 +6315,8 @@
       "Reise",
       "Rechnung",
       "Katze"
-    ]
+    ],
+    "topics": ["travel"]
   },
   {
     "id": "gap.we-watch-a-film-at-the",
@@ -5990,7 +6329,8 @@
       "Kino",
       "Brot",
       "Fleisch"
-    ]
+    ],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.the-children-play-in-the-park",
@@ -6003,7 +6343,8 @@
       "Park",
       "Brot",
       "Geld"
-    ]
+    ],
+    "topics": ["free-time", "town"]
   },
   {
     "id": "gap.the-church-stands-in-the-middle",
@@ -6016,7 +6357,8 @@
       "Kirche",
       "Milch",
       "Zeit"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.on-holiday-we-go-to-the",
@@ -6029,7 +6371,8 @@
       "Meer",
       "Bett",
       "Brot"
-    ]
+    ],
+    "topics": ["travel", "nature"]
   },
   {
     "id": "gap.we-climb-the-highest-mountain",
@@ -6042,7 +6385,8 @@
       "Berg",
       "See",
       "Fluss"
-    ]
+    ],
+    "topics": ["nature", "free-time"]
   },
   {
     "id": "gap.in-the-forest-there-are-many",
@@ -6055,7 +6399,8 @@
       "Wald",
       "Schuh",
       "Meer"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.a-bridge-leads-over-the-river",
@@ -6068,7 +6413,8 @@
       "Fluss",
       "Hund",
       "Brief"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.we-walk-across-the-bridge",
@@ -6081,7 +6427,8 @@
       "Brücke",
       "Brust",
       "Milch"
-    ]
+    ],
+    "topics": ["town"]
   },
   {
     "id": "gap.i-take-the-bus-to-work",
@@ -6094,7 +6441,8 @@
       "Bus",
       "Mond",
       "Brot"
-    ]
+    ],
+    "topics": ["travel", "work"]
   },
   {
     "id": "gap.i-call-you-with-the-mobile",
@@ -6120,7 +6468,8 @@
       "Computer",
       "Schnee",
       "Wetter"
-    ]
+    ],
+    "topics": ["work"]
   },
   {
     "id": "gap.she-takes-a-photo-of-the",
@@ -6133,7 +6482,8 @@
       "Foto",
       "Fenster",
       "Brot"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-like-listening-to-music-2",
@@ -6146,7 +6496,8 @@
       "Musik",
       "Milch",
       "Tür"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.the-film-starts-at-eight",
@@ -6159,7 +6510,8 @@
       "Film",
       "Stuhl",
       "Tisch"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.the-game-lasts-ninety-minutes",
@@ -6172,7 +6524,8 @@
       "Spiel",
       "Buch",
       "Bett"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.i-do-sport-every-day",
@@ -6185,7 +6538,8 @@
       "Sport",
       "Regen",
       "Wetter"
-    ]
+    ],
+    "topics": ["free-time", "body"]
   },
   {
     "id": "gap.the-child-throws-the-ball",
@@ -6198,7 +6552,8 @@
       "Ball",
       "Milch",
       "Tür"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.on-saturday-i-go-to-a",
@@ -6211,7 +6566,8 @@
       "Party",
       "Nase",
       "Zeit"
-    ]
+    ],
+    "topics": ["free-time"]
   },
   {
     "id": "gap.at-seven-in-the-morning-we",
@@ -6224,7 +6580,8 @@
       "Frühstück",
       "Abendessen",
       "Mittagessen"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.i-take-no-sugar-in-my",
@@ -6237,7 +6594,8 @@
       "Zucker",
       "Salz",
       "Tisch"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-soup-still-needs-salt",
@@ -6250,7 +6608,8 @@
       "Salz",
       "Bett",
       "Dach"
-    ]
+    ],
+    "topics": ["food"]
   },
   {
     "id": "gap.the-evening-follows-the-afternoon",
@@ -6315,7 +6674,8 @@
       "Winter",
       "Sommer",
       "Juli"
-    ]
+    ],
+    "topics": ["nature"]
   },
   {
     "id": "gap.in-summer-it-is-hot",
@@ -6328,6 +6688,7 @@
       "Sommer",
       "Winter",
       "Herbst"
-    ]
+    ],
+    "topics": ["nature"]
   }
 ]

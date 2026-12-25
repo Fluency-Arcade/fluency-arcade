@@ -16,9 +16,9 @@ export const chipName = (label: string, value: string) =>
 export const howToChip = (page: Page) =>
   page.getByRole("button", { name: en.readyChips.howToAria });
 
-/** A SETTINGS chip under START, which no web game has now (#1252). */
+/** A SETTINGS chip under START, which no game has now (#1252, #1253): its text went with it. */
 export const settingsChip = (page: Page) =>
-  page.getByRole("button", { name: en.readyChips.settings, exact: true });
+  page.getByRole("button", { name: "SETTINGS", exact: true });
 
 /** Sets a chip under START to `value`, stepping it until it shows it. */
 export async function setChip(page: Page, label: string, value: string) {

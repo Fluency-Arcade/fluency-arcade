@@ -102,7 +102,7 @@ export function WordbiesInput({
   };
 
   return (
-    <View style={styles.strip}>
+    <>
       <View>
         <Animated.View
           style={[styles.field, { transform: [{ translateX: shake }] }]}
@@ -136,7 +136,7 @@ export function WordbiesInput({
           {hint}
         </Text>
       )}
-    </View>
+    </>
   );
 }
 
@@ -180,14 +180,6 @@ function AnswerBox({
 }
 
 const styles = StyleSheet.create({
-  strip: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 12,
-    backgroundColor: colors.strip,
-    borderTopWidth: BORDER,
-    borderColor: colors.ink,
-  },
   field: { width: "100%" },
   // 52px tall with 20px text, as the web's on a phone (#860).
   input: {

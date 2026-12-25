@@ -1,4 +1,8 @@
 import { AVALANCHE } from "@fluency-arcade/core/config/game";
+import {
+  wordbiesHowToSteps,
+  wordbiesMode,
+} from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import { danceHowToSteps } from "@fluency-arcade/core/game/minigames/listening/danceOffRounds";
 import { ticketHowToSteps } from "@fluency-arcade/core/game/minigames/numbers/ticketOffice";
 import type { MinigameOptions } from "@fluency-arcade/core/game/types";
@@ -8,19 +12,18 @@ import { useTranslations } from "use-intl";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
 import { ReadyChips } from "./ReadyChips";
-import { useDifficultyChip, useDirectionSetting } from "./useChips";
+import { useDifficultyChip, useLanguageChip } from "./useChips";
 
-/** Each game's three how-to steps, by index. */
+/** Avalanche run's three how-to steps, by index. */
 const STEP_INDEXES = [0, 1, 2] as const;
 
-/** Avalanche run's row: difficulty and no SETTINGS; it plays sentences only (#1218), from the arcade's words (#1247). Its HOW TO PLAY is the web's. */
+/** Avalanche run's row: difficulty; it plays sentences only (#1218), from the arcade's words (#1247). Its HOW TO PLAY is the web's. */
 export function RaceChips() {
   const t = useTranslations();
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("typing-race")}
-      settings={[]}
       steps={STEP_INDEXES.map((i) => t(`minigameInfo.typing-race.steps.${i}`))}
       rules={[
         // The rule names the time between the run's checkpoints.
@@ -33,8 +36,7 @@ export function RaceChips() {
 }
 
 /**
- * Dance-off's row: difficulty, which sets how it is played (#1251), and no
- * SETTINGS. Its HOW TO PLAY is the web's steps at that difficulty (`opts`),
+ * Dance-off's row: difficulty, which sets how it is played (#1251). Its HOW TO PLAY is the web's steps at that difficulty (`opts`),
  * with the app's rule, which has no keys.
  */
 export function ListeningChips({
@@ -49,7 +51,6 @@ export function ListeningChips({
   return (
     <ReadyChips
       difficulty={useDifficultyChip("listening")}
-      settings={[]}
       steps={danceHowToSteps(pack, opts).map((key) => t(key))}
       rules={[t("danceOff.appRule")]}
     />
@@ -57,8 +58,8 @@ export function ListeningChips({
 }
 
 /**
- * Ticket office's row: difficulty, which sets how it is answered (#1248),
- * and no SETTINGS. Its HOW TO PLAY is the web's steps at that difficulty,
+ * Ticket office's row: difficulty, which sets how it is answered (#1248).
+ * Its HOW TO PLAY is the web's steps at that difficulty,
  * with the app's rule, which has no keys.
  */
 export function NumbersChips() {
@@ -68,22 +69,26 @@ export function NumbersChips() {
   return (
     <ReadyChips
       difficulty={useDifficultyChip("numbers")}
-      settings={[]}
       steps={ticketHowToSteps(difficulty).map((key) => t(key))}
       rules={[t("numbers.appRule")]}
     />
   );
 }
 
-/** Wordbies' row: difficulty, and direction in SETTINGS. */
+/**
+ * Wordbies' row: difficulty, which sets how it is played, and the language
+ * answered in (#1253). Its HOW TO PLAY is the web's steps at that
+ * difficulty, in words: the app's steps have no pictures.
+ */
 export function WordbiesChips({ pack }: { pack: LanguagePack }) {
   const t = useTranslations();
+  const difficulty = useSettings().difficultyFor("wordbies");
 
   return (
     <ReadyChips
       difficulty={useDifficultyChip("wordbies")}
-      settings={[useDirectionSetting(pack)]}
-      steps={STEP_INDEXES.map((i) => t(`wordbies.howTo.steps.${i}`))}
+      language={useLanguageChip(pack)}
+      steps={wordbiesHowToSteps(wordbiesMode(difficulty)).map((key) => t(key))}
       rules={[t("wordbies.howTo.rule")]}
     />
   );
