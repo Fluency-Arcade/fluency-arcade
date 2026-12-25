@@ -11,11 +11,11 @@ export const PLAIN_TEXT = {
   returnKeyType: "go",
 } as const;
 
-/** The typed answer's box, Word Strike's. */
+/** The typed answer's box, Word Strike's; its height is the answer controls' (#1306). */
 export const answerInput = StyleSheet.create({
   input: {
     paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingVertical: 0,
     fontFamily: fonts.words,
     fontSize: 22,
     color: colors.ink,

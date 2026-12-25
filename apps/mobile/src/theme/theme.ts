@@ -79,6 +79,17 @@ export const PHONE_HEART_PX = 3;
 /** From this width the screen is a tablet's (the web's 600px breakpoint): a game keeps its card, study mode its panel. */
 export const TABLET_WIDTH = 600;
 
+/**
+ * The answer controls' sizes in every game (#1306, the web's `--answer-h`,
+ * `--tap` and `--answer-gap` in `globals.css`, #1305): an answer box's, a
+ * pick's and the main button's height, a tile's and an icon button's, and
+ * the gap between them. A tablet's are a step larger.
+ */
+export const ANSWER_SIZES = {
+  phone: { height: 48, tap: 44, gap: 8 },
+  tablet: { height: 52, tap: 48, gap: 10 },
+} as const;
+
 /** Under this height a phone is short (an iPhone SE's 667 and 360x780 included): Ticket office folds REPLAY and SLOWER beside the ticket while the keyboard is up (#1173). */
 export const SHORT_HEIGHT = 800;
 
