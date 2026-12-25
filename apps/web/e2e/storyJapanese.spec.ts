@@ -56,3 +56,37 @@ test("in Japanese, the first scene at Easy deals each line's own tiles", async (
   await build(page, 1, "reversed");
   await expect(band(page, en.wrong)).toBeVisible();
 });
+
+// Scene names and counts fell out of the fixed-height cards at 320px (#1324).
+test("in Japanese, every scene card holds all of its text on a 320px phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 693 });
+  await page.goto("/story");
+
+  const cards = page
+    .getByRole("list", { name: en.story.scenesLabel })
+    .getByRole("listitem");
+
+  await expect(cards).toHaveCount(scenesSchema.parse(scenesJson).length);
+
+  for (const card of await cards.all()) {
+    const spill = await card.evaluate((item) => {
+      const box = item.getBoundingClientRect();
+
+      return [...item.querySelectorAll("span")].some((part) => {
+        const rect = part.getBoundingClientRect();
+
+        return (
+          rect.width > 0 &&
+          (rect.top < box.top ||
+            rect.bottom > box.bottom ||
+            rect.left < box.left ||
+            rect.right > box.right)
+        );
+      });
+    });
+
+    expect(spill, await card.innerText()).toBe(false);
+  }
+});
