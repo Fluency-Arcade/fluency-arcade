@@ -3,13 +3,16 @@
 import { builtSoFar } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { useTranslations } from "next-intl";
+import { useRef } from "react";
 
 import { wordBreakStyle } from "@/components/LangSpan";
 import { Button } from "@/components/ui/Button";
+import { useFitHeight } from "@/lib/useFitText";
 
 import { useSentenceTiles } from "../sentence-building/useSentenceTiles";
 import { ChoiceRow } from "../shared/ChoiceControls";
 import { WordBank } from "../shared/WordBank";
+import { UndoIcon } from "./UndoIcon";
 
 import g from "@/features/duel/game.module.css";
 
@@ -24,6 +27,9 @@ interface DanceAnswerProps {
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
 }
+
+/** The sentence box's text sizes: 20, 17 and 14px on a phone. */
+const BOX_STEPS = [1, 0.85, 0.7];
 
 /** Four blank answers on the ready screen and in the countdown, before a round deals its own. */
 const BLANK_PICKS = ["1", "2", "3", "4"];
@@ -72,8 +78,8 @@ function DancePicks({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
 }
 
 /**
- * The sentence as built so far in the box, the shuffled tiles under
- * it with UNDO, which takes the last word back (Backspace too), and CHECK
+ * The sentence as built so far in the box with UNDO in its end, which
+ * takes the last word back (Backspace too), the shuffled tiles, and CHECK
  * (Enter too), which checks the order once every tile is placed.
  */
 function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
@@ -82,6 +88,10 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
   const { placed, complete, tileRefs, checkRef, place, takeBack, check } =
     useSentenceTiles(round, live, onSubmit);
   const last = placed.at(-1);
+  const boxRef = useRef<HTMLOutputElement>(null);
+
+  // One line at the box's size, else two, shrinking only as far as they need (never under 14px on a phone).
+  useFitHeight(boxRef, [placed.length], BOX_STEPS);
   const result =
     outcome && !live
       ? outcome.loser === "rival"
@@ -93,7 +103,8 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
     <>
       <span className={`${d.field} ${result}`}>
         <output
-          className={`${d.input} ${d.built}`}
+          ref={boxRef}
+          className={d.built}
           aria-label={t("listening.builtLabel")}
           lang={round.answerLang.code}
           dir={round.answerLang.dir}
@@ -101,12 +112,24 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
         >
           {builtSoFar(round, placed) || "\u00A0"}
         </output>
+        <Button
+          className={d.undo}
+          aria-label={t("listening.undoAria")}
+          aria-disabled={!live || last === undefined}
+          onClick={() => {
+            if (last !== undefined) {
+              takeBack(last);
+            }
+          }}
+        >
+          <UndoIcon className={d.undoIcon} />
+        </Button>
       </span>
       {/* CHECK, as Sentence building's: a phone has no keyboard Enter to stand in for it. */}
       <Button
         ref={checkRef}
         variant="primary"
-        className={`${g.goldButton} ${d.enter} ${d.check}`}
+        className={`${g.goldButton} ${d.enter}`}
         aria-disabled={!live || !complete}
         onClick={check}
       >
@@ -122,18 +145,6 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
             onPlace={place}
           />
         )}
-        <Button
-          className={d.undo}
-          aria-label={t("listening.undoAria")}
-          aria-disabled={!live || last === undefined}
-          onClick={() => {
-            if (last !== undefined) {
-              takeBack(last);
-            }
-          }}
-        >
-          {t("listening.undo")}
-        </Button>
       </div>
     </>
   );

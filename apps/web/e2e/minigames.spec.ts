@@ -494,9 +494,13 @@ signedIn("Sentence building", async ({ page, signedIn: player }) => {
   const build = async (order: "right" | "reversed") => {
     await expect(tiles.getByRole("button").first()).toBeEnabled();
     const translation = await prompt(page).innerText();
+    // CHECK ends the tile row (#1305), so it is left out of the tiles.
     const words = sentenceWords(
       translation,
-      await tiles.getByRole("button").allTextContents(),
+      await tiles
+        .getByRole("button")
+        .filter({ hasNotText: en.sentence.check })
+        .allTextContents(),
     );
 
     for (const word of order === "right" ? words : words.reverse()) {

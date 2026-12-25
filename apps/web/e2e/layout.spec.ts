@@ -7,6 +7,7 @@ import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import { es } from "@fluency-arcade/core/i18n/es";
 import {
   askableGaps,
   listPacks,
@@ -785,61 +786,276 @@ test("Typing race's text fits above the phone keyboard", async ({ page }) => {
   );
 });
 
-test("Dance-off's sentence box spans the row under REPLAY and SLOWER, and BUILD's row fits a 320px phone (#1250)", async ({
+/** Where a control sits on the page, or a failed test if it has no box. */
+async function boxOf(control: Locator) {
+  const at = await control.boundingBox();
+
+  expect(at).not.toBeNull();
+
+  return at ?? { x: 0, y: 0, width: 0, height: 0 };
+}
+
+/** Whether two boxes share a row: each starts above the other's foot. */
+const sameRow = (
+  a: { y: number; height: number },
+  b: { y: number; height: number },
+) => a.y < b.y + b.height && b.y < a.y + a.height;
+
+/** The longest sentence the packs build (fr-en: 53 characters in 8 tiles). */
+const LONGEST_SENTENCE =
+  "Nous allons déménager dans un appartement plus grand.";
+
+/**
+ * Deals the longest sentence into the round on screen: its 8 tiles in the
+ * tile row and, in Dance-off, all of it built in the box and said again in
+ * a miss's note under the tiles. Then the text fitting measures again, as
+ * it does on a resize.
+ */
+const dealLongestSentence = (page: Page, tileRow: string) =>
+  page.getByRole("group", { name: tileRow }).evaluate((bank, sentence) => {
+    const tile = bank.querySelector("button");
+    const floor = bank.parentElement?.parentElement;
+    const box = floor?.querySelector("output");
+    const note = floor?.querySelector(":scope > p");
+
+    if (!tile) {
+      return;
+    }
+
+    // What closes the tiles' last row (Sentence building's CHECK) stays at its end.
+    const closing = [...bank.children].filter(
+      (child) =>
+        child.className !== tile.className &&
+        child.getAttribute("aria-hidden") !== "true",
+    );
+
+    bank.replaceChildren(
+      ...sentence.split(" ").map((word) => {
+        const copy = tile.cloneNode(true);
+
+        copy.textContent = word;
+
+        return copy;
+      }),
+      ...closing,
+    );
+
+    if (box) {
+      box.textContent = sentence;
+    }
+
+    if (note) {
+      note.textContent = `${sentence} · We are moving into a bigger flat.`;
+    }
+
+    window.dispatchEvent(new Event("resize"));
+  }, LONGEST_SENTENCE);
+
+for (const size of [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+]) {
+  test(`Dance-off's controls are one compact block at ${String(size.width)}x${String(size.height)}: START's row in the scene, UNDO in the sentence box, CHECK beside SLOWER, nothing off screen (#1305)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto("/arcade/dance-off");
+    const start = page.getByRole("button", { name: en.start });
+    const replay = page.getByRole("button", {
+      name: en.listening.replayAria,
+      exact: true,
+    });
+    // The scene is the picture just before REPLAY on the floor.
+    const scene = await boxOf(replay.locator("xpath=preceding-sibling::*[1]"));
+    const chip = await boxOf(
+      page.getByRole("button", { name: new RegExp(en.difficulty.label) }),
+    );
+
+    expect(chip.y + chip.height).toBeLessThanOrEqual(scene.y + scene.height);
+
+    const builtBox = page.getByRole("status", {
+      name: en.listening.builtLabel,
+    });
+    const ready = await boxOf(builtBox);
+
+    await expectHydrated(start);
+    await start.click();
+    await expect(
+      page
+        .getByRole("group", { name: en.sentence.tileRow })
+        .getByRole("button")
+        .first(),
+    ).toBeVisible();
+    // The two tile rows are kept from the ready screen on: nothing moves on START.
+    expect(await boxOf(builtBox)).toEqual(ready);
+
+    await dealLongestSentence(page, en.sentence.tileRow);
+
+    const built = await boxOf(builtBox);
+    // The whole sentence shows, at 14px or more, ending before UNDO; the tiles' text is 12px or more.
+    const shown = await builtBox.evaluate((box) => {
+      const words = document.createRange();
+      const tile = box.parentElement?.parentElement?.querySelector(
+        "[role=group] button",
+      );
+
+      words.selectNodeContents(box);
+
+      return {
+        whole:
+          box.scrollHeight <= box.clientHeight &&
+          box.scrollWidth <= box.clientWidth,
+        end: words.getBoundingClientRect().right,
+        size: parseFloat(getComputedStyle(box).fontSize),
+        tileSize: tile ? parseFloat(getComputedStyle(tile).fontSize) : 0,
+      };
+    });
+    const note = await boxOf(builtBox.locator("xpath=../../p"));
+    const undo = await boxOf(
+      page.getByRole("button", { name: en.listening.undoAria }),
+    );
+    const slower = await boxOf(
+      page.getByRole("button", { name: en.listening.slowerAria }),
+    );
+    const check = await boxOf(
+      page.getByRole("button", { name: en.sentence.check }),
+    );
+    const lastTile = await boxOf(
+      page
+        .getByRole("group", { name: en.sentence.tileRow })
+        .getByRole("button")
+        .last(),
+    );
+
+    // UNDO in the box's right end, CHECK on SLOWER's row: neither has a row to itself.
+    expect(sameRow(undo, built)).toBe(true);
+    expect(undo.x + undo.width).toBeLessThanOrEqual(built.x + built.width);
+    expect(undo.x).toBeGreaterThan(built.x);
+    expect(sameRow(check, slower)).toBe(true);
+    expect(shown.whole).toBe(true);
+    expect(shown.end).toBeLessThanOrEqual(undo.x);
+    expect(shown.size).toBeGreaterThanOrEqual(14);
+    expect(shown.tileSize).toBeGreaterThanOrEqual(12);
+    expect(lastTile.height).toBeGreaterThanOrEqual(44);
+
+    for (const at of [built, check, lastTile, note]) {
+      expect(at.x + at.width).toBeLessThanOrEqual(size.width);
+      expect(at.y + at.height).toBeLessThanOrEqual(size.height);
+    }
+
+    expect(
+      await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        document.documentElement.scrollHeight,
+      ]),
+    ).toEqual([size.width, size.height]);
+  });
+}
+
+test("Sentence building's longest sentence fits a 320x568 phone with the longest CHECK at the end of the tiles' last row, the tiles at least 44px tall, and CHECK stays put as tiles are placed (#1305)", async ({
   page,
+  context,
 }) => {
-  await page.goto("/arcade/dance-off");
-  await page.getByRole("button", { name: en.start }).click();
-  const built = page.getByRole("status", { name: en.listening.builtLabel });
-  const slower = page.getByRole("button", { name: en.listening.slowerAria });
-  const check = page.getByRole("button", { name: en.sentence.check });
+  // English for Spanish speakers: CHECK is COMPROBAR, the longest.
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "en-es", domain: "localhost", path: "/" },
+  ]);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/arcade/sentence-building");
+  const start = page.getByRole("button", { name: es.start });
 
-  await expect(
-    page
-      .getByRole("group", { name: en.sentence.tileRow })
-      .getByRole("button")
-      .first(),
-  ).toBeVisible();
+  await expectHydrated(start);
+  await start.click();
+  const checkButton = page.getByRole("button", { name: es.sentence.check });
+  const tiles = page
+    .getByRole("group", { name: es.sentence.tileRow })
+    .getByRole("button")
+    .filter({ hasNotText: es.sentence.check });
 
-  // REPLAY and SLOWER have a row of their own, so the box keeps the row's width.
-  const boxAt = await built.boundingBox();
-  const slowerAt = await slower.boundingBox();
-  const width = page.viewportSize()?.width ?? 0;
+  await expect(tiles.first()).toBeVisible();
+  const before = await boxOf(checkButton);
 
-  expect(boxAt).not.toBeNull();
-  expect(slowerAt).not.toBeNull();
+  await tiles.first().click();
+  expect(await boxOf(checkButton)).toEqual(before);
 
-  if (boxAt && slowerAt) {
-    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
-    expect(boxAt.width).toBeGreaterThan(width * 0.8);
+  await dealLongestSentence(page, es.sentence.tileRow);
+
+  const bank = await boxOf(
+    page.getByRole("group", { name: es.sentence.tileRow }),
+  );
+  const check = await boxOf(checkButton);
+  const last = await boxOf(tiles.last());
+
+  expect(sameRow(check, last)).toBe(true);
+  expect(check.x).toBeGreaterThan(last.x);
+  expect(last.height).toBeGreaterThanOrEqual(44);
+  expect(last.y + last.height).toBeLessThanOrEqual(bank.y + bank.height);
+  expect(last.y + last.height).toBeLessThanOrEqual(568);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(
+    568,
+  );
+});
+
+test("from 600px up, Sentence building's tiles are centred, never under CHECK, which keeps its corner whatever the round deals (#1305)", async ({
+  page,
+  context,
+}) => {
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "en-es", domain: "localhost", path: "/" },
+  ]);
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/arcade/sentence-building");
+  const start = page.getByRole("button", { name: es.start });
+
+  await expectHydrated(start);
+  await start.click();
+  const row = page.getByRole("group", { name: es.sentence.tileRow });
+  const checkButton = page.getByRole("button", { name: es.sentence.check });
+  const tiles = row
+    .getByRole("button")
+    .filter({ hasNotText: es.sentence.check });
+
+  await expect(tiles.first()).toBeVisible();
+  const check = await boxOf(checkButton);
+  const bank = await boxOf(row);
+  const first = await boxOf(tiles.first());
+  const last = await boxOf(tiles.last());
+
+  // A round on CHECK's row: as much room before the tiles as between them and CHECK.
+  if (sameRow(first, check)) {
+    const before = first.x - bank.x;
+    const after = check.x - (last.x + last.width);
+
+    expect(Math.abs(before - after)).toBeLessThan(48);
   }
 
-  // At 320px CHECK has a row of its own: nothing runs off the side.
-  await page.setViewportSize({ width: 320, height: 640 });
-  await expect
-    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
-    .toBeLessThanOrEqual(320);
-  const checkAt = await check.boundingBox();
+  await tiles.first().click();
+  expect(await boxOf(checkButton)).toEqual(check);
 
-  expect(checkAt).not.toBeNull();
+  await dealLongestSentence(page, es.sentence.tileRow);
+  expect(await boxOf(checkButton)).toEqual(check);
 
-  if (checkAt) {
-    expect(checkAt.x + checkAt.width).toBeLessThanOrEqual(320);
+  for (const tile of await tiles.all()) {
+    const at = await boxOf(tile);
+
+    expect(at.y + at.height).toBeLessThanOrEqual(bank.y + bank.height);
+
+    if (sameRow(at, check)) {
+      expect(at.x + at.width).toBeLessThanOrEqual(check.x);
+    }
   }
 });
 
-test("on a tablet held upright, Dance-off's sentence box and EASY's four take the row under REPLAY and SLOWER", async ({
+test("from 600px up, Dance-off's REPLAY, SLOWER, sentence box and CHECK share one row, and EASY's four take the box's place (#1305)", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/arcade/dance-off");
   await page.getByRole("button", { name: en.start }).click();
-  const built = page.getByRole("status", { name: en.listening.builtLabel });
   const replay = page.getByRole("button", {
     name: en.listening.replayAria,
     exact: true,
   });
-  const slower = page.getByRole("button", { name: en.listening.slowerAria });
 
   await expect(
     page
@@ -848,20 +1064,17 @@ test("on a tablet held upright, Dance-off's sentence box and EASY's four take th
       .first(),
   ).toBeVisible();
 
-  const boxAt = await built.boundingBox();
-  const replayAt = await replay.boundingBox();
-  const slowerAt = await slower.boundingBox();
+  const replayAt = await boxOf(replay);
 
-  expect(boxAt).not.toBeNull();
-  expect(replayAt).not.toBeNull();
-  expect(slowerAt).not.toBeNull();
-
-  if (boxAt && replayAt && slowerAt) {
-    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
-    expect(boxAt.width).toBeGreaterThan(replayAt.width + slowerAt.width);
+  for (const control of [
+    page.getByRole("button", { name: en.listening.slowerAria }),
+    page.getByRole("status", { name: en.listening.builtLabel }),
+    page.getByRole("button", { name: en.sentence.check }),
+  ]) {
+    expect(sameRow(await boxOf(control), replayAt)).toBe(true);
   }
 
-  // EASY: each of the four meanings keeps its word on one line.
+  // EASY: the four in one row beside REPLAY, each keeping its word on one line.
   await page.goto("/arcade/dance-off");
   await setChip(page, en.difficulty.label, en.difficulty.names.easy);
   await page.getByRole("button", { name: en.start }).click();
@@ -873,13 +1086,10 @@ test("on a tablet held upright, Dance-off's sentence box and EASY's four take th
   await expect(answers).toHaveCount(4);
 
   for (const answer of await answers.all()) {
-    const at = await answer.boundingBox();
+    const at = await boxOf(answer);
 
-    expect(at).not.toBeNull();
-
-    if (at) {
-      expect(at.width).toBeGreaterThan(at.height);
-    }
+    expect(sameRow(at, await boxOf(replay))).toBe(true);
+    expect(at.width).toBeGreaterThan(at.height);
   }
 });
 
