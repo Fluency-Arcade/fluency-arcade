@@ -1,12 +1,13 @@
 import { hasMadeUp } from "@fluency-arcade/core/packs/index";
 
 /**
- * A signed-out player's first screen, as its route's name (#1341): the
- * language step (`start`) until a language is chosen on the device, then
+ * A signed-out player's first screen, as the link the protected routes
+ * redirect to (#1341): the language step (`/start`) until a language is chosen on the device, then
  * sign-in. The app has no guests (ADR 0008), so nothing else opens.
  */
-export const signedOutScreen = (packId: string | null): "start" | "sign-in" =>
-  packId == null ? "start" : "sign-in";
+export const signedOutScreen = (
+  packId: string | null,
+): "/start" | "/sign-in" => (packId == null ? "/start" : "/sign-in");
 
 /** What a signed-in player's first screen shows. */
 export type FirstScreen = "language" | "loading" | "check" | "hub";

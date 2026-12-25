@@ -19,11 +19,11 @@ const NEW = {
 
 describe("signedOutScreen", () => {
   it("is the language step with no language chosen on the device", () => {
-    assert.equal(signedOutScreen(null), "start");
+    assert.equal(signedOutScreen(null), "/start");
   });
 
   it("is sign-in once a language is chosen on the device", () => {
-    assert.equal(signedOutScreen("ko-en"), "sign-in");
+    assert.equal(signedOutScreen("ko-en"), "/sign-in");
   });
 });
 

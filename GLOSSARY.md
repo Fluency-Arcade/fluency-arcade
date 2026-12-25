@@ -185,7 +185,7 @@ What one base language adds to a shared course to make a language pack: meanings
 _Avoid_: Overlay, locale pack
 
 **Language step**:
-The screen for choosing a language: WHAT ARE YOU LEARNING?, one tile per language pack learned from the **player language** (one tile, centred, for a Korean speaker), in the player language, and CONTINUE, which remembers the language on this device and opens the hub. It is the first screen at `/` until a language is chosen, and the only place to choose another one: the hub's logo links to it (`/language`, with `< BACK` to the hub). There is no language chip in the top bar.
+The screen for choosing a language: WHAT ARE YOU LEARNING?, one tile per language pack learned from the **player language** (one tile, centred, for a Korean speaker), in the player language, and CONTINUE, which remembers the language on this device and opens the hub. It is the first screen at `/` until a language is chosen, and the only place to choose another one: the hub's logo links to it (`/language`, with `< BACK` to the hub). In the mobile app, signed out, it comes before sign-in (at `/start`) and CONTINUE opens sign-in, which has BACK to it (#1341). There is no language chip in the top bar.
 _Avoid_: Onboarding, language picker, language chip, language switcher
 
 **Target language**:
