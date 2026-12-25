@@ -28,6 +28,9 @@
  * - a word's `topics` are one or two real topic ids, none twice (the schema),
  *   and each pack's askable word count per topic is printed (#593); the
  *   same for a gap sentence's `topics`, with its count per topic (#1004);
+ * - each topic a pack offers cuts into word lessons (`lessonProblems`,
+ *   `src/features/lessons/topicLessons.ts`): no more than a topic tile's
+ *   squares hold, and every word in one (#1299);
  * - a word's optional `wordType` and a grammar point's `group` are real ids
  *   (the schema), and each pack's askable word count per word type, with
  *   how many have none, and its grammar point count per group are printed
@@ -47,6 +50,7 @@ import { isDeepStrictEqual } from "node:util";
 
 import type { z } from "zod";
 
+import { lessonProblems } from "../src/features/lessons/topicLessons.ts";
 import { scriptProblems } from "../src/features/script/scriptLesson.ts";
 import { toneProblems } from "../src/features/script/tones.ts";
 import { sceneProblems } from "../src/features/story/scenes.ts";
@@ -387,6 +391,10 @@ for (const name of dirs.filter((d) => d.includes("-"))) {
     for (const problem of counterProblems(pack.meta.counters, pack.words)) {
       fail(name, problem);
     }
+  }
+
+  for (const problem of lessonProblems(pack)) {
+    fail(name, problem);
   }
 
   const notesPath = join(PACKS_DIR, name, "notes.json");
