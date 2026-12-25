@@ -42,7 +42,7 @@ export function GuestPrompt({ onSignIn }: { onSignIn: () => void }) {
   );
 }
 
-/** A kind with no items yet (PHRASES in a Wordbook of words); PLAY unless the boards didn't load. */
+/** A kind with no items yet (PHRASES in a Wordbook of words); PLAY only when the boards didn't load. */
 export function Empty({ play }: { play: boolean }) {
   const t = useTranslations();
 
