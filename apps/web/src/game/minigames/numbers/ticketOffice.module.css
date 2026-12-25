@@ -127,7 +127,7 @@
   animation: shutterUp 2600ms steps(13) forwards;
 }
 
-/* Game over keeps no rope, and the canopy only on a phone. */
+/* Game over keeps no rope and no canopy. */
 .closed .roof,
 .closed .rope {
   display: none;
@@ -876,7 +876,7 @@ button.say:hover:not([aria-disabled="true"]) {
   .closed {
     --floor: 4;
 
-    height: calc(100 * var(--art));
+    height: var(--over-strip);
   }
 
   .clock {
@@ -884,7 +884,6 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   .rope,
-  .closed .roof,
   .phoneOnly {
     display: block;
   }

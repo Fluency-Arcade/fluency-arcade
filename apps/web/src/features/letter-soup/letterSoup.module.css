@@ -836,6 +836,18 @@
   }
 }
 
+/* Game over's strip: the stall at the height every game's strip has, on a
+   short phone too. */
+@media (width < 600px) {
+  .sceneOver {
+    display: block;
+    flex: none;
+    height: var(--over-strip);
+    min-height: 0;
+    max-height: none;
+  }
+}
+
 /* A phone without the stall: the pot and clues set closer together. */
 @media (width < 600px) and (height < 760px) {
   .screen {

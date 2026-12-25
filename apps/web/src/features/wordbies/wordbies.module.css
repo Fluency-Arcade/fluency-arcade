@@ -628,7 +628,7 @@
   }
 
   .overStrip {
-    height: calc(60 * var(--art));
+    height: var(--over-strip);
   }
 
   .mob {
