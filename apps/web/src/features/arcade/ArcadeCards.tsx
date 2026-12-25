@@ -52,7 +52,7 @@ export async function ArcadeCards({
     <main className={a.page}>
       <ArcadeNav
         live={bests !== undefined}
-        className={`${a.cards} ${across > 3 ? a.tight : ""}`}
+        className={a.cards}
         style={{ "--across": across } as CSSProperties}
         aria-label={t("arcadePage.listLabel")}
       >

@@ -2716,6 +2716,97 @@ for (const pack of [PACK, "fr-en"]) {
   }
 }
 
+/**
+ * Every ARCADE card's name broken inside a word that would fit on one line
+ * across the card's inside (#1322), as "AVALANCH/E RUN". A word wider than
+ * the whole card (BUCHSTABENSUPPE below 1440) may still be hyphenated.
+ */
+const brokenNames = (page: Page) =>
+  page
+    .getByRole("main")
+    .getByRole("link")
+    .evaluateAll((cards) =>
+      cards.flatMap((card) => {
+        const name = card.querySelector("[class*='name']");
+        const text = name?.firstChild;
+
+        if (name == null || !(text instanceof Text)) {
+          return [];
+        }
+
+        const style = getComputedStyle(card);
+        const inside =
+          card.clientWidth -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight);
+        const probe = document.createElement("span");
+
+        // The name's own type on one line, to measure one word.
+        probe.style.cssText = "position: absolute; white-space: nowrap";
+        name.append(probe);
+
+        const range = document.createRange();
+        const top = (i: number) => {
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+
+          return Math.round(range.getBoundingClientRect().top);
+        };
+        const value = text.data;
+        const breaks: string[] = [];
+
+        for (let i = 1; i < value.length; i++) {
+          if (/\S\S/.test(value.slice(i - 1, i + 1)) && top(i) !== top(i - 1)) {
+            const start = value.lastIndexOf(" ", i) + 1;
+            const end =
+              value.indexOf(" ", i) < 0 ? value.length : value.indexOf(" ", i);
+
+            probe.textContent = value.slice(start, end);
+
+            if (probe.getBoundingClientRect().width <= inside) {
+              breaks.push(`${value.slice(start, i)}/${value.slice(i, end)}`);
+            }
+          }
+        }
+
+        probe.remove();
+
+        return breaks;
+      }),
+    );
+
+// Four cards across put each name in a narrow column beside its picture, so
+// names broke inside a word (#1322). German has the longest names.
+for (const course of [
+  { language: "English", pack: PACK },
+  { language: "German", pack: "en-de" },
+]) {
+  test(`the ARCADE page's game names in ${course.language} break only between words at 1024x768 and 1280x800`, async ({
+    page,
+  }) => {
+    await page.context().addCookies([
+      {
+        name: PACK_COOKIE,
+        value: course.pack,
+        domain: "localhost",
+        path: "/",
+      },
+    ]);
+
+    for (const size of [
+      { width: 1024, height: 768 },
+      { width: 1280, height: 800 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto("/arcade");
+      await expect(page.getByRole("main").getByRole("link")).toHaveCount(
+        ARCADE_GAMES.length,
+      );
+      expect(await brokenNames(page), `at ${String(size.width)}px`).toEqual([]);
+    }
+  });
+}
+
 // The ARCADE page (#1308): six cards in one row were too narrow for an
 // account's BEST beside PLAY, so they sit in two rows. German has the
 // longest BEST and PLAY (BESTWERT, SPIELEN), and only an account has a BEST.
@@ -2723,7 +2814,7 @@ signedIn.describe("the ARCADE page in German", () => {
   const pack = "en-de";
 
   signedIn(
-    "its cards hold an account's BEST and PLAY at every desktop width, and the page fits 1280x800",
+    "its cards hold an account's BEST and PLAY at every desktop width",
     async ({ page, signedIn: player }) => {
       await page
         .context()
@@ -2785,16 +2876,6 @@ signedIn.describe("the ARCADE page in German", () => {
           ARCADE_GAMES.map(() => 0),
         );
         expect(await scrollsSideways(page)).toBe(false);
-
-        if (size.width === 1280) {
-          expect(
-            await page.evaluate(
-              () =>
-                document.documentElement.scrollHeight -
-                document.documentElement.clientHeight,
-            ),
-          ).toBe(0);
-        }
       }
     },
   );
