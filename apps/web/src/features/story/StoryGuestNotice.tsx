@@ -2,9 +2,9 @@
 
 import { useTranslations } from "next-intl";
 
+import { LockIcon } from "../../components/icons/LockIcon";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
-import { LockIcon } from "./StoryGlyphs";
 
 import s from "./story.module.css";
 
@@ -15,7 +15,7 @@ export function StoryGuestNotice({ scenes }: { scenes: number }) {
 
   return (
     <section className={s.notice}>
-      <LockIcon />
+      <LockIcon className={s.glyph} />
       <p className={s.noticeText}>{t("story.guestNotice", { n: scenes })}</p>
       <Button variant="primary" className={s.noticeButton} onClick={openSignIn}>
         {t("story.signIn")}

@@ -6,11 +6,12 @@ import type { Scene } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 
+import { LockIcon } from "../../components/icons/LockIcon";
 import { LangSpan } from "../../components/LangSpan";
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button } from "../../components/ui/Button";
 import { PlayIcon } from "../study/DeckIcons";
-import { CheckIcon, LockIcon } from "./StoryGlyphs";
+import { CheckIcon } from "./StoryGlyphs";
 import { SceneIcon } from "./StoryIcons";
 
 import s from "./story.module.css";
@@ -49,7 +50,7 @@ function SceneChip({ state }: { state: SceneState }) {
     case "locked":
       return (
         <span className={`${s.chip} ${s.chipLocked}`}>
-          <LockIcon />
+          <LockIcon className={s.glyph} />
           {t("story.signIn")}
         </span>
       );
