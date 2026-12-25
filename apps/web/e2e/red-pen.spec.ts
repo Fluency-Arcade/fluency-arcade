@@ -1,6 +1,7 @@
 import { RED_PEN_ID, RULES } from "@fluency-arcade/core/config/game";
 import {
   ALL_GOOD,
+  chalked,
   redPenGaps,
 } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { en } from "@fluency-arcade/core/i18n/en";
@@ -77,6 +78,35 @@ async function nextSentence(page: Page, outcome: "hit" | "miss") {
   await fastForwardTo(page, liveTile(page));
 }
 
+/** The sentence on the board answered right: its wrong word tapped, or ALL GOOD on a right one. */
+async function answerRight(
+  page: Page,
+  isMobile: boolean,
+  wrong: number | null,
+) {
+  await (wrong === null
+    ? press(page, isMobile, "0", allGood(page))
+    : tapTile(page, isMobile, wrong));
+}
+
+/** A missed sentence's row in TO REVIEW: the right sentence, the word that was wrong marked in it, and no mark in a sentence that was all good (#1326). */
+async function expectReviewed(
+  page: Page,
+  { gap, wrong }: Awaited<ReturnType<typeof onBoard>>,
+) {
+  const sentence = page.getByText(gap.sentence.replace(GAP_MARKER, gap.answer));
+
+  await expect(sentence).toBeVisible();
+
+  if (wrong === null) {
+    await expect(sentence.locator("span")).toHaveCount(0);
+  } else {
+    await expect(sentence.locator("span")).toHaveText(
+      chalked(gap, gap.answer).tiles[wrong],
+    );
+  }
+}
+
 test("a round of each kind, then game over with the sentences to review", async ({
   page,
   isMobile,
@@ -92,12 +122,12 @@ test("a round of each kind, then game over with the sentences to review", async 
   for (let i = 0; i < 12 && !(seen.spotted && seen.passed); i++) {
     const { wrong } = await onBoard(page, gaps);
 
+    await answerRight(page, isMobile, wrong);
+
     if (wrong === null) {
-      await press(page, isMobile, "0", allGood(page));
       await expect(page.getByText(en.redPen.nothingWrong)).toBeAttached();
       seen.passed = true;
     } else {
-      await tapTile(page, isMobile, wrong);
       // The ring's right form, over the tile.
       await expect(
         tiles(page).nth(wrong).getByText(en.redPen.shouldBe),
@@ -126,8 +156,22 @@ test("a round of each kind, then game over with the sentences to review", async 
   await runOutFuse(page, full - 2);
   await fastForwardTo(page, liveTile(page));
 
-  // ALL GOOD on a wrong sentence, or a tap on a right one: the last heart.
-  const last = await onBoard(page, gaps);
+  // The last heart goes on the other kind of sentence than the first miss, so TO REVIEW lists one of each: right answers until it is up.
+  let last = await onBoard(page, gaps);
+
+  for (
+    let i = 0;
+    i < 12 && (last.wrong === null) === (first.wrong === null);
+    i++
+  ) {
+    await answerRight(page, isMobile, last.wrong);
+    await nextSentence(page, "hit");
+    last = await onBoard(page, gaps);
+  }
+
+  expect(last.wrong === null).not.toBe(first.wrong === null);
+
+  // ALL GOOD on a wrong sentence, or a tap on a right one.
 
   if (last.wrong === null) {
     await tapTile(page, isMobile, 0);
@@ -137,14 +181,13 @@ test("a round of each kind, then game over with the sentences to review", async 
 
   await fastForwardTo(page, gameOver(page));
 
-  // Game over: START has the focus, and each miss is listed with its right sentence.
+  // Game over: START has the focus, and each miss is listed with its right sentence, the corrected word marked.
   await expect(
     gameOver(page).getByRole("button", { name: en.start }),
   ).toBeFocused();
   await expect(page.getByRole("heading", { name: en.toReview })).toBeVisible();
-  await expect(
-    page.getByText(first.gap.sentence.replace(GAP_MARKER, first.gap.answer)),
-  ).toBeVisible();
+  await expectReviewed(page, first);
+  await expectReviewed(page, last);
 });
 
 test("HARD: the wrong word spotted, its fix is picked from the gap's three options", async ({

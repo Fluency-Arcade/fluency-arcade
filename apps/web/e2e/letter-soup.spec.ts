@@ -237,13 +237,25 @@ test("a random pot found by keyboard up to BOWL 2, then the run lost, and a diff
   await expect(gameOver(page)).toContainText(
     t("letterSoup.result", { score, bowls: 1 }),
   );
-  await expect(gameOver(page)).toContainText(
-    t("letterSoup.leftInPot", { n: left }),
-  );
+  const review = page.getByRole("region", {
+    name: t("letterSoup.leftInPot", { n: left }),
+  });
+
+  await expect(review).toBeVisible();
   const { gameOver: phrase = "" } = (await loadPack(PACK)).feedback;
 
   expect(phrase).not.toBe("");
   await expect(gameOver(page)).toContainText(phrase);
+
+  // The words left have no tick, which read as a success (#1326); the ones found, folded away, each have theirs.
+  const leftRows = review.locator("> ol > li");
+  const foundRows = review.locator("details li");
+
+  await expect(leftRows).toHaveCount(left);
+  await expect(leftRows.locator("svg")).toHaveCount(0);
+  await review.getByText(t("letterSoup.found", { n: first.length })).click();
+  await expect(foundRows).toHaveCount(first.length);
+  await expect(foundRows.locator("svg")).toHaveCount(first.length);
 
   // START again: a new run, with another pot.
   await gameOver(page).getByRole("button", { name: en.start }).click();
