@@ -7,9 +7,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FUSE_SEGMENTS, RULES } from "../config/game.ts";
+import { FUSE_SEGMENTS, RED_PEN, RULES } from "../config/game.ts";
 import { fuseLitAt, fuseSegmentOn, holdMs } from "./roundClock.ts";
-import type { Outcome } from "./types.ts";
+import type { Outcome, Round } from "./types.ts";
 
 const outcome = (over: Partial<Outcome> = {}): Outcome => ({
   loser: "rival",
@@ -20,6 +20,10 @@ const outcome = (over: Partial<Outcome> = {}): Outcome => ({
   gameOver: false,
   ...over,
 });
+
+/** Only whether a round has a board or a chalked sentence is read. */
+const board: Round["board"] = { id: "b", pairs: [], tiles: [], locked: [] };
+const pen: Round["pen"] = { tiles: [], wrong: null, allGood: true, fix: false };
 
 describe("fuseLitAt", () => {
   it("is every segment as the round starts", () => {
@@ -66,23 +70,45 @@ describe("fuseSegmentOn", () => {
 
 describe("holdMs", () => {
   it("holds a right answer for the hit pause", () => {
-    assert.equal(holdMs(outcome(), false), RULES.hitPauseMs);
+    assert.equal(holdMs(outcome(), {}), RULES.hitPauseMs);
   });
 
   it("holds a cleared stage for the stage band", () => {
     assert.equal(
-      holdMs(outcome({ stageCleared: true }), false),
+      holdMs(outcome({ stageCleared: true }), {}),
       RULES.stageClearMs,
     );
   });
 
   it("holds a wrong answer or a timeout long enough to read the answer", () => {
-    assert.equal(holdMs(outcome({ reason: "wrong" }), false), RULES.revealMs);
-    assert.equal(holdMs(outcome({ reason: "timeout" }), false), RULES.revealMs);
+    assert.equal(holdMs(outcome({ reason: "wrong" }), {}), RULES.revealMs);
+    assert.equal(holdMs(outcome({ reason: "timeout" }), {}), RULES.revealMs);
   });
 
   it("reveals nothing for a wrong pair on a Matching pairs board, but does when its fuse runs out", () => {
-    assert.equal(holdMs(outcome({ reason: "wrong" }), true), RULES.hitPauseMs);
-    assert.equal(holdMs(outcome({ reason: "timeout" }), true), RULES.revealMs);
+    assert.equal(
+      holdMs(outcome({ reason: "wrong" }), { board }),
+      RULES.hitPauseMs,
+    );
+    assert.equal(
+      holdMs(outcome({ reason: "timeout" }), { board }),
+      RULES.revealMs,
+    );
+  });
+
+  it("holds a Red pen miss longer, a sentence taking longer to read than a word, and nothing else", () => {
+    assert.equal(
+      holdMs(outcome({ reason: "wrong" }), { pen }),
+      RED_PEN.missHoldMs,
+    );
+    assert.equal(
+      holdMs(outcome({ reason: "timeout" }), { pen }),
+      RED_PEN.missHoldMs,
+    );
+    assert.equal(holdMs(outcome(), { pen }), RULES.hitPauseMs);
+    assert.equal(
+      holdMs(outcome({ stageCleared: true }), { pen }),
+      RULES.stageClearMs,
+    );
   });
 });

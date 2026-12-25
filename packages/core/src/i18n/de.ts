@@ -454,9 +454,6 @@ export const de = {
       waysHard: "Wörter stehen waagerecht, senkrecht oder diagonal nach unten.",
     },
     bowl: "SCHALE {n}",
-    today: "HEUTE",
-    todaysBowl: "SCHALE DES TAGES",
-    day: "TAG {n}",
     potAria: "Buchstabentopf, {side} mal {side}",
     cellAria:
       "{letter}, Zeile {row}, Spalte {column}{look, select, held {, gehalten} found {, gefunden} left {, nicht gefunden} other {}}",
@@ -468,12 +465,6 @@ export const de = {
       "PUNKTE {score} · {bowls, plural, one {# SCHALE} other {# SCHALEN}}",
     leftInPot: "IM TOPF GEBLIEBEN · {n}",
     found: "GEFUNDEN · {n}",
-    share: "TEILEN",
-    copied: "KOPIERT",
-    shareTitle: "{site} · BUCHSTABENSUPPE",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# SCHALE} other {# SCHALEN}} · {words, plural, one {# WORT} other {# WÖRTER}} · TAG {day}",
   },
   redPen: {
     title: "Rotstift",
@@ -551,7 +542,7 @@ export const de = {
   coach: {
     guest: "Melde dich an, dann merke ich mir deine Statistik.",
     signIn: "ANMELDEN",
-    welcome: "Spiele ein Spiel, dann starte ich deine Statistik.",
+    welcome: "Lerne ein paar Wörter, dann starte ich deine Statistik.",
     play: "SPIELEN",
     missed: "Du hast {word} diese Woche {n} Mal verpasst.",
     missedOnce: "Du hast {word} diese Woche einmal verpasst.",
@@ -1044,6 +1035,8 @@ export const de = {
       practise: "ÜBEN",
       nothing:
         "Noch nichts zu üben. Spiele ein paar Spiele, dann erscheinen hier jeden Tag die Dinge, die sich zu üben lohnen.",
+      nothingLessons:
+        "Noch nichts zu üben. Lerne ein paar Wörter, dann erscheinen hier jeden Tag die, die sich zu üben lohnen.",
       dueTitle: "HEUTE FÄLLIG",
       practiseDue: "ÜBEN: {n, number} FÄLLIG",
       dueMeta:
@@ -1189,6 +1182,8 @@ export const de = {
     emptyTitle: "NOCH KEINE WÖRTER",
     emptyBody:
       "Spiele ein Spiel, dann erscheinen hier die Wörter, die du beantwortest: die zum Üben und die, die du am besten kennst.",
+    emptyBodyLessons:
+      "Lerne ein paar Wörter, dann erscheinen sie hier: die zum Üben und die, die du am besten kennst.",
     play: "SPIELEN",
   },
   wordStats: {
@@ -1419,7 +1414,7 @@ export const de = {
       numbers:
         "Reisende fragen nach Uhrzeiten, Daten und anderen Zahlen ({language}): Antworte auf ihrem Ticket.",
       "letter-soup":
-        "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben. Jeden Tag eine neue Schale.",
+        "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben.",
       "red-pen":
         "Lies einen Satz ({language}) und seine Bedeutung und tippe das eine falsche Wort an.",
       "road-signs":

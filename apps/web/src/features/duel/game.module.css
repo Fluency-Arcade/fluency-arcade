@@ -1067,6 +1067,13 @@
   font-size: calc((26px * var(--s)) * var(--fit, 1));
 }
 
+/* An option that can't be picked (Red pen's fix, #1326): greyed as a disabled ALL GOOD is. */
+.choiceBarred {
+  color: var(--muted);
+  background: var(--line);
+  box-shadow: 4px 4px 0 var(--muted);
+}
+
 /* ---------- Phone width ---------- */
 
 @media (width <= 520px) {

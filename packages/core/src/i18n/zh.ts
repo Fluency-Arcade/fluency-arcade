@@ -453,9 +453,6 @@ export const zh = {
       waysHard: "单词横着读、竖着读，或沿斜线向下读。",
     },
     bowl: "第 {n} 碗",
-    today: "今天",
-    todaysBowl: "今日一碗",
-    day: "第 {n} 天",
     potAria: "字母锅，{side}×{side}",
     cellAria:
       "{letter}，第 {row} 行第 {column} 列{look, select, held {，已选中} found {，已找到} left {，未找到} other {}}",
@@ -466,11 +463,6 @@ export const zh = {
     result: "得分 {score} · {bowls} 碗",
     leftInPot: "留在锅里 · {n}",
     found: "已找到 · {n}",
-    share: "分享",
-    copied: "已复制",
-    shareTitle: "{site} · 字母汤",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary: "{bowls} 碗 · {words} 个单词 · 第 {day} 天",
   },
   redPen: {
     title: "红笔",
@@ -548,7 +540,7 @@ export const zh = {
   coach: {
     guest: "登录后我会帮你记录成绩。",
     signIn: "登录",
-    welcome: "玩一局，我就开始记录你的成绩。",
+    welcome: "学几个单词，我就开始记录你的成绩。",
     play: "开始玩",
     missed: "这周你已经答错 {word} {n} 次了。",
     missedOnce: "这周你答错过 {word} 一次。",
@@ -1025,6 +1017,8 @@ export const zh = {
       },
       practise: "练习",
       nothing: "暂时没有要练习的。多玩几局，值得练习的内容每天都会显示在这里。",
+      nothingLessons:
+        "暂时没有要练习的。学几个单词，值得练习的每天都会显示在这里。",
       dueTitle: "今天到期",
       practiseDue: "练习 {n, number} 个到期项目",
       dueMeta:
@@ -1170,6 +1164,8 @@ export const zh = {
     emptyTitle: "还没有单词",
     emptyBody:
       "玩一局游戏，你答过的单词就会显示在这里：需要练习的，和你最熟悉的。",
+    emptyBodyLessons:
+      "学几个单词，它们就会显示在这里：需要练习的，和你最熟悉的。",
     play: "开始玩",
   },
   wordStats: {
@@ -1404,8 +1400,7 @@ export const zh = {
       listening:
         "听{language}单词和句子，在节拍到达斯蒂克之前回答你听到的内容。",
       numbers: "旅客用{language}询问时间、日期和其他数字：在他们的车票上回答。",
-      "letter-soup":
-        "读意思，想出{language}单词，再在一锅字母里找到它。每天都有新的一碗。",
+      "letter-soup": "读意思，想出{language}单词，再在一锅字母里找到它。",
       "red-pen": "读一个{language}句子和它的意思，点出唯一错的那个词。",
       "road-signs":
         "一个{language}单词随路牌闪过就消失：选出它的意思。每过一关，路牌停留的时间更短。",

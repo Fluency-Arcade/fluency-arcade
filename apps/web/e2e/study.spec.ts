@@ -108,6 +108,42 @@ test("a DUE session rates each card, brings AGAIN back, and empties the deck", a
   await expect(page.getByText(en.study.board.nothing)).toBeVisible();
 });
 
+// FLIP's row is as tall as the ratings', so the card never moves (#1324).
+for (const size of [
+  { width: 1280, height: 800 },
+  { width: 768, height: 1024 },
+]) {
+  test(`the card stays put when it flips and when the next one comes at ${String(size.width)}x${String(size.height)}`, async ({
+    page,
+    signedIn,
+  }) => {
+    const [first, second] = [WORDS[3], WORDS[4]];
+    const front = (word: typeof first) =>
+      page.getByRole("button", {
+        name: t("study.flipAria", { prompt: word.base[0] }),
+      });
+
+    await page.setViewportSize(size);
+    await seedHistory(signedIn.id, [
+      { daysAgo: 1, rounds: [wrong(first), wrong(second)] },
+    ]);
+    await openDue(page);
+    await startStudy(page, 2).click();
+
+    const top = (await front(second).boundingBox())?.y;
+
+    expect(top).toBeDefined();
+    await page.keyboard.press("Space");
+
+    // The back: the card the ANSWER corner sits on.
+    const back = page.getByText(en.study.answer).locator("..");
+
+    expect((await back.boundingBox())?.y).toBe(top);
+    await page.keyboard.press("3");
+    expect((await front(first).boundingBox())?.y).toBe(top);
+  });
+}
+
 test("a DUE deck studied as Word Strike plays its practice duel, and BACK comes back to study mode", async ({
   page,
   signedIn,

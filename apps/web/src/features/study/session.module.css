@@ -145,9 +145,10 @@
   font-weight: 700;
 }
 
+/* FLIP's row is as tall as the ratings', so the card stays put when it flips (#1324). */
 .flip {
   width: min(calc(608px * var(--s)), 100%);
-  margin-right: 8px;
+  margin: calc(13px * var(--s)) 8px calc(13px * var(--s)) 0;
 }
 
 .key {

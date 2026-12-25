@@ -17,8 +17,7 @@ const CLUE_BLOCKS = 6;
  * A Letter soup run's frame while its page loads (#1290), in `LetterSoup`'s
  * classes: the bar (BACK and the sound button), and the board with a fresh
  * run's HUD and stall (`initialSoup`), the pot's outline and six clue
- * blocks. The difficulty and this browser's days aren't known yet, so no
- * sign hangs and the pot has no lid.
+ * blocks. The difficulty isn't known yet, so the pot has no lid.
  */
 export function SoupSkeleton({ t }: { t: Translator }) {
   const fresh = initialSoup(null);
@@ -30,8 +29,8 @@ export function SoupSkeleton({ t }: { t: Translator }) {
       >
         <ModeBarSkeleton t={t} />
         <div className={`${styles.board} ${s.board}`}>
-          <SoupHud state={fresh} todays={false} streak={0} />
-          <SoupScene state={fresh} sign={undefined} />
+          <SoupHud state={fresh} />
+          <SoupScene state={fresh} />
           <div className={s.table}>
             <div className={s.tableIn}>
               <div className={s.potSlot}>

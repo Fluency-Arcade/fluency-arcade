@@ -81,7 +81,9 @@ function tipAction(
     // "Can you beat it?": that game, at its ready screen.
     case "best":
       return link(gameHref(tip.minigameId), t("coach.play"));
+    // Word lessons show a word before a game asks it (#1325).
     case "welcome":
+      return link("/study/lessons", t("lessons.title"));
     case "slow":
     case "nudge":
       return link("/arcade", t("coach.play"));

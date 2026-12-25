@@ -467,9 +467,6 @@ export const fr = {
         "Les mots se lisent à l'horizontale, à la verticale ou en diagonale vers le bas.",
     },
     bowl: "BOL {n}",
-    today: "AUJOURD'HUI",
-    todaysBowl: "BOL DU JOUR",
-    day: "JOUR {n}",
     potAria: "Marmite de lettres, {side} sur {side}",
     cellAria:
       "{letter}, ligne {row}, colonne {column}{look, select, held {, tenue} found {, trouvée} left {, non trouvée} other {}}",
@@ -480,12 +477,6 @@ export const fr = {
     result: "SCORE {score} · {bowls, plural, one {# BOL} other {# BOLS}}",
     leftInPot: "RESTÉS DANS LA MARMITE · {n}",
     found: "TROUVÉS · {n}",
-    share: "PARTAGER",
-    copied: "COPIÉ",
-    shareTitle: "{site} · SOUPE DE LETTRES",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# BOL} other {# BOLS}} · {words, plural, one {# MOT} other {# MOTS}} · JOUR {day}",
   },
   redPen: {
     title: "Stylo rouge",
@@ -565,7 +556,7 @@ export const fr = {
   coach: {
     guest: "Connecte-toi et je garderai tes statistiques.",
     signIn: "SE CONNECTER",
-    welcome: "Joue une partie et je commencerai tes statistiques.",
+    welcome: "Apprends quelques mots et je commencerai tes statistiques.",
     play: "JOUER",
     missed: "Tu as raté {word} {n} fois cette semaine.",
     missedOnce: "Tu as raté {word} une fois cette semaine.",
@@ -1066,6 +1057,8 @@ export const fr = {
       practise: "S'ENTRAÎNER",
       nothing:
         "Rien à travailler pour l'instant. Joue quelques parties et les éléments qui valent la peine d'être travaillés apparaîtront ici chaque jour.",
+      nothingLessons:
+        "Rien à travailler pour l'instant. Apprends quelques mots et ceux qui valent la peine d'être travaillés apparaîtront ici chaque jour.",
       dueTitle: "À REVOIR AUJOURD'HUI",
       practiseDue: "S'ENTRAÎNER SUR {n, number} À REVOIR",
       dueMeta:
@@ -1216,6 +1209,8 @@ export const fr = {
     emptyTitle: "PAS ENCORE DE MOTS",
     emptyBody:
       "Joue une partie et les mots auxquels tu réponds apparaissent ici : ceux à travailler, et ceux que tu connais le mieux.",
+    emptyBodyLessons:
+      "Apprends quelques mots et ils apparaissent ici : ceux à travailler, et ceux que tu connais le mieux.",
     play: "JOUER",
   },
   wordStats: {
@@ -1461,7 +1456,7 @@ export const fr = {
       numbers:
         "Des voyageurs demandent des heures, des dates et d'autres nombres en {language} : réponds sur leur billet.",
       "letter-soup":
-        "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres. Chaque jour, un nouveau bol.",
+        "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres.",
       "red-pen":
         "Lis une phrase en {language} et son sens, puis touche le seul mot faux.",
       "road-signs":

@@ -207,10 +207,13 @@
   }
 
   .sceneCard {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: center;
-    height: calc(84px * var(--s));
-    padding: 0 calc(14px * var(--s));
+
+    /* A card grows with its text (#1324), and on a narrow phone its chip takes a row of its own. */
+    height: auto;
+    min-height: calc(84px * var(--s));
+    padding: calc(10px * var(--s)) calc(14px * var(--s));
   }
 
   .sceneArt {
@@ -222,6 +225,15 @@
   .sceneIcon {
     width: calc(38px * var(--s));
     height: calc(38px * var(--s));
+  }
+
+  /* Room for the name's words: under this the chip wraps below, at the card's end. */
+  .sceneText {
+    min-width: 110px;
+  }
+
+  .sceneCard .chip {
+    margin-inline-start: auto;
   }
 
   .sceneNumber,
@@ -236,7 +248,6 @@
   .sceneName {
     font-size: calc(14px * var(--s));
     letter-spacing: 1px;
-    white-space: nowrap;
   }
 }
 
