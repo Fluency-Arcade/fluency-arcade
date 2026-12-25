@@ -450,9 +450,6 @@ export const es = {
         "Las palabras se leen en horizontal, en vertical o en diagonal hacia abajo.",
     },
     bowl: "CUENCO {n}",
-    today: "HOY",
-    todaysBowl: "CUENCO DE HOY",
-    day: "DÍA {n}",
     potAria: "Olla de letras, {side} por {side}",
     cellAria:
       "{letter}, fila {row}, columna {column}{look, select, held {, sujeta} found {, encontrada} left {, sin encontrar} other {}}",
@@ -464,12 +461,6 @@ export const es = {
       "PUNTOS {score} · {bowls, plural, one {# CUENCO} other {# CUENCOS}}",
     leftInPot: "QUEDARON EN LA OLLA · {n}",
     found: "ENCONTRADAS · {n}",
-    share: "COMPARTIR",
-    copied: "COPIADO",
-    shareTitle: "{site} · SOPA DE LETRAS",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# CUENCO} other {# CUENCOS}} · {words, plural, one {# PALABRA} other {# PALABRAS}} · DÍA {day}",
   },
   redPen: {
     title: "Bolígrafo rojo",
@@ -1416,7 +1407,7 @@ export const es = {
       numbers:
         "Los viajeros piden horas, fechas y otros números en {language}: responde en su billete.",
       "letter-soup":
-        "Lee el significado, recuerda la palabra en {language} y encuéntrala en una olla de letras. Cada día, un cuenco nuevo.",
+        "Lee el significado, recuerda la palabra en {language} y encuéntrala en una olla de letras.",
       "red-pen":
         "Lee una frase en {language} y su significado, y toca la única palabra incorrecta.",
       "road-signs":

@@ -454,9 +454,6 @@ export const de = {
       waysHard: "Wörter stehen waagerecht, senkrecht oder diagonal nach unten.",
     },
     bowl: "SCHALE {n}",
-    today: "HEUTE",
-    todaysBowl: "SCHALE DES TAGES",
-    day: "TAG {n}",
     potAria: "Buchstabentopf, {side} mal {side}",
     cellAria:
       "{letter}, Zeile {row}, Spalte {column}{look, select, held {, gehalten} found {, gefunden} left {, nicht gefunden} other {}}",
@@ -468,12 +465,6 @@ export const de = {
       "PUNKTE {score} · {bowls, plural, one {# SCHALE} other {# SCHALEN}}",
     leftInPot: "IM TOPF GEBLIEBEN · {n}",
     found: "GEFUNDEN · {n}",
-    share: "TEILEN",
-    copied: "KOPIERT",
-    shareTitle: "{site} · BUCHSTABENSUPPE",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# SCHALE} other {# SCHALEN}} · {words, plural, one {# WORT} other {# WÖRTER}} · TAG {day}",
   },
   redPen: {
     title: "Rotstift",
@@ -1423,7 +1414,7 @@ export const de = {
       numbers:
         "Reisende fragen nach Uhrzeiten, Daten und anderen Zahlen ({language}): Antworte auf ihrem Ticket.",
       "letter-soup":
-        "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben. Jeden Tag eine neue Schale.",
+        "Lies die Bedeutung, erinnere dich an das Wort ({language}) und finde es in einem Topf voller Buchstaben.",
       "red-pen":
         "Lies einen Satz ({language}) und seine Bedeutung und tippe das eine falsche Wort an.",
       "road-signs":

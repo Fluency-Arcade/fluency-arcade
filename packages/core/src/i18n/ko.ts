@@ -458,9 +458,6 @@ export const ko = {
       waysHard: "단어는 가로, 세로, 또는 오른쪽 아래 대각선으로 읽어요.",
     },
     bowl: "{n}번째 그릇",
-    today: "오늘",
-    todaysBowl: "오늘의 그릇",
-    day: "{n}일째",
     potAria: "글자 냄비, {side}×{side}",
     cellAria:
       "{letter}, {row}행 {column}열{look, select, held {, 잡음} found {, 찾음} left {, 못 찾음} other {}}",
@@ -471,11 +468,6 @@ export const ko = {
     result: "점수 {score} · 그릇 {bowls}개",
     leftInPot: "냄비에 남은 단어 · {n}",
     found: "찾은 단어 · {n}",
-    share: "공유",
-    copied: "복사됨",
-    shareTitle: "{site} · 글자 수프",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary: "그릇 {bowls}개 · 단어 {words}개 · {day}일째",
   },
   redPen: {
     title: "빨간 펜",
@@ -1430,7 +1422,7 @@ export const ko = {
       numbers:
         "여행객이 {language}로 시간, 날짜, 다른 숫자를 물어요: 승차권에 답하세요.",
       "letter-soup":
-        "뜻을 읽고 {language} 단어를 떠올려 글자 냄비에서 찾아보세요. 매일 새로운 그릇이 나와요.",
+        "뜻을 읽고 {language} 단어를 떠올려 글자 냄비에서 찾아보세요.",
       "red-pen": "{language} 문장과 뜻을 읽고, 틀린 단어 하나를 눌러 보세요.",
       "road-signs":
         "{language} 단어가 표지판에 잠깐 보였다 사라져요. 뭐라고 쓰여 있었는지 골라 보세요. 스테이지마다 표지판이 더 빨리 사라져요.",

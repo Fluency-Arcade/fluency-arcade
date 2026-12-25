@@ -467,9 +467,6 @@ export const fr = {
         "Les mots se lisent à l'horizontale, à la verticale ou en diagonale vers le bas.",
     },
     bowl: "BOL {n}",
-    today: "AUJOURD'HUI",
-    todaysBowl: "BOL DU JOUR",
-    day: "JOUR {n}",
     potAria: "Marmite de lettres, {side} sur {side}",
     cellAria:
       "{letter}, ligne {row}, colonne {column}{look, select, held {, tenue} found {, trouvée} left {, non trouvée} other {}}",
@@ -480,12 +477,6 @@ export const fr = {
     result: "SCORE {score} · {bowls, plural, one {# BOL} other {# BOLS}}",
     leftInPot: "RESTÉS DANS LA MARMITE · {n}",
     found: "TROUVÉS · {n}",
-    share: "PARTAGER",
-    copied: "COPIÉ",
-    shareTitle: "{site} · SOUPE DE LETTRES",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# BOL} other {# BOLS}} · {words, plural, one {# MOT} other {# MOTS}} · JOUR {day}",
   },
   redPen: {
     title: "Stylo rouge",
@@ -1465,7 +1456,7 @@ export const fr = {
       numbers:
         "Des voyageurs demandent des heures, des dates et d'autres nombres en {language} : réponds sur leur billet.",
       "letter-soup":
-        "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres. Chaque jour, un nouveau bol.",
+        "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres.",
       "red-pen":
         "Lis une phrase en {language} et son sens, puis touche le seul mot faux.",
       "road-signs":

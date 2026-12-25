@@ -1,15 +1,9 @@
-import { GAME_NAME } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
-import {
-  dailySeed,
-  dailyWords,
-} from "@fluency-arcade/core/features/letter-soup/soupDaily";
-import { startSoupDraw } from "@fluency-arcade/core/features/letter-soup/soupDraw";
-import type { Bowl } from "@fluency-arcade/core/features/letter-soup/soupRun";
+import { hideableWords } from "@fluency-arcade/core/features/letter-soup/soupWords";
+import { buildRound } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
-import { seededRandom } from "@fluency-arcade/core/lib/random";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
@@ -20,30 +14,13 @@ import { expectHydrated } from "./fixtures/hydration";
 import { t } from "./fixtures/text";
 
 /**
- * Letter soup (#1290): the day's first run is TODAY'S BOWL, the same pots
- * for every player that UTC day, so the tests fix the day and know each
- * pot's letters and where its words hide. Played as a guest.
+ * Letter soup (#1290): every run deals random pots (#1327), so the tests
+ * read each pot off the page and find where its clues' words hide. Played
+ * as a guest.
  */
-
-/** The UTC day every test plays on, at noon. */
-const DAY = "2026-03-05";
-const NOON = new Date(`${DAY}T12:00:00Z`);
 
 /** Longer than any bowl's time, then one beat of the run clock: TIME UP. */
 const BOWL_MS = LETTER_SOUP.pots.normal.timeMs + 200;
-
-/** TODAY'S BOWL's first `count` bowls on DAY at `difficulty`, as every player is dealt them. */
-async function todaysBowls(difficulty: Difficulty, count: number) {
-  const pack = await loadPack(PACK);
-  const draw = startSoupDraw(
-    pack,
-    difficulty,
-    dailyWords(pack),
-    seededRandom(dailySeed(PACK, DAY, difficulty)),
-  );
-
-  return Array.from({ length: count }, () => draw.next());
-}
 
 /** The pot's letters once a bowl is dealt, in rows. */
 const letters = (page: Page, side: number) =>
@@ -61,12 +38,88 @@ const clues = (page: Page) =>
 const found = (page: Page) =>
   clues(page).getByText(en.letterSoup.clueFound, { exact: true });
 
-/** Two letters in a row that no hidden word starts and ends on: a wrong pick. */
-function wrongPick({ pot }: Bowl): [number, number] {
-  const hides = (from: number, to: number) =>
-    pot.placed.some((p) => p.cells[0] === from && p.cells.at(-1) === to);
+/** A clue's word in the pot: the cells it reads along, and the word as its clue shows it. */
+interface Hidden {
+  cells: number[];
+  word: string;
+}
 
-  for (let from = 0; from + 1 < pot.side; from++) {
+/** The cells `word` reads along in a pot of `side`, across, down or (HARD) diagonally down; undefined when it isn't there. */
+function lineOf(
+  pot: readonly string[],
+  side: number,
+  word: readonly string[],
+  diagonal: boolean,
+): number[] | undefined {
+  const steps = [[0, 1], [1, 0], ...(diagonal ? [[1, 1]] : [])];
+
+  for (let from = 0; from < pot.length; from++) {
+    for (const [down, across] of steps) {
+      const row = Math.floor(from / side);
+      const column = from % side;
+      const fits =
+        row + down * (word.length - 1) < side &&
+        column + across * (word.length - 1) < side;
+      const cells = word.map(
+        (_, i) => (row + down * i) * side + column + across * i,
+      );
+
+      if (fits && cells.every((cell, i) => pot[cell] === word[i])) {
+        return cells;
+      }
+    }
+  }
+
+  return undefined;
+}
+
+/** Where each clue's word hides in the pot on the page, in the clues' order. */
+async function hiddenWords(
+  page: Page,
+  difficulty: Difficulty,
+): Promise<Hidden[]> {
+  const pack = await loadPack(PACK);
+  const { side, diagonal } = LETTER_SOUP.pots[difficulty];
+  const pot = (await letters(page, side).allInnerTexts()).map((l) => l.trim());
+  // A clue reads as its meaning, with its word after it on EASY.
+  const asked = (await clues(page).allInnerTexts()).map((clue) =>
+    clue.trim().replace(/\s+/g, " "),
+  );
+  const words = hideableWords(pack).map((word) => {
+    const round = buildRound(
+      pack,
+      { direction: "toTarget", difficulty },
+      word.item,
+    );
+
+    return {
+      letters: word.letters,
+      meaning: round.prompt.text,
+      word: withoutClarifier(round.reveal.text),
+    };
+  });
+
+  return asked.map((clue) => {
+    for (const { letters: hid, meaning, word } of words) {
+      const cells =
+        (clue === meaning || clue === `${meaning} ${word}`) &&
+        lineOf(pot, side, hid, diagonal);
+
+      if (cells) {
+        return { cells, word };
+      }
+    }
+
+    throw new Error(`No word of the pack hides in the pot for "${clue}".`);
+  });
+}
+
+/** Two letters in a row that no hidden word starts and ends on: a wrong pick. */
+function wrongPick(hidden: readonly Hidden[], side: number): [number, number] {
+  const hides = (from: number, to: number) =>
+    hidden.some((h) => h.cells[0] === from && h.cells.at(-1) === to);
+
+  for (let from = 0; from + 1 < side; from++) {
     if (!hides(from, from + 1)) {
       return [from, from + 1];
     }
@@ -75,64 +128,32 @@ function wrongPick({ pot }: Bowl): [number, number] {
   throw new Error("Every pair of the first row is a hidden word.");
 }
 
-/** Opens Letter soup on DAY with a share sheet (a phone) or only the clipboard (a desktop), both kept in `window.e2eShared`. */
-async function openSoup(page: Page, sheet: boolean) {
-  await page.clock.install({ time: NOON });
-  await page.addInitScript((hasSheet) => {
-    const shared: string[] = [];
-    const keep = (how: string) => (text: string) => {
-      shared.push(`${how}\n${text}`);
-
-      return Promise.resolve();
-    };
-    const sheetOf = keep("sheet");
-
-    Object.assign(window, { e2eShared: shared });
-    Object.defineProperty(navigator, "share", {
-      value: hasSheet
-        ? (data: { text?: string }) => sheetOf(data.text ?? "")
-        : undefined,
-      configurable: true,
-    });
-    Object.defineProperty(navigator, "clipboard", {
-      value: { writeText: keep("copied") },
-      configurable: true,
-    });
-  }, sheet);
+/** Opens Letter soup's ready screen. */
+async function openSoup(page: Page) {
+  await page.clock.install();
   await page.goto("/arcade/letter-soup");
   await expectHydrated(page.getByRole("button", { name: en.start }));
 }
 
-/** What SHARE sent last: how (`sheet` or `copied`), then the text. */
-const lastShared = (page: Page) =>
-  page.evaluate(() =>
-    "e2eShared" in window && Array.isArray(window.e2eShared)
-      ? String(window.e2eShared.at(-1))
-      : "",
-  );
-
-test("TODAY'S BOWL: the day's pot found by keyboard up to BOWL 2, then the run lost and shared, and an ordinary run after it", async ({
+test("a random pot found by keyboard up to BOWL 2, then the run lost, and a different pot on the next run", async ({
   page,
-  baseURL,
   isMobile,
 }) => {
-  const [first, second, third, fourth] = await todaysBowls("normal", 4);
   const { side } = LETTER_SOUP.pots.normal;
   const cells = letters(page, side);
-  const sign = page.getByText(en.letterSoup.todaysBowl);
 
-  await openSoup(page, isMobile);
-  await expect(sign).toBeVisible();
+  await openSoup(page);
   // Paused before START, as Avalanche run's test is: from here the clock only
   // moves when the test moves it, so a band stays up until it is read. The
   // ready screen runs no clock, and no runner takes a minute to get here.
   await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
   await page.getByRole("button", { name: en.start }).click();
 
-  // The countdown, then the lid lifts on the day's first pot.
+  // The countdown, then the lid lifts on the first pot.
   await fastForwardTo(page, cells.first());
-  await expect(cells).toHaveText(first.pot.letters);
-  await expect(clues(page)).toHaveCount(first.rounds.length);
+
+  const firstPot = await cells.allInnerTexts();
+  const first = await hiddenWords(page, "normal");
 
   // A phone taps a letter; a keyboard walks the pot's focus there with the arrow keys and presses Enter.
   let at = 0;
@@ -164,7 +185,7 @@ test("TODAY'S BOWL: the day's pot found by keyboard up to BOWL 2, then the run l
   }
 
   // Two letters that aren't a word: nothing is found and no heart breaks.
-  const [from, to] = wrongPick(first);
+  const [from, to] = wrongPick(first, side);
 
   await press(from);
   await expect(cells.nth(from)).toHaveAttribute("aria-pressed", "true");
@@ -174,109 +195,82 @@ test("TODAY'S BOWL: the day's pot found by keyboard up to BOWL 2, then the run l
   await expect(hearts(page, LETTER_SOUP.hearts)).toBeVisible();
 
   // Each word by its first letter, then its last: its clue is ticked and shows the word.
-  for (const [i, placed] of first.pot.placed.entries()) {
-    const { cells: word } = placed;
-
+  for (const [i, { cells: word, word: shown }] of first.entries()) {
     await press(word[0]);
     await press(word[word.length - 1]);
     await expect(found(page)).toHaveCount(i + 1);
-    await expect(clues(page).nth(i)).toContainText(
-      withoutClarifier(first.rounds[i].reveal.text),
-    );
+    await expect(clues(page).nth(i)).toContainText(shown);
   }
 
   // The last word clears the bowl: BOWL 2's band, then its pot.
   await expect(band(page, t("letterSoup.bowl", { n: 2 }))).toBeVisible();
   await page.clock.fastForward(LETTER_SOUP.bowlBandMs + 200);
-  await expect(cells).toHaveText(second.pot.letters);
+  await expect(found(page)).toHaveCount(0);
   const score = await page
     .getByRole("img", { name: new RegExp(`^${en.score} `) })
     .innerText();
 
   expect(Number(score)).toBeGreaterThan(LETTER_SOUP.bowlPoints);
 
-  // Its time runs out: TIME UP, a heart breaks and every word left shows.
-  await page.clock.fastForward(BOWL_MS);
-  await expect(band(page, en.timeUp)).toBeVisible();
-  await expect(hearts(page, LETTER_SOUP.hearts - 1)).toBeVisible();
-  await expect(
-    clues(page).getByText(en.letterSoup.clueLeft, { exact: true }),
-  ).toHaveCount(second.rounds.length);
+  // Three bowls run out: TIME UP, a heart breaks and every word left shows, and the last heart ends the run.
+  let left = 0;
 
-  // The next two bowls run out too, and the last heart ends the run.
-  await page.clock.fastForward(LETTER_SOUP.timeUpMs + 200);
-  await expect(cells).toHaveText(third.pot.letters);
-  await page.clock.fastForward(BOWL_MS);
-  await expect(hearts(page, LETTER_SOUP.hearts - 2)).toBeVisible();
-  await page.clock.fastForward(LETTER_SOUP.timeUpMs + 200);
-  await expect(cells).toHaveText(fourth.pot.letters);
-  await page.clock.fastForward(BOWL_MS);
-  await expect(hearts(page, 0)).toBeVisible();
-  await page.clock.fastForward(LETTER_SOUP.timeUpMs + 200);
+  const leftClues = clues(page).getByText(en.letterSoup.clueLeft, {
+    exact: true,
+  });
 
-  const left = [second, third, fourth].map((b) => b.rounds.length);
+  for (let lost = 1; lost <= LETTER_SOUP.hearts; lost++) {
+    // A fresh bowl is up: none of its words shows as left yet.
+    await expect(leftClues).toHaveCount(0);
 
+    const words = await clues(page).count();
+
+    left += words;
+    await page.clock.fastForward(BOWL_MS);
+    await expect(band(page, en.timeUp)).toBeVisible();
+    await expect(hearts(page, LETTER_SOUP.hearts - lost)).toBeVisible();
+    await expect(leftClues).toHaveCount(words);
+    await page.clock.fastForward(LETTER_SOUP.timeUpMs + 200);
+  }
+
+  // Game over: the score, the words left, and the pack's phrase where every game's is. Nothing of a daily bowl.
   await expect(gameOver(page)).toContainText(
     t("letterSoup.result", { score, bowls: 1 }),
   );
-  await expect(gameOver(page)).toContainText(
-    t("letterSoup.leftInPot", { n: left.reduce((a, b) => a + b, 0) }),
-  );
-  await expect(gameOver(page)).toContainText(t("letterSoup.day", { n: 1 }));
-  // The sign still names the run that was played.
-  await expect(sign).toBeVisible();
+  const review = page.getByRole("region", {
+    name: t("letterSoup.leftInPot", { n: left }),
+  });
 
-  // SHARE: the result as text, in the share sheet on a phone, else copied.
-  const copied = gameOver(page).getByText(en.letterSoup.copied);
+  await expect(review).toBeVisible();
+  const { gameOver: phrase = "" } = (await loadPack(PACK)).feedback;
 
-  await gameOver(page)
-    .getByRole("button", { name: en.letterSoup.share })
-    .click();
-  await expect
-    .poll(() => lastShared(page))
-    .toBe(
-      [
-        isMobile ? "sheet" : "copied",
-        `${GAME_NAME.toUpperCase()} · LETTER SOUP`,
-        "SPANISH · MAR 5 · NORMAL",
-        "🟩".repeat(first.rounds.length),
-        ...left.map((n) => "🟥".repeat(n)),
-        `1 BOWL · ${first.rounds.length} WORDS · DAY 1`,
-        new URL("/learn/spanish/letter-soup", baseURL).href,
-      ].join("\n"),
-    );
+  expect(phrase).not.toBe("");
+  await expect(gameOver(page)).toContainText(phrase);
 
-  if (isMobile) {
-    await expect(copied).toBeHidden();
-  } else {
-    // COPIED for two seconds, then SHARE again.
-    await expect(copied).toBeVisible();
-    await page.clock.fastForward(LETTER_SOUP.copiedMs);
-    await expect(copied).toBeHidden();
-  }
+  // The words left have no tick, which read as a success (#1326); the ones found, folded away, each have theirs.
+  const leftRows = review.locator("> ol > li");
+  const foundRows = review.locator("details li");
 
-  // The day's bowl is done here: START plays an ordinary run, under the streak's sign.
-  // DAY 1 shows once: on the stall's sign here, not also in the HUD, its place on a short screen.
+  await expect(leftRows).toHaveCount(left);
+  await expect(leftRows.locator("svg")).toHaveCount(0);
+  await review.getByText(t("letterSoup.found", { n: first.length })).click();
+  await expect(foundRows).toHaveCount(first.length);
+  await expect(foundRows.locator("svg")).toHaveCount(first.length);
+
+  // START again: a new run, with another pot.
   await gameOver(page).getByRole("button", { name: en.start }).click();
   await expect(gameOver(page)).toBeHidden();
-  await expect(
-    page.getByText(t("letterSoup.day", { n: 1 })).filter({ visible: true }),
-  ).toHaveCount(1);
-  await expect(sign).toBeHidden();
-  await expect(
-    page.getByText(en.letterSoup.today, { exact: true }),
-  ).toBeHidden();
+  await fastForwardTo(page, cells.first());
+  expect(await cells.allInnerTexts()).not.toEqual(firstPot);
 });
 
 test("EASY deals a smaller pot and shows each word beside its clue", async ({
   page,
-  isMobile,
 }) => {
-  const [bowl] = await todaysBowls("easy", 1);
   const { side, words } = LETTER_SOUP.pots.easy;
   const difficulty = chip(page, en.difficulty.label);
 
-  await openSoup(page, isMobile);
+  await openSoup(page);
   // NORMAL, HARD, then round to EASY.
   await difficulty.click();
   await difficulty.click();
@@ -284,12 +278,10 @@ test("EASY deals a smaller pot and shows each word beside its clue", async ({
   await page.getByRole("button", { name: en.start }).click();
 
   await fastForwardTo(page, letters(page, side).first());
-  await expect(letters(page, side)).toHaveText(bowl.pot.letters);
+  await expect(letters(page, side)).toHaveCount(side * side);
   await expect(clues(page)).toHaveCount(words);
 
-  for (const [i, round] of bowl.rounds.entries()) {
-    await expect(clues(page).nth(i)).toContainText(
-      withoutClarifier(round.reveal.text),
-    );
+  for (const [i, { word }] of (await hiddenWords(page, "easy")).entries()) {
+    await expect(clues(page).nth(i)).toContainText(word);
   }
 });

@@ -1,10 +1,5 @@
 import { LETTER_SOUP_ID, RULES } from "@fluency-arcade/core/config/game";
 import { arcadeWords } from "@fluency-arcade/core/features/arcade/arcadeWords";
-import {
-  dailySeed,
-  dailyWords,
-  isTodaysBowl,
-} from "@fluency-arcade/core/features/letter-soup/soupDaily";
 import { startSoupDraw } from "@fluency-arcade/core/features/letter-soup/soupDraw";
 import { soupRecord } from "@fluency-arcade/core/features/letter-soup/soupRecord";
 import {
@@ -14,7 +9,6 @@ import {
   soupReducer,
 } from "@fluency-arcade/core/features/letter-soup/soupRun";
 import type { ArcadeBook, Difficulty } from "@fluency-arcade/core/game/types";
-import { seededRandom } from "@fluency-arcade/core/lib/random";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useEffectEvent, useReducer, useRef } from "react";
@@ -22,8 +16,6 @@ import { useEffect, useEffectEvent, useReducer, useRef } from "react";
 import { recordBest } from "@/features/account/progress";
 import { newDuelId, sendRecord } from "@/features/duel/history";
 import { WORD_STATS_KEY } from "@/features/wordbook/wordStats";
-
-import { keepTodaysBowl, readSoupDays, soupToday } from "./soupDays";
 
 /** The run clock's beat: how often the time bar, TIME UP and the next bowl are checked. */
 const CLOCK_MS = 100;
@@ -36,15 +28,14 @@ interface Run {
 
 /**
  * A Letter soup run's controller: wires the pure reducer to the countdown,
- * the run clock, the draw (TODAY'S BOWL's seeded one for the day's first
- * run in the pack at the difficulty, else the word mix), the tab being
- * hidden, the days kept in this browser, the best score and word history
- * (accounts only). Each run, play again included, deals a fresh draw.
+ * the run clock, the draw (the word mix), the tab being hidden, the best
+ * score and word history (accounts only). Each run, play again included,
+ * deals a fresh draw.
  */
 export function useLetterSoup(
   pack: LanguagePack,
   difficulty: Difficulty,
-  /** What an ordinary run deals from at GO (the word mix, #1247). */
+  /** What the run deals from at GO (the word mix, #1247). */
   arcade: ArcadeBook,
   /** The account's best in this pack, as the page read it; null for a guest. */
   best: number | null,
@@ -61,18 +52,9 @@ export function useLetterSoup(
 
   // GO: a fresh draw and run id, and the first bowl. Only the countdown's timeout calls it.
   const begin = useEffectEvent(() => {
-    const { daily: day, difficulty: level } = stateRef.current;
-    const draw =
-      day === null
-        ? startSoupDraw(pack, level, (leftOut) =>
-            arcadeWords(pack, arcade, leftOut),
-          )
-        : startSoupDraw(
-            pack,
-            level,
-            dailyWords(pack),
-            seededRandom(dailySeed(packId, day, level)),
-          );
+    const draw = startSoupDraw(pack, stateRef.current.difficulty, (leftOut) =>
+      arcadeWords(pack, arcade, leftOut),
+    );
 
     runRef.current = { id: newDuelId(), next: draw.next };
     dispatch({ type: "start", bowl: draw.next(), at: performance.now() });
@@ -159,40 +141,20 @@ export function useLetterSoup(
     void settle();
   };
   const sendFromEffect = useEffectEvent(send);
-  // Game over: a finished TODAY'S BOWL is kept for the day it was started on, then the run is sent.
-  const finish = useEffectEvent(() => {
-    const { daily, difficulty: level } = stateRef.current;
-
-    if (daily !== null) {
-      keepTodaysBowl(packId, daily, level);
-    }
-
-    send();
-  });
 
   useEffect(() => {
     if (phase === "gameOver") {
       // Every run's score is offered; progress sends it if it may be a new best.
       recordBest(packId, LETTER_SOUP_ID, score);
-      finish();
+      sendFromEffect();
     }
   }, [phase, score, packId]);
 
   // Leaving mid-run (BACK) unmounts the screen; a closed tab loses it.
   useEffect(() => () => sendFromEffect(), []);
 
-  /** START on the ready screen, or play again after game over: TODAY'S BOWL when the day's hasn't been finished here. */
-  const start = () => {
-    const today = soupToday();
-
-    dispatch({
-      type: "countdown",
-      difficulty,
-      daily: isTodaysBowl(readSoupDays(packId), today, difficulty)
-        ? today
-        : null,
-    });
-  };
+  /** START on the ready screen, or play again after game over. */
+  const start = () => dispatch({ type: "countdown", difficulty });
 
   /** BACK during the run or at game over: sent as leaving it is, then the ready screen (#1175). */
   const toReady = () => {

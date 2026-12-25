@@ -532,7 +532,7 @@ export const en = {
     /** The scene, for screen readers: the words walking at Stik, closest first. */
     sceneAria: "Wordbies walking at Stik",
   },
-  /** Letter soup (#1290): find the words hiding in a pot of letters, with TODAY'S BOWL each UTC day. */
+  /** Letter soup (#1290): find the words hiding in a pot of letters. */
   letterSoup: {
     /** The page title. */
     title: "Letter soup",
@@ -549,11 +549,6 @@ export const en = {
     },
     /** The HUD's bowl, and the band as a bowl is cleared. */
     bowl: "BOWL {n}",
-    /** Beside BOWL n in the HUD during TODAY'S BOWL. */
-    today: "TODAY",
-    /** The stall's sign: the day's first run, then the bowl streak (also under game over's score). */
-    todaysBowl: "TODAY'S BOWL",
-    day: "DAY {n}",
     potAria: "Pot of letters, {side} by {side}",
     /** A letter of the pot for screen readers, by how it looks (`cellLook`). */
     cellAria:
@@ -567,14 +562,6 @@ export const en = {
     leftInPot: "LEFT IN THE POT · {n}",
     /** Game over's folded list of the words found this run. */
     found: "FOUND · {n}",
-    share: "SHARE",
-    /** SHARE for 2 s once the result is copied. */
-    copied: "COPIED",
-    /** The shared result's lines: {site} is GAME_NAME, {date} the run's UTC day as the interface language writes it (DEC 24, `shareDay`). */
-    shareTitle: "{site} · LETTER SOUP",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# BOWL} other {# BOWLS}} · {words, plural, one {# WORD} other {# WORDS}} · DAY {day}",
   },
   /** Red pen (#1308): a sentence with one wrong word is chalked on a classroom board, and the player taps it, or ALL GOOD when nothing is wrong. */
   redPen: {
@@ -1733,7 +1720,7 @@ export const en = {
       numbers:
         "Travellers ask for times, dates and other numbers in {language}: answer on their ticket.",
       "letter-soup":
-        "Read a meaning, recall the {language} word and find it in a pot of letters. A new bowl every day.",
+        "Read a meaning, recall the {language} word and find it in a pot of letters.",
       "red-pen":
         "Read a {language} sentence and its meaning, and tap the one word that is wrong.",
       "road-signs":

@@ -109,7 +109,12 @@ export function ChoiceRow({
   outcome,
   onSubmit,
   className,
-}: Omit<ControlsProps, "pack"> & { className: string }) {
+  barred,
+}: Omit<ControlsProps, "pack"> & {
+  className: string;
+  /** An option that can't be picked, greyed in its place: Red pen's fix, where one is already ringed as wrong (#1326). */
+  barred?: string;
+}) {
   const rowRef = useRef<HTMLDivElement>(null);
   const textRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const options = round.options ?? NO_OPTIONS;
@@ -126,7 +131,13 @@ export function ChoiceRow({
     FIT_STEPS_CHOICE,
   );
 
-  useChoiceKeys(rowRef, live, options, onSubmit);
+  const pick = (option: string) => {
+    if (option !== barred) {
+      onSubmit(option);
+    }
+  };
+
+  useChoiceKeys(rowRef, live, options, pick);
 
   return (
     <div ref={rowRef} className={className}>
@@ -138,11 +149,11 @@ export function ChoiceRow({
           }}
           keyNumber={i + 1}
           mark={choiceMark(option, round, outcome)}
-          className={styles.choiceButton}
+          className={`${styles.choiceButton} ${option === barred ? styles.choiceBarred : ""}`}
           lang={round.answerLang.code}
           dir={round.answerLang.dir}
-          disabled={!live}
-          onClick={() => onSubmit(option)}
+          disabled={!live || option === barred}
+          onClick={() => pick(option)}
         >
           {waiting ? (
             "\u00A0"

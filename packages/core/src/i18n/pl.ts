@@ -449,9 +449,6 @@ export const pl = {
       waysHard: "Słowa czyta się poziomo, pionowo albo po skosie w dół.",
     },
     bowl: "MISKA {n}",
-    today: "DZIŚ",
-    todaysBowl: "MISKA DNIA",
-    day: "DZIEŃ {n}",
     potAria: "Garnek liter, {side} na {side}",
     cellAria:
       "{letter}, wiersz {row}, kolumna {column}{look, select, held {, trzymana} found {, znaleziona} left {, nieznaleziona} other {}}",
@@ -463,12 +460,6 @@ export const pl = {
       "WYNIK {score} · {bowls, plural, one {# MISKA} few {# MISKI} many {# MISEK} other {# MISKI}}",
     leftInPot: "ZOSTAŁY W GARNKU · {n}",
     found: "ZNALEZIONE · {n}",
-    share: "UDOSTĘPNIJ",
-    copied: "SKOPIOWANO",
-    shareTitle: "{site} · ZUPA LITERKOWA",
-    shareAbout: "{language} · {date} · {difficulty}",
-    shareSummary:
-      "{bowls, plural, one {# MISKA} few {# MISKI} many {# MISEK} other {# MISKI}} · {words, plural, one {# SŁOWO} few {# SŁOWA} many {# SŁÓW} other {# SŁOWA}} · DZIEŃ {day}",
   },
   redPen: {
     title: "Czerwony długopis",
@@ -1419,7 +1410,7 @@ export const pl = {
       numbers:
         "Podróżni pytają o godziny, daty i inne liczby: odpowiedz na ich bilecie. Język: {language}.",
       "letter-soup":
-        "Przeczytaj znaczenie, przypomnij sobie słowo i znajdź je w garnku liter. Codziennie nowa miska. Język: {language}.",
+        "Przeczytaj znaczenie, przypomnij sobie słowo i znajdź je w garnku liter. Język: {language}.",
       "red-pen":
         "Przeczytaj zdanie i jego znaczenie, a potem dotknij jedynego błędnego słowa. Język: {language}.",
       "road-signs":

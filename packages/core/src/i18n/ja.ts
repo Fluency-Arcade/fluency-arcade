@@ -457,9 +457,6 @@ export const ja = {
       waysHard: "単語は横、縦、または右下へのななめに読みます。",
     },
     bowl: "{n}杯目",
-    today: "今日",
-    todaysBowl: "今日の一杯",
-    day: "{n}日目",
     potAria: "文字のなべ、{side}×{side}",
     cellAria:
       "{letter}、{row}行{column}列{look, select, held {、選択中} found {、発見ずみ} left {、見つからず} other {}}",
@@ -470,11 +467,6 @@ export const ja = {
     result: "スコア {score}・{bowls}杯",
     leftInPot: "なべに残った単語・{n}",
     found: "見つけた単語・{n}",
-    share: "シェア",
-    copied: "コピーしました",
-    shareTitle: "{site}・もじスープ",
-    shareAbout: "{language}・{date}・{difficulty}",
-    shareSummary: "{bowls}杯・{words}語・{day}日目",
   },
   redPen: {
     title: "赤ペン",
@@ -1441,7 +1433,7 @@ export const ja = {
       numbers:
         "旅行者が{language}で時刻、日付、ほかの数を聞きます。切符に答えよう。",
       "letter-soup":
-        "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。毎日、新しい一杯が出ます。",
+        "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。",
       "red-pen":
         "{language}の文とその意味を読んで、1つだけまちがっている単語をタップしよう。",
       "road-signs":
