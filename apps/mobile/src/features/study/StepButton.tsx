@@ -4,7 +4,7 @@ import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { colors } from "@/theme/theme";
 
-import { BOARD_SIZES, STEP_ROWS } from "./boardArt";
+import { ARROW_SLOP, BOARD_SIZES, STEP_ROWS } from "./boardArt";
 
 /** A cycling row's ◂ or ▸ (`delta`), 36 square; disabled while the row is off. */
 export function StepButton({
@@ -26,7 +26,7 @@ export function StepButton({
       accessibilityLabel={name}
       accessibilityState={{ disabled: off }}
       disabled={off}
-      hitSlop={4}
+      hitSlop={ARROW_SLOP}
       onPress={() => {
         playSound("toggle");
         onStep(delta);

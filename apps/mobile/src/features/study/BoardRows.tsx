@@ -5,7 +5,7 @@ import { useTranslations } from "use-intl";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { colors, fonts } from "@/theme/theme";
 
-import { BOARD_SIZES, PLAY_ROWS } from "./boardArt";
+import { ARROW_SLOP, BOARD_SIZES, PLAY_ROWS } from "./boardArt";
 import { StepButton } from "./StepButton";
 
 /** What every row of the options board shares: its label, whether the cursor is on it, whether it is greyed (LEVEL off NEW WORDS, or the skeleton's), and whether its label sits beside it (a tablet) or over it (a phone). */
@@ -150,7 +150,19 @@ const styles = StyleSheet.create({
   },
   labelWide: { width: 96 },
   off: { color: colors.line },
-  cycle: { flex: 1, flexDirection: "row", alignItems: "center", gap: 8 },
+  cycle: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    // As big as before, with room for the arrows' touch areas inside its edges (`ARROW_SLOP`).
+    marginTop: -ARROW_SLOP.top,
+    marginBottom: -ARROW_SLOP.bottom,
+    marginHorizontal: -ARROW_SLOP.left,
+    paddingTop: ARROW_SLOP.top,
+    paddingBottom: ARROW_SLOP.bottom,
+    paddingHorizontal: ARROW_SLOP.left,
+  },
   value: { flex: 1, alignItems: "center", gap: 3 },
   valueName: {
     alignSelf: "stretch",
