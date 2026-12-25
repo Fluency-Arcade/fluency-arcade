@@ -699,7 +699,7 @@ export const en = {
         "Answer what you hear: type it, pick it or build it",
         "Answer before the note reaches Stik. Wrong or too late breaks a heart",
       ],
-      rule: "Press REPLAY to hear it again and SLOWER to hear it slower, or Space and S. At HARD it is said only once. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
+      rule: "Press the speaker to hear it again and the snail to hear it slower, or Space and S. At HARD it is said only once. The note sets off once it has been said and reaches Stik in 16 beats; each stage the beat gets faster.",
     },
     numbers: {
       steps: [

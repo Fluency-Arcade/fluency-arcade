@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { useSentenceTiles } from "../sentence-building/useSentenceTiles";
 import { ChoiceRow } from "../shared/ChoiceControls";
 import { WordBank } from "../shared/WordBank";
+import { UndoIcon } from "./UndoIcon";
 
 import g from "@/features/duel/game.module.css";
 
@@ -72,8 +73,8 @@ function DancePicks({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
 }
 
 /**
- * The sentence as built so far in the box, the shuffled tiles under
- * it with UNDO, which takes the last word back (Backspace too), and CHECK
+ * The sentence as built so far in the box with UNDO in its end, which
+ * takes the last word back (Backspace too), the shuffled tiles, and CHECK
  * (Enter too), which checks the order once every tile is placed.
  */
 function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
@@ -101,12 +102,24 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
         >
           {builtSoFar(round, placed) || "\u00A0"}
         </output>
+        <Button
+          className={d.undo}
+          aria-label={t("listening.undoAria")}
+          aria-disabled={!live || last === undefined}
+          onClick={() => {
+            if (last !== undefined) {
+              takeBack(last);
+            }
+          }}
+        >
+          <UndoIcon className={d.undoIcon} />
+        </Button>
       </span>
       {/* CHECK, as Sentence building's: a phone has no keyboard Enter to stand in for it. */}
       <Button
         ref={checkRef}
         variant="primary"
-        className={`${g.goldButton} ${d.enter} ${d.check}`}
+        className={`${g.goldButton} ${d.enter}`}
         aria-disabled={!live || !complete}
         onClick={check}
       >
@@ -122,18 +135,6 @@ function DanceBuild({ round, phase, outcome, onSubmit }: DanceAnswerProps) {
             onPlace={place}
           />
         )}
-        <Button
-          className={d.undo}
-          aria-label={t("listening.undoAria")}
-          aria-disabled={!live || last === undefined}
-          onClick={() => {
-            if (last !== undefined) {
-              takeBack(last);
-            }
-          }}
-        >
-          {t("listening.undo")}
-        </Button>
       </div>
     </>
   );

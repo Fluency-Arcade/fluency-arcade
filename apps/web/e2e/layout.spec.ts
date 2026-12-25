@@ -784,61 +784,101 @@ test("Typing race's text fits above the phone keyboard", async ({ page }) => {
   );
 });
 
-test("Dance-off's sentence box spans the row under REPLAY and SLOWER, and BUILD's row fits a 320px phone (#1250)", async ({
-  page,
-}) => {
-  await page.goto("/arcade/dance-off");
-  await page.getByRole("button", { name: en.start }).click();
-  const built = page.getByRole("status", { name: en.listening.builtLabel });
-  const slower = page.getByRole("button", { name: en.listening.slowerAria });
-  const check = page.getByRole("button", { name: en.sentence.check });
+/** Where a control sits on the page, or a failed test if it has no box. */
+async function boxOf(control: Locator) {
+  const at = await control.boundingBox();
 
-  await expect(
-    page
-      .getByRole("group", { name: en.sentence.tileRow })
-      .getByRole("button")
-      .first(),
-  ).toBeVisible();
+  expect(at).not.toBeNull();
 
-  // REPLAY and SLOWER have a row of their own, so the box keeps the row's width.
-  const boxAt = await built.boundingBox();
-  const slowerAt = await slower.boundingBox();
-  const width = page.viewportSize()?.width ?? 0;
+  return at ?? { x: 0, y: 0, width: 0, height: 0 };
+}
 
-  expect(boxAt).not.toBeNull();
-  expect(slowerAt).not.toBeNull();
+/** Whether two boxes share a row: each starts above the other's foot. */
+const sameRow = (
+  a: { y: number; height: number },
+  b: { y: number; height: number },
+) => a.y < b.y + b.height && b.y < a.y + a.height;
 
-  if (boxAt && slowerAt) {
-    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
-    expect(boxAt.width).toBeGreaterThan(width * 0.8);
-  }
+for (const size of [
+  { width: 320, height: 568 },
+  { width: 390, height: 844 },
+]) {
+  test(`Dance-off's controls are one compact block at ${String(size.width)}x${String(size.height)}: START's row in the scene, UNDO in the sentence box, CHECK beside SLOWER, nothing off screen (#1305)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto("/arcade/dance-off");
+    const start = page.getByRole("button", { name: en.start });
+    const replay = page.getByRole("button", {
+      name: en.listening.replayAria,
+      exact: true,
+    });
+    // The scene is the picture just before REPLAY on the floor.
+    const scene = await boxOf(replay.locator("xpath=preceding-sibling::*[1]"));
+    const chip = await boxOf(
+      page.getByRole("button", { name: new RegExp(en.difficulty.label) }),
+    );
 
-  // At 320px CHECK has a row of its own: nothing runs off the side.
-  await page.setViewportSize({ width: 320, height: 640 });
-  await expect
-    .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
-    .toBeLessThanOrEqual(320);
-  const checkAt = await check.boundingBox();
+    expect(chip.y + chip.height).toBeLessThanOrEqual(scene.y + scene.height);
 
-  expect(checkAt).not.toBeNull();
+    await expectHydrated(start);
+    await start.click();
+    await expect(
+      page
+        .getByRole("group", { name: en.sentence.tileRow })
+        .getByRole("button")
+        .first(),
+    ).toBeVisible();
 
-  if (checkAt) {
-    expect(checkAt.x + checkAt.width).toBeLessThanOrEqual(320);
-  }
-});
+    const built = await boxOf(
+      page.getByRole("status", { name: en.listening.builtLabel }),
+    );
+    const undo = await boxOf(
+      page.getByRole("button", { name: en.listening.undoAria }),
+    );
+    const slower = await boxOf(
+      page.getByRole("button", { name: en.listening.slowerAria }),
+    );
+    const check = await boxOf(
+      page.getByRole("button", { name: en.sentence.check }),
+    );
+    const lastTile = await boxOf(
+      page
+        .getByRole("group", { name: en.sentence.tileRow })
+        .getByRole("button")
+        .last(),
+    );
 
-test("on a tablet held upright, Dance-off's sentence box and EASY's four take the row under REPLAY and SLOWER", async ({
+    // UNDO in the box's right end, CHECK on SLOWER's row: neither has a row to itself.
+    expect(sameRow(undo, built)).toBe(true);
+    expect(undo.x + undo.width).toBeLessThanOrEqual(built.x + built.width);
+    expect(undo.x).toBeGreaterThan(built.x);
+    expect(sameRow(check, slower)).toBe(true);
+
+    for (const at of [built, check, lastTile]) {
+      expect(at.x + at.width).toBeLessThanOrEqual(size.width);
+      expect(at.y + at.height).toBeLessThanOrEqual(size.height);
+    }
+
+    expect(
+      await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        document.documentElement.scrollHeight,
+      ]),
+    ).toEqual([size.width, size.height]);
+  });
+}
+
+test("from 600px up, Dance-off's REPLAY, SLOWER, sentence box and CHECK share one row, and EASY's four take the box's place (#1305)", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await page.goto("/arcade/dance-off");
   await page.getByRole("button", { name: en.start }).click();
-  const built = page.getByRole("status", { name: en.listening.builtLabel });
   const replay = page.getByRole("button", {
     name: en.listening.replayAria,
     exact: true,
   });
-  const slower = page.getByRole("button", { name: en.listening.slowerAria });
 
   await expect(
     page
@@ -847,20 +887,17 @@ test("on a tablet held upright, Dance-off's sentence box and EASY's four take th
       .first(),
   ).toBeVisible();
 
-  const boxAt = await built.boundingBox();
-  const replayAt = await replay.boundingBox();
-  const slowerAt = await slower.boundingBox();
+  const replayAt = await boxOf(replay);
 
-  expect(boxAt).not.toBeNull();
-  expect(replayAt).not.toBeNull();
-  expect(slowerAt).not.toBeNull();
-
-  if (boxAt && replayAt && slowerAt) {
-    expect(boxAt.y).toBeGreaterThanOrEqual(slowerAt.y + slowerAt.height);
-    expect(boxAt.width).toBeGreaterThan(replayAt.width + slowerAt.width);
+  for (const control of [
+    page.getByRole("button", { name: en.listening.slowerAria }),
+    page.getByRole("status", { name: en.listening.builtLabel }),
+    page.getByRole("button", { name: en.sentence.check }),
+  ]) {
+    expect(sameRow(await boxOf(control), replayAt)).toBe(true);
   }
 
-  // EASY: each of the four meanings keeps its word on one line.
+  // EASY: the four in one row beside REPLAY, each keeping its word on one line.
   await page.goto("/arcade/dance-off");
   await setChip(page, en.difficulty.label, en.difficulty.names.easy);
   await page.getByRole("button", { name: en.start }).click();
@@ -872,13 +909,10 @@ test("on a tablet held upright, Dance-off's sentence box and EASY's four take th
   await expect(answers).toHaveCount(4);
 
   for (const answer of await answers.all()) {
-    const at = await answer.boundingBox();
+    const at = await boxOf(answer);
 
-    expect(at).not.toBeNull();
-
-    if (at) {
-      expect(at.width).toBeGreaterThan(at.height);
-    }
+    expect(sameRow(at, await boxOf(replay))).toBe(true);
+    expect(at.width).toBeGreaterThan(at.height);
   }
 });
 

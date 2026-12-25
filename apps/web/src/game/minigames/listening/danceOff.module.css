@@ -7,21 +7,25 @@
  * two. Everything on the floor moves in steps.
  */
 .floor {
-  --strip-pad: calc(28px * var(--s));
+  --strip-pad: calc(12px * var(--s));
 
-  /* The strip under the picture: REPLAY's row, its margin and the note. */
-  --controls: calc(150px * var(--s));
+  /* The strip under the picture: the answer's row, the tiles' row, the note and their gaps. */
+  --controls: calc(170px * var(--s));
+
+  /* REPLAY's, SLOWER's and UNDO's square (#1305). */
+  --icon: var(--answer-h);
 
   display: grid;
   flex: 1;
   grid-template:
     "scene scene scene scene scene scene" minmax(0, 1fr)
     ". replay slower field enter ." auto
+    ". tiles tiles tiles tiles ." auto
     ". note note note note ." auto
     / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
-  column-gap: calc(16px * var(--s));
+  gap: var(--answer-gap);
   min-height: 0;
-  padding-block-end: calc(14px * var(--s));
+  padding-block-end: calc(10px * var(--s));
   container-type: size;
   background: var(--strip);
 }
@@ -40,6 +44,7 @@
 /* Game over: the short picture over the panel, as wide as the floor. */
 .floorOver {
   flex: none;
+  row-gap: 0;
   padding-block-end: 0;
   container-type: inline-size;
 }
@@ -346,31 +351,23 @@
   justify-content: center;
 }
 
-@media (width <= 520px) {
-  /* The ready screen's "Type what you hear" fits the phone's box (Ar64W1ReadyDancePhone). */
-  .input::placeholder {
-    font-size: 0.75em;
-  }
-}
-
 /* ---------- The controls strip ---------- */
 
+/* One compact block (#1305, replacing round 66's phone rows): REPLAY and
+   SLOWER as small square icons beside the answer, the sentence box with
+   UNDO in its right end, and CHECK only as wide as its word. */
 .replay,
 .slower {
   --focus-shadow: 4px;
 
   display: flex;
-  gap: calc(10px * var(--s));
   align-items: center;
+  align-self: center;
   justify-content: center;
-  min-height: calc(68px * var(--s));
-  padding: 0 calc(18px * var(--s));
-  margin-block-start: calc(20px * var(--s));
-  font-family: var(--font-ui);
-  font-size: calc(20px * var(--s));
-  font-weight: 600;
+  width: var(--icon);
+  height: var(--icon);
+  padding: 0;
   color: var(--ink);
-  letter-spacing: 0.1em;
   background: var(--board);
   border: var(--border);
   box-shadow: 4px 4px 0 var(--ink);
@@ -397,14 +394,17 @@
 /* No voice for the language: the prompt written in REPLAY's and SLOWER's place. */
 .voiceless {
   grid-column: replay-start / slower-end;
+  width: auto;
   max-width: calc(360px * var(--s));
+  height: auto;
+  min-height: var(--icon);
+  padding: 0 calc(12px * var(--s));
 }
 
 .writtenPrompt {
   font-family: var(--font-words);
   font-size: calc(24px * var(--s));
   line-height: 1.15;
-  letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 
@@ -415,25 +415,18 @@
 }
 
 .field {
+  position: relative;
   display: flex;
   grid-area: field;
-  margin-block-start: calc(20px * var(--s));
 }
 
 .field .input {
   box-sizing: border-box;
   width: 100%;
-  min-height: calc(68px * var(--s));
-  padding: 0 calc(20px * var(--s));
-  font-size: calc(32px * var(--s));
+  min-height: var(--answer-h);
+  padding: 0 calc(14px * var(--s));
   background: var(--board);
   border: var(--border);
-}
-
-/* Ready for typing (#872): the focus colour, as on every answer input. */
-.field .input:focus:read-write {
-  caret-color: var(--player);
-  border-color: var(--player);
 }
 
 .fieldRight .input {
@@ -442,7 +435,7 @@
   border-color: var(--player-ink);
 }
 
-/* A miss: what was typed, struck through; the note under it says what was said. */
+/* A miss: what was built, struck through; the note under it says what was said. */
 .fieldMissed .input {
   color: var(--wrong-ink);
   text-decoration: line-through 3px;
@@ -450,15 +443,18 @@
   border-color: var(--wrong-ink);
 }
 
-/* LATE (round 68): what was typed before the note landed was never sent, so it stays grey, unstruck. */
+/* LATE (round 68): what was built before the note landed was never sent, so it stays grey, unstruck. */
 .fieldLate .input {
   color: var(--muted);
   text-decoration: none;
 }
 
+/* CHECK, as tall as the box and only as wide as its word. */
 .enter {
   grid-area: enter;
-  margin-block-start: calc(20px * var(--s));
+  align-self: center;
+  min-width: 0;
+  min-height: var(--answer-h);
 }
 
 /* EASY's four meanings (#839, #1250) in the box's and CHECK's place, BUILD's tiles row kept empty under them. */
@@ -466,75 +462,63 @@
   display: grid;
   grid-row: field;
   grid-column: field-start / enter-end;
-  align-self: end;
-
-  /* The box's height and margin, so the row is BUILD's height. */
-  min-height: calc(68px * var(--s));
-  margin-block-start: calc(12px * var(--s));
 }
 
 /* One row of four wherever the floor isn't a phone's, 600px wide included. */
 .floor .picks > * {
   grid-template-columns: repeat(4, 1fr);
+  gap: var(--answer-gap);
 }
 
-/* BUILD (#839): a row for the tiles and UNDO under the box. */
-.floorBuild {
-  grid-template:
-    "scene scene scene scene scene scene" minmax(0, 1fr)
-    ". replay slower field enter ." auto
-    ". tiles tiles tiles tiles ." auto
-    ". note note note note ." auto
-    / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+.picks button {
+  min-height: var(--answer-h);
+  padding-block: calc(4px * var(--s));
 }
 
-/* BUILD's CHECK in ENTER's place, as tall as the box. */
-.check {
-  min-width: calc(140px * var(--s));
-}
-
-/* BUILD's extra row: the box and the note move closer so the strip still fits. */
-.floorBuild .field,
-.floorBuild .enter {
-  margin-block-start: calc(12px * var(--s));
-}
-
-.floorBuild .note {
-  margin-block-start: calc(2px * var(--s));
-}
-
-/* The sentence built so far, in the box's look. */
+/* The sentence built so far, in the box's look, clear of UNDO at its right end. */
 .built {
   display: flex;
   align-items: center;
+  padding-inline-end: calc(var(--icon) + 8px * var(--s));
   font-family: var(--font-words);
   font-size: calc(26px * var(--s));
   line-height: 1.2;
 }
 
+/* The tiles, wrapping in as few rows as they need. */
 .tiles {
   display: flex;
+  flex-wrap: wrap;
   grid-area: tiles;
-  gap: calc(10px * var(--s));
+  gap: var(--answer-gap);
   align-items: center;
 
   /* One row of tiles, so START doesn't move the strip. */
-  min-height: calc(52px * var(--s));
-  margin-block-start: calc(6px * var(--s));
+  min-height: var(--tap);
 }
 
-.undo {
-  --focus-shadow: 4px;
+.tiles button {
+  min-height: var(--tap);
+  padding-block: 0;
+}
 
-  flex: none;
-  padding: calc(8px * var(--s)) calc(12px * var(--s));
-  margin-inline-start: auto;
-  font-family: var(--font-ui);
-  font-size: calc(18px * var(--s));
+/* UNDO: an icon in the box's right end, its edges on the box's. */
+.undo {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon);
+  padding: 0;
   color: var(--ink);
   background: var(--board);
-  border: 4px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: var(--border);
+}
+
+.undo:hover:not([aria-disabled="true"]) {
+  background: var(--track);
 }
 
 .undo[aria-disabled="true"] {
@@ -542,9 +526,14 @@
   opacity: 0.45;
 }
 
+.undoIcon {
+  width: calc(24px * var(--s));
+  height: calc(20px * var(--s));
+}
+
 .note {
   grid-area: note;
-  margin: calc(8px * var(--s)) 0 0;
+  margin: 0;
   font-family: var(--font-words);
   font-size: calc(18px * var(--s));
   color: var(--muted);
@@ -571,57 +560,39 @@
   gap: calc(6px * var(--s));
 }
 
-/* ---------- Smaller screens ---------- */
+/* ---------- Phones ---------- */
 
-/* Tablets held upright (the tablet portrait layout, globals.css): one row is
-   too narrow for REPLAY, SLOWER, the answer and ENTER, so the answer (the box
-   and ENTER, PICK's four or BUILD's sentence and CHECK) takes the row under
-   REPLAY and SLOWER, as on a phone, at the tablet's sizes (#1021). */
-@media (600px <= width < 1200px) and (orientation: portrait) {
+/* Phones: the sentence box across the strip with UNDO in its end, then
+   REPLAY and SLOWER with CHECK at the row's end, then the tiles (#1305);
+   the board's sizes are plain px. */
+@media (width < 600px) {
+  /* The floor gives way first on a short screen (the keyboard open), down to 120px. */
   .floor {
-    /* REPLAY's row, the answer's row, their margins and the note. */
-    --controls: calc(238px * var(--s));
+    --strip-pad: 2px;
+    --icon: var(--tap);
 
+    flex: 1 1 auto;
     grid-template:
-      "scene scene scene scene scene scene" minmax(0, 1fr)
-      ". replay slower . . ." auto
-      ". field field field enter ." auto
-      ". note note note note ." auto
-      / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
-  }
-
-  .floorBuild {
-    grid-template:
-      "scene scene scene scene scene scene" minmax(0, 1fr)
-      ". replay slower . . ." auto
-      ". field field field enter ." auto
+      "scene scene scene scene scene scene" minmax(120px, 1fr)
+      ". field field field field ." auto
+      ". replay slower . enter ." auto
       ". tiles tiles tiles tiles ." auto
       ". note note note note ." auto
       / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
+    padding-block-end: 8px;
+    container-type: normal;
   }
 
-  /* CHECK as wide as its word: at 600px REPLAY, SLOWER and a wider CHECK overran the floor. */
-  .check {
-    min-width: 0;
-  }
-}
-
-/* Phones: REPLAY and SLOWER in a compact row of their own above a full-width answer (round 66, option A, boards Ar66A*Phone), and the board's sizes are plain px. ENTER hides on phones, so the box spans the row. */
-@media (width < 600px) {
-  /* The strip ends under the note, as the board's does; the floor gives way first on a short screen (the keyboard open), down to half its height. */
-  .floor {
-    --strip-pad: 10px;
-
-    flex: 1 1 auto;
+  /* Picking: REPLAY and SLOWER's slim row over the four, two by two, in the
+     box's, the buttons' and the tiles' room, so stepping the difficulty
+     moves nothing. */
+  .floor:has(.picks) {
     grid-template:
       "scene scene scene scene scene scene" minmax(120px, 1fr)
       ". replay slower . . ." auto
       ". field field field field ." auto
       ". note note note note ." auto
       / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
-    column-gap: 8px;
-    padding-block-end: 10px;
-    container-type: normal;
   }
 
   .floorOver {
@@ -671,19 +642,14 @@
     font-size: 13px;
   }
 
-  .replay,
-  .slower {
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 12px;
-    margin-block-start: 10px;
-    font-size: 13px;
+  /* No voice: the written prompt takes REPLAY's and SLOWER's row up to CHECK, or all of it when picking. */
+  .voiceless {
+    grid-column: replay-start / enter-start;
+    max-width: none;
   }
 
-  /* No voice: the written prompt takes the whole row. */
-  .voiceless {
-    grid-column: 2 / -2;
-    max-width: none;
+  .floor:has(.picks) .voiceless {
+    grid-column: replay-start / -2;
   }
 
   .speaker {
@@ -691,22 +657,25 @@
     height: 16px;
   }
 
-  .field {
-    margin-block-start: 14px;
+  .undoIcon {
+    width: 20px;
+    height: 16px;
   }
 
-  .field .input {
-    min-height: 52px;
-    padding: 0 10px;
+  .built {
+    padding-inline-start: 10px;
     font-size: 20px;
   }
 
-  /* EASY's four, two by two across the full width, in BUILD's box and tiles
-     rows: one-line picks are as tall as the box, the tiles' margin and their
-     row (52px + 8px + 48px), so stepping the difficulty moves nothing. */
+  .enter {
+    min-height: var(--tap);
+    padding: 0 12px;
+    font-size: 16px;
+  }
+
   .picks {
-    grid-row: field-start / tiles-end;
-    margin-block-start: 10px;
+    grid-area: field;
+    min-height: calc(var(--answer-h) + var(--answer-gap) + var(--tap));
   }
 
   .picks + .tiles {
@@ -715,77 +684,12 @@
 
   .floor .picks > * {
     grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
   }
 
   .picks button {
-    min-height: calc((52px + 8px + 48px - 10px) / 2);
-    padding-block: 8px;
+    min-height: 0;
     font-size: calc(20px * var(--fit, 1));
-  }
-
-  .check {
-    min-width: 0;
-    padding: 0 10px;
-    font-size: 14px;
-  }
-
-  /* BUILD: the sentence gets a row of its own, under REPLAY, SLOWER and CHECK. */
-  .floorBuild {
-    grid-template:
-      "scene scene scene scene scene scene" minmax(120px, 1fr)
-      ". replay slower . enter ." auto
-      ". field field field field ." auto
-      ". tiles tiles tiles tiles ." auto
-      ". note note note note ." auto
-      / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
-  }
-
-  .floorBuild .field,
-  .floorBuild .enter {
-    margin-block-start: 10px;
-  }
-
-  .floorBuild .enter {
-    min-height: 44px;
-  }
-
-  /* Below 400px REPLAY, SLOWER and CHECK don't fit in one row: CHECK gets a
-     row of its own under the tiles, and EASY's four are as tall as it too. */
-  @media (width < 400px) {
-    .floorBuild {
-      grid-template:
-        "scene scene scene scene scene scene" minmax(120px, 1fr)
-        ". replay slower . . ." auto
-        ". field field field field ." auto
-        ". tiles tiles tiles tiles ." auto
-        ". enter enter enter enter ." auto
-        ". note note note note ." auto
-        / var(--strip-pad) auto auto minmax(0, 1fr) auto var(--strip-pad);
-    }
-
-    .floorBuild .check {
-      justify-self: end;
-    }
-
-    .picks {
-      grid-row: field-start / enter-end;
-    }
-
-    .picks button {
-      min-height: calc((52px + 8px + 48px + 10px + 44px - 10px) / 2);
-    }
-  }
-
-  /* The tiles wrap across the full width, UNDO with them. */
-  .tiles {
-    flex-wrap: wrap;
-    gap: 8px;
-    min-height: 48px;
-    margin-block-start: 8px;
-  }
-
-  .tiles button {
-    min-height: 44px;
   }
 
   .note {

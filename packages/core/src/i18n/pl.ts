@@ -560,7 +560,7 @@ export const pl = {
         "Odpowiedz na to, co słyszysz: wpisz, wybierz albo ułóż",
         "Odpowiedz, zanim nuta dotrze do Stika. Zła lub za późna łamie serce",
       ],
-      rule: "Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej, lub spację i S. Na poziomie TRUDNY słychać je tylko raz. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
+      rule: "Naciśnij głośnik, żeby posłuchać ponownie, albo ślimaka, żeby usłyszeć wolniej, lub spację i S. Na poziomie TRUDNY słychać je tylko raz. Nuta rusza po wypowiedzeniu słowa i dociera do Stika w 16 uderzeń; z każdym etapem rytm przyspiesza.",
     },
     numbers: {
       steps: [

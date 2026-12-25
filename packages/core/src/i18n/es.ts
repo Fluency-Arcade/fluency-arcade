@@ -571,7 +571,7 @@ export const es = {
         "Responde lo que oyes: escríbelo, elígelo o constrúyelo",
         "Responde antes de que la nota llegue a Stik. Si fallas o llegas tarde, se rompe un corazón",
       ],
-      rule: "Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio, o Espacio y S. En DIFÍCIL se dice una sola vez. La nota sale cuando ya se ha dicho y llega a Stik en 16 tiempos; en cada nivel el ritmo es más rápido.",
+      rule: "Pulsa el altavoz para oírlo otra vez y el caracol para oírlo más despacio, o Espacio y S. En DIFÍCIL se dice una sola vez. La nota sale cuando ya se ha dicho y llega a Stik en 16 tiempos; en cada nivel el ritmo es más rápido.",
     },
     numbers: {
       steps: [

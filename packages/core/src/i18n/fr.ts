@@ -592,7 +592,7 @@ export const fr = {
         "Réponds à ce que tu entends : écris-le, choisis-le ou construis-le",
         "Réponds avant que la note n'atteigne Stik. Une mauvaise réponse ou trop tardive brise un cœur",
       ],
-      rule: "Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement, ou sur Espace et S. En DIFFICILE, on ne l'entend qu'une fois. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
+      rule: "Appuie sur le haut-parleur pour l'entendre encore et sur l'escargot pour l'entendre plus lentement, ou sur Espace et S. En DIFFICILE, on ne l'entend qu'une fois. La note part une fois le mot dit et atteint Stik en 16 temps ; à chaque niveau, le rythme s'accélère.",
     },
     numbers: {
       steps: [

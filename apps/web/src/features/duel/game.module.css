@@ -499,7 +499,7 @@
   inset: var(--ready-top) 0 var(--ready-bottom);
   z-index: 15;
   display: grid;
-  grid-template-rows: 1fr auto minmax(var(--ready-clear, 0), 4fr);
+  grid-template-rows: 1fr auto 4fr;
   justify-items: center;
   container: ready / size;
   pointer-events: none;
@@ -513,13 +513,11 @@
   }
 }
 
-/* A phone. Dance-off's strip runs 62px above the layer's foot (#1288), so
-   on the shortest phones the gap under START's row stops shrinking there. */
+/* A phone: Dance-off's compact strip (#1305) is as tall as Ticket office's ticket. */
 @media (width < 600px) {
   .readyLayer {
     --ready-top: 100px;
     --ready-bottom: 194px;
-    --ready-clear: 66px;
   }
 }
 
@@ -559,15 +557,6 @@
 @container ready (height < 300px) {
   .readyChips {
     --s-fit: 0.8;
-  }
-}
-
-/* The smallest phones only (#1288): wider screens keep 0.8 however short. */
-@media (width < 400px) {
-  @container ready (height < 200px) {
-    .readyChips {
-      --s-fit: 0.7;
-    }
   }
 }
 
