@@ -32,6 +32,13 @@
   gap: calc(14px * var(--s));
 }
 
+/* FOCUS TODAY's two groups, PRACTISE with the trouble words and the smaller
+   parts: one list on a phone and tablet, a column each on a desktop. */
+.focusMain,
+.focusSide {
+  display: contents;
+}
+
 .boardHead {
   display: flex;
   gap: 12px;
@@ -404,12 +411,18 @@
   background: var(--player);
 }
 
+/* Two labels that never touch: in a narrow chart each wraps on its own side. */
 .axis {
   display: flex;
+  gap: 8px;
   justify-content: space-between;
   font-size: calc(10px * var(--s));
   color: var(--muted);
   letter-spacing: 1px;
+}
+
+.axis > :last-child {
+  text-align: end;
 }
 
 /* The way to the Progress page (board Pg53Entry). */
@@ -504,9 +517,12 @@
 
 /* Breakpoint from the layouts in globals.css. */
 @media (width >= 1200px) {
+  /* PROGRESS as tall as its content, and the wider column to FOCUS TODAY,
+     so the list starts on the first screen (round 77). */
   .band {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: calc(28px * var(--s));
+    align-items: start;
   }
 
   .progress {
@@ -515,8 +531,60 @@
   }
 
   .focus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-row: 1;
     grid-column: 2;
+    column-gap: calc(28px * var(--s));
+    align-items: start;
+  }
+
+  .focus > .boardHead {
+    grid-column: 1 / -1;
+  }
+
+  .focusMain,
+  .focusSide {
+    display: flex;
+    flex-direction: column;
+    gap: calc(14px * var(--s));
+    min-width: 0;
+  }
+
+  /* Its column is narrow: less room at the sides keeps PRACTISE's second line whole. */
+  .practise,
+  .dueOff {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  /* A long line of a trouble word's figures wraps, so the word keeps near half its row. */
+  .troubleStat {
+    max-width: 55%;
+    text-align: end;
+  }
+
+  .troubleMissed {
+    line-height: 1.2;
+  }
+
+  /* More of the row for a name beside its button. */
+  .weakRow .action {
+    padding-inline: 14px;
+  }
+
+  /* With no smaller parts PRACTISE and the trouble words take the width. */
+  .focusMain:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The charts are narrower here: the labels under them keep to one line. */
+  .axis {
+    letter-spacing: 0;
   }
 }
 

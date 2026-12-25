@@ -65,22 +65,17 @@ function NamePart({
   );
 }
 
-/**
- * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
- * their headings and labels in place, flat blocks where the numbers, bars,
- * PRACTISE, the trouble words, the weakest topic, TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW go, in the boards' own classes so nothing moves when they
- * arrive. Inside the Wordbook's inert skeleton.
- */
-export async function BoardsSkeleton() {
+/** FOCUS TODAY while it loads: its two groups, as `FocusBoard` lays them out. */
+async function FocusSkeleton() {
   const t = await getTranslations();
   const play = t("wordbook.play");
 
   return (
-    <div className={b.band}>
-      <section className={`${b.board} ${b.focus}`}>
-        <div className={b.boardHead}>
-          <h2 className={b.title}>{t("wordbook.focus.title")}</h2>
-        </div>
+    <section className={`${b.board} ${b.focus}`}>
+      <div className={b.boardHead}>
+        <h2 className={b.title}>{t("wordbook.focus.title")}</h2>
+      </div>
+      <div className={b.focusMain}>
         <div className={b.due}>
           <span className={`${b.caption} ${b.partTitle}`}>
             {t("wordbook.focus.dueTitle")}
@@ -93,6 +88,8 @@ export async function BoardsSkeleton() {
           </span>
           <TroubleBoxSkeleton />
         </div>
+      </div>
+      <div className={b.focusSide}>
         <NamePart
           caption={t("wordbook.focus.weakTopicTitle")}
           action={t("study.study")}
@@ -107,7 +104,23 @@ export async function BoardsSkeleton() {
           caption={t("wordbook.focus.slowTitle")}
           action={t("study.study")}
         />
-      </section>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
+ * their headings and labels in place, flat blocks where the numbers, bars,
+ * PRACTISE, the trouble words, the weakest topic, TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW go, in the boards' own classes so nothing moves when they
+ * arrive. Inside the Wordbook's inert skeleton.
+ */
+export async function BoardsSkeleton() {
+  const t = await getTranslations();
+
+  return (
+    <div className={b.band}>
+      <FocusSkeleton />
       <section className={`${b.board} ${b.progress}`}>
         <div className={b.boardHead}>
           <h2 className={b.title}>{t("wordbook.progress.title")}</h2>
