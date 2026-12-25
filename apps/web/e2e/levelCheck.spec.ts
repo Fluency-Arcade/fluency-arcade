@@ -236,7 +236,8 @@ test("NOT YET on CAN YOU READ HANGUL? sets EASY and opens LEARN HANGUL, whose SK
     page.getByText(
       t(isMobile ? "levelCheck.stepShort" : "levelCheck.step", {
         n: 1,
-        of: 4,
+        // CAN YOU READ …?, the three of every check, and TOPICS YOU KNOW? (#1339).
+        of: 5,
       }),
     ),
   ).toBeVisible();
@@ -318,10 +319,25 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
       { exact: true },
     ),
   ).toBeVisible();
-  await page.getByRole("button", { name: en.levelCheck.start }).click();
+  // TOPICS YOU KNOW? is still to come: the result counts on and offers
+  // CONTINUE, not DONE and START PLAYING (#1339).
+  const stepText = (n: number) =>
+    page.getByText(
+      t(isMobile ? "levelCheck.stepShort" : "levelCheck.step", { n, of: 5 }),
+    );
+
+  await expect(stepText(4)).toBeVisible();
+  await expect(page.getByText(en.levelCheck.done, { exact: true })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("button", { name: en.levelCheck.start }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: en.levelCheck.continue }).click();
   await expect(
     page.getByRole("heading", { name: en.levelCheck.topicsHeading }),
   ).toBeVisible();
+  await expect(stepText(5)).toBeVisible();
   // Key 1 picks FOOD AND DRINK, yet Enter on a focused SKIP is still SKIP.
   await page.keyboard.press("1");
   await expect(
@@ -345,7 +361,7 @@ test("TOPICS YOU KNOW? keeps the words proved in a passed topic band as known, a
   await page.getByRole("button", { name: en.levelCheck.continue }).click();
   // Band 1 fails, so the result is EASY with no quick check.
   await tap(page, 1, 0, 0);
-  await page.getByRole("button", { name: en.levelCheck.start }).click();
+  await page.getByRole("button", { name: en.levelCheck.continue }).click();
 
   const topic = (name: keyof typeof en.topics.names) =>
     page.getByRole("button", { name: en.topics.names[name], exact: true });
