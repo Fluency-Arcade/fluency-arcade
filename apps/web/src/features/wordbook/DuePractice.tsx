@@ -105,7 +105,7 @@ function Practise({
     <Link
       href="/study/session?deck=due"
       onNavigate={() => {
-        // DUE's deck in study mode opens in the direction counted here, not BOTH.
+        // DUE's deck in study mode opens on BOTH, a drill in the way counted here.
         const handOff = dueHandOff(pick.kind);
 
         if (handOff) {
