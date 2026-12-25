@@ -1128,6 +1128,76 @@ test("on a tablet held upright, game over stacks its header: Dance-off's result 
   }
 });
 
+/** How far the focus corners reach under a control (`globals.css`). */
+const FOCUS_REACH = 18;
+
+test("game over on a phone: START's focus corners stay clear of STUDY MISSED under it (#1347)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/arcade/dance-off");
+  await page.getByRole("button", { name: en.start }).click();
+  await playToGameOver(page, RULES.startHearts);
+
+  const over = gameOver(page);
+  const startAt = await over
+    .getByRole("button", { name: en.start })
+    .boundingBox();
+  const missedAt = await over
+    .getByRole("link", { name: /^STUDY MISSED \(\d+\)$/ })
+    .boundingBox();
+
+  expect(startAt).not.toBeNull();
+  expect(missedAt).not.toBeNull();
+
+  if (startAt && missedAt) {
+    expect(missedAt.y).toBeGreaterThanOrEqual(
+      startAt.y + startAt.height + FOCUS_REACH,
+    );
+  }
+});
+
+/** Every arcade game's page. */
+const ARCADE_PAGES = [
+  "/arcade/wordbies",
+  "/arcade/avalanche-run",
+  "/arcade/dance-off",
+  "/arcade/ticket-office",
+  "/arcade/letter-soup",
+  "/arcade/red-pen",
+  "/arcade/road-signs",
+];
+
+test("every arcade game's frame starts at the same height on a phone (#1347)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const tops: number[] = [];
+
+  for (const path of ARCADE_PAGES) {
+    await page.goto(path);
+    const start = page.getByRole("button", { name: en.start });
+
+    await expect(start).toBeVisible();
+    // The frame: the part of the page START is in, under the bar with BACK.
+    tops.push(
+      await start.evaluate((button) => {
+        let frame: Element = button;
+
+        while (frame.parentElement && frame.parentElement.tagName !== "MAIN") {
+          frame = frame.parentElement;
+        }
+
+        return Math.round(frame.getBoundingClientRect().top);
+      }),
+    );
+  }
+
+  expect(tops).toEqual(ARCADE_PAGES.map(() => tops[0]));
+  expect(tops[0]).toBeGreaterThan(0);
+});
+
 /** The lines a piece of text is laid out on, from its line boxes' tops. */
 const textLines = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => {
