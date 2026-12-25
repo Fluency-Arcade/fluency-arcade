@@ -104,12 +104,34 @@ function splitTiles(
 export const chalked = (gap: GapPrompt, filling: string): Chalked =>
   gap.tiles ? splitTiles(gap, gap.tiles, filling) : spacedTiles(gap, filling);
 
-/** Whether a sentence fits the board: Sentence building's count of tiles, so it fits a phone and a tap is never a one-in-two guess. */
+/**
+ * The gap's wrong options a sentence can be chalked wrong with: not one
+ * whose wrong tile reads the same as another tile of the sentence (French
+ * `Je ne suis ne fatigué.`), where the player would have to guess which of
+ * the two alike is the mistake.
+ */
+export function wrongFillings(gap: GapPrompt): string[] {
+  return gap.options.filter((option) => {
+    const { tiles, index } = chalked(gap, option);
+
+    return (
+      option !== gap.answer &&
+      tiles.filter((tile) => tile === tiles[index]).length === 1
+    );
+  });
+}
+
+/** Whether a sentence fits the board: Sentence building's count of tiles, so it fits a phone and a tap is never a one-in-two guess, and a wrong option to chalk it with. */
 export function fitsBoard(gap: GapPrompt): boolean {
   const { min, max } = RULES.sentenceWords;
   const { tiles, index } = chalked(gap, gap.answer);
 
-  return index !== -1 && tiles.length >= min && tiles.length <= max;
+  return (
+    index !== -1 &&
+    tiles.length >= min &&
+    tiles.length <= max &&
+    wrongFillings(gap).length > 0
+  );
 }
 
 /** The sentences a pack's Red pen can chalk. */
@@ -157,7 +179,7 @@ export function buildPenRound(
 /** The pack's first sentence that fits, wrong with its first wrong option: the same on every ready screen, HOW TO PLAY and Learn page. */
 export function samplePenRound(pack: LanguagePack, mode: Difficulty): Round {
   const gap = redPenGaps(pack)[0];
-  const filling = gap.options.find((o) => o !== gap.answer) ?? gap.answer;
+  const [filling] = wrongFillings(gap);
 
   return buildPenRound(pack, gap, { filling, mode }, () => 0);
 }
@@ -191,7 +213,7 @@ function rightSentences(random: () => number): () => boolean {
  * A Red pen run's draw: the sentences that fit, from the arcade's word mix
  * (`arcadeGaps`: an account's Wordbook items first, a guest's tier 1), in a
  * shuffled order with none back until all are dealt. A wrong sentence
- * takes one of its gap's two wrong options at random.
+ * takes one of its gap's wrong options at random (`wrongFillings`).
  */
 export function startRedPenDraw(
   pack: LanguagePack,
@@ -205,7 +227,7 @@ export function startRedPenDraw(
   return {
     next: () => {
       const gap = draw.next();
-      const wrong = gap.options.filter((o) => o !== gap.answer);
+      const wrong = wrongFillings(gap);
       const filling =
         mode !== "easy" && isRight()
           ? gap.answer

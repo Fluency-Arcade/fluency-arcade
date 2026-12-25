@@ -23,6 +23,7 @@ import {
   redPenGaps,
   samplePenRound,
   startRedPenDraw,
+  wrongFillings,
 } from "./redPenRounds.ts";
 
 const ko = await loadPack("ko-en");
@@ -179,6 +180,35 @@ describe("fitsBoard", () => {
   });
 });
 
+describe("wrongFillings", () => {
+  it("is the gap's wrong options", () => {
+    assert.deepEqual(wrongFillings(gap({})), ["가", "이"]);
+  });
+
+  it("leaves out an option whose wrong tile reads as another tile does", () => {
+    const twin = gap({
+      sentence: "Je ___ suis pas fatigué.",
+      answer: "ne",
+      options: ["ne", "pas", "le"],
+    });
+
+    // `Je pas suis pas fatigué.` has two tiles reading pas: which is the mistake?
+    assert.deepEqual(wrongFillings(twin), ["le"]);
+    assert.equal(fitsBoard(twin), true);
+  });
+
+  it("leaves a sentence out when every wrong option makes a twin", () => {
+    const twins = gap({
+      sentence: "a ___ b c",
+      answer: "d",
+      options: ["d", "a", "b"],
+    });
+
+    assert.deepEqual(wrongFillings(twins), []);
+    assert.equal(fitsBoard(twins), false);
+  });
+});
+
 describe("buildPenRound", () => {
   it("is a wrong sentence with the wrong option: the tested item's gap round, the right sentence as its reveal", () => {
     const g = redPenGaps(ko)[0];
@@ -258,6 +288,26 @@ describe("every pack", () => {
           assert.equal(differ.length, 1, `${meta.id} ${g.id} ${option}`);
           assert.equal(right.tiles[made.index], made.right, g.id);
           assert.notEqual(made.tiles[made.index], made.right, g.id);
+        }
+      }
+    }
+  });
+
+  it("never chalks a wrong tile that reads as another tile of its sentence", async () => {
+    for (const meta of listPacks()) {
+      for (const g of redPenGaps(await loadPack(meta.id))) {
+        const fillings = wrongFillings(g);
+
+        assert.ok(fillings.length > 0, `${meta.id} ${g.id}`);
+
+        for (const filling of fillings) {
+          const { tiles, index } = chalked(g, filling);
+
+          assert.equal(
+            tiles.filter((tile) => tile === tiles[index]).length,
+            1,
+            `${meta.id} ${g.id} ${tiles.join("|")}`,
+          );
         }
       }
     }
