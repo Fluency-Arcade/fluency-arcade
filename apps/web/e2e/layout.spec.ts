@@ -2451,6 +2451,10 @@ for (const pack of [PACK, "fr-en"]) {
         0.7 * (scene?.height ?? 0),
       );
       expect((board?.y ?? 0) - (scene?.y ?? 0)).toBeLessThanOrEqual(90);
+      // And it ends inside the scene, which would cut its bottom frame off.
+      expect((board?.y ?? 0) + (board?.height ?? 0)).toBeLessThanOrEqual(
+        (scene?.y ?? 0) + (scene?.height ?? 0),
+      );
 
       for (let round = 0; round < 6; round++) {
         const { wrong } = await onBoard(page, gaps);

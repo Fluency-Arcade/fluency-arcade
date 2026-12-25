@@ -711,7 +711,7 @@ span.count:not([class*="countGo"]) {
 @media (width < 600px) {
   .scene {
     grid-template-rows:
-      calc(40 * var(--art)) minmax(var(--chalkboard-h), 1fr)
+      calc(40 * var(--art)) minmax(0, 1fr)
       var(--floor-h);
   }
 
