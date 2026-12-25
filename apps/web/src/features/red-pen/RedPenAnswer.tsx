@@ -56,8 +56,8 @@ function FixOptions({
  * The row under the board (#1308): ALL GOOD, always in its place and only
  * as wide as it needs (greyed on EASY and before the first sentence), or
  * HARD's three options for the fix step in a row of the same height. 0
- * presses ALL GOOD from anywhere, and so does Enter while no button has
- * focus. The feedback band covers the row after each outcome.
+ * presses ALL GOOD from anywhere. The feedback band covers the row after
+ * each outcome.
  */
 export function RedPenAnswer({
   state,
@@ -83,13 +83,8 @@ export function RedPenAnswer({
     }
 
     const onKey = (e: KeyboardEvent) => {
-      // 0 is no control's key; Enter belongs to the tile or button with focus.
-      const pressed =
-        e.key === "0"
-          ? !keyOwnedElsewhere(e)
-          : e.key === "Enter" && !keyOwnedElsewhere(e, "button, a");
-
-      if (pressed && !e.repeat) {
+      // 0 is no control's key, so it works from any tile; Enter stays the focused tile's or button's own.
+      if (e.key === "0" && !e.repeat && !keyOwnedElsewhere(e)) {
         e.preventDefault();
         pressFromEffect();
       }
