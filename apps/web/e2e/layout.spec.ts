@@ -5,6 +5,7 @@ import {
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import {
@@ -42,6 +43,7 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
+import { allGood, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
 
@@ -2392,4 +2394,98 @@ for (const phone of [
     );
     expect(await below(clues)).toBeLessThanOrEqual(0);
   });
+}
+
+// Red pen (#1308): the board is one height whatever the sentence, its tiles
+// in up to three rows, each a finger tall, with ALL GOOD under it. A whole
+// phone screen, the page a phone's browser leaves with its bars showing, and
+// the smallest phone; in Korean, and in French, whose sentences run to
+// eight words.
+for (const pack of [PACK, "fr-en"]) {
+  for (const phone of [
+    { width: 390, height: 844 },
+    { width: 390, height: 664 },
+    { width: 375, height: 553 },
+    { width: 320, height: 568 },
+  ]) {
+    test(`Red pen's sentences fit their board on a ${String(phone.width)}x${String(phone.height)} phone in ${pack}, and nothing moves from one to the next`, async ({
+      context,
+      page,
+    }) => {
+      const gaps = redPenGaps(await loadPack(pack));
+      /** The chalkboard: the frame round the sentence's tiles. */
+      const chalkboard = tiles(page).first().locator("xpath=../../..");
+      /** Where the board and ALL GOOD sit, to the pixel. */
+      const boxes = async () =>
+        Promise.all(
+          [chalkboard, allGood(page)].map(async (part) => {
+            const b = await part.boundingBox();
+
+            return b && [b.x, b.y, b.width, b.height].map(Math.round);
+          }),
+        );
+
+      await context.addCookies([
+        { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+      ]);
+      await page.setViewportSize(phone);
+      await page.clock.install();
+      await page.goto("/arcade/red-pen");
+      // EASY: every sentence has a wrong word to tap, so the run goes on.
+      await setChip(page, en.difficulty.label, en.difficulty.names.easy);
+      await page.getByRole("button", { name: en.start }).click();
+      await fastForwardTo(page, liveTile(page));
+
+      const first = await boxes();
+
+      for (let round = 0; round < 6; round++) {
+        const { wrong } = await onBoard(page, gaps);
+        const frame = await chalkboard.boundingBox();
+        const tileBoxes = await tiles(page).evaluateAll((all) =>
+          all.map((tile) => {
+            const b = tile.getBoundingClientRect();
+
+            return {
+              top: b.top,
+              bottom: b.bottom,
+              left: b.left,
+              right: b.right,
+            };
+          }),
+        );
+
+        expect(await boxes()).toEqual(first);
+        expect(await scrollsSideways(page)).toBe(false);
+        await expect(allGood(page)).toBeInViewport({ ratio: 1 });
+
+        for (const tile of tileBoxes) {
+          // A tile is a tap target, whole inside the board.
+          expect(Math.round(tile.bottom - tile.top)).toBeGreaterThanOrEqual(44);
+          expect(tile.left).toBeGreaterThanOrEqual(frame?.x ?? 0);
+          expect(tile.right).toBeLessThanOrEqual(
+            (frame?.x ?? 0) + (frame?.width ?? 0),
+          );
+          expect(tile.top).toBeGreaterThanOrEqual(frame?.y ?? 0);
+          expect(tile.bottom).toBeLessThanOrEqual(
+            (frame?.y ?? 0) + (frame?.height ?? 0),
+          );
+        }
+
+        // No more than three rows of tiles.
+        expect(
+          new Set(tileBoxes.map((tile) => Math.round(tile.top))).size,
+        ).toBeLessThanOrEqual(3);
+
+        await tiles(page)
+          .nth(wrong ?? 0)
+          .click();
+        // The outcome's band is read whole, and the board stays where it was.
+        await expect(
+          page.getByRole("status").filter({ hasText: en.correct }),
+        ).toBeInViewport({ ratio: 1 });
+        expect(await boxes()).toEqual(first);
+        await fastForwardTo(page, liveTile(page));
+      }
+    });
+  }
 }
