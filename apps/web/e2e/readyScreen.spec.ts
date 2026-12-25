@@ -219,6 +219,33 @@ test("Wordbies' HOW TO PLAY follows the difficulty: EASY picks from four, NORMAL
   expect(shown).toContain(en.wordbies.howTo.steps[1]);
   expect(shown).toContain(en.wordbies.howTo.steps[2]);
 
+  // NORMAL's typed answer and ENTER lie wholly inside their box (Spanish "el agua", #1307).
+  await page.getByRole("button", { name: en.readyChips.howToAria }).click();
+  const typed = dialog.getByRole("listitem").nth(1).locator("[lang]");
+
+  await expect(typed).toBeVisible();
+  const [answer, enter, around] = await Promise.all([
+    typed.boundingBox(),
+    typed.locator("xpath=following-sibling::*[1]").boundingBox(),
+    typed.locator("xpath=..").boundingBox(),
+  ]);
+
+  expect(answer && enter && around).toBeTruthy();
+
+  if (answer && enter && around) {
+    for (const part of [answer, enter]) {
+      expect(part.x).toBeGreaterThanOrEqual(around.x);
+      expect(part.x + part.width).toBeLessThanOrEqual(around.x + around.width);
+      expect(part.y).toBeGreaterThanOrEqual(around.y);
+      expect(part.y + part.height).toBeLessThanOrEqual(
+        around.y + around.height,
+      );
+    }
+  }
+
+  await dialog.getByRole("button", { name: en.title.close }).click();
+  await expect(dialog).toHaveCount(0);
+
   await difficulty.click();
   await expect(difficulty).toHaveAccessibleName(/HARD/);
   shown = await steps();
