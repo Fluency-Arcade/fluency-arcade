@@ -32,6 +32,7 @@ export function PixelButton({
   style,
   labelStyle,
   detailStyle,
+  hitSlop,
 }: {
   /** None for an icon alone, which then needs `accessibilityLabel`. */
   label?: string;
@@ -49,6 +50,8 @@ export function PixelButton({
   style?: StyleProp<ViewStyle>;
   labelStyle?: StyleProp<TextStyle>;
   detailStyle?: StyleProp<TextStyle>;
+  /** Touch room past its edges, for a control drawn under the platform's least tap target. */
+  hitSlop?: number;
 }) {
   const playSound = usePlaySound();
   const lines = (
@@ -76,6 +79,7 @@ export function PixelButton({
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled, expanded }}
       disabled={disabled}
+      hitSlop={hitSlop}
       onPress={() => {
         if (!silent) {
           playSound("click");

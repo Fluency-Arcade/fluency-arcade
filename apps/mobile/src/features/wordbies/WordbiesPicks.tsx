@@ -8,6 +8,7 @@ import { Animated, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { ChoiceButton } from "@/game/minigames/shared/ChoiceButton";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 
 import { Locked, useShake } from "./WrongAnswer";
@@ -40,6 +41,7 @@ export function WordbiesPicks({
   onAnswer: (given: string) => void;
 }) {
   const t = useTranslations();
+  const { gap } = useAnswerSizes();
   const shake = useShake(state.wrongKey, useReduceMotion());
   const front = picksFor(state);
   const struck = struckAnswer(state);
@@ -52,6 +54,7 @@ export function WordbiesPicks({
         accessibilityLabel={t("wordbies.picksLabel")}
         style={[
           styles.row,
+          { gap },
           // Faded until START, as the input is.
           state.phase === "idle" && styles.idle,
           { transform: [{ translateX: shake }] },
@@ -90,9 +93,11 @@ export function PicksRoom({
   answerLang: AnswerLang;
   read: boolean;
 }) {
+  const { gap } = useAnswerSizes();
+
   return (
     <View
-      style={[styles.row, styles.unseen]}
+      style={[styles.row, { gap }, styles.unseen]}
       pointerEvents="none"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
@@ -117,7 +122,7 @@ export function PicksRoom({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  row: { flexDirection: "row", flexWrap: "wrap" },
   // Two to a row: wider than a third of it, so the third wraps.
   pick: { flexBasis: "40%" },
   idle: { opacity: 0.6 },

@@ -9,6 +9,7 @@ import {
 } from "react-native";
 
 import { LangText } from "@/components/LangText";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { BORDER, colors, pixelShadow } from "@/theme/theme";
 
 /** Marks after an answer: the pick right or wrong, and the answer shown. */
@@ -22,7 +23,8 @@ const MARK_COLOR: Record<ChoiceMark, string> = {
  * One answer to pick, as the web's `ChoiceButton`: a pixel box with its
  * word, on its mark's colour once judged. Its word is shrunk to one line
  * (two with a reading) unless `fitted`, set to a size worked out to fit
- * (Dance-off's EASY), which wraps only between words.
+ * (Dance-off's EASY), which wraps only between words. As tall as an
+ * answer box (#1306).
  */
 export function ChoiceButton({
   t,
@@ -41,6 +43,8 @@ export function ChoiceButton({
   style?: StyleProp<ViewStyle>;
   textStyle?: StyleProp<TextStyle>;
 }) {
+  const { height } = useAnswerSizes();
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -49,6 +53,7 @@ export function ChoiceButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.choice,
+        { minHeight: height },
         style,
         mark && { backgroundColor: MARK_COLOR[mark] },
         pressed && styles.pressed,
@@ -71,7 +76,6 @@ const styles = StyleSheet.create({
     flexBasis: 0,
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 56,
     paddingHorizontal: 6,
     backgroundColor: colors.board,
     borderWidth: BORDER,

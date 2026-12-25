@@ -11,6 +11,7 @@ import {
   type CardRating,
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
+import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
@@ -73,7 +74,45 @@ export function Ratings({
   );
 }
 
+/**
+ * The ratings' room under a card's front: the four, unseen, with `children`
+ * (FLIP) centred over them, so the card keeps its size on FLIP at any text
+ * size (#1306).
+ */
+export function RatingsRoom({ children }: { children: ReactNode }) {
+  const t = useTranslations();
+
+  return (
+    <View>
+      <View
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.ratings, styles.unseen]}
+      >
+        {RATINGS.map((rating) => (
+          <PixelButton
+            key={rating}
+            label={t(`study.ratings.${rating}`)}
+            detail={t("study.comeBack.soon")}
+            onPress={() => undefined}
+            style={styles.rate}
+            labelStyle={styles.name}
+          />
+        ))}
+      </View>
+      <View style={styles.over}>{children}</View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  unseen: { opacity: 0 },
+  over: {
+    ...StyleSheet.absoluteFill,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   ratings: { flexDirection: "row", gap: 10 },
   rate: { flex: 1, gap: 4, minHeight: 64, paddingHorizontal: 4 },
   name: { fontSize: 14, letterSpacing: 1 },

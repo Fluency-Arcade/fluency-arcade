@@ -2,6 +2,7 @@ import { choiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMar
 import { StyleSheet, View } from "react-native";
 
 import type { ControlsProps } from "@/game/controlsProps";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { fonts } from "@/theme/theme";
 
 import { ChoiceButton } from "./ChoiceButton";
@@ -14,7 +15,9 @@ import { ChoiceButton } from "./ChoiceButton";
  * `oneRow` puts four side by side at the ticket's boxes' size (its blank
  * ready ticket, so stepping the difficulty moves nothing). `fit` is
  * Dance-off's EASY (#1251): options of a set height, their words at a size
- * worked out to fit, wrapping only between words.
+ * worked out to fit, wrapping only between words; `across` sets its four
+ * side by side (a tablet's). Apart from a ticket's, the options' gap is the
+ * answer controls' (#1306).
  */
 export function ChoiceControls({
   round,
@@ -25,12 +28,16 @@ export function ChoiceControls({
   compact = false,
   oneRow = false,
   fit,
+  across = false,
 }: ControlsProps & {
   column?: boolean;
   compact?: boolean;
   oneRow?: boolean;
   fit?: { height: number; font: number };
+  across?: boolean;
 }) {
+  const { gap } = useAnswerSizes();
+  const ticket = compact || oneRow;
   const live = phase === "playing";
   // Before the first round the choices stay blank so they don't give the sample away.
   const waiting = phase === "idle" || phase === "countdown";
@@ -38,7 +45,7 @@ export function ChoiceControls({
   const options = round.options ?? [];
 
   return (
-    <View style={[styles.row, oneRow && styles.noWrap]}>
+    <View style={[styles.row, !ticket && { gap }, oneRow && styles.noWrap]}>
       {options.map((option) => (
         <ChoiceButton
           key={`${round.promptId}-${option}`}
@@ -53,7 +60,7 @@ export function ChoiceControls({
           onPress={() => onSubmit(option)}
           fitted={fit != null}
           style={[
-            options.length === 4 && styles.oneOfFour,
+            options.length === 4 && !across && styles.oneOfFour,
             column && styles.oneRow,
             compact && styles.compact,
             oneRow && styles.fourInRow,

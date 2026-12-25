@@ -19,6 +19,7 @@ import {
 import { useTranslations } from "use-intl";
 
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
@@ -59,6 +60,7 @@ export function WordbiesInput({
   onAnswer: (given: string) => void;
 }) {
   const t = useTranslations();
+  const { height } = useAnswerSizes();
   const reduceMotion = useReduceMotion();
   const shake = useShake(wrongKey, reduceMotion);
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
@@ -125,7 +127,7 @@ export function WordbiesInput({
             placeholder={t("hintTypeIn", { language })}
             // Play again mounts the input mid-game: the native prop opens the keyboard with it.
             autoFocus={inGame}
-            style={{ writingDirection: dir }}
+            style={{ height, writingDirection: dir }}
           />
           {wrongKey > 0 && <LockBar key={wrongKey} still={reduceMotion} />}
         </Animated.View>
@@ -181,9 +183,8 @@ function AnswerBox({
 
 const styles = StyleSheet.create({
   field: { width: "100%" },
-  // 52px tall with 20px text, as the web's on a phone (#860).
+  // An answer box's height (#1306) with 20px text, as the web's on a phone.
   input: {
-    height: 52,
     paddingHorizontal: 14,
     paddingVertical: 0,
     fontFamily: fonts.words,

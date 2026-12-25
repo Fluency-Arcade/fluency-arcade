@@ -14,6 +14,7 @@ import type { ControlsProps } from "@/game/controlsProps";
 import { answerInput, PLAIN_TEXT } from "@/game/minigames/shared/answerInput";
 import { keyframes } from "@/lib/pixelSteps";
 import { useAnnounce } from "@/lib/useAnnounce";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { useSpriteClock } from "@/lib/useSpriteClock";
 import { colors, fonts } from "@/theme/theme";
@@ -28,6 +29,7 @@ const SHAKE_X = [0, -6, 6, -4, 4, 0, 0];
 /** Word Strike's answer input and GO, with the wrong-keyboard hint under them. The input shakes on each answer caught on the wrong keyboard. */
 export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
   const t = useTranslations();
+  const { height, gap } = useAnswerSizes();
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   // What is typed for this prompt, and how many answers were caught on the
   // wrong keyboard; a new prompt starts empty at 0.
@@ -85,7 +87,7 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
 
   return (
     <View>
-      <View style={styles.row}>
+      <View style={[styles.row, { gap }]}>
         <ShakeField shakes={hint ? tries : 0}>
           <TextInput
             ref={inputRef}
@@ -102,7 +104,11 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
             // START AGAIN mounts the input mid-game: the native prop opens the keyboard with it.
             autoFocus={inGame}
             {...PLAIN_TEXT}
-            style={[answerInput, styles.input, { writingDirection: dir }]}
+            style={[
+              answerInput,
+              styles.input,
+              { height, writingDirection: dir },
+            ]}
           />
         </ShakeField>
         {/* The answer's own keyboard key also sends it; GO is for a thumb already on the board. */}
@@ -111,6 +117,8 @@ export function WordStrikeControls({ round, phase, onSubmit }: ControlsProps) {
           silent
           disabled={phase !== "playing"}
           onPress={() => submit(text)}
+          // As tall as the box beside it.
+          style={[styles.go, { minHeight: height }]}
         />
       </View>
       {hint && (
@@ -152,7 +160,8 @@ function ShakeField({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", gap: 10 },
+  row: { flexDirection: "row" },
+  go: { paddingVertical: 0 },
   field: { flex: 1, minWidth: 0 },
   input: { flex: 1 },
   hint: {
