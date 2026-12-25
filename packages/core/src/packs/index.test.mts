@@ -80,7 +80,7 @@ describe("a course from the shared English course and a layer (#402)", () => {
     // The hand-written pack's words, gaps, grammar and phrases before the move; a content change updates it.
     assert.equal(
       digest({ words, gaps, grammar, phrases }),
-      "d70b30317f9c82de5228e53c25360252ff5ba42594e9114a0d58f44bbf948529",
+      "78671dfae6a153fc2237dda156a41adf4aeae91f30232c16c43b86effb0b7e3b",
     );
     assert.deepEqual(findItem(await loadPack("en-ko"), "time.시간-때"), {
       id: "time.시간-때",
@@ -88,6 +88,7 @@ describe("a course from the shared English course and a layer (#402)", () => {
       target: "time (clock)",
       base: ["시간 (때)", "시간"],
       tier: 1,
+      wordType: "noun",
     });
   });
 
