@@ -41,7 +41,7 @@ function answerSide(kind: PromptKind): Side | null {
 }
 
 /** A word's accepted answers on one side, as Word Strike takes them: its reading only in the target's script (`acceptedTargets`). */
-const acceptedOn = (pack: LanguagePack, word: WordItem, side: Side) =>
+export const acceptedOn = (pack: LanguagePack, word: WordItem, side: Side) =>
   side === "target"
     ? [
         word.target,
@@ -62,7 +62,9 @@ const sideLang = (pack: LanguagePack, side: Side) =>
  * to the askable words accepting them, in pack order: built once, so each
  * given answer is one lookup (`givenKey`).
  */
-function answerMap(pack: LanguagePack): Record<Side, Map<string, string[]>> {
+export function answerMap(
+  pack: LanguagePack,
+): Record<Side, Map<string, string[]>> {
   const map = {
     target: new Map<string, string[]>(),
     base: new Map<string, string[]>(),

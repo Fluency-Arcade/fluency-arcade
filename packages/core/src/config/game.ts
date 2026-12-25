@@ -351,10 +351,12 @@ export const WORDBOOK = {
   troubleWords: 5,
   /** Misses in a row, ending at the latest answer, before a trouble word says MISSED THE LAST N. */
   troubleMissedLast: 2,
-  /** TRIPS YOU UP (#592), MIXED UP and RIGHT BUT SLOW (#1212): days of the round log they read, ending now. */
+  /** TRIPS YOU UP (#592), MIXED UP and RIGHT BUT SLOW (#1212), and ONE LETTER OFF (#1296): days of the round log they read, ending now. */
   weakWayDays: 30,
   /** Mix-ups, either way round, a pair of words needs for MIXED UP. */
   mixedUpTimes: 2,
+  /** Letters (as Unicode decomposes them, spaces and punctuation aside) a right spelling needs before an answer one letter off it is a slip: change one letter of anything shorter and it is mostly a different word. */
+  slipLetters: 3,
   /** Timed right answers a word needs for RIGHT BUT SLOW, and the least share right, 0 to 1, of its answers; its typical time is over `laneSlowOverMs`. */
   slowRights: 3,
   slowRight: 0.8,
