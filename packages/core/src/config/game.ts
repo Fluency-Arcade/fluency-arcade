@@ -231,6 +231,9 @@ export const RED_PEN = {
 } as const;
 
 /** Difficulties in switch order, and the highest item tier each draws (ADR 0009). */
+/** Road signs' id where an account keeps a best score per pack, beside Wordbies'. */
+export const ROAD_SIGNS_ID = "road-signs";
+
 export const DIFFICULTIES = ["easy", "normal", "hard"] as const;
 export const DEFAULT_DIFFICULTY = "normal";
 export const MAX_TIER = { easy: 1, normal: 2, hard: 3 } as const;
