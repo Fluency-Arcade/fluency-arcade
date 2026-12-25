@@ -19,6 +19,7 @@ import {
 import { ja } from "@fluency-arcade/core/i18n/ja";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { pl } from "@fluency-arcade/core/i18n/pl";
+import { zh } from "@fluency-arcade/core/i18n/zh";
 import { createTranslator } from "next-intl";
 
 /** A new interface language fails the type check here until its text is added. */
@@ -30,6 +31,7 @@ const TEXTS: Record<InterfaceLang, InterfaceText> = {
   de,
   ja,
   ko,
+  zh,
 };
 
 const translators = INTERFACE_LANG_CODES.map((locale) => ({
