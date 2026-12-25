@@ -5,7 +5,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { getMinigame } from "@/game/minigames";
 import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar";
 
-import { MinigameHowTo, WordbiesHowTo } from "./GameHowTo";
+import { MinigameHowTo, SoupHowTo, WordbiesHowTo } from "./GameHowTo";
 import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import { useDifficultyChip, useLanguageChip } from "./useChips";
@@ -102,6 +102,25 @@ export function WordbiesChips({ pack, signedIn }: ChipsProps) {
       language={language}
       howTo={
         <WordbiesHowTo
+          pack={pack}
+          difficulty={difficulty.value}
+          signedIn={signedIn}
+        />
+      }
+    />
+  );
+}
+
+/** Letter soup's row (#1290): difficulty, which sets its pot and what its clues show, then ? for HOW TO PLAY. */
+export function SoupChips({ pack, signedIn }: ChipsProps) {
+  const difficulty = useDifficultyChip("letter-soup");
+
+  return (
+    <ReadyChips
+      game="letter-soup"
+      difficulty={difficulty.chip}
+      howTo={
+        <SoupHowTo
           pack={pack}
           difficulty={difficulty.value}
           signedIn={signedIn}

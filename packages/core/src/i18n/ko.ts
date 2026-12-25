@@ -400,13 +400,14 @@ export const ko = {
       "typing-race": "빨리 입력해서 스틱이 눈보다 앞서게 하세요.",
       listening: "비트가 스틱에게 닿기 전에 붐이 부르는 것에 답하세요.",
       numbers: "여행객이 묻는 시간, 날짜, 요금을 알려 주세요.",
+      "letter-soup": "수프 속에 숨은 단어를 찾아보세요.",
     },
     noVoice: "이 기기에 {language} 음성이 없어요.",
     needsSound: "소리 필요",
     best: "최고",
     bestWpm: "최고 WPM",
     play: "플레이",
-    keys: "<k>1–4</k> 게임 열기 · <k>← →</k> 이동 · <k>ENTER</k> 열기.",
+    keys: "<k>1–5</k> 게임 열기 · <k>← →</k> 이동 · <k>ENTER</k> 열기.",
     keysApp: "각 게임의 설정은 준비 화면의 시작 옆에 있어요.",
   },
   readyChips: {
@@ -441,6 +442,38 @@ export const ko = {
     gotThrough: "통과함 · {n}",
     knockedOut: "물리침 · {n}",
     sceneAria: "스틱에게 걸어오는 워드비",
+  },
+  letterSoup: {
+    title: "글자 수프",
+    name: "글자 수프",
+    howTo: {
+      stepRead: "힌트를 읽고 단어를 떠올리세요",
+      stepReadEasy: "힌트를 읽으세요: 단어와 뜻이에요",
+      stepFirst: "냄비에서 단어의 첫 글자를 누르세요",
+      stepLast: "이어서 마지막 글자를 누르면 단어를 찾아요",
+      rule: "불꽃이 다 꺼지기 전에 단어를 모두 찾으세요. 못 찾으면 하트가 하나 깨져요. 잘못 골라도 잃는 건 없어요.",
+      ways: "단어는 가로나 세로로 읽어요.",
+      waysHard: "단어는 가로, 세로, 또는 오른쪽 아래 대각선으로 읽어요.",
+    },
+    bowl: "{n}번째 그릇",
+    today: "오늘",
+    todaysBowl: "오늘의 그릇",
+    day: "{n}일째",
+    potAria: "글자 냄비, {side}×{side}",
+    cellAria:
+      "{letter}, {row}행 {column}열{look, select, held {, 잡음} found {, 찾음} left {, 못 찾음} other {}}",
+    timeAria: "남은 시간: 불꽃 {max}개 중 {n}개",
+    cluesLabel: "힌트",
+    clueFound: "찾음",
+    clueLeft: "못 찾음",
+    result: "점수 {score} · 그릇 {bowls}개",
+    leftInPot: "냄비에 남은 단어 · {n}",
+    found: "찾은 단어 · {n}",
+    share: "공유",
+    copied: "복사됨",
+    shareTitle: "{site} · 글자 수프",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary: "그릇 {bowls}개 · 단어 {words}개 · {day}일째",
   },
   daily: {
     tag: "데일리",
@@ -1335,8 +1368,11 @@ export const ko = {
         "{language} 단어와 문장을 듣고 비트가 스틱에게 닿기 전에 들은 것을 답하세요.",
       numbers:
         "여행객이 {language}로 시간, 날짜, 다른 숫자를 물어요: 승차권에 답하세요.",
+      "letter-soup":
+        "뜻을 읽고 {language} 단어를 떠올려 글자 냄비에서 찾아보세요. 매일 새로운 그릇이 나와요.",
     },
     ticketHeading: "여행객이 묻는 것",
+    soupHeading: "찾을 단어의 힌트",
   },
   legal: {
     privacyTitle: "개인정보 처리방침",
@@ -1363,7 +1399,7 @@ export const ko = {
     homeDescription:
       "{game}은(는) {languages} 무료 픽셀 아트 단어 연습이에요. 스테이지를 오르고, 틀리면 하트가 깨져요.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}: {difficulties}개 난이도의 아케이드 단어 게임 네 가지.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}: {difficulties}개 난이도의 아케이드 단어 게임 다섯 가지.",
     privacyDescription:
       "{game}이(가) 나에 대해 무엇을 왜 보관하는지, 누가 처리하는지, 계정과 데이터를 어떻게 삭제하는지.",
     learnTitle: "아케이드 단어 게임으로 {language} 단어 배우기",
@@ -1377,6 +1413,7 @@ export const ko = {
       "typing-race": "{language} 타자 게임",
       listening: "{language} 듣기 게임",
       numbers: "{language} 숫자 연습",
+      "letter-soup": "{language} 낱말 찾기 게임",
     },
     creditsDescription:
       "{game}을(를) 만든 단어 목록, 라이브러리, 글꼴에 대한 감사와 라이선스.",

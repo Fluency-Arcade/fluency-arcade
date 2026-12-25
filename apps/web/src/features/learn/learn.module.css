@@ -189,10 +189,14 @@
   gap: calc(12px * var(--k));
 }
 
+/* A name of one long word (BUCHSTABENSUPPE) is hyphenated where its card is
+   narrow, and broken anywhere by a browser with no rules for the language. */
 .gameName {
   font-size: calc(19px * var(--k));
   font-weight: 700;
   letter-spacing: 2px;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .gameLine {

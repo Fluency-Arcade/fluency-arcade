@@ -60,6 +60,7 @@ const OWN_DIFFICULTY = {
   "typing-race": ownDifficulty("typing-race"),
   listening: ownDifficulty("listening"),
   numbers: ownDifficulty("numbers"),
+  "letter-soup": ownDifficulty("letter-soup"),
 } satisfies Record<ArcadeGame, unknown>;
 
 /**
