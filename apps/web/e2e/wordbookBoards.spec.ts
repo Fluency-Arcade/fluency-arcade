@@ -76,6 +76,21 @@ test("a new account sees its first week and nothing to practise yet", async ({
   );
 });
 
+// Lessons hold words only (#1325): PHRASES with none keeps the line about playing, in a Wordbook that has words.
+test("PHRASES with no items in a Wordbook of words keeps its own line, with no LESSONS", async ({
+  page,
+  signedIn,
+}) => {
+  await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [right(WORDS[0])] }]);
+  await openWordbook(page, "/wordbook?kind=phrases");
+
+  await expect(page.getByText(en.wordbook.emptyBody)).toBeVisible();
+  await expect(page.getByText(en.wordbook.emptyBodyLessons)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: en.lessons.title })).toHaveCount(
+    0,
+  );
+});
+
 test("trouble words list the items the account keeps missing, over all time", async ({
   page,
   signedIn,

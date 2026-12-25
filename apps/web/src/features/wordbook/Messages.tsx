@@ -42,8 +42,23 @@ export function GuestPrompt({ onSignIn }: { onSignIn: () => void }) {
   );
 }
 
-/** No words yet; LESSONS (#1325) unless FOCUS TODAY above already offers it. */
-export function Empty({ lessons }: { lessons: boolean }) {
+/** A kind with no items yet (PHRASES in a Wordbook of words); PLAY unless the boards didn't load. */
+export function Empty({ play }: { play: boolean }) {
+  const t = useTranslations();
+
+  return (
+    <Message title={t("wordbook.emptyTitle")} text={t("wordbook.emptyBody")}>
+      {play && (
+        <Link href="/arcade" className={w.gold}>
+          {t("wordbook.play")}
+        </Link>
+      )}
+    </Message>
+  );
+}
+
+/** A Wordbook with nothing in it; LESSONS (#1325) unless FOCUS TODAY above already offers it. */
+export function EmptyBook({ lessons }: { lessons: boolean }) {
   const t = useTranslations();
 
   return (

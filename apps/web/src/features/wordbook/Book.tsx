@@ -29,7 +29,7 @@ import { useTranslations } from "next-intl";
 import { Boards } from "./Boards";
 import { Groups } from "./Groups";
 import { ListHead } from "./ListHead";
-import { Empty, LoadFailed, Message } from "./Messages";
+import { Empty, EmptyBook, LoadFailed, Message } from "./Messages";
 import { useBook } from "./useBook";
 import { useWordbookNav, type WordbookNav } from "./useWordbookNav";
 import { WordbookLink } from "./WordbookLink";
@@ -53,8 +53,8 @@ function forecastOf(
 const anchorOf = (label: Label) => `#${groupAnchor(label)}`;
 
 /**
- * No words yet: the boards (FOCUS TODAY's PLAY among them) over the empty
- * list, which has its own PLAY only when the boards didn't load.
+ * No words yet: the boards (FOCUS TODAY's LESSONS among them, #1325) over the
+ * empty list, which has its own LESSONS only when the boards didn't load.
  */
 function NoWords({
   book,
@@ -75,7 +75,7 @@ function NoWords({
         />
       )}
       <div className={w.panel}>
-        <Empty lessons={!boards} />
+        <EmptyBook lessons={!boards} />
       </div>
     </>
   );
@@ -171,7 +171,7 @@ export function Book({
       <div className={w.panel}>
         <ListHead nav={nav} />
         {LABELS.every((label) => list.counts[label] === 0) ? (
-          <Empty lessons={!boards} />
+          <Empty play={!boards} />
         ) : found?.length === 0 ? (
           <NoMatches nav={nav} />
         ) : (
