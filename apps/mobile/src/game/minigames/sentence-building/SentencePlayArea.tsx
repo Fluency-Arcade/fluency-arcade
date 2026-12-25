@@ -8,6 +8,8 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { FeedbackBand } from "@/features/duel/FeedbackBand";
 import { FuseBar } from "@/features/duel/FuseBar";
 import type { PlayAreaProps } from "@/game/controlsProps";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useTablet } from "@/lib/useTablet";
 import { BORDER, colors } from "@/theme/theme";
 
 import { BuiltSentence } from "./BuiltSentence";
@@ -15,8 +17,8 @@ import { WordBank } from "./WordBank";
 
 /**
  * Sentence building's board while a round is on: the line to translate, the
- * sentence being built and the fuse, over a strip of the words to place and
- * CHECK. The right or wrong band covers the strip's foot.
+ * sentence being built and the fuse, over a strip of the words to place,
+ * CHECK at the end of their last row (#1306). The right or wrong band covers the strip's foot.
  */
 export function SentencePlayArea(props: PlayAreaProps) {
   const { rounds, outcome } = props.state;
@@ -27,6 +29,8 @@ export function SentencePlayArea(props: PlayAreaProps) {
 
 function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
   const t = useTranslations();
+  const tablet = useTablet();
+  const { tap, height } = useAnswerSizes();
   const { round, phase, outcome } = state;
   const live = phase === "playing";
   /** Tile indices in the order the player placed them. */
@@ -58,13 +62,16 @@ function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
           placed={placed}
           live={live}
           onPlace={(tile) => setPlaced([...placed, tile])}
-        />
-        <PixelButton
-          label={t("sentence.check")}
-          disabled={!live || !complete}
-          onPress={() => onSubmit(builtSentence(round, placed))}
-          style={styles.check}
-        />
+        >
+          <PixelButton
+            label={t("sentence.check")}
+            disabled={!live || !complete}
+            onPress={() => onSubmit(builtSentence(round, placed))}
+            // As tall as a tile on a phone, as an answer box on a tablet.
+            style={[styles.check, { minHeight: tablet ? height : tap }]}
+            labelStyle={tablet ? styles.checkLabelTablet : styles.checkLabel}
+          />
+        </WordBank>
         <FeedbackBand state={state} pack={pack} />
       </View>
     </>
@@ -98,6 +105,8 @@ const styles = StyleSheet.create({
     // The feedback band slides up from below it, as the web's `.strip` clips it.
     overflow: "hidden",
   },
-  // Not full-width: the button is as wide as its word needs.
-  check: { alignSelf: "center", minWidth: 160, minHeight: 52 },
+  // At the end of the tiles' last row, only as wide as its word (#1306).
+  check: { marginStart: "auto", paddingHorizontal: 12, paddingVertical: 0 },
+  checkLabel: { fontSize: 16 },
+  checkLabelTablet: { fontSize: 20 },
 });
