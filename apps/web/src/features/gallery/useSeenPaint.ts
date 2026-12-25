@@ -18,23 +18,8 @@ import {
 const never = () => () => undefined;
 
 /**
- * True when the document was loaded at this address, so the server sent the
- * page with every pixel painted. Read from the browser's own record of the
- * load, not from how React took the HTML over: a streamed part can be
- * hydrated or rendered afresh (WebKit on a phone did the second, #1292).
- */
-function loadedHere(): boolean {
-  const load = performance.getEntriesByType("navigation").at(0);
-
-  return (
-    load !== undefined &&
-    new URL(load.name).pathname === window.location.pathname
-  );
-}
-
-/**
- * What was stored when this visit opened; `draws` is false on the visit the
- * page was loaded with, as its HTML came with every pixel painted.
+ * What was stored when this visit opened; `draws` is false when it was first
+ * read after hydration, as the server's HTML has every pixel painted by then.
  */
 type Visit = { key: string; raw: string | null; draws: boolean };
 
@@ -59,16 +44,17 @@ export function useSeenPaint(
     () => storedSeen(key),
     () => undefined,
   );
-  const loaded = useSyncExternalStore(never, loadedHere, () => true);
-  const [visit, setVisit] = useState<Visit | null>(null);
-  // Once the page has been left, a later visit is never the one it was loaded with.
-  const [left, setLeft] = useState(false);
+  const [visit, setVisit] = useState<Visit | "hydrating" | null>(null);
 
-  if (stored !== undefined && visit?.key !== key) {
-    setVisit({ key, raw: stored, draws: left || !loaded });
+  if (stored === undefined) {
+    if (visit !== "hydrating") {
+      setVisit("hydrating");
+    }
+  } else if (visit === null || visit === "hydrating" || visit.key !== key) {
+    setVisit({ key, raw: stored, draws: visit !== "hydrating" });
   }
 
-  const open = visit?.key === key;
+  const open = visit !== null && visit !== "hydrating" && visit.key === key;
   const shown = useRef(false);
 
   // The page was left (Next hides it and keeps its state): the next visit
@@ -82,7 +68,6 @@ export function useSeenPaint(
       queueMicrotask(() => {
         if (!shown.current) {
           setVisit(null);
-          setLeft(true);
         }
       });
     };
@@ -95,7 +80,7 @@ export function useSeenPaint(
     }
   }, [open, key, now]);
 
-  return visit && open
+  return open
     ? { seen: parseSeen(visit.raw), draws: visit.draws }
     : { seen: {}, draws: false };
 }
