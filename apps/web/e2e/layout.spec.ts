@@ -48,7 +48,7 @@ import {
 } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
-import { allGood, liveTile, onBoard, tiles } from "./fixtures/redPen";
+import { allGood, hitBand, liveTile, onBoard, tiles } from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
 
@@ -2708,9 +2708,7 @@ for (const pack of [PACK, "fr-en"]) {
           .nth(wrong ?? 0)
           .click();
         // The outcome's band is read whole, and the board stays where it was.
-        await expect(
-          page.getByRole("status").filter({ hasText: en.correct }),
-        ).toBeInViewport({ ratio: 1 });
+        await expect(hitBand(page)).toBeInViewport({ ratio: 1 });
         expect(await boxes()).toEqual(first);
         await fastForwardTo(page, liveTile(page));
       }
@@ -2724,9 +2722,6 @@ for (const pack of [PACK, "fr-en"]) {
 signedIn.describe("the ARCADE page in German", () => {
   const pack = "en-de";
 
-  // An English voice, so the two spoken games' cards are lit.
-  signedIn.use({ guestPack: pack, voiceLang: "en-US" });
-
   signedIn(
     "its cards hold an account's BEST and PLAY at every desktop width, and the page fits 1280x800",
     async ({ page, signedIn: player }) => {
@@ -2735,6 +2730,8 @@ signedIn.describe("the ARCADE page in German", () => {
         .addCookies([
           { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
         ]);
+      // An English voice after this file's Korean one, so the two spoken games' cards are lit.
+      await page.context().addInitScript(fakeSpeech, "en-US");
       await testDb.insert(bestScore).values(
         ARCADE_GAMES.map((minigameId) => ({
           userId: player.id,

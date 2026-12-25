@@ -20,6 +20,14 @@ export const liveTile = (page: Page) =>
 export const allGood = (page: Page) =>
   page.getByRole("button", { name: en.redPen.allGood });
 
+/** A right answer's band: CORRECT, or STAGE and its number when the answer clears the stage. */
+export const hitBand = (page: Page) =>
+  page.getByRole("status").filter({
+    hasText: new RegExp(
+      `${en.correct}|${en.stageUp.replace("{stage}", "\\d+")}`,
+    ),
+  });
+
 /** A control's own text: its last line, under the key tag a desktop shows. */
 export const ownText = (text: string) => text.trim().split("\n").at(-1) ?? "";
 

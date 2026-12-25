@@ -20,7 +20,14 @@ import {
 } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
-import { allGood, liveTile, onBoard, ownText, tiles } from "./fixtures/redPen";
+import {
+  allGood,
+  hitBand,
+  liveTile,
+  onBoard,
+  ownText,
+  tiles,
+} from "./fixtures/redPen";
 import { test as signedIn, testDb } from "./fixtures/signedIn";
 
 /**
@@ -62,9 +69,11 @@ async function startRun(
   return redPenGaps(await loadPack(PACK));
 }
 
-/** After an outcome's band, on to the next sentence. */
-async function nextSentence(page: Page, label: string) {
-  await expect(band(page, label)).toBeVisible();
+/** After an outcome's band (a right answer's is STAGE when it clears the stage), on to the next sentence. */
+async function nextSentence(page: Page, outcome: "hit" | "miss") {
+  await expect(
+    outcome === "hit" ? hitBand(page) : band(page, en.wrong),
+  ).toBeVisible();
   await fastForwardTo(page, liveTile(page));
 }
 
@@ -96,7 +105,7 @@ test("a round of each kind, then game over with the sentences to review", async 
       seen.spotted = true;
     }
 
-    await nextSentence(page, en.correct);
+    await nextSentence(page, "hit");
     await expect(hearts(page, full)).toBeVisible();
   }
 
@@ -111,7 +120,7 @@ test("a round of each kind, then game over with the sentences to review", async 
     tiles(page).nth(miss).getByText(en.redPen.youTapped),
   ).toBeAttached();
   await expect(hearts(page, full - 1)).toBeVisible();
-  await nextSentence(page, en.wrong);
+  await nextSentence(page, "miss");
 
   // The time runs out.
   await runOutFuse(page, full - 2);
@@ -160,7 +169,7 @@ test("HARD: the wrong word spotted, its fix is picked from the gap's three optio
       }
 
       await press(page, isMobile, "0", allGood(page));
-      await nextSentence(page, en.correct);
+      await nextSentence(page, "hit");
     }
 
     throw new Error("Four sentences in a row were right.");
@@ -178,7 +187,7 @@ test("HARD: the wrong word spotted, its fix is picked from the gap's three optio
   const won = await spotNext();
 
   await pick(won.answer);
-  await nextSentence(page, en.correct);
+  await nextSentence(page, "hit");
   await expect(hearts(page, full)).toBeVisible();
   // ALL GOOD is back in its place.
   await expect(allGood(page)).toBeVisible();
@@ -210,7 +219,8 @@ test("EASY: every sentence is wrong, and ALL GOOD stays greyed", async ({
     await expect(hearts(page, RULES.startHearts)).toBeVisible();
 
     await tapTile(page, isMobile, wrong ?? 0);
-    await nextSentence(page, en.correct);
+    // The third one clears the stage.
+    await nextSentence(page, "hit");
   }
 });
 
@@ -250,7 +260,7 @@ signedIn(
       kept.push({ outcome: "correct", given: text });
     }
 
-    await nextSentence(page, en.correct);
+    await nextSentence(page, "hit");
 
     // A wrong tap: its tile's text is what was given.
     const tapped = await onBoard(page, gaps);
@@ -259,7 +269,7 @@ signedIn(
 
     await tapTile(page, isMobile, miss);
     kept.push({ outcome: "wrong", given: missText });
-    await nextSentence(page, en.wrong);
+    await nextSentence(page, "miss");
 
     // The time runs out: nothing given.
     await runOutFuse(page, RULES.startHearts - 2);
