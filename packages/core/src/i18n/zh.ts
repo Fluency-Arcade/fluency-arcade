@@ -1253,6 +1253,24 @@ export const zh = {
     loading: "正在加载你的进度",
     loadFailed: "你的进度没有加载出来。",
   },
+  gallery: {
+    title: "画廊",
+    pageTitle: "画廊",
+    loading: "正在加载画廊",
+    framesLabel: "画作",
+    done: "已完成 {done, number}/{of, number} 幅画",
+    painted: "已上色 {painted, number}/{words, number}",
+    finished: "{words, number}/{words, number} · 完成",
+    pictureAria:
+      "{name}，{words, number} 个单词中已上色 {painted, number} 个，已起草 {sketched, number} 个",
+    freshAria: "自上次来访后新增的像素：{n, number}",
+    counts: {
+      painted: "已上色 {n, number}",
+      sketched: "已起草 {n, number}",
+      blank: "空白 {n, number}",
+    },
+    close: "关闭",
+  },
   learn: {
     logoAria: "{game} 首页",
     free: "免费 · 无需注册",
