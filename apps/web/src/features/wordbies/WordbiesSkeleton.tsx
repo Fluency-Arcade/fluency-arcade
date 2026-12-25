@@ -4,7 +4,6 @@ import type { Translator } from "@/i18n/translator";
 
 import { Skeleton } from "../../components/Skeleton";
 import { ModeBarSkeleton } from "../duel/DuelSkeleton";
-import { NamePlate } from "../duel/NamePlate";
 import { TypedStrip } from "./TypedStrip";
 import { WordbiesHud } from "./WordbiesHud";
 import { WordbiesScene } from "./WordbiesScene";
@@ -16,7 +15,7 @@ import w from "./wordbies.module.css";
 
 /**
  * A Wordbies run's frame while its page loads, in `Wordbies`' classes: the
- * bar (BACK and the sound button), and the board with its name plate, the
+ * bar (BACK and the sound button), and the board with its unseen heading, the
  * run's own HUD and graveyard as a fresh run shows them (`initialWordbies`),
  * and the answer strip with an empty field and ENTER over EASY's unseen
  * four (`TypedStrip`), so it is as tall at every difficulty. Only START, which
@@ -30,7 +29,7 @@ export function WordbiesSkeleton({ t }: { t: Translator }) {
       <div className={`${styles.screen} ${styles.arcadeScreen} ${w.screen}`}>
         <ModeBarSkeleton t={t} />
         <div className={`${styles.board} ${w.board}`}>
-          <NamePlate name={t("wordbies.name")} />
+          <h1 className={styles.srOnly}>{t("wordbies.name")}</h1>
           <WordbiesHud state={fresh} />
           <WordbiesScene state={fresh} label={t("wordbies.sceneAria")} />
           <TypedStrip running={false}>

@@ -193,11 +193,18 @@
   }
 }
 
+/* The name and the count start where the wood and STUDY's gold do, inside
+   their 4px ink line, which the dark page hides (#1346). */
+.name,
+.line {
+  margin-inline-start: 4px;
+}
+
 /* Always two lines tall, so a one-line name and a two-line one keep the frames level. */
 .name {
-  width: 100%;
+  width: calc(100% - 4px);
   min-height: calc(2 * 1.2 * var(--text));
-  margin: 0;
+  margin-block: 0;
   font-size: var(--text);
   font-weight: 700;
   line-height: 1.2;
@@ -231,14 +238,14 @@
 
 .studyRow .study,
 .opened .study {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   font-size: 14px;
 }
 
 .studyBlock {
   width: 76px;
-  height: 40px;
+  height: 44px;
 }
 
 /* How many pixels are new since the last visit. */
