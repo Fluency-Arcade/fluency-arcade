@@ -114,16 +114,9 @@ describe("a topic tile's lesson squares", () => {
 });
 
 describe("the storage key", () => {
-  it("is one per pack and player, so two players on one browser don't share squares", () => {
-    const keys = [
-      lessonsDoneKey("ko-en", null),
-      lessonsDoneKey("ja-en", null),
-      lessonsDoneKey("ko-en", "user-1"),
-      lessonsDoneKey("ko-en", "user-2"),
-    ];
-
-    assert.equal(new Set(keys).size, 4);
-    assert.equal(keys[0], "word-duel:lessons:ko-en:guest");
-    assert.equal(keys[2], "word-duel:lessons:ko-en:account:user-1");
+  it("is one per pack and names no player, so a guest's squares are still there after signing in", () => {
+    assert.equal(lessonsDoneKey("ko-en"), "word-duel:lessons:ko-en");
+    assert.notEqual(lessonsDoneKey("ja-en"), lessonsDoneKey("ko-en"));
+    assert.equal(lessonsDoneKey.length, 1);
   });
 });

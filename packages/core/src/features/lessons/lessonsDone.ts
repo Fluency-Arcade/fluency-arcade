@@ -1,7 +1,7 @@
 /**
  * The word lessons a player has done (#1299), as one browser keeps them:
- * lesson numbers (from 1) by topic, one stored value per pack and player.
- * Not on the account: an account's real progress is its word history, which
+ * lesson numbers (from 1) by topic, one stored value per pack, for a guest
+ * and an account alike, like the settings. Not on the account: an account's real progress is its word history, which
  * the drill feeds.
  */
 import { type Topic, TOPICS } from "../../packs/topics.ts";
@@ -10,12 +10,12 @@ import { type Topic, TOPICS } from "../../packs/topics.ts";
 export type LessonsDone = Partial<Record<Topic, number[]>>;
 
 /**
- * The browser storage key for a pack's done lessons: a guest's, or one
- * account's (`userId`), so two players on one browser never share squares.
- * A guest's lessons stay the guest's after signing in.
+ * The browser storage key for a pack's done lessons. It names no player: a
+ * guest's squares are still there after signing in, and whoever uses the
+ * browser next sees them, as they do its settings.
  */
-export const lessonsDoneKey = (packId: string, userId: string | null): string =>
-  `word-duel:lessons:${packId}:${userId == null ? "guest" : `account:${userId}`}`;
+export const lessonsDoneKey = (packId: string): string =>
+  `word-duel:lessons:${packId}`;
 
 const isLessonNumber = (v: unknown): v is number =>
   typeof v === "number" && Number.isSafeInteger(v) && v >= 1;

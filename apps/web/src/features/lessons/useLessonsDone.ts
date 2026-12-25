@@ -7,11 +7,9 @@ import {
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { useSyncExternalStore } from "react";
 
-import { useScreenAccount } from "@/components/ScreenAccount";
-
 /*
  * Done lessons live in this browser only, like the settings (#1299, ADR
- * 0011): one stored value per pack and player. Hand-rolled as
+ * 0011): one stored value per pack, whoever is signed in. Hand-rolled as
  * `storedSetting` is, and for the same reason: browser storage has no change
  * event in its own tab, and `useSyncExternalStore` needs a subscribe.
  * `storedSetting` itself holds one of a few fixed values under one key.
@@ -74,18 +72,16 @@ function write(key: string, value: string) {
 const notKnown = () => undefined;
 
 /**
- * The player's done lessons in a pack, as this browser keeps them: the
- * guest's, or the signed-in account's own (`lessonsDoneKey`). `known` is
- * false on the server and while the page hydrates, when `done` is empty.
- * `finish` adds a lesson.
+ * The done lessons in a pack, as this browser keeps them, for a guest and
+ * an account alike (`lessonsDoneKey`). `known` is false on the server and
+ * while the page hydrates, when `done` is empty. `finish` adds a lesson.
  */
 export function useLessonsDone(packId: string): {
   done: LessonsDone;
   known: boolean;
   finish: (topic: Topic, n: number) => void;
 } {
-  const { user } = useScreenAccount();
-  const key = lessonsDoneKey(packId, user?.id ?? null);
+  const key = lessonsDoneKey(packId);
   const raw = useSyncExternalStore(subscribe, () => read(key), notKnown);
   const done = parseLessonsDone(raw ?? null);
 
