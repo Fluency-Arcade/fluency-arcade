@@ -318,6 +318,7 @@ h1.topicStrip {
 
 .main .doneHeading {
   color: var(--player-ink);
+  text-align: center;
 }
 
 /* The five words as tiles in a row; stacked on a phone (below). */
@@ -490,10 +491,22 @@ h1.topicStrip {
     margin-block-start: auto;
   }
 
-  /* The two share the column: AGAIN at its own width, NEXT LESSON the rest, on two lines where its text is long. */
+  /*
+   * The two share the column: AGAIN at its own width, NEXT LESSON the rest,
+   * on two lines where its text is long. Pinned to the screen's foot as
+   * START is, so both are on screen where long words make the board taller
+   * than a short phone (German, 320x568); AGAIN is filled, as the board
+   * scrolls under it.
+   */
   .doneFoot {
+    position: sticky;
+    bottom: 20px;
     gap: 10px;
     width: var(--column);
+  }
+
+  .main .again {
+    background: var(--screen);
   }
 
   .doneFoot .go {
