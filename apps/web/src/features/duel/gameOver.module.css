@@ -105,8 +105,9 @@
   justify-content: center;
 }
 
+/* Clear of START's focus corners, which reach 14px above it. */
 .alone .action {
-  margin: 4px 0 0;
+  margin: calc(10px * var(--s)) 0 0;
 }
 
 .review {
@@ -223,6 +224,11 @@
 
   .column {
     gap: 16px;
+  }
+
+  /* START's focus corners reach 18px under it: clear of Stik's bubble. */
+  .alone .action {
+    margin-block-end: 4px;
   }
 
   .header .title {
