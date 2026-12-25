@@ -40,6 +40,39 @@ test("a click on the hub's Stik plays a reaction, a new one each time", async ({
   await expect(hubStik).toHaveAttribute("data-pose", "dizzy");
 });
 
+test("on a desktop the hub's bubble is as wide as its tip and button, from the first letter (round 77)", async ({
+  page,
+}) => {
+  test.skip(
+    (page.viewportSize()?.width ?? 0) < 1200,
+    "a phone or tablet has the strip, as wide as the cards",
+  );
+
+  await page.goto("/");
+
+  const region = page.locator("[data-phase]").filter({ visible: true });
+
+  // The whole tip is laid out, unseen, before its first letter shows.
+  await expect(region).toHaveAttribute("data-phase", /^(typing|done)$/);
+
+  const typing = await region.boundingBox();
+
+  await expect(region).toHaveAttribute("data-phase", "done");
+
+  const done = await region.boundingBox();
+  const row = await region.locator("..").boundingBox();
+  const button = await region
+    .getByRole("button", { name: en.coach.signIn })
+    .boundingBox();
+
+  expect(done?.width).toBe(typing?.width);
+  // A guest's short tip leaves most of the row empty.
+  expect(done?.width).toBeLessThan((row?.width ?? 0) * 0.6);
+  expect((button?.x ?? 0) + (button?.width ?? 0)).toBeLessThan(
+    (done?.x ?? 0) + (done?.width ?? 0),
+  );
+});
+
 test("a game screen's bar has no Stik: BACK and the sound button only (#924)", async ({
   page,
 }) => {

@@ -25,21 +25,24 @@ export type BarScreen =
   | "terms"
   | "credits";
 
+/** A short title's strip stays in the top bar on a phone, beside `<` (round 77), as ACCOUNT's does. */
+const inBar = (strip: string) => `${strip} ${n.areaTitleInline}`;
+
 /** Each screen's title and title strip colour. */
 function screens(t: Translator) {
   return {
-    arcade: { name: t("nav.arcade"), strip: n.areaArcade },
-    studyHub: { name: t("study.title"), strip: n.areaStudy },
+    arcade: { name: t("nav.arcade"), strip: inBar(n.areaArcade) },
+    studyHub: { name: t("study.title"), strip: inBar(n.areaStudy) },
     study: { name: t("study.title"), strip: n.areaStudy },
-    lessons: { name: t("lessons.title"), strip: n.areaStudy },
+    lessons: { name: t("lessons.title"), strip: inBar(n.areaStudy) },
     story: { name: t("story.title"), strip: n.areaStory },
-    wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
-    progress: { name: t("progressPage.title"), strip: n.areaStudy },
+    wordbook: { name: t("wordbook.title"), strip: inBar(n.areaStudy) },
+    progress: { name: t("progressPage.title"), strip: inBar(n.areaStudy) },
     wordStats: { name: t("wordStats.title"), strip: n.areaStudy },
-    gallery: { name: t("gallery.title"), strip: n.areaStudy },
+    gallery: { name: t("gallery.title"), strip: inBar(n.areaStudy) },
     account: {
       name: t("account.page.title"),
-      strip: `${n.areaLegal} ${n.areaTitleInline}`,
+      strip: inBar(n.areaLegal),
     },
     privacy: {
       name: t("legal.privacyTitle").toUpperCase(),
@@ -97,7 +100,12 @@ export async function AreaBar({
 }) {
   const t = await getTranslations();
   const shown = screens(t)[screen];
-  const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
+  // The scene list's STORY sits in the bar on a phone; a scene's name is too long for it.
+  const { name, strip } = scene?.name
+    ? { ...shown, name: scene.name }
+    : screen === "story"
+      ? { ...shown, strip: inBar(shown.strip) }
+      : shown;
   const back = scene ? scene.back : (backTo ?? PARENTS[screen] ?? "/");
   // A word stats page's BACK names the Wordbook it goes back to.
   const backLabel =

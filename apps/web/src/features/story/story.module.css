@@ -183,9 +183,16 @@
   border: 3px solid var(--ink);
 }
 
-.chipLocked {
+/* A guest's locked scene shows the lock alone (round 77): SIGN IN is in the banner. */
+.lock {
+  display: inline-flex;
+  flex: none;
   color: var(--line);
-  border: 3px solid var(--muted);
+}
+
+.lock .glyph {
+  width: calc(16px * var(--s));
+  height: calc(19px * var(--s));
 }
 
 /* ---------- Phone and tablet portrait: one column of rows ---------- */
@@ -222,7 +229,8 @@
     min-width: 110px;
   }
 
-  .sceneCard .chip {
+  .sceneCard .chip,
+  .sceneCard .lock {
     margin-inline-start: auto;
   }
 

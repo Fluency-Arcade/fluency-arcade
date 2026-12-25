@@ -223,6 +223,34 @@
 }
 
 /*
+ * The hub on a desktop (round 77): the bubble is as wide as the whole tip and
+ * its button, which are laid out unseen from the start, so it never grows
+ * while the tip types. It sits at Stik's feet, its tail beside him, and takes
+ * the row's full width only for a tip that long.
+ */
+@media (width >= 1200px),
+  (1000px <= width < 1200px) and (orientation: landscape) {
+  .hub .region {
+    flex: 0 1 auto;
+    align-self: flex-end;
+    min-width: calc(76px * var(--s));
+    max-height: 100%;
+  }
+
+  .hub .content {
+    position: relative;
+    inset: auto;
+    gap: calc(26px * var(--s));
+    min-height: calc(44px * var(--s));
+    padding-block: calc(14px * var(--s));
+  }
+
+  .hub .text {
+    flex: 0 1 auto;
+  }
+}
+
+/*
  * Between phone and wide desktop the tip and a word note would be squeezed
  * beside the button, so the button goes under the text, as on a phone.
  */

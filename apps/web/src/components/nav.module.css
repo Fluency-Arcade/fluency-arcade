@@ -656,6 +656,9 @@
 }
 
 .card {
+  /* A card's content width: a quarter of the hub less the gaps, less the
+     card's padding and border. */
+  --card-w: calc((100cqw - 90px * var(--s)) / 4 - 44px * var(--s) - 8px);
   --focus-shadow: calc(10px * var(--s));
 
   position: relative;
@@ -767,7 +770,9 @@
 .cardIcon {
   display: block;
   grid-row: 1;
-  width: calc(72px * var(--s));
+
+  /* Round 77: the picture fills the card, at most three quarters of its width. */
+  width: min(calc(120px * var(--s)), calc(var(--card-w) * 0.75));
   height: auto;
   margin-bottom: calc(24px * var(--s));
   color: var(--icon);
@@ -776,14 +781,15 @@
 .cardName {
   grid-row: 3;
 
-  /* 9% of a card's content width: a quarter of the hub less the gaps, less
-     the card's padding and border. */
+  /* Round 77: 34px, or what lets the row's widest name fit its card
+     (`cardNameFit` sets the two variables on the row), so one row's names
+     share a size. */
   font-size: min(
-    calc(26px * var(--s)),
-    calc(((100cqw - 90px * var(--s)) / 4 - 44px * var(--s) - 8px) * 0.09)
+    34px,
+    calc((var(--card-w) - 4px * var(--name-chars, 8)) / var(--name-em, 4.7))
   );
   font-weight: 700;
-  letter-spacing: calc(4px * var(--s));
+  letter-spacing: 4px;
   white-space: nowrap;
 }
 
@@ -850,12 +856,14 @@
 
   .cardIcon {
     grid-column: 1;
+    width: calc(72px * var(--s));
   }
 
   .cardName {
     grid-row: 2;
     grid-column: 2;
     font-size: calc(28px * var(--s));
+    letter-spacing: calc(4px * var(--s));
   }
 
   .cardChevron {

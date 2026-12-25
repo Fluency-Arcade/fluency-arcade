@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
@@ -9,6 +9,7 @@ import {
   StoryHubCardWaiting,
 } from "../story/StoryHubCard";
 import { StoryIcon } from "../story/StoryIcons";
+import { cardNameFit } from "./cardNameFit";
 import { HubCard } from "./HubCard";
 import { storyInEveryCourse } from "./server/data/hub";
 
@@ -44,7 +45,18 @@ export async function HubCards({
   const storyWaiting = !hub && (await storyInEveryCourse(await getLocale()));
 
   return (
-    <ArrowNav className={n.hub} aria-label={t("nav.areasLabel")}>
+    <ArrowNav
+      className={n.hub}
+      style={
+        cardNameFit([
+          t("nav.story"),
+          t("nav.arcade"),
+          t("daily.tag"),
+          study.name,
+        ]) as CSSProperties
+      }
+      aria-label={t("nav.areasLabel")}
+    >
       {hub?.story && <StoryHubCard story={hub.story} icon={storyIcon} />}
       {storyWaiting && <StoryHubCardWaiting icon={storyIcon} />}
       <HubCard

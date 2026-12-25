@@ -100,6 +100,29 @@ for (const deck of ["deck=due", "missed=word.dog&from=daily", "scene=cafe"]) {
   });
 }
 
+test("on a desktop a study hub card has a 150px picture and a 34px name (round 77)", async ({
+  page,
+}) => {
+  test.skip(
+    (page.viewportSize()?.width ?? 0) < 1200,
+    "a phone or tablet stacks the cards in rows, with their own sizes",
+  );
+
+  await page.goto("/study");
+
+  const lessons = page
+    .getByRole("navigation", { name: en.study.hubLabel })
+    .getByRole("link", { name: en.lessons.title });
+
+  await expectHydrated(lessons);
+
+  expect((await lessons.locator("svg").first().boundingBox())?.width).toBe(150);
+  await expect(lessons.getByText(en.lessons.title)).toHaveCSS(
+    "font-size",
+    "34px",
+  );
+});
+
 test("on a tablet or desktop the study hub's cards are the hub's size, where the hub's sit", async ({
   page,
 }) => {
