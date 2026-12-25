@@ -189,7 +189,8 @@ function markOf(
  * language for an askable word or phrase, exactly one letter off one of
  * its accepted target forms of `WORDBOOK.slipLetters` letters or more, as
  * the game matches answers (the pack's matching settings, so nothing it
- * ignores is a slip). An answer another word accepts is a mix-up, MIXED
+ * ignores is a slip, nor is a form typed with all its letters, a space for
+ * its apostrophe). An answer another word accepts is a mix-up, MIXED
  * UP's. Of several forms one letter off, the one sharing the most letters
  * with what was typed wins (a kana answer is marked on the reading, not on
  * the kanji), then the main target, then pack order. Null for any other
@@ -223,8 +224,14 @@ export function slipOf(pack: LanguagePack, row: SlipRow): Slip | null {
   let best: { slip: Slip; shared: number } | null = null;
 
   for (const form of forms) {
-    for (const key of acceptedKeys([form], pack.matching, lang)) {
-      const right = decomposed(key);
+    const rights = acceptedKeys([form], pack.matching, lang).map(decomposed);
+
+    // Every letter of the form typed, only a space or punctuation off: no slip in it.
+    if (rights.some((right) => sameFrom(right, 0, typed, 0))) {
+      continue;
+    }
+
+    for (const right of rights) {
       const change =
         right.length >= WORDBOOK.slipLetters ? oneChange(right, typed) : null;
       const mark = change && markOf(pack, form, right, change);

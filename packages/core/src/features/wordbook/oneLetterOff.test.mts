@@ -290,6 +290,20 @@ describe("slipOf", () => {
     });
   });
 
+  it("doesn't count a form typed with all its letters, a space for its apostrophe", () => {
+    const pack = packOf(
+      { code: "fr", script: "latin" },
+      { ignoreElidedWords: { fr: ["l'"] } },
+      [word("water", "l'eau", ["water"])],
+    );
+
+    assert.equal(slipOf(pack, typed("water", "l eau")), null);
+    assert.deepEqual(slipOf(pack, typed("water", "l'eaux"))?.mark, {
+      from: 4,
+      to: 5,
+    });
+  });
+
   it("needs a right spelling of three letters", () => {
     assert.equal(slipOf(ES, typed("you", "ti")), null);
     assert.equal(slipOf(KO, typed("go", "거")), null);
