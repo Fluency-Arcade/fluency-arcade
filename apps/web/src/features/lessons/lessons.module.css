@@ -1,0 +1,591 @@
+/*
+ * Word lessons (#1299): the topics screen's tiles, and a lesson's three
+ * steps, built from the daily learn screen's list (round 60, option A) and
+ * the script lesson's drill and done step (round 71). Pixel rules: 4px
+ * borders, square corners, unblurred offset shadows, no motion.
+ * Layout breakpoints (600 and 1200px) come from the layouts in globals.css.
+ */
+
+/* ---------- The topics screen ---------- */
+
+/* The tiles under the bar, centred in the height the frame has left. */
+.topics {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Five across and two down; two across on a phone and a portrait tablet (below). */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(20px * var(--s));
+
+  /* Room for the tiles' shadows. */
+  padding: 0 6px 6px 0;
+}
+
+/* A topic's tile, in the hub's dark card style with the study area's teal edge: its name, its lesson squares, its count. */
+.tile {
+  --focus-shadow: 6px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(12px * var(--s));
+  min-width: 0;
+  padding: calc(18px * var(--s)) calc(16px * var(--s)) calc(14px * var(--s));
+  color: var(--board);
+  text-decoration: none;
+  background: #332c4e;
+  border: 4px solid var(--player);
+  box-shadow: 6px 6px 0 var(--player);
+}
+
+a.tile:hover {
+  background: #3b335a;
+}
+
+/* The topic's name: two lines' room on every tile, so the tiles stand level. */
+.tileName {
+  min-height: 2.3em;
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: calc(2px * var(--s));
+  overflow-wrap: break-word;
+}
+
+/*
+ * The lesson squares: 8px at the menu size step, twelve to a row, wrapping
+ * onto a second; both rows' room is kept on every tile (a topic has at most
+ * 24 lessons, `lessonProblems`). On a tile too narrow for twelve they shrink.
+ */
+.tileSquares {
+  --square: calc(8px * var(--s));
+
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, var(--square)));
+  gap: 2px;
+  align-content: start;
+  min-height: calc(2 * var(--square) + 2px);
+}
+
+.tileSquares > span {
+  aspect-ratio: 1;
+  background: rgb(214 201 221 / 22%);
+}
+
+.tileSquares > .squareDone {
+  background: var(--player);
+}
+
+.tileSquares > .squareNext {
+  background: var(--accent);
+}
+
+/* Lessons done of the topic's lessons, on the right, as wide as its last value (17 / 17) under it, so a filled square moves nothing. */
+.tileCount {
+  display: inline-grid;
+  justify-items: end;
+  justify-self: end;
+  font-size: calc(14px * var(--s));
+  line-height: 1;
+  color: var(--player);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.tileCount > *,
+.lesson > *,
+.lessonShort > * {
+  grid-area: 1 / 1;
+}
+
+.widest {
+  visibility: hidden;
+}
+
+/* ---------- A lesson's bar ---------- */
+
+/*
+ * The topic's name gives way to LESSON n OF m and the sound button: beside
+ * them it wraps onto two lines rather than run under them. The corner takes
+ * its own width.
+ */
+header:has(> .topicStrip) {
+  grid-template-columns: auto minmax(0, auto) minmax(max-content, 1fr);
+}
+
+h1.topicStrip {
+  min-width: 0;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+/*
+ * On its own row under the bar (a phone, a narrow tablet) the name keeps one
+ * line and shrinks to the row: what the row has left after the letter
+ * spacing, over the name's width per px of font size (`--chars` letters).
+ */
+@container bar (width < 720px) {
+  h1.topicStrip {
+    font-size: min(
+      calc(18px * var(--s)),
+      calc((100cqi - 24px - var(--chars) * 2px) / (var(--chars) * 0.72))
+    );
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+}
+
+.lessonCount {
+  font-size: calc(17px * var(--s));
+  color: var(--board);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* LESSON n OF m takes the room of its widest value (m OF m) under it. */
+.lesson,
+.lessonShort {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.lessonShort {
+  display: none;
+}
+
+/* ---------- A lesson's steps ---------- */
+
+/* The step under the bar, in one centred column of the script lesson's width. */
+.main {
+  --column: min(100% - 8px, calc(860px * var(--s)));
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(14px * var(--s));
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  container: lesson / inline-size;
+}
+
+/* ---------- MEET 5 WORDS ---------- */
+
+.meetHead {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--column);
+}
+
+.heading {
+  margin: 0;
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  color: var(--board);
+  letter-spacing: 3px;
+}
+
+.main .playAll {
+  flex: none;
+}
+
+/*
+ * The daily's list, each row as tall as a word, a line of meanings and a
+ * line of note take, so a row with a note stands no taller than the
+ * skeleton's and START stays where it was.
+ */
+.main .words {
+  grid-auto-rows: minmax(calc(78px * var(--s)), auto);
+  width: var(--column);
+  margin: 0;
+}
+
+.main .row {
+  padding-block: calc(4px * var(--s));
+}
+
+/* The speaker is gold, at the row's end. */
+.main .speaker {
+  flex: none;
+  background: var(--accent);
+}
+
+.main .word {
+  overflow-wrap: anywhere;
+}
+
+/* The pack's note for the word, under its meanings, marked off in the study area's teal. */
+.note {
+  padding-inline-start: 8px;
+  margin-top: 2px;
+  font-size: calc(12px * var(--s));
+  line-height: 1.25;
+  color: var(--ink);
+  border-inline-start: 3px solid var(--player);
+}
+
+/* START and NEXT LESSON: gold, the step's main button. */
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 calc(26px * var(--s));
+  font-size: calc(18px * var(--s));
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+/* AGAIN beside NEXT LESSON, under the done board. */
+.doneFoot {
+  display: flex;
+  gap: calc(14px * var(--s));
+  align-items: stretch;
+  justify-content: center;
+}
+
+.again {
+  min-height: 52px;
+  padding: 0 calc(20px * var(--s));
+  font-size: calc(16px * var(--s));
+  letter-spacing: 2px;
+}
+
+/* ---------- The drill ---------- */
+
+/* The white board: the round squares over the prompt. */
+.main .board {
+  width: var(--column);
+}
+
+/* The prompt's box keeps one height, so the options never move between rounds. */
+.promptBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(136px * var(--s));
+}
+
+/* The prompt, big: `--fit` (useFitText) shrinks a long one to the box's width. */
+.prompt {
+  max-width: 100%;
+  font-family: var(--font-words);
+  line-height: 1.15;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.promptWord {
+  font-size: calc(64px * var(--s) * var(--fit, 1));
+}
+
+/* A reading under a word this big stands a little clear of it. */
+.promptWord rt {
+  position: relative;
+  inset-block-start: 0.25em;
+}
+
+.promptMeaning {
+  font-size: calc(40px * var(--s) * var(--fit, 1));
+}
+
+/* The four options: two by two, one per row on a phone (below). */
+.picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(12px * var(--s));
+  width: var(--column);
+}
+
+/* Room for two lines, or a word with its reading under it. */
+.main .pick {
+  min-height: calc(72px * var(--s));
+  padding-block: calc(6px * var(--s));
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* ---------- LESSON DONE ---------- */
+
+.main .doneHeading {
+  color: var(--player-ink);
+}
+
+/* The five words as tiles in a row; stacked on a phone (below). */
+.doneWords {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(10px * var(--s));
+  width: 100%;
+  padding: 0 4px 4px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.doneWord {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(112px * var(--s));
+  padding: calc(22px * var(--s)) 6px calc(10px * var(--s));
+  font-family: var(--font-words);
+  text-align: center;
+  background: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 #000;
+}
+
+/* The tick or the cross, in the tile's corner. */
+.mark {
+  position: absolute;
+  inset-block-start: calc(5px * var(--s));
+  inset-inline-end: calc(5px * var(--s));
+  display: flex;
+  width: calc(14px * var(--s));
+  height: calc(14px * var(--s));
+}
+
+.mark > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.doneTarget {
+  max-width: 100%;
+  font-size: calc(22px * var(--s));
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.doneMeaning {
+  max-width: 100%;
+  font-size: calc(14px * var(--s));
+  line-height: 1.2;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Tablet portrait and phone: two tiles across ---------- */
+
+@media (600px <= width < 1200px) and (orientation: portrait), (width < 600px) {
+  .topics {
+    justify-content: flex-start;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A portrait tablet: the five rows of tiles fit the screen (768x1024). */
+@media (600px <= width < 1200px) and (orientation: portrait) {
+  .tiles {
+    gap: calc(16px * var(--s));
+  }
+
+  .tile {
+    padding-block: calc(14px * var(--s)) calc(12px * var(--s));
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (width < 600px) {
+  .tiles {
+    gap: 12px;
+  }
+
+  .tile {
+    gap: 8px;
+    padding: 10px 10px 8px;
+  }
+
+  .tileName {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .tileCount {
+    font-size: 13px;
+  }
+
+  .lesson {
+    display: none;
+  }
+
+  .lessonShort {
+    display: inline-grid;
+  }
+
+  .main {
+    gap: 12px;
+    justify-content: flex-start;
+  }
+
+  /* The heading and PLAY ALL share the row, each on two lines where its text is long (Polish, German). */
+  .meetHead {
+    gap: 10px;
+  }
+
+  .heading {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 14px;
+    letter-spacing: 2px;
+    overflow-wrap: break-word;
+  }
+
+  .main .playAll {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 56%;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.15;
+    text-align: start;
+    letter-spacing: 1px;
+  }
+
+  .main .words {
+    grid-auto-rows: minmax(76px, auto);
+  }
+
+  .main .row {
+    gap: 10px;
+    padding: 6px 12px;
+  }
+
+  .note {
+    font-size: 13px;
+  }
+
+  /*
+   * START fills the row at the screen's foot, where it stays while the rows
+   * scroll under it, and while they arrive: rows with a long note are taller
+   * than the skeleton's.
+   */
+  .go {
+    position: sticky;
+
+    /* The page's own foot padding, so START pinned sits where START at rest does. */
+    bottom: 20px;
+    width: var(--column);
+    min-height: 48px;
+  }
+
+  .main > .go {
+    margin-block-start: auto;
+  }
+
+  /* The two share the column: AGAIN at its own width, NEXT LESSON the rest, on two lines where its text is long. */
+  .doneFoot {
+    gap: 10px;
+    width: var(--column);
+  }
+
+  .doneFoot .go {
+    position: relative;
+    bottom: auto;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .doneFoot .go,
+  .again {
+    min-height: 48px;
+    padding: 4px 10px;
+    font-size: 15px;
+    line-height: 1.15;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .promptBox {
+    height: 104px;
+  }
+
+  .promptWord {
+    font-size: calc(48px * var(--fit, 1));
+  }
+
+  .promptMeaning {
+    font-size: calc(30px * var(--fit, 1));
+  }
+
+  .picks {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .main .pick {
+    min-height: 54px;
+    font-size: 18px;
+  }
+
+  .doneWords {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  /* A row: the word, its meaning beside it, the mark at the end. */
+  .doneWord {
+    flex-flow: row wrap;
+    gap: 2px 10px;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 6px 30px 6px 12px;
+    text-align: start;
+  }
+
+  .mark {
+    inset-block-start: calc(50% - 7px);
+    inset-inline-end: 10px;
+  }
+
+  .doneTarget {
+    font-size: 19px;
+  }
+}
+
+/*
+ * A phone at the height a browser leaves it (375x553, 320x568): a drill
+ * round with its four options, and LESSON DONE, still fit the screen.
+ */
+@media (width < 600px) and (height < 640px) {
+  .promptBox {
+    height: 84px;
+  }
+
+  .picks {
+    gap: 8px;
+  }
+
+  .main .pick {
+    min-height: 46px;
+  }
+
+  .doneWord {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .go {
+    transition: none;
+  }
+}

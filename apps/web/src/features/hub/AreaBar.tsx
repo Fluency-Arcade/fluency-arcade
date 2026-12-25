@@ -9,11 +9,12 @@ import { TopBar } from "../../components/TopBar";
 
 import n from "../../components/nav.module.css";
 
-/** A screen under the shared top bar: the ARCADE page, the study hub (the hub's Study card) and study mode, story mode's scene list, the Wordbook with its Progress page and word stats pages, the account page, or a legal page (Credits among them). */
+/** A screen under the shared top bar: the ARCADE page, the study hub (the hub's Study card), study mode and the word lessons' topics screen, story mode's scene list, the Wordbook with its Progress page and word stats pages, the account page, or a legal page (Credits among them). */
 export type BarScreen =
   | "arcade"
   | "studyHub"
   | "study"
+  | "lessons"
   | "story"
   | "wordbook"
   | "progress"
@@ -29,6 +30,7 @@ function screens(t: Translator) {
     arcade: { name: t("nav.arcade"), strip: n.areaArcade },
     studyHub: { name: t("study.title"), strip: n.areaStudy },
     study: { name: t("study.title"), strip: n.areaStudy },
+    lessons: { name: t("lessons.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },
     progress: { name: t("progressPage.title"), strip: n.areaStudy },
@@ -58,6 +60,7 @@ function screens(t: Translator) {
 /** Where BACK goes from a screen another screen opens; the hub for the rest. */
 const PARENTS: Partial<Record<BarScreen, string>> = {
   study: "/study",
+  lessons: "/study",
   wordbook: "/study",
   progress: "/wordbook",
   wordStats: "/wordbook",
