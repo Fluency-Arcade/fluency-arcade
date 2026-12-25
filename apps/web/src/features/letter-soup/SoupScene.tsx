@@ -2,7 +2,6 @@
 
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import type { SoupState } from "@fluency-arcade/core/features/letter-soup/soupRun";
-import { useTranslations } from "next-intl";
 import type { CSSProperties, ReactNode } from "react";
 
 import { Stik } from "../coach/Stik.tsx";
@@ -14,12 +13,6 @@ const BOWL_LEVELS = 6;
 
 /** Bowls drawn on the counter: more than the widest screen shows before they scroll off its left. */
 const COUNTER_BOWLS = 30;
-
-/** What the stall's sign reads: TODAY'S BOWL, or the bowl streak. */
-export interface SoupSign {
-  todays: boolean;
-  streak: number;
-}
 
 type SceneState = Pick<SoupState, "band" | "bowl" | "pots" | "dealt" | "found">;
 
@@ -97,21 +90,16 @@ function CounterBowls({ state }: { state: SceneState }) {
 /**
  * The soup stall over the pot (#1290): the awning and wall, Stik at the
  * counter with his ladle and stock pot, the bowls served this run, the
- * lantern, and the sign hanging from the awning. Only the sign and the
- * band (`SoupBand`, its children) are read out; the rest is a picture.
+ * lantern. Only the band (`SoupBand`, its children) is read out; the rest
+ * is a picture.
  */
 export function SoupScene({
   state,
-  sign,
   children,
 }: {
   state: SceneState;
-  /** Undefined until this browser's days are read: no sign hangs yet. */
-  sign: SoupSign | undefined;
   children?: ReactNode;
 }) {
-  const t = useTranslations();
-
   return (
     <div className={s.scene}>
       <span className={s.art} aria-hidden="true">
@@ -120,13 +108,6 @@ export function SoupScene({
         <span className={s.counter} />
         <CounterBowls state={state} />
       </span>
-      {sign && (sign.todays || sign.streak > 0) && (
-        <span className={`${s.sign} ${sign.todays ? s.signToday : ""}`}>
-          {sign.todays
-            ? t("letterSoup.todaysBowl")
-            : t("letterSoup.day", { n: sign.streak })}
-        </span>
-      )}
       {children}
     </div>
   );

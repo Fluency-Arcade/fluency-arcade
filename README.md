@@ -20,7 +20,7 @@
 
 Fluency Arcade turns vocabulary practice into short arcade runs. You pick a language, then play against the clock: a right answer keeps you going, a miss breaks one of your pixel hearts.
 
-- **Arcade games:** Wordbies, Avalanche run (typing), Dance-off (listening), Ticket office (numbers, times and prices), Letter soup (a word search with a new bowl every day; web only), Red pen (tap the wrong word in a sentence; web only) and Road signs (read a word before its sign is gone; web only).
+- **Arcade games:** Wordbies, Avalanche run (typing), Dance-off (listening), Ticket office (numbers, times and prices), Letter soup (a word search; web only), Red pen (tap the wrong word in a sentence; web only) and Road signs (read a word before its sign is gone; web only).
 - **Practice games:** Word Strike, Gap Guard, Multiple choice, Sentence building and Matching pairs, played from the Wordbook, study mode, story mode and the daily challenge.
 - **Languages:** Korean, Spanish, French, Polish, Japanese, Chinese and German, learned from English.
 - **Learning that sticks:** the Wordbook tracks every word you meet, and spaced repetition brings back the ones you are about to forget.

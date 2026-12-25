@@ -27,12 +27,6 @@ interface SoupBand {
   until: number;
 }
 
-/** How a bowl ended: its words found and left, for the shared result's row of squares. */
-export interface BowlResult {
-  found: number;
-  left: number;
-}
-
 /**
  * "idle" is the ready screen with START; "countdown" runs 3, 2, 1, GO; a run
  * plays until the hearts run out.
@@ -43,8 +37,6 @@ export interface SoupState {
   phase: SoupPhase;
   /** The run's difficulty, from START's chip: its pot and its time. */
   difficulty: Difficulty;
-  /** The UTC day the run is TODAY'S BOWL for, the day's first in its pack at its difficulty; null for an ordinary run. */
-  daily: string | null;
   /** The countdown's number; 0 is GO. */
   count: number;
   hearts: number;
@@ -77,8 +69,6 @@ export interface SoupState {
   startedAt: number;
   /** Each word as word history keeps it: found is right, left at TIME UP too slow. */
   rounds: PlayedRound[];
-  /** Each bowl finished, cleared or timed out, in order. */
-  bowls: BowlResult[];
   /** The account's best score; null for a guest, who has none (ADR 0008). */
   best: number | null;
   newBest: boolean;
@@ -87,8 +77,8 @@ export interface SoupState {
 }
 
 export type SoupAction =
-  /** START, or play again after game over, at the ready screen's difficulty; `daily` is the UTC day of a TODAY'S BOWL. */
-  | { type: "countdown"; difficulty: Difficulty; daily: string | null }
+  /** START, or play again after game over, at the ready screen's difficulty. */
+  | { type: "countdown"; difficulty: Difficulty }
   | { type: "tick" }
   /** GO: the first bowl is dealt and its time starts. */
   | { type: "start"; bowl: Bowl; at: number }
@@ -119,7 +109,6 @@ export function initialSoup(best: number | null): SoupState {
   return {
     phase: "idle",
     difficulty: "normal",
-    daily: null,
     count: RULES.countdownFrom,
     hearts: LETTER_SOUP.hearts,
     bowl: 1,
@@ -138,7 +127,6 @@ export function initialSoup(best: number | null): SoupState {
     score: 0,
     startedAt: 0,
     rounds: [],
-    bowls: [],
     best,
     newBest: false,
     hurtKey: 0,
@@ -212,7 +200,6 @@ function found(
         ...next,
         wrong: null,
         bowl: state.bowl + 1,
-        bowls: [...state.bowls, { found: all.length, left: 0 }],
         band: { kind: "cleared" as const, until: at + LETTER_SOUP.bowlBandMs },
       }
     : next;
@@ -271,7 +258,6 @@ function timeUp(state: SoupState, bowl: Bowl, at: number): SoupState {
     wrong: null,
     clockAt: at,
     band: { kind: "timeUp", until: at + LETTER_SOUP.timeUpMs },
-    bowls: [...state.bowls, { found: state.found.length, left: left.length }],
     rounds: [
       ...state.rounds,
       ...left.map((round) => ({
@@ -349,7 +335,6 @@ export function soupReducer(state: SoupState, action: SoupAction): SoupState {
             ...initialSoup(state.best),
             phase: "countdown",
             difficulty: action.difficulty,
-            daily: action.daily,
           }
         : state;
     case "tick":

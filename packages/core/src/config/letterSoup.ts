@@ -59,10 +59,4 @@ export const LETTER_SOUP = {
   timeUpMs: 4_000,
   /** The flames of the time bar, which go out one by one. */
   flames: 15,
-  /** TODAY'S BOWL draws from tier 1 up to this tier, for every player. */
-  dailyMaxTier: 2,
-  /** The bowls a shared result draws as rows of squares; more are counted after them (`+3`). */
-  shareRows: 8,
-  /** How long SHARE reads COPIED once the result is on the clipboard. */
-  copiedMs: 2_000,
 } as const;

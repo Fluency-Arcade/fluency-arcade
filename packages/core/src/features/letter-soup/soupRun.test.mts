@@ -53,12 +53,12 @@ const play = (state: SoupState, ...actions: SoupAction[]) =>
 
 /** A NORMAL run at GO, on the run clock's 1000. */
 const started = (
-  over: Partial<{ best: number | null; daily: string }> = {},
+  over: Partial<{ best: number | null }> = {},
   difficulty: "easy" | "normal" | "hard" = "normal",
 ) =>
   play(
     initialSoup(over.best ?? null),
-    { type: "countdown", difficulty, daily: over.daily ?? null },
+    { type: "countdown", difficulty },
     { type: "tick" },
     { type: "tick" },
     { type: "tick" },
@@ -85,13 +85,9 @@ describe("a run's start", () => {
     let s = soupReducer(initialSoup(null), {
       type: "countdown",
       difficulty: "normal",
-      daily: "2026-12-24",
     });
 
-    assert.deepEqual(
-      [s.phase, s.count, s.daily],
-      ["countdown", 3, "2026-12-24"],
-    );
+    assert.deepEqual([s.phase, s.count], ["countdown", 3]);
     s = play(s, { type: "tick" }, { type: "tick" }, { type: "tick" });
     assert.equal(s.count, 0);
     s = soupReducer(s, { type: "start", bowl: BOWL, at: 1000 });
@@ -208,7 +204,6 @@ describe("a bowl cleared", () => {
       kind: "cleared",
       until: 6000 + LETTER_SOUP.bowlBandMs,
     });
-    assert.deepEqual(s.bowls, [{ found: 2, left: 0 }]);
     assert.equal(s.hearts, 3);
   });
 
@@ -278,7 +273,6 @@ describe("a bowl's time", () => {
     assert.equal(s.hurtKey, 1);
     assert.equal(s.bowl, 1);
     assert.deepEqual(s.band, { kind: "timeUp", until: end + 4000 });
-    assert.deepEqual(s.bowls, [{ found: 1, left: 1 }]);
     assert.deepEqual(s.rounds.at(-1), {
       round: BOWL.rounds[1],
       reason: "timeout",
@@ -360,7 +354,6 @@ describe("the best score", () => {
     const again = soupReducer(over, {
       type: "countdown",
       difficulty: "hard",
-      daily: null,
     });
 
     assert.deepEqual(
