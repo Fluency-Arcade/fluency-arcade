@@ -6,6 +6,7 @@ import type { CSSProperties, ReactNode } from "react";
 
 import { Stik } from "../coach/Stik.tsx";
 
+import game from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
 
 /** The soup bowl's sheet: an empty bowl, then a ladle more in each of its frames. */
@@ -104,7 +105,9 @@ export function SoupScene({
   children?: ReactNode;
 }) {
   return (
-    <div className={`${s.scene} ${over ? s.sceneOver : ""}`}>
+    <div
+      className={`${s.scene} ${over ? `${game.overStrip} ${s.sceneOver}` : ""}`}
+    >
       <span className={s.art} aria-hidden="true">
         <span className={s.lantern} />
         <Chef state={state} />

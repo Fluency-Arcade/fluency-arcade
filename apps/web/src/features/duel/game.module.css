@@ -250,10 +250,12 @@
   line-height: 1;
 }
 
+/* One line always: the HUD is as tall with a BEST as without (its skeleton). */
 .best {
   margin-block-end: calc(4px * var(--s));
   font-size: calc(12px * var(--s));
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .scoreRow {
@@ -1126,6 +1128,23 @@
     align-items: center;
   }
 
+  /* The narrowest phones: an arcade game's hearts and gaps are smaller, so
+     the longest line over the score (German and French, with a BEST) has
+     its room beside them (#1347). */
+  @media (width < 360px) {
+    .arcadeScreen .hud {
+      --heart-w: 26px;
+      --heart-h: 22px;
+
+      gap: 8px;
+      padding-inline: 10px;
+    }
+
+    .arcadeScreen .hudSide:has(+ .scoreBox) {
+      gap: 6px;
+    }
+  }
+
   .controlStrip {
     padding: 12px;
   }
@@ -1192,7 +1211,7 @@
   .arcadeScreen {
     --screen-gap: 0;
 
-    /* Game over's strip of the scene is this tall in every game (#1347). */
+    /* Game over's strip of the scene (`.overStrip`) is this tall in every game (#1347). */
     --over-strip: 128px;
 
     padding-block-start: 0;
@@ -1230,6 +1249,15 @@
     .edgeScreen .hud {
       padding-block: 2px;
     }
+  }
+}
+
+/* A phone held sideways has no room for game over's strip of the scene over
+   GAME OVER and START: it steps out in every arcade game, as Letter soup's
+   stall does on a short screen (#1347). */
+@media (width >= 600px) and (height < 500px) {
+  .arcadeScreen .overStrip {
+    display: none;
   }
 }
 

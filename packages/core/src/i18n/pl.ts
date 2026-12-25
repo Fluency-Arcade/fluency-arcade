@@ -300,7 +300,7 @@ export const pl = {
       "Podróżny mówi godzinę, datę, sumę, cenę lub liczbę, bez napisów",
     appDone: "GOTOWE",
     appRule:
-      "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej.",
+      "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Możesz posłuchać jeszcze raz albo wolniej.",
   },
   arcade: {
     stage: "ETAP {stage}",
@@ -634,7 +634,7 @@ export const pl = {
         "Wpisz cyfry na bilecie",
         "Dobra odpowiedź drukuje bilet. Zła lub za wolna łamie serce",
       ],
-      rule: "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Naciśnij JESZCZE RAZ, żeby posłuchać ponownie, albo WOLNIEJ, żeby usłyszeć wolniej: spacja powtarza, gdy bilet jest pusty, a S zawsze odtwarza wolniej.",
+      rule: "Godziny można podać w obu systemach: 3:45 po południu to 03:45 albo 15:45. Daty można podać w obu kolejnościach: 4 grudnia to 04/12 albo 12/04. Suma, cena i liczba to jedna liczba całkowita. Możesz posłuchać jeszcze raz albo wolniej: spacja powtarza, gdy bilet jest pusty, a S zawsze odtwarza wolniej.",
     },
   },
   sharedRules: {

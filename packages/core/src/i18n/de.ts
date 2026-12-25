@@ -303,7 +303,7 @@ export const de = {
       "Ein Reisender nennt eine Uhrzeit, ein Datum, eine Summe, einen Preis oder eine Anzahl, ohne dass Wörter angezeigt werden",
     appDone: "FERTIG",
     appRule:
-      "Uhrzeiten gehen in beiden Schreibweisen: 3:45 Uhr nachmittags ist 03:45 oder 15:45. Daten gehen in beiden Reihenfolgen: der 4. Dezember ist 04/12 oder 12/04. Eine Summe, ein Preis oder eine Anzahl ist eine ganze Zahl. Drücke NOCHMAL, um es noch einmal zu hören, und LANGSAMER, um es langsamer zu hören.",
+      "Uhrzeiten gehen in beiden Schreibweisen: 3:45 Uhr nachmittags ist 03:45 oder 15:45. Daten gehen in beiden Reihenfolgen: der 4. Dezember ist 04/12 oder 12/04. Eine Summe, ein Preis oder eine Anzahl ist eine ganze Zahl. Du kannst es noch einmal hören, auch langsamer.",
   },
   arcade: {
     stage: "STUFE {stage}",
@@ -651,7 +651,7 @@ export const de = {
         "Tippe die Ziffern auf das Ticket",
         "Richtig druckt das Ticket. Falsch oder zu langsam zerbricht ein Herz",
       ],
-      rule: "Uhrzeiten gehen in beiden Schreibweisen: 3:45 Uhr nachmittags ist 03:45 oder 15:45. Daten gehen in beiden Reihenfolgen: der 4. Dezember ist 04/12 oder 12/04. Eine Summe, ein Preis oder eine Anzahl ist eine ganze Zahl. Drücke NOCHMAL, um es noch einmal zu hören, und LANGSAMER, um es langsamer zu hören: Die Leertaste spricht es noch einmal, solange das Ticket leer ist, und S spricht es immer langsamer.",
+      rule: "Uhrzeiten gehen in beiden Schreibweisen: 3:45 Uhr nachmittags ist 03:45 oder 15:45. Daten gehen in beiden Reihenfolgen: der 4. Dezember ist 04/12 oder 12/04. Eine Summe, ein Preis oder eine Anzahl ist eine ganze Zahl. Du kannst es noch einmal hören, auch langsamer: Die Leertaste spricht es noch einmal, solange das Ticket leer ist, und S spricht es immer langsamer.",
     },
   },
   sharedRules: {
