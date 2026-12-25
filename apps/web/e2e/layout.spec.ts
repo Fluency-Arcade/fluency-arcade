@@ -815,12 +815,19 @@ const dealLongestSentence = (page: Page, tileRow: string) =>
   page.getByRole("group", { name: tileRow }).evaluate((bank, sentence) => {
     const tile = bank.querySelector("button");
     const floor = bank.parentElement?.parentElement;
-    const box = floor?.querySelector("output span");
+    const box = floor?.querySelector("output");
     const note = floor?.querySelector(":scope > p");
 
     if (!tile) {
       return;
     }
+
+    // What closes the tiles' last row (Sentence building's CHECK) stays at its end.
+    const closing = [...bank.children].filter(
+      (child) =>
+        child.className !== tile.className &&
+        child.getAttribute("aria-hidden") !== "true",
+    );
 
     bank.replaceChildren(
       ...sentence.split(" ").map((word) => {
@@ -830,6 +837,7 @@ const dealLongestSentence = (page: Page, tileRow: string) =>
 
         return copy;
       }),
+      ...closing,
     );
 
     if (box) {
@@ -865,6 +873,11 @@ for (const size of [
 
     expect(chip.y + chip.height).toBeLessThanOrEqual(scene.y + scene.height);
 
+    const builtBox = page.getByRole("status", {
+      name: en.listening.builtLabel,
+    });
+    const ready = await boxOf(builtBox);
+
     await expectHydrated(start);
     await start.click();
     await expect(
@@ -873,14 +886,30 @@ for (const size of [
         .getByRole("button")
         .first(),
     ).toBeVisible();
+    // The two tile rows are kept from the ready screen on: nothing moves on START.
+    expect(await boxOf(builtBox)).toEqual(ready);
 
     await dealLongestSentence(page, en.sentence.tileRow);
 
-    const builtBox = page.getByRole("status", {
-      name: en.listening.builtLabel,
-    });
     const built = await boxOf(builtBox);
-    const words = await boxOf(builtBox.locator("span"));
+    // The whole sentence shows, at 14px or more, ending before UNDO; the tiles' text is 12px or more.
+    const shown = await builtBox.evaluate((box) => {
+      const words = document.createRange();
+      const tile = box.parentElement?.parentElement?.querySelector(
+        "[role=group] button",
+      );
+
+      words.selectNodeContents(box);
+
+      return {
+        whole:
+          box.scrollHeight <= box.clientHeight &&
+          box.scrollWidth <= box.clientWidth,
+        end: words.getBoundingClientRect().right,
+        size: parseFloat(getComputedStyle(box).fontSize),
+        tileSize: tile ? parseFloat(getComputedStyle(tile).fontSize) : 0,
+      };
+    });
     const note = await boxOf(builtBox.locator("xpath=../../p"));
     const undo = await boxOf(
       page.getByRole("button", { name: en.listening.undoAria }),
@@ -903,9 +932,10 @@ for (const size of [
     expect(undo.x + undo.width).toBeLessThanOrEqual(built.x + built.width);
     expect(undo.x).toBeGreaterThan(built.x);
     expect(sameRow(check, slower)).toBe(true);
-    // The sentence keeps to one line, clear of UNDO; the tiles keep their tap size.
-    expect(words.height).toBeLessThan(built.height);
-    expect(words.x + words.width).toBeLessThanOrEqual(undo.x);
+    expect(shown.whole).toBe(true);
+    expect(shown.end).toBeLessThanOrEqual(undo.x);
+    expect(shown.size).toBeGreaterThanOrEqual(14);
+    expect(shown.tileSize).toBeGreaterThanOrEqual(12);
     expect(lastTile.height).toBeGreaterThanOrEqual(44);
 
     for (const at of [built, check, lastTile, note]) {
@@ -922,7 +952,7 @@ for (const size of [
   });
 }
 
-test("Sentence building's longest sentence fits a 320x568 phone with the longest CHECK, its tiles full width under CHECK and at least 44px tall (#1305)", async ({
+test("Sentence building's longest sentence fits a 320x568 phone with the longest CHECK at the end of the tiles' last row, the tiles at least 44px tall, and CHECK stays put as tiles are placed (#1305)", async ({
   page,
   context,
 }) => {
@@ -936,23 +966,28 @@ test("Sentence building's longest sentence fits a 320x568 phone with the longest
 
   await expectHydrated(start);
   await start.click();
+  const checkButton = page.getByRole("button", { name: es.sentence.check });
   const tiles = page
     .getByRole("group", { name: es.sentence.tileRow })
-    .getByRole("button");
+    .getByRole("button")
+    .filter({ hasNotText: es.sentence.check });
 
   await expect(tiles.first()).toBeVisible();
+  const before = await boxOf(checkButton);
+
+  await tiles.first().click();
+  expect(await boxOf(checkButton)).toEqual(before);
+
   await dealLongestSentence(page, es.sentence.tileRow);
 
   const bank = await boxOf(
     page.getByRole("group", { name: es.sentence.tileRow }),
   );
-  const check = await boxOf(
-    page.getByRole("button", { name: es.sentence.check }),
-  );
-  const first = await boxOf(tiles.first());
+  const check = await boxOf(checkButton);
   const last = await boxOf(tiles.last());
 
-  expect(check.y + check.height).toBeLessThanOrEqual(first.y);
+  expect(sameRow(check, last)).toBe(true);
+  expect(check.x).toBeGreaterThan(last.x);
   expect(last.height).toBeGreaterThanOrEqual(44);
   expect(last.y + last.height).toBeLessThanOrEqual(bank.y + bank.height);
   expect(last.y + last.height).toBeLessThanOrEqual(568);
