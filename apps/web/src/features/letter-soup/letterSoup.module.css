@@ -75,22 +75,6 @@
   color: var(--ink);
 }
 
-.todayTag {
-  padding: 1px calc(5px * var(--s));
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--accent);
-}
-
-/* The bowl streak, as the stall's sign reads it: only where a screen is too short for the stall. */
-.dayTag {
-  display: none;
-  padding: 1px calc(5px * var(--s));
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--ink);
-}
-
 /* ---------- The stall ---------- */
 
 /* It takes what the pot and clues leave, from Stik's hat up to the whole
@@ -295,46 +279,7 @@
     calc(var(--level) * -16 * var(--art)) 0 / calc(112 * var(--art)) 100%;
 }
 
-/* A wooden board on two cords from the awning: TODAY'S BOWL in gold, or the bowl streak. */
-.sign {
-  position: absolute;
-  top: calc(100% - 46 * var(--art));
-  right: calc(26 * var(--art));
-  padding: calc(3px * var(--s)) calc(8px * var(--s));
-  font-size: calc(13px * var(--s));
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--board);
-  letter-spacing: 1px;
-  white-space: nowrap;
-  outline: var(--art) solid var(--ink);
-  background: var(--ink);
-  border: var(--art) solid var(--wood);
-}
-
-.sign::before,
-.sign::after {
-  position: absolute;
-  bottom: calc(100% + 2 * var(--art));
-  width: var(--art);
-  height: calc(12 * var(--art));
-  content: "";
-  background: var(--ink);
-}
-
-.sign::before {
-  left: calc(4 * var(--art));
-}
-
-.sign::after {
-  right: calc(4 * var(--art));
-}
-
-.signToday {
-  color: var(--accent);
-}
-
-/* The band on the wall, right of the stock pot, over the sign: BOWL n or TIME UP. */
+/* The band on the wall, right of the stock pot: BOWL n or TIME UP. */
 .bandSlot {
   position: absolute;
   top: calc(100% - 52 * var(--art));
@@ -734,45 +679,10 @@
 
 /* ---------- Game over ---------- */
 
-/* Under the score, the day's row: as tall as SHARE on every game over, so START never moves. */
-.dayRow {
-  display: flex;
-  gap: calc(12px * var(--s));
-  align-items: center;
-  min-height: 44px;
-}
-
-.dayCount {
-  padding: 2px 8px;
-  font-size: calc(15px * var(--s));
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 1px;
-  background: var(--ink);
-}
-
-/* An outlined button in the white board's colours. */
-.share {
-  --btn-ink: var(--ink);
-  --btn-edge: var(--ink);
-  --btn-hover-bg: var(--accent-pale);
-  --btn-hover-edge: var(--ink);
-
-  font-size: calc(15px * var(--s));
-}
-
-/* SHARE and COPIED in one cell, only one showing: the button keeps the wider one's width. */
-.shareStack {
-  display: grid;
-  justify-items: center;
-}
-
-.shareStack > * {
-  grid-area: 1 / 1;
-}
-
-.shareOff {
-  visibility: hidden;
+/* A word left in the pot: no tick, lined up with the ticked words' text. */
+.leftWord {
+  padding-inline-start: calc(var(--icon) + var(--icon-gap));
+  line-height: 1.3;
 }
 
 /* FOUND, under LEFT IN THE POT: folded until the player opens it. */
@@ -926,16 +836,12 @@
 }
 
 /* A short screen has no room for the stall over the smallest pot and its
-   clues: they come first. What the stall says moves: its sign's bowl
-   streak to the HUD, its band to the pot's rim. A phone in a browser with
-   its bars showing is this short (390x664), and a small laptop sideways. */
+   clues: they come first. What the stall says moves: its band to the pot's
+   rim. A phone in a browser with its bars showing is this short (390x664),
+   and a small laptop sideways. */
 @media (width < 600px) and (height < 760px), (height < 650px) {
   .scene {
     display: none;
-  }
-
-  .dayTag {
-    display: block;
   }
 
   .rimSlot {

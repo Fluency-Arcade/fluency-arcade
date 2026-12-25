@@ -42,7 +42,7 @@ export function GuestPrompt({ onSignIn }: { onSignIn: () => void }) {
   );
 }
 
-/** No words yet; PLAY unless Stik's welcome above already offers it. */
+/** A kind with no items yet (PHRASES in a Wordbook of words); PLAY only when the boards didn't load. */
 export function Empty({ play }: { play: boolean }) {
   const t = useTranslations();
 
@@ -51,6 +51,24 @@ export function Empty({ play }: { play: boolean }) {
       {play && (
         <Link href="/arcade" className={w.gold}>
           {t("wordbook.play")}
+        </Link>
+      )}
+    </Message>
+  );
+}
+
+/** A Wordbook with nothing in it; LESSONS (#1325) unless FOCUS TODAY above already offers it. */
+export function EmptyBook({ lessons }: { lessons: boolean }) {
+  const t = useTranslations();
+
+  return (
+    <Message
+      title={t("wordbook.emptyTitle")}
+      text={t("wordbook.emptyBodyLessons")}
+    >
+      {lessons && (
+        <Link href="/study/lessons" className={w.gold}>
+          {t("lessons.title")}
         </Link>
       )}
     </Message>

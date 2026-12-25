@@ -21,7 +21,7 @@ import w from "./wordbook.module.css";
  * wide PRACTISE N DUE over the DUE items, then the trouble words and the
  * weakest topic (#1033), the way that trips the player up (#592), and
  * the words mixed up and slow (#1212), each left out when there is none. A new
- * account, with nothing answered: a line and PLAY.
+ * account, with nothing answered: a line and LESSONS (#1325).
  */
 export function FocusBoard({
   today,
@@ -53,9 +53,9 @@ export function FocusBoard({
         </>
       ) : (
         <>
-          <p className={b.text}>{t("wordbook.focus.nothing")}</p>
-          <Link href="/arcade" className={`${w.gold} ${b.action}`}>
-            {t("wordbook.play")}
+          <p className={b.text}>{t("wordbook.focus.nothingLessons")}</p>
+          <Link href="/study/lessons" className={`${w.gold} ${b.action}`}>
+            {t("lessons.title")}
           </Link>
         </>
       )}

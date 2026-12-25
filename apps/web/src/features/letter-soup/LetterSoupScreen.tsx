@@ -21,9 +21,9 @@ import styles from "../duel/game.module.css";
 
 /**
  * `/arcade/letter-soup`: a Letter soup run in the chosen pack, at its own
- * difficulty, from the arcade's words (#1247) or the day's seed (TODAY'S
- * BOWL, #1290). It suspends until the pack's words arrive, inside the
- * page's Suspense, whose fallback is the run's skeleton.
+ * difficulty, from the arcade's words (#1247). It suspends until the pack's
+ * words arrive, inside the page's Suspense, whose fallback is the run's
+ * skeleton.
  */
 export function LetterSoupScreen() {
   const router = useRouter();

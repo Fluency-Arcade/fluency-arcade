@@ -11,19 +11,13 @@ import styles from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
 
 /**
- * Top of the Letter soup board: your hearts, then the bowl (with TODAY
- * during TODAY'S BOWL) and an account's best over the score.
+ * Top of the Letter soup board: your hearts, then the bowl and an
+ * account's best over the score.
  */
 export function SoupHud({
   state,
-  todays,
-  streak,
 }: {
   state: Pick<SoupState, "hearts" | "hurtKey" | "bowl" | "best" | "score">;
-  /** The run is TODAY'S BOWL, or the ready screen's next one will be. */
-  todays: boolean;
-  /** The bowl streak: DAY n here stands in for the stall's sign on a screen too short for the stall. */
-  streak: number;
 }) {
   const t = useTranslations();
 
@@ -49,14 +43,6 @@ export function SoupHud({
       <div className={styles.scoreBox} aria-live="polite">
         <span className={`${styles.best} ${s.bowlLine}`}>
           <span className={s.bowlNum}>{t("letterSoup.bowl", { n: bowl })}</span>
-          {todays && (
-            <span className={s.todayTag}>{t("letterSoup.today")}</span>
-          )}
-          {!todays && streak > 0 && (
-            <span className={s.dayTag}>
-              {t("letterSoup.day", { n: streak })}
-            </span>
-          )}
           {best != null && <span>{t("best", { score: padScore(best) })}</span>}
         </span>
         <span className={styles.scoreRow}>

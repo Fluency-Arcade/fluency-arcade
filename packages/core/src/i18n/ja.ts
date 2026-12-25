@@ -458,9 +458,6 @@ export const ja = {
       waysHard: "単語は横、縦、または右下へのななめに読みます。",
     },
     bowl: "{n}杯目",
-    today: "今日",
-    todaysBowl: "今日の一杯",
-    day: "{n}日目",
     potAria: "文字のなべ、{side}×{side}",
     cellAria:
       "{letter}、{row}行{column}列{look, select, held {、選択中} found {、発見ずみ} left {、見つからず} other {}}",
@@ -471,11 +468,6 @@ export const ja = {
     result: "スコア {score}・{bowls}杯",
     leftInPot: "なべに残った単語・{n}",
     found: "見つけた単語・{n}",
-    share: "シェア",
-    copied: "コピーしました",
-    shareTitle: "{site}・もじスープ",
-    shareAbout: "{language}・{date}・{difficulty}",
-    shareSummary: "{bowls}杯・{words}語・{day}日目",
   },
   redPen: {
     title: "赤ペン",
@@ -554,7 +546,7 @@ export const ja = {
   coach: {
     guest: "ログインすると、成績を記録しておきます。",
     signIn: "ログイン",
-    welcome: "ゲームをプレイすると、成績の記録を始めます。",
+    welcome: "単語をいくつか覚えると、成績の記録を始めます。",
     play: "プレイ",
     missed: "今週は{word}を{n}回まちがえました。",
     missedOnce: "今週は{word}を1回まちがえました。",
@@ -1050,6 +1042,8 @@ export const ja = {
       practise: "練習",
       nothing:
         "まだ練習するものがありません。いくつかゲームをプレイすると、練習したいものが毎日ここに表示されます。",
+      nothingLessons:
+        "まだ練習するものがありません。単語をいくつか覚えると、練習したいものが毎日ここに表示されます。",
       dueTitle: "今日が復習の時期",
       practiseDue: "{n, number}個を練習",
       dueMeta: "約{min, number}分{tomorrow, plural, =0 {} other {・明日+#個}}",
@@ -1197,6 +1191,8 @@ export const ja = {
     emptyTitle: "まだ単語がありません",
     emptyBody:
       "ゲームをプレイすると、答えた単語がここに表示されます。練習したい単語も、よく知っている単語も。",
+    emptyBodyLessons:
+      "単語を覚えると、ここに表示されます。練習したい単語も、よく知っている単語も。",
     play: "プレイ",
   },
   wordStats: {
@@ -1438,7 +1434,7 @@ export const ja = {
       numbers:
         "旅行者が{language}で時刻、日付、ほかの数を聞きます。切符に答えよう。",
       "letter-soup":
-        "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。毎日、新しい一杯が出ます。",
+        "意味を読んで{language}の単語を思い出し、文字のなべから見つけよう。",
       "red-pen":
         "{language}の文とその意味を読んで、1つだけまちがっている単語をタップしよう。",
       "road-signs":
