@@ -23,7 +23,7 @@ import {
   walkSteps,
   WORDBIE_SIZE,
 } from "./wordbiesLayout";
-import { hintAt, Tag } from "./WordbieTag";
+import { Tag, tagHint } from "./WordbieTag";
 
 /** The scene's size once laid out: a walk crosses its width, tags read its height. */
 export type SceneSize = { width: number; height: number };
@@ -96,7 +96,7 @@ export function Walker({
       {/* After the sprite: a tag stepped down over its Wordbie (a short scene) stays on top of it. */}
       <Tag
         t={wordbie.round.prompt}
-        hint={hintAt(wordbie, at)}
+        hint={tagHint(wordbie, at)}
         bottom={tagBottom(wordbie.tagLevel, scene.height)}
         tone={closest ? "closest" : "plain"}
       />

@@ -12,6 +12,8 @@ import type { Round } from "../../game/types.ts";
 import type { Wordbie } from "./wordbies.ts";
 import {
   heldTag,
+  hintAnswer,
+  hintAt,
   hintLetters,
   knockoutPoints,
   letterCount,
@@ -94,6 +96,42 @@ describe("hintLetters", () => {
       ),
       [0, 1, 1, 2, 5, 5, 5],
     );
+  });
+});
+
+describe("a word with several answers", () => {
+  // As a toBase round reveals it: the item's first meanings, joined.
+  const several = wordbie("grandmother (my own) / grandmother / grandma");
+
+  it("hints the first answer only, without its bracket", () => {
+    assert.equal(hintAnswer(several.round), "grandmother");
+    assert.equal(hintAt(several, 5_000), "g__________");
+    assert.equal(hintAt(several, 9_999), "grandmothe_");
+  });
+
+  it("counts its letters from that answer", () => {
+    // Eleven letters: ten show, one every 0.5 s from half the walk.
+    assert.equal(hintLetters(several, 5_499), 1);
+    assert.equal(hintLetters(several, 5_500), 2);
+    assert.equal(hintLetters(several, 20_000), 10);
+    assert.equal(nextHintAt(several, 5_000), 5_500);
+  });
+
+  it("still lists every answer on the tag after a miss", () => {
+    assert.equal(
+      heldTag(several).text,
+      "grandmother (my own) / grandmother / grandma",
+    );
+  });
+});
+
+describe("hintAt", () => {
+  it("is null before the first letter shows", () => {
+    assert.equal(hintAt(wordbie("apple"), 4_999), null);
+  });
+
+  it("draws a `_` for each letter still hidden", () => {
+    assert.equal(hintAt(wordbie("apple"), 7_500), "app__");
   });
 });
 

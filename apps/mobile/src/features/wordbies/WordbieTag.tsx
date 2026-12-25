@@ -1,8 +1,5 @@
 import type { Wordbie } from "@fluency-arcade/core/features/wordbies/wordbies";
-import {
-  hintLetters,
-  maskedAnswer,
-} from "@fluency-arcade/core/features/wordbies/wordbiesHints";
+import { hintAt } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
 import type { LangText as LangTextValue } from "@fluency-arcade/core/game/types";
 import { StyleSheet, View } from "react-native";
 
@@ -60,11 +57,11 @@ export function Tag({
 }
 
 /** The answer a walking Wordbie's tag shows at `at`, a `_` for each letter still hidden; null before its first letter. */
-export function hintAt(wordbie: Wordbie, at: number): LangTextValue | null {
-  const shown = hintLetters(wordbie, at);
-  const { text, lang, dir } = wordbie.round.reveal;
+export function tagHint(wordbie: Wordbie, at: number): LangTextValue | null {
+  const text = hintAt(wordbie, at);
+  const { lang, dir } = wordbie.round.reveal;
 
-  return shown > 0 ? { text: maskedAnswer(text, shown), lang, dir } : null;
+  return text === null ? null : { text, lang, dir };
 }
 
 const styles = StyleSheet.create({
