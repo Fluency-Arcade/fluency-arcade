@@ -227,6 +227,7 @@ test("each arcade game's answer row sits at the bottom of the screen", async ({
 }) => {
   // Dance-off's lowest row is its tiles, under the sentence box and its UNDO (#1305).
   await page.goto("/arcade/dance-off");
+  await expectHydrated(page.getByRole("button", { name: en.start }));
   await page.getByRole("button", { name: en.start }).click();
   await expectAtBottom(
     page,
@@ -241,6 +242,7 @@ test("each arcade game's answer row sits at the bottom of the screen", async ({
 
   // Avalanche run's answer row is its page of text.
   await page.goto("/arcade/avalanche-run");
+  await expectHydrated(page.getByRole("button", { name: en.start }));
   await page.getByRole("button", { name: en.start }).click();
   await expectAtBottom(
     page,

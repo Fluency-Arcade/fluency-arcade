@@ -49,9 +49,8 @@ export function LevelCheck({
 
   const pack = use(loadPack(packId));
   const script = askedScript(pack);
-  const deck = { pack, madeUp };
-  const { state, dispatch, leaving, finish, start, leave, begin, readScript } =
-    useLevelCheck(deck, place, hasScriptLesson(packId));
+  const check = useLevelCheck({ pack, madeUp }, place, hasScriptLesson(packId));
+  const { state, dispatch, leaving } = check;
 
   return (
     <PortalRoot
@@ -62,8 +61,9 @@ export function LevelCheck({
         <LevelBar
           step={state.step}
           scriptAsked={script !== null}
+          topicsFollow={check.topicsFollow}
           place={place}
-          onSkip={() => finish(null)}
+          onSkip={() => check.finish(null)}
         />
         <main className={l.main}>
           {state.step === "script" && script && (
@@ -71,11 +71,11 @@ export function LevelCheck({
               pack={pack}
               script={script}
               busy={leaving}
-              onContinue={readScript}
+              onContinue={check.readScript}
             />
           )}
           {state.step === "where" && (
-            <WhereStep pack={pack} busy={leaving} onContinue={begin} />
+            <WhereStep pack={pack} busy={leaving} onContinue={check.begin} />
           )}
           {state.step === "band" && (
             <BandStep
@@ -97,14 +97,19 @@ export function LevelCheck({
             />
           )}
           {state.step === "result" && (
-            <ResultStep state={state} busy={leaving} onStart={start} />
+            <ResultStep
+              state={state}
+              busy={leaving}
+              topicsFollow={check.topicsFollow}
+              onStart={check.start}
+            />
           )}
           {state.step === "topics" && (
             <TopicCheck
-              deck={{ ...deck, madeUp: state.madeUpLeft }}
+              deck={{ pack, madeUp: state.madeUpLeft }}
               difficulty={state.difficulty}
               busy={leaving}
-              onLeave={leave}
+              onLeave={check.leave}
             />
           )}
         </main>

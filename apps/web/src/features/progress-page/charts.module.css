@@ -99,7 +99,7 @@
   position: absolute;
   right: 0;
   bottom: 100%;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 14px;
   white-space: nowrap;
@@ -109,7 +109,7 @@
   display: flex;
   justify-content: space-between;
   height: 14px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 14px;
   color: var(--muted);
   letter-spacing: 1px;
@@ -147,11 +147,20 @@
   background: var(--track);
 }
 
+/* The chips' 13px and 1px spacing: at 2px, ERSTE WOCHE ran past its figure's
+   column at 320px. Words too long for the column even so (PREMIÈRE SEMAINE)
+   wrap inside it, centred, instead of running over the next figure (#1346). */
 .tag {
-  padding: 0 8px;
-  font-size: 12px;
+  flex: 0 1 auto;
+  justify-content: center;
+  max-width: 100%;
+  height: auto;
+  min-height: 22px;
+  padding: 2px 8px;
+  line-height: 16px;
   color: var(--ink);
-  letter-spacing: 2px;
+  text-align: center;
+  white-space: normal;
   background: var(--accent);
 }
 
@@ -188,7 +197,7 @@
 }
 
 .day {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 14px;
   color: var(--muted);

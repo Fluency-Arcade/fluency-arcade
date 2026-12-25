@@ -17,7 +17,10 @@ export type WeakTopic = { topic: Topic; solid: number; total: number };
  * The weakest topic among the pack's offered topics with at least one of
  * their words answered outside Typing race, and not all of them SOLID: the
  * lowest SOLID share, then the lowest share of answers right, then the
- * topics' order. Null when none is.
+ * topics' order. Null when none is, and while one offered topic holds every
+ * answered topic word (an all-SOLID topic's count): one topic played has
+ * nothing to be weaker than, though some of its words are in a second topic
+ * too (#1339).
  */
 export function weakestTopic(
   pack: LanguagePack,
@@ -29,11 +32,31 @@ export function weakestTopic(
   );
   const played = rows.filter((r) => r.promptKind !== "typing");
 
-  const ranked = [...breakdownTopics(pack)].flatMap(([topic, words]) => {
+  const answered = [...breakdownTopics(pack)].flatMap(([topic, words]) => {
     const answers = played.filter((r) => words.has(r.itemId));
+
+    return answers.length > 0 ? [{ topic, words, answers }] : [];
+  });
+
+  // Words are in more than one topic (병원 is BODY and TOWN): one topic's run
+  // answers words of others too, so "two topics played" is read from the
+  // words, not from how many topics have one.
+  const answeredWords = new Set(
+    answered.flatMap(({ answers }) => answers.map((r) => r.itemId)),
+  );
+
+  if (
+    answered.some(({ words }) =>
+      [...answeredWords].every((id) => words.has(id)),
+    )
+  ) {
+    return null;
+  }
+
+  const ranked = answered.flatMap(({ topic, words, answers }) => {
     const solidWords = [...words].filter((id) => solid.has(id)).length;
 
-    if (answers.length === 0 || solidWords === words.size) {
+    if (solidWords === words.size) {
       return [];
     }
 

@@ -172,6 +172,20 @@
   list-style: none;
 }
 
+/* The ARCADE list (#1337): too many games for one row, so they wrap four
+   across (three on a tablet), each card one width, a short last row centred. */
+.wrapGames {
+  --across: 4;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wrapGames > li {
+  flex: 0 0 calc((100% - (var(--across) - 1) * 24px * var(--k)) / var(--across));
+}
+
 .game {
   display: flex;
   flex-direction: column;
@@ -497,6 +511,12 @@
   white-space: nowrap;
 }
 
+@media (width <= 1000px) {
+  .wrapGames {
+    --across: 3;
+  }
+}
+
 /* Phone board: cards become rows, the item beside the name, and the lists stack. */
 @media (width <= 700px) {
   .page {
@@ -581,6 +601,10 @@
     grid-auto-flow: row;
     gap: 12px;
     padding: 0 6px 6px 0;
+  }
+
+  .wrapGames {
+    --across: 1;
   }
 
   .game {

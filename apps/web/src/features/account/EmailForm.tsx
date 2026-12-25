@@ -84,7 +84,7 @@ export function EmailForm({
   firstField: RefObject<HTMLInputElement | null>;
 }) {
   const t = useTranslations();
-  const { panel, email } = state;
+  const { panel, email, password } = state;
   const { mode, notice } = panel;
 
   return (
@@ -110,6 +110,7 @@ export function EmailForm({
           name="password"
           type="password"
           autoComplete={mode === "signIn" ? "current-password" : "new-password"}
+          defaultValue={password}
         />
       )}
       {notice && (

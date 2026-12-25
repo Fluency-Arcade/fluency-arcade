@@ -44,6 +44,8 @@ export function useLevelCheck(
     firstStep,
   );
   const [leaving, startLeaving] = useTransition();
+  // TOPICS YOU KNOW? comes after the result on a pack that offers topics (#996).
+  const topicsFollow = offeredTopics(deck.pack, "words").length > 0;
 
   const leave = (saved: readonly string[], toLesson = false) => {
     if (leaving) {
@@ -85,7 +87,7 @@ export function useLevelCheck(
 
     setLevel(level);
 
-    if (offeredTopics(deck.pack, "words").length > 0) {
+    if (topicsFollow) {
       dispatch({ type: "topics" });
     } else {
       leave([]);
@@ -126,6 +128,7 @@ export function useLevelCheck(
     state,
     dispatch,
     leaving,
+    topicsFollow,
     finish,
     start,
     leave,

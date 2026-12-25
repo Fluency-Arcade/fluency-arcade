@@ -16,14 +16,18 @@ import { levelStyles } from "./levelStyles";
 /**
  * The result (board Lv59BPhone, fourth screen): YOUR LEVEL, the difficulty
  * it sets on the EASY / NORMAL / HARD row, where new words start (#1247), each band and the
- * quick check's score, then START PLAYING, which sets it.
+ * quick check's score, then START PLAYING, which sets it; CONTINUE where
+ * `topicsFollow`, as TOPICS YOU KNOW? opens next (#1339).
  */
 export function ResultStep({
   state,
+  topicsFollow,
   onStart,
 }: {
   state: Extract<LevelCheckState, { step: "result" }>;
-  /** START PLAYING, with the level found. */
+  /** Whether TOPICS YOU KNOW? comes next, on a pack that offers topics. */
+  topicsFollow: boolean;
+  /** START PLAYING or CONTINUE, with the level found. */
   onStart: (level: number) => void;
 }) {
   const t = useTranslations();
@@ -67,7 +71,7 @@ export function ResultStep({
       />
       <Text style={styles.keep}>{t("levelCheck.keepChecking")}</Text>
       <PixelButton
-        label={t("levelCheck.start")}
+        label={t(topicsFollow ? "levelCheck.continue" : "levelCheck.start")}
         onPress={() => onStart(state.level)}
         style={levelStyles.go}
         labelStyle={levelStyles.goLabel}

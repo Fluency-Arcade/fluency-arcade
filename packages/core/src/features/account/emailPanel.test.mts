@@ -6,7 +6,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { afterEmailRequest, isEmailMode, isProblem } from "./emailPanel.ts";
+import {
+  afterEmailRequest,
+  isEmailMode,
+  isProblem,
+  keptPassword,
+} from "./emailPanel.ts";
 
 describe("afterEmailRequest", () => {
   it("says to check your email after creating an account", () => {
@@ -113,5 +118,19 @@ describe("isEmailMode", () => {
   it("refuses anything else", () => {
     assert.equal(isEmailMode("admin"), false);
     assert.equal(isEmailMode(null), false);
+  });
+});
+
+describe("keptPassword", () => {
+  it("keeps the typed password between SIGN IN and CREATE ACCOUNT (#1339)", () => {
+    assert.equal(keptPassword("signIn", "signUp", "hunter22"), "hunter22");
+    assert.equal(keptPassword("signUp", "signIn", "hunter22"), "hunter22");
+  });
+
+  it("drops it on every other switch", () => {
+    // FORGOT PASSWORD? has no password field, and a new password is not the old one.
+    assert.equal(keptPassword("signIn", "forgot", "hunter22"), "");
+    assert.equal(keptPassword("forgot", "signIn", "hunter22"), "");
+    assert.equal(keptPassword("reset", "signIn", "hunter22"), "");
   });
 });
