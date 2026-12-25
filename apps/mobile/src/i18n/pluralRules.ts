@@ -6,6 +6,7 @@ import * as fr from "@formatjs/intl-pluralrules/locale-data/fr.js";
 import * as ja from "@formatjs/intl-pluralrules/locale-data/ja.js";
 import * as ko from "@formatjs/intl-pluralrules/locale-data/ko.js";
 import * as pl from "@formatjs/intl-pluralrules/locale-data/pl.js";
+import * as zh from "@formatjs/intl-pluralrules/locale-data/zh.js";
 
 /**
  * Each interface language's plural rules for the `Intl.PluralRules`
@@ -22,4 +23,5 @@ export const PLURAL_RULES: Record<InterfaceLang, object> = {
   de,
   ja,
   ko,
+  zh,
 };

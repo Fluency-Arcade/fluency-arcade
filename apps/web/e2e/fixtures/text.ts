@@ -6,6 +6,7 @@ import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { ja } from "@fluency-arcade/core/i18n/ja";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { pl } from "@fluency-arcade/core/i18n/pl";
+import { zh } from "@fluency-arcade/core/i18n/zh";
 import { createTranslator } from "next-intl";
 
 const messages: InterfaceText = en;
@@ -21,6 +22,7 @@ const MESSAGES: Record<InterfaceLang, InterfaceText> = {
   de,
   ja,
   ko,
+  zh,
 };
 
 /** `t` in another interface language, for a page shown in it. */
