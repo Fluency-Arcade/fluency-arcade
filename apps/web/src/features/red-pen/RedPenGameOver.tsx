@@ -1,0 +1,131 @@
+import { RED_PEN_ID } from "@fluency-arcade/core/config/game";
+import { ALL_GOOD } from "@fluency-arcade/core/features/red-pen/redPenRounds";
+import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
+import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
+import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
+import type { Miss } from "@fluency-arcade/core/game/types";
+import type { LanguagePack } from "@fluency-arcade/core/packs/types";
+import { useTranslations } from "next-intl";
+import { useId } from "react";
+
+import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
+import { LangSpan } from "../../components/LangSpan";
+import { GameOverCoach } from "../coach/GameOverCoach";
+import { duelCoachGame } from "../duel/duelCoachGame";
+import { GameOverPanel } from "../duel/GameOverPanel";
+import { MissLine } from "../duel/ReviewList";
+import { LevelNudge } from "../level-check/LevelNudge";
+
+import game from "../duel/game.module.css";
+import o from "../duel/gameOver.module.css";
+
+/** A missed round: its meaning, the right sentence, and what the player did (the tile tapped or ALL GOOD struck, or TOO SLOW). */
+function MissedSentence({ miss }: { miss: Miss }) {
+  const t = useTranslations();
+  const { round } = miss;
+
+  return (
+    <li className={o.row}>
+      {round.translation && (
+        <LangSpan t={round.translation} className={o.asked} />
+      )}
+      <span className={`${o.line} ${o.answer}`}>
+        <TickIcon className={o.icon} />
+        <LangSpan t={round.reveal} />
+      </span>
+      {miss.given === ALL_GOOD ? (
+        <span className={`${o.line} ${o.given}`}>
+          <CrossIcon className={o.icon} />
+          <span className={game.srOnly}>{t("youAnswered")}</span>
+          <s className={o.givenAnswer}>{t("redPen.allGood")}</s>
+        </span>
+      ) : (
+        <MissLine miss={miss} />
+      )}
+    </li>
+  );
+}
+
+/** TO REVIEW: every missed round of the run. */
+function Review({ misses }: { misses: Miss[] }) {
+  const t = useTranslations();
+  const headingId = useId();
+
+  return (
+    <section className={o.review} aria-labelledby={headingId}>
+      <h2 id={headingId} className={o.heading}>
+        {t("toReview")}
+      </h2>
+      <ol className={o.list}>
+        {/* Index keys: the list is fixed at game over. */}
+        {misses.map((miss, i) => (
+          <MissedSentence key={i} miss={miss} />
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/**
+ * A Red pen run's game over (#1308): the shipped solo game over with the
+ * score and the stage reached, STUDY MISSED on the items the missed
+ * sentences test, Stik's coach row and TO REVIEW.
+ */
+export function RedPenGameOver({
+  state,
+  pack,
+  signedIn,
+  onStart,
+  onOpenSignIn,
+}: {
+  state: RedPenState;
+  pack: LanguagePack;
+  signedIn: boolean;
+  onStart: () => void;
+  /** Opens the sign-in dialog for a guest's coach tip. */
+  onOpenSignIn: () => void;
+}) {
+  const t = useTranslations();
+  const misses = missesOf(state.rounds);
+
+  return (
+    <GameOverPanel
+      state={state}
+      pack={pack}
+      onStart={onStart}
+      missed={{
+        itemIds: missedStudyIds(
+          pack,
+          misses.map((m) => m.round.itemId),
+        ),
+        from: RED_PEN_ID,
+      }}
+      result={
+        <>
+          {t("redPen.result", {
+            score: padScore(state.score),
+            stage: state.stage,
+          })}
+          {state.newBest && <span className={o.newBest}>{t("newBest")}</span>}
+        </>
+      }
+      nudge={
+        <LevelNudge
+          game={RED_PEN_ID}
+          rounds={state.rounds.length}
+          right={state.rounds.length - misses.length}
+        />
+      }
+      coach={
+        <GameOverCoach
+          game={duelCoachGame(state)}
+          pack={pack}
+          signedIn={signedIn}
+          daily={null}
+          onOpenSignIn={onOpenSignIn}
+        />
+      }
+      review={misses.length > 0 && <Review misses={misses} />}
+    />
+  );
+}

@@ -1,4 +1,8 @@
-import { LETTER_SOUP_ID, WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import {
+  LETTER_SOUP_ID,
+  RED_PEN_ID,
+  WORDBIES_ID,
+} from "@fluency-arcade/core/config/game";
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import {
   GAME_SLUGS,
@@ -17,6 +21,7 @@ import { DuelSkeleton } from "@/features/duel/DuelSkeleton";
 import { edgeToEdge } from "@/features/duel/edgeToEdge";
 import { LetterSoupScreen } from "@/features/letter-soup/LetterSoupScreen";
 import { SoupSkeleton } from "@/features/letter-soup/SoupSkeleton";
+import { RedPenScreen } from "@/features/red-pen/RedPenScreen";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
@@ -83,6 +88,8 @@ async function GameShell({ params }: { params: Params }) {
         <WordbiesRun />
       ) : game === LETTER_SOUP_ID ? (
         <SoupRun />
+      ) : game === RED_PEN_ID ? (
+        <PenRun />
       ) : (
         <Game game={game} />
       )}
@@ -141,6 +148,17 @@ async function SoupRun() {
   );
 }
 
+/** A Red pen run (#1308): guests play too; only an account keeps its best and word history. */
+async function PenRun() {
+  const screen = await loadScreen();
+
+  return (
+    <CourseScreen screen={screen}>
+      <RedPenScreen />
+    </CourseScreen>
+  );
+}
+
 /**
  * A minigame, the account's missed items read alongside the account so they
  * arrive together: a practice duel from the Wordbook deals the missed
@@ -149,7 +167,10 @@ async function SoupRun() {
 async function Game({
   game,
 }: {
-  game: Exclude<GameId, typeof WORDBIES_ID | typeof LETTER_SOUP_ID>;
+  game: Exclude<
+    GameId,
+    typeof WORDBIES_ID | typeof LETTER_SOUP_ID | typeof RED_PEN_ID
+  >;
 }) {
   const [screen, missed] = await Promise.all([
     loadScreen(),

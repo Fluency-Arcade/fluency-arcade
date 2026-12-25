@@ -1,7 +1,7 @@
 /*
  * The ARCADE page (#823, round 64 option B, boards Ar64BDesk and Ar64BPhone):
- * five equal cards in a row on a desktop, a column on a phone, each with its
- * game's art from the card sheet (public/brand/arcade/cards.png: five
+ * six equal cards in a row on a desktop, a column on a phone, each with its
+ * game's art from the card sheet (public/brand/arcade/cards.png: six
  * 128×72 art-pixel pictures side by side).
  */
 
@@ -14,8 +14,8 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: calc(20px * var(--s));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: calc(16px * var(--s));
   margin-top: calc(48px * var(--s));
 }
 
@@ -29,7 +29,7 @@
   flex-direction: column;
   gap: calc(12px * var(--s));
   min-width: 0;
-  padding: calc(18px * var(--s));
+  padding: calc(14px * var(--s));
   color: var(--board);
   text-decoration: none;
   background: #332c4e;
@@ -75,7 +75,7 @@
   outline: 4px solid var(--night);
   image-rendering: pixelated;
   background: url("/brand/arcade/cards.png") no-repeat;
-  background-size: 500% 100%;
+  background-size: 600% 100%;
 }
 
 .artWordbies {
@@ -83,22 +83,26 @@
 }
 
 .artAvalanche {
-  background-position: 25% 0;
+  background-position: 20% 0;
 }
 
 .artDance {
-  background-position: 50% 0;
+  background-position: 40% 0;
 }
 
 .artTicket {
-  background-position: 75% 0;
+  background-position: 60% 0;
 }
 
 .artSoup {
+  background-position: 80% 0;
+}
+
+.artPen {
   background-position: 100% 0;
 }
 
-/* Two lines' room: five cards across are narrow, and a two-word name (AVALANCHE RUN) wraps, so every card's line starts level.
+/* Two lines' room: six cards across are narrow, and a two-word name (AVALANCHE RUN) wraps, so every card's line starts level.
    A name of one long word (BUCHSTABENSUPPE) is hyphenated, and broken anywhere by a browser with no rules for the language. */
 .name {
   min-height: 2.2em;
@@ -107,7 +111,7 @@
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   hyphens: auto;
   overflow-wrap: anywhere;
 }

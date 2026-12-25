@@ -12,6 +12,7 @@ import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 
 import { SoupSteps } from "../letter-soup/SoupSteps";
 import { FindMyLevel } from "../level-check/FindMyLevel";
+import { RedPenSteps } from "../red-pen/RedPenSteps";
 import { WordbiesSteps } from "../wordbies/WordbiesSteps";
 import { useSoloSettings } from "./soloSettings";
 
@@ -112,6 +113,32 @@ export function SoupHowTo({
         LETTER_SOUP.pots[difficulty].diagonal
           ? t("letterSoup.howTo.waysHard")
           : t("letterSoup.howTo.ways"),
+      ]}
+      findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
+    />
+  );
+}
+
+/** Red pen's HOW TO PLAY (#1308): its steps at the chip's difficulty, a duel's combo and stage rules, its own, and FIND MY LEVEL. */
+export function PenHowTo({
+  pack,
+  difficulty,
+  signedIn,
+}: {
+  pack: LanguagePack;
+  difficulty: Difficulty;
+  signedIn: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <HowToBody
+      steps={<RedPenSteps pack={pack} difficulty={difficulty} />}
+      rules={[
+        ...SHARED_RULES.map((key) =>
+          t(key, { cap: RULES.comboCap, hearts: RULES.startHearts }),
+        ),
+        t("redPen.howTo.rule"),
       ]}
       findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
     />

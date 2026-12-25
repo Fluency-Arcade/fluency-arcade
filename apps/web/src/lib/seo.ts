@@ -45,6 +45,7 @@ export function seoCopy(
         listening: t("modes.listening"),
         numbers: t("modes.numbers"),
         letterSoup: t("letterSoup.title"),
+        redPen: t("redPen.title"),
         difficulties: DIFFICULTIES.length,
       }),
       "/privacy": t("seo.privacyDescription", { game }),

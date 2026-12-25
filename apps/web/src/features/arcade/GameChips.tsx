@@ -5,7 +5,7 @@ import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { getMinigame } from "@/game/minigames";
 import { useChosenGrammar } from "@/game/minigames/typing-race/useChosenGrammar";
 
-import { MinigameHowTo, SoupHowTo, WordbiesHowTo } from "./GameHowTo";
+import { MinigameHowTo, PenHowTo, SoupHowTo, WordbiesHowTo } from "./GameHowTo";
 import { GrammarChip } from "./GrammarChip";
 import { ReadyChips } from "./ReadyChips";
 import { useDifficultyChip, useLanguageChip } from "./useChips";
@@ -121,6 +121,25 @@ export function SoupChips({ pack, signedIn }: ChipsProps) {
       difficulty={difficulty.chip}
       howTo={
         <SoupHowTo
+          pack={pack}
+          difficulty={difficulty.value}
+          signedIn={signedIn}
+        />
+      }
+    />
+  );
+}
+
+/** Red pen's row (#1308): difficulty, which sets whether a sentence can be right and whether the fix follows, then ? for HOW TO PLAY. */
+export function PenChips({ pack, signedIn }: ChipsProps) {
+  const difficulty = useDifficultyChip("red-pen");
+
+  return (
+    <ReadyChips
+      game="red-pen"
+      difficulty={difficulty.chip}
+      howTo={
+        <PenHowTo
           pack={pack}
           difficulty={difficulty.value}
           signedIn={signedIn}

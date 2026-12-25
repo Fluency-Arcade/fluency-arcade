@@ -61,6 +61,7 @@ const OWN_DIFFICULTY = {
   listening: ownDifficulty("listening"),
   numbers: ownDifficulty("numbers"),
   "letter-soup": ownDifficulty("letter-soup"),
+  "red-pen": ownDifficulty("red-pen"),
 } satisfies Record<ArcadeGame, unknown>;
 
 /**
