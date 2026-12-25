@@ -189,6 +189,29 @@
   margin-inline-start: auto;
 }
 
+/* From 600px up the tiles are centred and CHECK keeps the strip's bottom
+   right corner, so a short round isn't lopsided and CHECK never moves. A
+   spacer the size of CHECK's longest word (COMPROBAR) ends the tiles' last
+   row, which sits at the strip's foot, keeping CHECK's room there only; when
+   the tiles fill that row it wraps to a row of its own below them. */
+@media (width >= 600px) {
+  .strip .bank {
+    place-content: safe flex-end center;
+  }
+
+  .strip .bank::after {
+    flex: 0 0 calc(188px * var(--s));
+    min-height: var(--answer-h);
+    content: "";
+  }
+
+  .strip .check {
+    position: absolute;
+    inset-block-end: calc(16px * var(--s));
+    inset-inline-end: calc(20px * var(--s));
+  }
+}
+
 /* Stays focusable between rounds (aria-disabled), so it dims and stops pressing in by hand. */
 .strip .check[aria-disabled="true"] {
   pointer-events: none;
@@ -322,6 +345,12 @@
   }
 
   .strip .check {
+    inset-block-end: 8px;
+    inset-inline-end: 12px;
+    min-height: var(--tap);
+  }
+
+  .strip .bank::after {
     min-height: var(--tap);
   }
 }

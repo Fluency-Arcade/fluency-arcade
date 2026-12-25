@@ -996,6 +996,56 @@ test("Sentence building's longest sentence fits a 320x568 phone with the longest
   );
 });
 
+test("from 600px up, Sentence building's tiles are centred, never under CHECK, which keeps its corner whatever the round deals (#1305)", async ({
+  page,
+  context,
+}) => {
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "en-es", domain: "localhost", path: "/" },
+  ]);
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/arcade/sentence-building");
+  const start = page.getByRole("button", { name: es.start });
+
+  await expectHydrated(start);
+  await start.click();
+  const row = page.getByRole("group", { name: es.sentence.tileRow });
+  const checkButton = page.getByRole("button", { name: es.sentence.check });
+  const tiles = row
+    .getByRole("button")
+    .filter({ hasNotText: es.sentence.check });
+
+  await expect(tiles.first()).toBeVisible();
+  const check = await boxOf(checkButton);
+  const bank = await boxOf(row);
+  const first = await boxOf(tiles.first());
+  const last = await boxOf(tiles.last());
+
+  // A round on CHECK's row: as much room before the tiles as between them and CHECK.
+  if (sameRow(first, check)) {
+    const before = first.x - bank.x;
+    const after = check.x - (last.x + last.width);
+
+    expect(Math.abs(before - after)).toBeLessThan(48);
+  }
+
+  await tiles.first().click();
+  expect(await boxOf(checkButton)).toEqual(check);
+
+  await dealLongestSentence(page, es.sentence.tileRow);
+  expect(await boxOf(checkButton)).toEqual(check);
+
+  for (const tile of await tiles.all()) {
+    const at = await boxOf(tile);
+
+    expect(at.y + at.height).toBeLessThanOrEqual(bank.y + bank.height);
+
+    if (sameRow(at, check)) {
+      expect(at.x + at.width).toBeLessThanOrEqual(check.x);
+    }
+  }
+});
+
 test("from 600px up, Dance-off's REPLAY, SLOWER, sentence box and CHECK share one row, and EASY's four take the box's place (#1305)", async ({
   page,
 }) => {
