@@ -54,6 +54,8 @@ export function useLevelCheck(
     firstStep,
   );
   const script = askedScript(pack);
+  // TOPICS YOU KNOW? comes after the result on a pack that offers topics (#1039).
+  const topicsFollow = opensTopics(pack);
 
   /** Sets the level found (none on SKIP) and leaves the check; nothing while a save is leaving, as on the web. */
   const finish = (level: number | null) => {
@@ -65,9 +67,9 @@ export function useLevelCheck(
     onDone?.();
   };
 
-  /** START PLAYING: sets the level found, then TOPICS YOU KNOW? where the pack offers topics. */
+  /** START PLAYING, or CONTINUE where topics follow: sets the level found, then TOPICS YOU KNOW? where the pack offers topics. */
   const start = (level: number) => {
-    if (!opensTopics(pack)) {
+    if (!topicsFollow) {
       finish(level);
 
       return;
@@ -142,6 +144,7 @@ export function useLevelCheck(
     state,
     dispatch,
     script,
+    topicsFollow,
     leaving: leaving.busy !== null,
     finish,
     start,

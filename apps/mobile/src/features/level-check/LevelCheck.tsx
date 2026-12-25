@@ -36,36 +36,26 @@ export function LevelCheck({
   onDone?: () => void;
 }) {
   const t = useTranslations();
-  const {
-    pack,
-    deck,
-    state,
-    dispatch,
-    script,
-    leaving,
-    finish,
-    start,
-    leave,
-    begin,
-    readScript,
-  } = useLevelCheck(packId, onDone);
+  const check = useLevelCheck(packId, onDone);
+  const { pack, deck, state, dispatch, script, leaving } = check;
 
   return (
     <Screen>
       <LevelBar
         step={state.step}
         scriptAsked={script !== null}
+        topicsFollow={check.topicsFollow}
         place={place}
         busy={leaving}
         // BACK on a retake leaves as it is; SKIP also marks the check had.
-        onBack={() => (place === "retake" ? onDone?.() : finish(null))}
+        onBack={() => (place === "retake" ? onDone?.() : check.finish(null))}
       />
       {state.step === "topics" ? (
         <TopicCheck
           deck={{ ...deck, madeUp: state.madeUpLeft }}
           difficulty={state.difficulty}
           busy={leaving}
-          onLeave={leave}
+          onLeave={check.leave}
         />
       ) : (
         <ScrollView
@@ -73,10 +63,14 @@ export function LevelCheck({
           contentContainerStyle={levelStyles.main}
         >
           {state.step === "script" && script !== null && (
-            <ScriptStep pack={pack} script={script} onContinue={readScript} />
+            <ScriptStep
+              pack={pack}
+              script={script}
+              onContinue={check.readScript}
+            />
           )}
           {state.step === "where" && (
-            <WhereStep pack={pack} onContinue={begin} />
+            <WhereStep pack={pack} onContinue={check.begin} />
           )}
           {state.step === "band" && (
             <BandStep
@@ -97,7 +91,11 @@ export function LevelCheck({
             />
           )}
           {state.step === "result" && (
-            <ResultStep state={state} onStart={start} />
+            <ResultStep
+              state={state}
+              topicsFollow={check.topicsFollow}
+              onStart={check.start}
+            />
           )}
         </ScrollView>
       )}

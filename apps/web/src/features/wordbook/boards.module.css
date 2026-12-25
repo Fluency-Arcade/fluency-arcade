@@ -385,6 +385,9 @@
   gap: 4px;
   align-items: flex-end;
   height: calc(56px * var(--s));
+
+  /* At the foot of its chart, so two charts share a line when only one caption wraps (#1346). */
+  margin-top: auto;
   border-bottom: 3px solid var(--ink);
 }
 

@@ -4,7 +4,6 @@ import {
   FIRST_WHERE,
   SCRIPT_ANSWERS,
   type ScriptAnswer,
-  stepCount,
   WHERE_ANSWERS,
   type WhereAnswer,
 } from "@fluency-arcade/core/features/level-check/levelCheck";
@@ -32,12 +31,12 @@ const SCRIPT_TILES = Object.keys(SCRIPT_ANSWERS) as ScriptAnswer[];
  * flat, and two flat tiles in a box as tall as WHERE ARE YOU?'s two rows,
  * which CAN YOU READ …? keeps too. Once the pack is known it shows that step,
  * CAN YOU READ …? with YES picked on a pack `askedScript` names (#790), else
- * WHERE ARE YOU? with A FEW BASICS.
+ * WHERE ARE YOU? with A FEW BASICS. The step text stays flat either way: how
+ * many steps there are waits on the pack's topics (#1339), which the shell
+ * doesn't hold.
  */
 export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
   const t = await getTranslations();
-
-  const of = stepCount(pack != null && askedScript(pack) != null);
 
   return (
     <div
@@ -57,18 +56,7 @@ export async function LevelSkeleton({ pack }: { pack: PackShell | null }) {
             </h1>
             <div className={n.barCorner}>
               <span className={l.stepText}>
-                {pack ? (
-                  <>
-                    <span className={l.wide}>
-                      {t("levelCheck.step", { n: 1, of })}
-                    </span>
-                    <span className={l.narrow}>
-                      {t("levelCheck.stepShort", { n: 1, of })}
-                    </span>
-                  </>
-                ) : (
-                  <Bar width={6} dim />
-                )}
+                <Bar width={6} dim />
               </span>
             </div>
           </header>

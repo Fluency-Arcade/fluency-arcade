@@ -324,6 +324,22 @@
   background: var(--track);
 }
 
+/* A guest's STUDY: the locked scenes' muted look, on the board's light tones. */
+.stepLocked,
+.stepLocked:hover {
+  color: var(--muted);
+  background: var(--track);
+  border-color: var(--track-edge);
+}
+
+.stepLocked .stepNumber {
+  background: var(--muted);
+}
+
+.stepLock {
+  display: flex;
+}
+
 .stepTop {
   display: flex;
   gap: 10px;

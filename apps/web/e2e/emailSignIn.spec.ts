@@ -81,6 +81,35 @@ async function signOut(page: Page) {
   await expect(accountChip(page)).toBeHidden();
 }
 
+test("CREATE ACCOUNT and SIGN IN keep the email and password already typed, FORGOT PASSWORD? only the email", async ({
+  page,
+  isMobile,
+}) => {
+  const email = `${randomUUID()}@e2e.invalid`;
+  const emailField = panel(page).getByLabel(text.email);
+  const passwordField = panel(page).getByLabel(text.password, { exact: true });
+
+  await page.goto("/");
+  await openSignIn(page, isMobile);
+  await emailField.fill(email);
+  await passwordField.fill(PASSWORD);
+
+  // Typed before picking CREATE ACCOUNT: both are still there (#1339).
+  await switchTo(page, text.createAccount, text.titles.signUp);
+  await expect(emailField).toHaveValue(email);
+  await expect(passwordField).toHaveValue(PASSWORD);
+
+  await switchTo(page, text.signIn, en.account.panelTitle);
+  await expect(emailField).toHaveValue(email);
+  await expect(passwordField).toHaveValue(PASSWORD);
+
+  // FORGOT PASSWORD? has no password field, and coming back starts it empty.
+  await switchTo(page, text.forgot, text.titles.forgot);
+  await expect(emailField).toHaveValue(email);
+  await switchTo(page, text.signIn, en.account.panelTitle);
+  await expect(passwordField).toHaveValue("");
+});
+
 test("a guest makes an account with email and password, confirms it and signs in", async ({
   page,
   isMobile,

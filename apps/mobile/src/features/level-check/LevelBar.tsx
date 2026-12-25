@@ -14,12 +14,14 @@ export type LevelPlace = "first" | "retake";
 
 /**
  * The level check's top bar (boards Lv59Kit, Lv59BPhone): BACK on a retake
- * only, the FIND YOUR LEVEL strip, the step, and SKIP on a first visit
- * until the result.
+ * only, the FIND YOUR LEVEL strip, the step (one more where `topicsFollow`,
+ * which the result and TOPICS YOU KNOW? then show too, #1339), and SKIP on a
+ * first visit until the result.
  */
 export function LevelBar({
   step,
   scriptAsked,
+  topicsFollow,
   place,
   busy,
   onBack,
@@ -27,6 +29,8 @@ export function LevelBar({
   step: LevelCheckState["step"];
   /** Whether CAN YOU READ …? is asked, which counts one more step. */
   scriptAsked: boolean;
+  /** Whether TOPICS YOU KNOW? comes after the result, as the check's last step. */
+  topicsFollow: boolean;
   place: LevelPlace;
   /** Saving and leaving: BACK and SKIP do nothing more. */
   busy: boolean;
@@ -34,8 +38,9 @@ export function LevelBar({
   onBack: () => void;
 }) {
   const t = useTranslations();
-  const number = stepNumber(step, scriptAsked);
-  const of = stepCount(scriptAsked);
+  const number = stepNumber(step, scriptAsked, topicsFollow);
+  const of = stepCount(scriptAsked, topicsFollow);
+  const ended = step === "result" || step === "topics";
 
   return (
     <>
@@ -59,7 +64,7 @@ export function LevelBar({
               {t("levelCheck.stepShort", { n: number, of })}
             </Text>
           )}
-          {place === "first" && number !== null && (
+          {place === "first" && !ended && (
             <PixelButton
               variant="quiet"
               label={t("levelCheck.skip")}
