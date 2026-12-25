@@ -414,6 +414,7 @@ export const fr = {
     needsSound: "Il faut du son",
     best: "MEILLEUR",
     bestWpm: "MEILLEUR MPM",
+    bestUnit: "MPM",
     play: "JOUER",
     keys: "<k>1–7</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
   },

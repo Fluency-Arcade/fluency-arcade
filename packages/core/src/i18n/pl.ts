@@ -399,6 +399,7 @@ export const pl = {
     needsSound: "Wymaga dźwięku",
     best: "REKORD",
     bestWpm: "REKORD SŁÓW/MIN",
+    bestUnit: "SŁÓW/MIN",
     play: "GRAJ",
     keys: "<k>1–7</k> otwiera grę · <k>← → ↑ ↓</k> przesuwa · <k>ENTER</k> ją otwiera.",
   },

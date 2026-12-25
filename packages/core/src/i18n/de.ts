@@ -403,6 +403,7 @@ export const de = {
     needsSound: "Braucht Ton",
     best: "BESTWERT",
     bestWpm: "BESTE WPM",
+    bestUnit: "WPM",
     play: "SPIELEN",
     keys: "<k>1–7</k> öffnen ein Spiel · <k>← → ↑ ↓</k> bewegen · <k>ENTER</k> öffnet es.",
   },
