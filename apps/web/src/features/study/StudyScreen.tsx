@@ -20,6 +20,7 @@ export function StudyScreen({
   shelf,
   linked,
   opening,
+  link,
 }: {
   /** The topics the pack offers (none: no TOPIC row). */
   topics: readonly Topic[];
@@ -28,10 +29,14 @@ export function StudyScreen({
   linked: LinkedSet | null;
   /** The deck a link asks DECK to open on; null for DUE when anything is due, else NEW WORDS. */
   opening: StudySet | null;
+  /** The link's deck, scene and missed words: another link opens a fresh board, a refresh of the account's data never does. */
+  link: string;
 }) {
   return (
     <MenuScreen>
+      {/* Next keeps this page's state from one link to the next (Activity): each link gets its own board (#1315). */}
       <Study
+        key={link}
         topics={topics}
         shelf={shelf}
         linked={linked}

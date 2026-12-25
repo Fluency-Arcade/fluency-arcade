@@ -72,8 +72,15 @@ async function Shelf({
   ]);
 
   // `?deck=due`, from the Wordbook's PRACTISE N DUE (#786): DECK opens on DUE.
+  // `link` is the address's own deck, not `linked`, which a refresh empties (#1315).
   return (
     <StudyScreen
+      link={JSON.stringify([
+        params.deck,
+        params.scene,
+        params.missed,
+        params.from,
+      ])}
       topics={offeredTopics(pack, "words")}
       shelf={shelf}
       linked={linked}
