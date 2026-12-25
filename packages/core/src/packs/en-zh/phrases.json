@@ -125,7 +125,6 @@
   "phrase.where-is-the-station": [
     "车站在哪里？",
     "车站在哪儿？",
-    "请问车站怎么走？",
     "火车站在哪里？"
   ],
   "phrase.what-time-is-it": [
@@ -332,8 +331,7 @@
   "phrase.no-problem": [
     "没问题。",
     "没事。",
-    "没关系。",
-    "小事一桩。"
+    "没关系。"
   ],
   "phrase.never-mind": [
     "没关系。",
