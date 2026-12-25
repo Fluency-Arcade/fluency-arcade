@@ -1,10 +1,15 @@
-import { RULES } from "@fluency-arcade/core/config/game";
-import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
+import { RED_PEN_ID, RULES } from "@fluency-arcade/core/config/game";
+import {
+  ALL_GOOD,
+  redPenGaps,
+} from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { GAP_MARKER } from "@fluency-arcade/core/packs/types";
 import { expect, type Locator, type Page } from "@playwright/test";
+import { eq } from "drizzle-orm";
 
+import { bestScore, duel, roundResult } from "../src/server/schema";
 import { setChip } from "./fixtures/chips";
 import {
   band,
@@ -16,6 +21,7 @@ import {
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 import { allGood, liveTile, onBoard, ownText, tiles } from "./fixtures/redPen";
+import { test as signedIn, testDb } from "./fixtures/signedIn";
 
 /**
  * Red pen (#1308): a sentence on the chalkboard, one word of it wrong or
@@ -223,3 +229,92 @@ test("START at game over deals a new run with every heart back", async ({
   await expect(hearts(page, RULES.startHearts)).toBeVisible();
   await fastForwardTo(page, liveTile(page));
 });
+
+signedIn(
+  "an account keeps the run as one Gap Guard duel answered by PICK, each tap and ALL GOOD as given, and its best under Red pen",
+  async ({ page, signedIn: player, isMobile }) => {
+    const gaps = await startRun(page);
+    /** What each round should be kept as, in order. */
+    const kept: { outcome: string; given: string | null }[] = [];
+
+    // One right answer: the wrong tile tapped, or ALL GOOD on a right sentence.
+    const won = await onBoard(page, gaps);
+
+    if (won.wrong === null) {
+      await press(page, isMobile, "0", allGood(page));
+      kept.push({ outcome: "correct", given: ALL_GOOD });
+    } else {
+      const text = ownText(await tiles(page).nth(won.wrong).innerText());
+
+      await tapTile(page, isMobile, won.wrong);
+      kept.push({ outcome: "correct", given: text });
+    }
+
+    await nextSentence(page, en.correct);
+
+    // A wrong tap: its tile's text is what was given.
+    const tapped = await onBoard(page, gaps);
+    const miss = tapped.wrong === 0 ? 1 : 0;
+    const missText = ownText(await tiles(page).nth(miss).innerText());
+
+    await tapTile(page, isMobile, miss);
+    kept.push({ outcome: "wrong", given: missText });
+    await nextSentence(page, en.wrong);
+
+    // The time runs out: nothing given.
+    await runOutFuse(page, RULES.startHearts - 2);
+    kept.push({ outcome: "timeout", given: null });
+    await fastForwardTo(page, liveTile(page));
+
+    // The last heart: ALL GOOD on a wrong sentence, or a tap on a right one.
+    const last = await onBoard(page, gaps);
+
+    if (last.wrong === null) {
+      const text = ownText(await tiles(page).first().innerText());
+
+      await tapTile(page, isMobile, 0);
+      kept.push({ outcome: "wrong", given: text });
+    } else {
+      await press(page, isMobile, "0", allGood(page));
+      kept.push({ outcome: "wrong", given: ALL_GOOD });
+    }
+
+    await fastForwardTo(page, gameOver(page));
+
+    // One duel for the run, as Gap Guard answered by PICK.
+    await expect
+      .poll(() => testDb.select().from(duel).where(eq(duel.userId, player.id)))
+      .toMatchObject([
+        {
+          packId: PACK,
+          minigameId: "gap-guard",
+          answerBy: "pick",
+          rounds: kept.length,
+        },
+      ]);
+
+    const rounds = await testDb
+      .select()
+      .from(roundResult)
+      .where(eq(roundResult.userId, player.id))
+      .orderBy(roundResult.at);
+
+    expect(rounds.map(({ outcome, given }) => ({ outcome, given }))).toEqual(
+      kept,
+    );
+    expect(rounds.every((r) => r.promptKind === "gap")).toBe(true);
+    // A timeout has no answer time; every answer has one.
+    expect(rounds.map((r) => r.answerMs === null)).toEqual(
+      kept.map((k) => k.given === null),
+    );
+
+    // The best is kept under Red pen's own id, not Gap Guard's.
+    const bests = await testDb
+      .select()
+      .from(bestScore)
+      .where(eq(bestScore.userId, player.id));
+
+    expect(bests).toMatchObject([{ packId: PACK, minigameId: RED_PEN_ID }]);
+    expect(bests[0].score).toBeGreaterThan(0);
+  },
+);

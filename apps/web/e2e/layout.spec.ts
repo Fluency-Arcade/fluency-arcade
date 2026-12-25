@@ -4,7 +4,10 @@ import {
   SETTING_KEYS,
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
-import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import {
+  ARCADE_GAMES,
+  gameSettingKey,
+} from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
@@ -29,6 +32,7 @@ import {
   learnPath,
 } from "../src/features/learn/learnPage";
 import { FIT_STEPS_CHOICE } from "../src/lib/useFitText";
+import { bestScore } from "../src/server/schema";
 import { gapAnswers } from "./fixtures/answers";
 import { setChip } from "./fixtures/chips";
 import { fastForwardTo, gameOver, playToGameOver } from "./fixtures/duel";
@@ -44,7 +48,7 @@ import {
 import { expectHydrated } from "./fixtures/hydration";
 import { choosePractice, seedPractice } from "./fixtures/practice";
 import { allGood, liveTile, onBoard, tiles } from "./fixtures/redPen";
-import { test as signedIn } from "./fixtures/signedIn";
+import { test as signedIn, testDb } from "./fixtures/signedIn";
 import { textIn } from "./fixtures/text";
 
 const messages: InterfaceText = en;
@@ -2437,6 +2441,16 @@ for (const pack of [PACK, "fr-en"]) {
       await fastForwardTo(page, liveTile(page));
 
       const first = await boxes();
+      // The board fills the scene: only the clock's and the window's strip of wall over it, and the floor under it.
+      const [board, scene] = await Promise.all([
+        chalkboard.boundingBox(),
+        chalkboard.locator("xpath=..").boundingBox(),
+      ]);
+
+      expect(board?.height ?? 0).toBeGreaterThanOrEqual(
+        0.7 * (scene?.height ?? 0),
+      );
+      expect((board?.y ?? 0) - (scene?.y ?? 0)).toBeLessThanOrEqual(90);
 
       for (let round = 0; round < 6; round++) {
         const { wrong } = await onBoard(page, gaps);
@@ -2489,3 +2503,82 @@ for (const pack of [PACK, "fr-en"]) {
     });
   }
 }
+
+// The ARCADE page (#1308): six cards in one row were too narrow for an
+// account's BEST beside PLAY, so they sit in two rows. German has the
+// longest BEST and PLAY (BESTWERT, SPIELEN), and only an account has a BEST.
+signedIn.describe("the ARCADE page in German", () => {
+  const pack = "en-de";
+
+  // An English voice, so the two spoken games' cards are lit.
+  signedIn.use({ guestPack: pack, voiceLang: "en-US" });
+
+  signedIn(
+    "its cards hold an account's BEST and PLAY at every desktop width, and the page fits 1280x800",
+    async ({ page, signedIn: player }) => {
+      await page
+        .context()
+        .addCookies([
+          { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+        ]);
+      await testDb.insert(bestScore).values(
+        ARCADE_GAMES.map((minigameId) => ({
+          userId: player.id,
+          packId: pack,
+          minigameId,
+          score: 8888,
+        })),
+      );
+
+      for (const size of [
+        { width: 1024, height: 768 },
+        { width: 1180, height: 820 },
+        { width: 1280, height: 800 },
+        { width: 1440, height: 900 },
+      ]) {
+        await page.setViewportSize(size);
+        await page.goto("/arcade");
+
+        const cards = page.getByRole("main").getByRole("link");
+
+        await expect(cards).toHaveCount(ARCADE_GAMES.length);
+        await expect(cards.first()).toContainText("8888");
+
+        // How far any part of a card runs past the card's own edge.
+        const over = await cards.evaluateAll((all) =>
+          all.map((card) => {
+            const edge = card.getBoundingClientRect();
+
+            return Math.max(
+              0,
+              ...[...card.querySelectorAll("*")]
+                .filter(
+                  (part) => getComputedStyle(part).position !== "absolute",
+                )
+                .map((part) => {
+                  const b = part.getBoundingClientRect();
+
+                  return Math.max(b.right - edge.right, b.bottom - edge.bottom);
+                }),
+            );
+          }),
+        );
+
+        expect(over, `at ${String(size.width)}px`).toEqual(
+          ARCADE_GAMES.map(() => 0),
+        );
+        expect(await scrollsSideways(page)).toBe(false);
+
+        if (size.width === 1280) {
+          expect(
+            await page.evaluate(
+              () =>
+                document.documentElement.scrollHeight -
+                document.documentElement.clientHeight,
+            ),
+          ).toBe(0);
+        }
+      }
+    },
+  );
+});
