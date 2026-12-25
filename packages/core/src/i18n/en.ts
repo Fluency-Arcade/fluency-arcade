@@ -489,15 +489,8 @@ export const en = {
     chipAria: "{label}: {value}. Press to change.",
     /** The chip that opens HOW TO PLAY. */
     howToAria: "How to play",
-    /** The phone app's SETTINGS chip, which opens its pop-up, and the pop-up's title (#859). */
-    settings: "SETTINGS",
-    /** The SETTINGS pop-up's button that closes it. */
-    done: "DONE",
     /** START's key tag on a desktop (#859). */
     enterKey: "ENTER",
-    /** The phone app's Wordbies direction row: the base and target codes, from → to. */
-    direction: "{from} → {to}",
-    directionLabel: "Direction",
     /** Wordbies' language chip (#1252): the language answered in. */
     languageLabel: "Answer in",
     /** The × on Avalanche run's grammar point chip (#1031), which goes back to the player's own settings: the point's form and name. */

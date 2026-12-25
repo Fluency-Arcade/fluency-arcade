@@ -231,6 +231,14 @@ export function choiceRound(
  * its word shown as `side` shows it and three other pack words dealt as
  * Multiple choice deals them, none of them an answer the round takes.
  */
+/**
+ * Whether a pack's word picks answered this way can carry a reading under
+ * them (`choiceRound`'s `readings`): target-language answers in a pack whose
+ * words have readings. A blank row of picks takes their height (#1253).
+ */
+export const choicesRead = (pack: LanguagePack, direction: Direction) =>
+  direction === "toTarget" && askableWords(pack).some((w) => w.reading);
+
 export function withWordChoices(
   pack: LanguagePack,
   word: WordItem,

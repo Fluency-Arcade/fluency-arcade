@@ -929,5 +929,133 @@
   {
     "itemId": "phrase.thanks-for-the-meal",
     "note": "Said after eating. Before a meal, say 잘 먹겠습니다."
+  },
+  {
+    "itemId": "입.mouth",
+    "note": "입 is the mouth, as in 입술 (lips). 입다 (to wear) looks similar but is a different word."
+  },
+  {
+    "itemId": "길.road",
+    "note": "길 is a road, a path or a way: 길을 묻다 is to ask the way and 길을 잃다 is to get lost."
+  },
+  {
+    "itemId": "먹다.eat",
+    "note": "먹다 also covers taking medicine: 약을 먹다. To someone older, say 드세요, not 먹어요."
+  },
+  {
+    "itemId": "마시다.drink",
+    "note": "마시다 is for drinking liquids: 물을 마시다, 술을 마시다 (to drink alcohol). Medicine is 먹다, not 마시다."
+  },
+  {
+    "itemId": "알다.know",
+    "note": "알다 is to know a fact or a person; 모르다 is to not know. 알겠어요 means 'I understand'."
+  },
+  {
+    "itemId": "있다.be-there",
+    "note": "있다 is to be (there) and to have: 돈이 있다. For a person you respect, to be there is 계시다."
+  },
+  {
+    "itemId": "드리다.offer",
+    "note": "드리다 is the humble form of 주다: you give to someone you respect, as in 선물을 드리다."
+  },
+  {
+    "itemId": "나이.age",
+    "note": "나이 is the plain word for age. For an older person, ask about their 연세 instead."
+  },
+  {
+    "itemId": "이름.name",
+    "note": "이름 is a name. For someone you respect, the polite word is 성함."
+  },
+  {
+    "itemId": "가르치다.teach",
+    "note": "가르치다 is to teach and 배우다 is to learn: 선생님이 가르치고 학생이 배워요."
+  },
+  {
+    "itemId": "팔다.sell",
+    "note": "팔다 is to sell and 사다 is to buy: 가게에서 과일을 팔아요. 팔 (arm) is a different word."
+  },
+  {
+    "itemId": "닫다.close",
+    "note": "닫다 is to close a door or window. A shop closing for the day is 문을 닫다; opening is 문을 열다."
+  },
+  {
+    "itemId": "끄다.turn-off",
+    "note": "끄다 switches off a light or a TV and puts out a fire: 불을 끄다. Switching on is 켜다."
+  },
+  {
+    "itemId": "분.minute",
+    "note": "분 counts minutes: 십오 분. The same sound is a respectful word for a person: 이분."
+  },
+  {
+    "itemId": "아버지.father",
+    "note": "아버지 is the polite word for your father. 아빠 is daddy, used by children and in the family."
+  },
+  {
+    "itemId": "아빠.dad",
+    "note": "아빠 is dad or daddy, warm and casual. To others, 아버지 is more polite."
+  },
+  {
+    "itemId": "아침.morning",
+    "note": "아침 is the early morning and also breakfast: 아침을 먹다 is to have breakfast."
+  },
+  {
+    "itemId": "저녁.evening",
+    "note": "저녁 is the evening and also dinner: 저녁을 먹다 is to have dinner."
+  },
+  {
+    "itemId": "보다.see",
+    "note": "보다 covers to see, look at and watch: 영화를 보다. With 시험 it means to take a test: 시험을 보다."
+  },
+  {
+    "itemId": "오다.come",
+    "note": "오다 is to come towards the speaker; 가다 is to go away from the speaker."
+  },
+  {
+    "itemId": "좋다.good",
+    "note": "좋다 describes something as good. The verb for liking is 좋아하다: 커피를 좋아해요."
+  },
+  {
+    "itemId": "빠르다.fast",
+    "note": "빠르다 is fast or quick. Early in time is 이르다, and the adverb early is 일찍."
+  },
+  {
+    "itemId": "느리다.slow",
+    "note": "느리다 is slow in speed. Late is 늦다; don't mix the two up."
+  },
+  {
+    "itemId": "어렵다.difficult",
+    "note": "어렵다 is difficult; its opposite is 쉽다. In polite speech it becomes 어려워요."
+  },
+  {
+    "itemId": "쉽다.easy",
+    "note": "쉽다 is easy. In polite speech it becomes 쉬워요, and 쉬다 (to rest) is a different verb."
+  },
+  {
+    "itemId": "시험.test",
+    "note": "시험 is a test or an exam. You take it with 시험을 보다, not 시험을 하다."
+  },
+  {
+    "itemId": "공부.study",
+    "note": "공부 is study. The verb is 공부하다: 한국어를 공부해요."
+  },
+  {
+    "itemId": "회사.company",
+    "note": "회사 is a company. A 회사원 is a company employee, an office worker."
+  },
+  {
+    "itemId": "가게.shop",
+    "note": "가게 is a small shop. 상점 is more formal, and a supermarket is 마트."
+  },
+  {
+    "itemId": "은행.bank",
+    "note": "은행 is a bank. The same spelling is a ginkgo too; the ginkgo tree is 은행나무."
+  },
+  {
+    "itemId": "신발.shoes",
+    "note": "신발 means shoes or footwear in general. 구두 are leather dress shoes and 운동화 are trainers."
+  },
+  {
+    "itemId": "문.door",
+    "note": "문 is a door or a gate: 문을 열다 is to open it. A window is 창문."
   }
 ]

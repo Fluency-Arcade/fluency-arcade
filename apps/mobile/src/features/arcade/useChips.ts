@@ -1,40 +1,31 @@
-import { DIFFICULTIES, DIRECTIONS } from "@fluency-arcade/core/config/game";
-import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { DIFFICULTIES } from "@fluency-arcade/core/config/game";
 import {
-  type SettingRow,
-  settingRow,
-} from "@fluency-arcade/core/features/arcade/settingRow";
+  answerName,
+  LANGUAGE_STEPS,
+} from "@fluency-arcade/core/features/arcade/answerLanguage";
+import { nextStep } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "use-intl";
 
 import { useSettings } from "@/features/settings/SettingsProvider";
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
-import type { ChipIcon } from "./chipIcons";
-
 /**
- * The difficulty chip under START (#881, the web's #859): every value's
- * name, so the chip is as wide as the widest, and the chosen one's place.
+ * A chip under START that a tap steps (#881, the web's #859): every
+ * value's name, so the chip is as wide as the widest, and the chosen one's
+ * place.
  */
-export interface DifficultyChip {
+export interface StepChip {
   /** The setting's name, for screen readers. */
   label: string;
   names: readonly string[];
   at: number;
-  /** Steps to the next difficulty, round from HARD to EASY. */
+  /** Steps to the next value, round from the last to the first. */
   onStep: () => void;
 }
 
-/** One setting in a game's SETTINGS pop-up: its row, named, with its chip icon. */
-export type GameSetting = SettingRow & {
-  label: string;
-  icon: ChipIcon;
-  /** Its options in a grid of this many to a row (TOPIC's), else side by side. */
-  cols?: number;
-};
-
 /** A game's own difficulty (#823). */
-export function useDifficultyChip(game: AppArcadeGame): DifficultyChip {
+export function useDifficultyChip(game: AppArcadeGame): StepChip {
   const t = useTranslations();
   const { difficultyFor, setGameDifficulty } = useSettings();
   const value = difficultyFor(game);
@@ -49,28 +40,17 @@ export function useDifficultyChip(game: AppArcadeGame): DifficultyChip {
   };
 }
 
-/** Wordbies' direction, Word Strike's: base → target or back, by the languages' codes. */
-export function useDirectionSetting(pack: PackShell): GameSetting {
+/** Wordbies' language chip (#1253, the web's #1252, round 75 option C): the language answered in, which sets Word Strike's direction. */
+export function useLanguageChip(pack: PackShell): StepChip {
   const t = useTranslations();
   const { direction, setDirection } = useSettings();
-  const { base, target } = pack.meta;
 
   return {
-    label: t("readyChips.directionLabel"),
-    icon: "swap",
-    ...settingRow({
-      values: DIRECTIONS,
-      open: DIRECTIONS,
-      value: direction,
-      set: setDirection,
-      name: (v) => {
-        const [from, to] = v === "toTarget" ? [base, target] : [target, base];
-
-        return t("readyChips.direction", {
-          from: from.code.toUpperCase(),
-          to: to.code.toUpperCase(),
-        });
-      },
-    }),
+    label: t("readyChips.languageLabel"),
+    names: LANGUAGE_STEPS.map((d) => answerName(pack, d)),
+    at: LANGUAGE_STEPS.indexOf(direction),
+    onStep: () => {
+      setDirection(nextStep(LANGUAGE_STEPS, direction));
+    },
   };
 }

@@ -1,19 +1,10 @@
-import {
-  type ChoiceMark,
-  choiceMark,
-} from "@fluency-arcade/core/game/minigames/shared/choiceMark";
-import { Pressable, StyleSheet, View } from "react-native";
+import { choiceMark } from "@fluency-arcade/core/game/minigames/shared/choiceMark";
+import { StyleSheet, View } from "react-native";
 
-import { LangText } from "@/components/LangText";
 import type { ControlsProps } from "@/game/controlsProps";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { fonts } from "@/theme/theme";
 
-/** Marks after the round: the pick right or wrong, and the answer shown. */
-const MARK_COLOR: Record<ChoiceMark, string> = {
-  right: colors.player,
-  wrong: colors.rival,
-  reveal: colors.accent,
-};
+import { ChoiceButton } from "./ChoiceButton";
 
 /**
  * The picking layout the choice minigames share: the round's options side by
@@ -48,60 +39,38 @@ export function ChoiceControls({
 
   return (
     <View style={[styles.row, oneRow && styles.noWrap]}>
-      {options.map((option) => {
-        const mark = choiceMark(option, round, outcome);
-        const reading = waiting ? undefined : round.readings?.[option];
-
-        return (
-          <Pressable
-            key={`${round.promptId}-${option}`}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !live }}
-            disabled={!live}
-            onPress={() => onSubmit(option)}
-            style={({ pressed }) => [
-              styles.choice,
-              options.length === 4 && styles.oneOfFour,
-              column && styles.oneRow,
-              compact && styles.compact,
-              oneRow && styles.fourInRow,
-              fit && { minHeight: fit.height },
-              mark && { backgroundColor: MARK_COLOR[mark] },
-              pressed && styles.pressed,
-            ]}
-          >
-            <LangText
-              t={{ text: waiting ? " " : option, lang: code, dir, reading }}
-              numberOfLines={fit ? undefined : reading == null ? 1 : 2}
-              adjustsFontSizeToFit={!fit}
-              style={[
-                styles.text,
-                compact && styles.compactText,
-                fit && { fontSize: fit.font, lineHeight: fit.font * 1.2 },
-              ]}
-            />
-          </Pressable>
-        );
-      })}
+      {options.map((option) => (
+        <ChoiceButton
+          key={`${round.promptId}-${option}`}
+          t={{
+            text: waiting ? " " : option,
+            lang: code,
+            dir,
+            reading: waiting ? undefined : round.readings?.[option],
+          }}
+          mark={choiceMark(option, round, outcome)}
+          disabled={!live}
+          onPress={() => onSubmit(option)}
+          fitted={fit != null}
+          style={[
+            options.length === 4 && styles.oneOfFour,
+            column && styles.oneRow,
+            compact && styles.compact,
+            oneRow && styles.fourInRow,
+            fit && { minHeight: fit.height },
+          ]}
+          textStyle={[
+            compact && styles.compactText,
+            fit && { fontSize: fit.font, lineHeight: fit.font * 1.2 },
+          ]}
+        />
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  choice: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 0,
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 56,
-    paddingHorizontal: 6,
-    backgroundColor: colors.board,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-    boxShadow: pixelShadow(4, colors.ink),
-  },
   // Two to a row: wider than a third of it, so the third option wraps.
   oneOfFour: { flexBasis: "40%" },
   oneRow: { flexBasis: "100%", minHeight: 48 },
@@ -116,6 +85,4 @@ const styles = StyleSheet.create({
     minHeight: 0,
   },
   compactText: { fontFamily: fonts.pixelBold, fontSize: 22 },
-  pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
-  text: { fontSize: 24, color: colors.ink, textAlign: "center" },
 });

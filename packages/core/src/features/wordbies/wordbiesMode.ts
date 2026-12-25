@@ -15,7 +15,7 @@ export interface WordbiesMode {
 }
 
 /**
- * The web's Wordbies at each difficulty: EASY picks from four, NORMAL types
+ * Wordbies at each difficulty, on the web and the app (#1253): EASY picks from four, NORMAL types
  * with letters filling in, HARD types with none at NORMAL's pace.
  */
 const MODES = {
@@ -26,3 +26,16 @@ const MODES = {
 
 export const wordbiesMode = (difficulty: Difficulty): WordbiesMode =>
   MODES[difficulty];
+
+/**
+ * HOW TO PLAY's steps in a mode, by message key (#1253): a Wordbie walks in,
+ * then its answer picked from four or typed, and the letters filling in
+ * only where its tags do (NORMAL).
+ */
+export const wordbiesHowToSteps = (mode: WordbiesMode) => [
+  "wordbies.howTo.steps.0" as const,
+  mode.answerBy === "pick"
+    ? ("wordbies.howTo.pickStep" as const)
+    : ("wordbies.howTo.steps.1" as const),
+  ...(mode.letters ? (["wordbies.howTo.steps.2"] as const) : []),
+];
