@@ -1043,6 +1043,33 @@ export const en = {
       back: "BACK",
     },
   },
+  /** Word lessons at `/study/lessons` (#1299): a topic's words five at a time, met and then drilled. */
+  lessons: {
+    pageTitle: "Lessons",
+    /** The study hub's card and the topics screen's title strip. */
+    title: "LESSONS",
+    /** The topics screen's tiles, named for screen readers. */
+    topicsLabel: "Topics",
+    /** A topic tile's lessons done of its lessons, and the tile's name for screen readers. */
+    count: "{done} / {of}",
+    tileAria: "{topic}: {done} of {of} lessons done",
+    /** A lesson's bar: which lesson of its topic it is (n/of on a phone). */
+    lesson: "LESSON {n} OF {of}",
+    lessonShort: "{n}/{of}",
+    meet: "MEET {n} WORDS",
+    /** MEET 5 WORDS' list, named for screen readers. */
+    wordsLabel: "This lesson's words",
+    start: "START",
+    /** A word round's options, named for screen readers (a meaning round's are `script.meanings`). */
+    words: "Words",
+    done: "LESSON DONE",
+    /** A word's tick or cross at LESSON DONE, for screen readers. */
+    markRight: "{word}: right",
+    markMissed: "{word}: missed",
+    next: "NEXT LESSON",
+    /** NEXT LESSON's place on a topic's last lesson: back to the topics screen. */
+    allTopics: "ALL TOPICS",
+  },
   /** Story mode (#594): the scene list, a scene's page and steps, the scene game and its game over. */
   story: {
     pageTitle: "Story",
