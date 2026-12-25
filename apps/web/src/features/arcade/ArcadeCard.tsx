@@ -9,19 +9,20 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { HeadphonesIcon } from "../../components/icons/HeadphonesIcon";
 import { CardSettings } from "./CardSettings";
 import { useArcadeVoice } from "./useArcadeVoice";
 
+import styles from "../duel/game.module.css";
 import a from "./arcade.module.css";
 
 /**
- * One game's card on the ARCADE page (round 64, `Ar64BDesk`): `head` (its
- * number key, art and name), its line, the account's `best`, PLAY and what
- * its settings are, with a spoken game's headphones mark (#1036). A
- * spoken game with no voice for the language on this device is dimmed,
- * says so, and opens nothing (`Ar64BNoVoiceDesk`).
+ * One game's tile on the ARCADE page (round 76, D1): `head` (its number
+ * key, picture and name), then its difficulty and the account's `best`,
+ * with a spoken game's headphones as a badge on its corner (#1036). Its
+ * line is for screen readers only. A spoken game with no voice for the
+ * language on this device is dimmed, says so to a screen reader in its
+ * line's place, shows no BEST and opens nothing.
  */
 export function ArcadeCard({
   game,
@@ -41,27 +42,17 @@ export function ArcadeCard({
   const body = (
     <>
       {head}
-      <span className={a.line}>
+      <span className={styles.srOnly}>
         {dimmed ? t("arcadePage.noVoice", { language }) : line}
       </span>
-      <span className={a.foot}>
-        {dimmed ? null : best}
-        {!dimmed && (
-          <span className={a.play}>
-            {t("arcadePage.play")}
-            <ChevronIcon className={a.chevron} />
-          </span>
-        )}
-      </span>
-      <span className={a.meta}>
-        <CardSettings game={game} />
-        {isSpoken(game) && (
-          <HeadphonesIcon
-            label={t("arcadePage.needsSound")}
-            className={a.spoken}
-          />
-        )}
-      </span>
+      <CardSettings game={game} />
+      {dimmed ? <span className={a.best} /> : best}
+      {isSpoken(game) && (
+        <HeadphonesIcon
+          label={t("arcadePage.needsSound")}
+          className={a.spoken}
+        />
+      )}
     </>
   );
 
