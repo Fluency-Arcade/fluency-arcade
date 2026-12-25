@@ -13,6 +13,21 @@ export function isEmailMode(value: unknown): value is EmailMode {
   return (EMAIL_MODES as readonly unknown[]).includes(value);
 }
 
+/** The two states that share the password field's meaning: the password of this email's account. */
+const WITH_PASSWORD: readonly EmailMode[] = ["signIn", "signUp"];
+
+/**
+ * The password the form keeps when a link switches its state (#1339): what
+ * was typed, between SIGN IN and CREATE ACCOUNT, and nothing on any other
+ * switch. It stays in the open form's own state, never stored.
+ */
+export const keptPassword = (
+  from: EmailMode,
+  to: EmailMode,
+  typed: string,
+): string =>
+  WITH_PASSWORD.includes(from) && WITH_PASSWORD.includes(to) ? typed : "";
+
 /** The line under the email form; each is a key of `account.email.notices`. */
 export type EmailNotice =
   | "checkEmail"

@@ -1,14 +1,23 @@
 import {
   type EmailPanel,
   isEmailMode,
+  keptPassword,
 } from "@fluency-arcade/core/features/account/emailPanel";
 import { useActionState } from "react";
 
 import { emailRequest, field } from "./emailAuth";
 import type { ResetReturn } from "./resetReturn";
 
-/** The email form's state and the email last sent, which refills its field (React resets a form after its action). */
-export type EmailFormState = { panel: EmailPanel; email: string };
+/**
+ * The email form's state and what refills its fields (React resets a form
+ * after its action): the email last sent, and the password only across a
+ * switch between SIGN IN and CREATE ACCOUNT (#1339), "" after any request.
+ */
+export type EmailFormState = {
+  panel: EmailPanel;
+  email: string;
+  password: string;
+};
 
 /**
  * The sign-in panel's email form action: SIGN IN, CREATE ACCOUNT, FORGOT
@@ -27,19 +36,28 @@ export function useEmailForm(
       const email = field(form, "email") || prev.email;
       const switchTo = form.get("switchTo");
 
+      const { mode } = prev.panel;
+
       if (isEmailMode(switchTo)) {
-        return { panel: { mode: switchTo, notice: null }, email };
+        return {
+          panel: { mode: switchTo, notice: null },
+          email,
+          password: keptPassword(mode, switchTo, field(form, "password")),
+        };
       }
 
-      const { mode } = prev.panel;
       const panel = await emailRequest(mode, form, reset?.token ?? null);
 
       if (mode === "signIn" && panel.notice === null) {
         await onSignedIn();
       }
 
-      return { panel, email };
+      return { panel, email, password: "" };
     },
-    { panel: reset?.panel ?? { mode: "signIn", notice: null }, email: "" },
+    {
+      panel: reset?.panel ?? { mode: "signIn", notice: null },
+      email: "",
+      password: "",
+    },
   );
 }

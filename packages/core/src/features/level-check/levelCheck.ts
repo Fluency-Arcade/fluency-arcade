@@ -222,17 +222,31 @@ const STEP_NUMBER = {
   topics: null,
 } as const;
 
-/** How many numbered steps the check has: one more when the script is asked. */
-export const stepCount = (scriptAsked: boolean): number =>
-  STEP_NUMBER.quick + (scriptAsked ? 1 : 0);
+/**
+ * How many numbered steps the check has: one more when the script is asked,
+ * and one more where `topicsFollow`, the screen counting TOPICS YOU KNOW? as
+ * its last step (#1339).
+ */
+export const stepCount = (scriptAsked: boolean, topicsFollow = false): number =>
+  STEP_NUMBER.quick + (scriptAsked ? 1 : 0) + (topicsFollow ? 1 : 0);
 
-/** A step's number in STEP n OF `stepCount`, null for the result; the script step is 1 and moves the rest one on. */
+/**
+ * A step's number in STEP n OF `stepCount`, null for the result and TOPICS
+ * YOU KNOW?; the script step is 1 and moves the rest one on. Where
+ * `topicsFollow`, TOPICS YOU KNOW? is the last step and the result before it
+ * keeps the quick check's number, so nothing says the check is over yet.
+ */
 export function stepNumber(
   step: LevelCheckState["step"],
   scriptAsked: boolean,
+  topicsFollow = false,
 ): number | null {
   if (step === "script") {
     return 1;
+  }
+
+  if (topicsFollow && step !== "where" && step !== "band") {
+    return stepCount(scriptAsked, true) - (step === "topics" ? 0 : 1);
   }
 
   const number = STEP_NUMBER[step];
