@@ -2774,13 +2774,16 @@ const brokenNames = (cards: Locator) =>
 
 // Four cards across put each name in a narrow column beside its picture, so
 // names broke inside a word (#1322). German has the longest names.
+// Each course gets a voice in the language it teaches, so its spoken games'
+// cards are lit and all of them show.
 for (const course of [
-  { language: "English", pack: PACK },
-  { language: "German", pack: "en-de" },
+  { language: "English", pack: PACK, voice: "ko-KR" },
+  { language: "German", pack: "en-de", voice: "en-US" },
 ]) {
   test(`the ARCADE page's game names in ${course.language} break only between words at 1024x768 and 1280x800`, async ({
     page,
   }) => {
+    await page.context().addInitScript(fakeSpeech, course.voice);
     await page.context().addCookies([
       {
         name: PACK_COOKIE,
