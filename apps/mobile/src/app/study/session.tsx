@@ -1,6 +1,7 @@
 import {
   LETTER_SOUP_ID,
   RED_PEN_ID,
+  ROAD_SIGNS_ID,
   WORDBIES_ID,
 } from "@fluency-arcade/core/config/game";
 import { sceneWordIds } from "@fluency-arcade/core/features/story/scenes";
@@ -94,7 +95,7 @@ function StudyFor({ packId, params }: { packId: string; params: Params }) {
   );
 }
 
-/** The game a MISSED deck came from, by the name the app gives it; Letter soup and Red pen are web games (#1290, #1308), named for a link from there. */
+/** The game a MISSED deck came from, by the name the app gives it; Letter soup, Red pen and Road signs are web games (#1290, #1308, #1318), named for a link from there. */
 const gameName = (
   t: ReturnType<typeof useTranslations<never>>,
   from: MissedFrom,
@@ -107,4 +108,6 @@ const gameName = (
         ? t("letterSoup.title")
         : from === RED_PEN_ID
           ? t("redPen.title")
-          : minigameName(t, from);
+          : from === ROAD_SIGNS_ID
+            ? t("roadSigns.title")
+            : minigameName(t, from);

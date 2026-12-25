@@ -2,6 +2,7 @@
 
 import { AVALANCHE, RULES } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
+import { ROAD_SIGNS } from "@fluency-arcade/core/config/roadSigns";
 import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
@@ -13,6 +14,7 @@ import { type AnyMinigame, isRoundMinigame } from "@/game/types";
 import { SoupSteps } from "../letter-soup/SoupSteps";
 import { FindMyLevel } from "../level-check/FindMyLevel";
 import { RedPenSteps } from "../red-pen/RedPenSteps";
+import { RoadSignsSteps } from "../road-signs/RoadSignsSteps";
 import { WordbiesSteps } from "../wordbies/WordbiesSteps";
 import { useSoloSettings } from "./soloSettings";
 
@@ -139,6 +141,36 @@ export function PenHowTo({
           t(key, { cap: RULES.comboCap, hearts: RULES.startHearts }),
         ),
         t("redPen.howTo.rule"),
+      ]}
+      findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
+    />
+  );
+}
+
+/** Road signs' HOW TO PLAY (#1318): its steps at the chip's difficulty, a duel's combo rule, its own, and FIND MY LEVEL. */
+export function SignsHowTo({
+  pack,
+  difficulty,
+  signedIn,
+}: {
+  pack: LanguagePack;
+  difficulty: Difficulty;
+  signedIn: boolean;
+}) {
+  const t = useTranslations();
+
+  return (
+    <HowToBody
+      steps={<RoadSignsSteps pack={pack} difficulty={difficulty} />}
+      rules={[
+        // A stage shortens the sign time, not the time to answer: step 3 says so.
+        t("sharedRules.combo", { cap: RULES.comboCap }),
+        // HARD's two signs cost one heart between them.
+        t(
+          ROAD_SIGNS.signs[difficulty] > 1
+            ? "roadSigns.howTo.ruleHard"
+            : "roadSigns.howTo.rule",
+        ),
       ]}
       findMyLevel={<FindMyLevel packId={pack.meta.id} signedIn={signedIn} />}
     />

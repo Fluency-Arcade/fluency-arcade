@@ -1,6 +1,7 @@
 import {
   LETTER_SOUP_ID,
   RED_PEN_ID,
+  ROAD_SIGNS_ID,
   WORDBIES_ID,
 } from "@fluency-arcade/core/config/game";
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
@@ -22,6 +23,7 @@ import { edgeToEdge } from "@/features/duel/edgeToEdge";
 import { LetterSoupScreen } from "@/features/letter-soup/LetterSoupScreen";
 import { SoupSkeleton } from "@/features/letter-soup/SoupSkeleton";
 import { RedPenScreen } from "@/features/red-pen/RedPenScreen";
+import { RoadSignsScreen } from "@/features/road-signs/RoadSignsScreen";
 import { loadChosenMissedLists } from "@/features/study/server/data/missed";
 import { WordbiesScreen } from "@/features/wordbies/WordbiesScreen";
 import { WordbiesSkeleton } from "@/features/wordbies/WordbiesSkeleton";
@@ -90,6 +92,8 @@ async function GameShell({ params }: { params: Params }) {
         <SoupRun />
       ) : game === RED_PEN_ID ? (
         <PenRun />
+      ) : game === ROAD_SIGNS_ID ? (
+        <SignsRun />
       ) : (
         <Game game={game} />
       )}
@@ -159,6 +163,17 @@ async function PenRun() {
   );
 }
 
+/** A Road signs run (#1318): guests play too; only an account keeps its best and word history. */
+async function SignsRun() {
+  const screen = await loadScreen();
+
+  return (
+    <CourseScreen screen={screen}>
+      <RoadSignsScreen />
+    </CourseScreen>
+  );
+}
+
 /**
  * A minigame, the account's missed items read alongside the account so they
  * arrive together: a practice duel from the Wordbook deals the missed
@@ -169,7 +184,10 @@ async function Game({
 }: {
   game: Exclude<
     GameId,
-    typeof WORDBIES_ID | typeof LETTER_SOUP_ID | typeof RED_PEN_ID
+    | typeof WORDBIES_ID
+    | typeof LETTER_SOUP_ID
+    | typeof RED_PEN_ID
+    | typeof ROAD_SIGNS_ID
   >;
 }) {
   const [screen, missed] = await Promise.all([

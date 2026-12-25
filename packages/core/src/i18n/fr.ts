@@ -408,13 +408,14 @@ export const fr = {
         "Donne aux voyageurs les heures, les dates et les tarifs qu'ils demandent.",
       "letter-soup": "Trouve les mots cachés dans la soupe.",
       "red-pen": "Touche le mot faux dans la phrase.",
+      "road-signs": "Lis le mot sur le panneau avant qu'il disparaisse.",
     },
     noVoice: "Pas de voix en {language} sur cet appareil.",
     needsSound: "Il faut du son",
     best: "MEILLEUR",
     bestWpm: "MEILLEUR MPM",
     play: "JOUER",
-    keys: "<k>1–6</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
+    keys: "<k>1–7</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
     keysApp:
       "Les réglages de chaque jeu sont sur son écran de départ, à côté de COMMENCER.",
   },
@@ -502,6 +503,26 @@ export const fr = {
     nothingWrong: "Il n'y avait pas d'erreur",
     fixAria: "Choisis le bon",
     result: "SCORE {score} · NIVEAU {stage}",
+  },
+  roadSigns: {
+    title: "Panneaux",
+    howTo: {
+      stepRead: "Lis le panneau avant qu'il disparaisse",
+      stepReadHard: "Lis les deux panneaux avant qu'ils disparaissent",
+      stepPick: "Choisis ce qu'il disait",
+      stepPickHard: "Choisis ce que disait le premier, puis le second",
+      stepFaster: "Les panneaux vont plus vite à chaque niveau",
+      rule: "Un mauvais choix ou le temps écoulé brise un cœur.",
+      ruleHard:
+        "Une manche avec un mauvais choix ou le temps écoulé brise un cœur, jamais deux.",
+    },
+    signTime: "{seconds} S",
+    signTimeAria: "Chaque panneau reste {seconds} secondes",
+    first: "1ER",
+    second: "2E",
+    answersAria: "Ce que disait le panneau",
+    result: "SCORE {score} · NIVEAU {stage}",
+    fastest: "PANNEAU LE PLUS RAPIDE {seconds} S",
   },
   daily: {
     tag: "QUOTIDIEN",
@@ -1443,10 +1464,13 @@ export const fr = {
         "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres. Chaque jour, un nouveau bol.",
       "red-pen":
         "Lis une phrase en {language} et son sens, puis touche le seul mot faux.",
+      "road-signs":
+        "Un mot en {language} passe sur un panneau et disparaît : choisis ce qu'il disait. À chaque niveau, les panneaux restent moins longtemps.",
     },
     ticketHeading: "LES VOYAGEURS DEMANDENT",
     soupHeading: "INDICES À TROUVER",
     penHeading: "TROUVE L'ERREUR",
+    signsHeading: "LIS LE PANNEAU",
   },
   legal: {
     privacyTitle: "Politique de confidentialité",
@@ -1473,7 +1497,7 @@ export const fr = {
     homeDescription:
       "{game} est un entraînement de vocabulaire en pixel art, gratuit, en {languages}. Monte de niveau ; une erreur brise un cœur.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} et {redPen} : six jeux d'arcade pour ton vocabulaire, à {difficulties} niveaux de difficulté.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}, {redPen} et {roadSigns} : sept jeux de vocabulaire, à {difficulties} niveaux.",
     privacyDescription:
       "Ce que {game} garde sur toi, pourquoi, qui le traite, et comment supprimer ton compte et ses données.",
     learnTitle:
@@ -1490,6 +1514,7 @@ export const fr = {
       numbers: "un entraînement aux nombres en {language}",
       "letter-soup": "des mots mêlés en {language}",
       "red-pen": "un jeu de grammaire en {language}",
+      "road-signs": "un jeu de lecture rapide en {language}",
     },
     creditsDescription:
       "Remerciements et licences des listes de mots, des bibliothèques et des polices dont {game} est fait.",

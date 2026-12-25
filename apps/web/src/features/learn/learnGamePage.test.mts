@@ -27,7 +27,7 @@ const pack = await loadPack("ko-en");
 const englishForKorean = getPackShell("en-ko").meta;
 
 describe("learnGames", () => {
-  it("is Wordbies, every ARCADE minigame the pack deals, Letter soup and Red pen, in the ARCADE page's order", () => {
+  it("is Wordbies, every ARCADE minigame the pack deals, Letter soup, Red pen and Road signs, in the ARCADE page's order", () => {
     assert.deepEqual(learnGames(pack), [
       "wordbies",
       "typing-race",
@@ -35,6 +35,7 @@ describe("learnGames", () => {
       "numbers",
       "letter-soup",
       "red-pen",
+      "road-signs",
     ]);
   });
 
@@ -47,6 +48,7 @@ describe("learnGames", () => {
       "numbers",
       "letter-soup",
       "red-pen",
+      "road-signs",
     ]);
   });
 });

@@ -24,7 +24,7 @@ import {
 } from "./arcadeGames.ts";
 
 describe("ARCADE_GAMES", () => {
-  it("lists the six games in the ARCADE page's order", () => {
+  it("lists the seven games in the ARCADE page's order", () => {
     assert.deepEqual(ARCADE_GAMES, [
       "wordbies",
       "typing-race",
@@ -32,6 +32,7 @@ describe("ARCADE_GAMES", () => {
       "numbers",
       "letter-soup",
       "red-pen",
+      "road-signs",
     ]);
   });
 });

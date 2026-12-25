@@ -392,13 +392,14 @@ export const es = {
       numbers: "Dales a los viajeros las horas, fechas y precios que piden.",
       "letter-soup": "Encuentra las palabras escondidas en la sopa.",
       "red-pen": "Toca la palabra incorrecta de la frase.",
+      "road-signs": "Lee la palabra de la señal antes de que se vaya.",
     },
     noVoice: "Este dispositivo no tiene voz en {language}.",
     needsSound: "Necesita sonido",
     best: "MEJOR",
     bestWpm: "MEJOR PPM",
     play: "JUGAR",
-    keys: "<k>1–6</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
+    keys: "<k>1–7</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
     keysApp:
       "Los ajustes de cada juego están en su pantalla de inicio, junto a EMPEZAR.",
   },
@@ -486,6 +487,26 @@ export const es = {
     nothingWrong: "No había ningún error",
     fixAria: "Elige la correcta",
     result: "PUNTOS {score} · NIVEL {stage}",
+  },
+  roadSigns: {
+    title: "Señales",
+    howTo: {
+      stepRead: "Lee la señal antes de que se vaya",
+      stepReadHard: "Lee las dos señales antes de que se vayan",
+      stepPick: "Elige lo que decía",
+      stepPickHard: "Elige lo que decía la primera y luego la segunda",
+      stepFaster: "Las señales van más rápido en cada nivel",
+      rule: "Una elección equivocada o quedarte sin tiempo rompe un corazón.",
+      ruleHard:
+        "Una ronda con una elección equivocada o sin tiempo rompe un corazón, nunca dos.",
+    },
+    signTime: "{seconds} S",
+    signTimeAria: "Cada señal dura {seconds} segundos",
+    first: "1.ª",
+    second: "2.ª",
+    answersAria: "Lo que decía la señal",
+    result: "PUNTOS {score} · NIVEL {stage}",
+    fastest: "SEÑAL MÁS RÁPIDA {seconds} S",
   },
   daily: {
     tag: "DIARIO",
@@ -1394,10 +1415,13 @@ export const es = {
         "Lee el significado, recuerda la palabra en {language} y encuéntrala en una olla de letras. Cada día, un cuenco nuevo.",
       "red-pen":
         "Lee una frase en {language} y su significado, y toca la única palabra incorrecta.",
+      "road-signs":
+        "Una palabra en {language} pasa en una señal y desaparece: elige lo que decía. En cada nivel las señales duran menos.",
     },
     ticketHeading: "LOS VIAJEROS PIDEN",
     soupHeading: "PISTAS PARA ENCONTRAR",
     penHeading: "ENCUENTRA EL ERROR",
+    signsHeading: "LEE LA SEÑAL",
   },
   legal: {
     privacyTitle: "Política de privacidad",
@@ -1424,7 +1448,7 @@ export const es = {
     homeDescription:
       "{game} es práctica gratuita de vocabulario en {languages}, con arte pixelado. Sube de nivel; un fallo rompe un corazón.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup} y {redPen}: seis juegos arcade para tu vocabulario, en {difficulties} niveles de dificultad.",
+      "{wordbies}, {typingRace}, {listening}, {numbers}, {letterSoup}, {redPen} y {roadSigns}: siete juegos de vocabulario, en {difficulties} niveles.",
     privacyDescription:
       "Qué guarda {game} sobre ti, por qué, quién lo trata y cómo eliminar tu cuenta y sus datos.",
     learnTitle:
@@ -1440,6 +1464,7 @@ export const es = {
       numbers: "práctica de números en {language}",
       "letter-soup": "una sopa de letras en {language}",
       "red-pen": "un juego de gramática en {language}",
+      "road-signs": "un juego de lectura rápida en {language}",
     },
     creditsDescription:
       "Agradecimientos y licencias de las listas de palabras, bibliotecas y tipografías con las que se construye {game}.",

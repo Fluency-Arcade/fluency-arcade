@@ -105,15 +105,15 @@ _Avoid_: High score
 ## Arcade
 
 **Arcade**:
-The ARCADE page at `/arcade`, opened from the hub's ARCADE card, guests and accounts alike: one list of six equal **arcade cards**, Wordbies, Avalanche run, Dance-off, Ticket office, Letter soup and Red pen, numbered 1 to 6 (#1308). 1–6 open a game, the arrow keys move between cards and Enter opens one; BACK goes to the hub, as Escape does. Each game's settings are on its own ready screen, not here. It replaced Single player's doors page, its MINIGAMES door and the minigame screen at `/play` (#823); `/single-player` and `/play` with no or an unknown game lead here. Each game opens at `/arcade/<slug>`, its English name (`/arcade/dance-off`, #894); old `/wordbies` and `/play?game=<id>` links redirect there. The phone app's list has three games (no Ticket office).
+The ARCADE page at `/arcade`, opened from the hub's ARCADE card, guests and accounts alike: one list of seven equal **arcade cards**, Wordbies, Avalanche run, Dance-off, Ticket office, Letter soup, Red pen and Road signs, numbered 1 to 7 (#1318). 1–7 open a game, the arrow keys move between cards and Enter opens one; BACK goes to the hub, as Escape does. Each game's settings are on its own ready screen, not here. It replaced Single player's doors page, its MINIGAMES door and the minigame screen at `/play` (#823); `/single-player` and `/play` with no or an unknown game lead here. Each game opens at `/arcade/<slug>`, its English name (`/arcade/dance-off`, #894); old `/wordbies` and `/play?game=<id>` links redirect there. The phone app's list has three games (no Ticket office).
 _Avoid_: Single player, solo menu, minigames screen
 
 **Arcade card**:
-One game on the ARCADE page: its picture, name, one line, an account's BEST in the pack (WPM for Avalanche run), its settings in one line (difficulty, and Wordbies' direction; Avalanche run's, Dance-off's, Ticket office's, Letter soup's and Red pen's difficulty alone) and PLAY. On a desktop the cards sit in two rows, three and three (four and three once there is a seventh game), since one row of six was too narrow for BEST beside PLAY (#1308): the name over the picture with the line beside it, and every card of a row has PLAY level. On a device with no voice for the pack's language, Dance-off's and Ticket office's cards stay in place, dimmed, with a note saying so, and open nothing.
+One game on the ARCADE page: its picture, name, one line, an account's BEST in the pack (WPM for Avalanche run), its settings in one line (difficulty, and Wordbies' direction; Avalanche run's, Dance-off's, Ticket office's, Letter soup's, Red pen's and Road signs' difficulty alone) and PLAY. On a desktop the cards sit in two rows, four and three (#1318), since one row was too narrow for BEST beside PLAY (#1308): the name over the picture with the line beside it, and every card of a row has PLAY level. On a device with no voice for the pack's language, Dance-off's and Ticket office's cards stay in place, dimmed, with a note saying so, and open nothing.
 _Avoid_: Door, minigame card
 
 **Language game page**:
-A public page for one arcade game in one language, `/learn/<language>/<game>` (`/learn/korean/dance-off`, #895), for search: the language page's look, with the game's name, what it is in that language, its arcade card's picture, sample items from the pack (Ticket office: a few of the prompts travellers ask; Letter soup: three clues its EASY pot hides; Red pen: one wrong sentence with its ring) and PLAY, which picks the language and opens the game's ready screen. One for each arcade game a pack deals, built at build time; its language page links to it.
+A public page for one arcade game in one language, `/learn/<language>/<game>` (`/learn/korean/dance-off`, #895), for search: the language page's look, with the game's name, what it is in that language, its arcade card's picture, sample items from the pack (Ticket office: a few of the prompts travellers ask; Letter soup: three clues its EASY pot hides; Red pen: one wrong sentence with its ring; Road signs: one sign and its four answers) and PLAY, which picks the language and opens the game's ready screen. One for each arcade game a pack deals, built at build time; its language page links to it.
 _Avoid_: Landing page, game landing page
 
 **Answer by**:
@@ -161,6 +161,14 @@ _Avoid_: Proofreading, error hunt, spot the mistake
 **Wrong tile**:
 The one tile of a Red pen sentence that holds the gap's wrong filling, with the rest of its word: the tile the player is to tap. A right sentence has none. Its right form is the same tile with the gap's answer.
 _Avoid_: Error, mistake tile, typo
+
+**Road signs**:
+The solo read-at-a-glance minigame at `/arcade/road-signs` (#1318), on the web only: Stik rides a scooter along a seaside road, and a word of the pack rides past on a road sign, without its clarifier and with its reading under it in Japanese and Chinese. The sign stands for the **sign time**, then is gone, and only then do the four answer buttons under the scene, blank until now, fill with meanings: the word's own and three close wrong ones, picked by tap or by 1 to 4 within 6 seconds (8 on EASY). A wrong pick and running out of time each break one of the player's 3 hearts; hearts, the combo, points and game over are a solo duel's, a stage is 5 right answers, and each stage makes the sign time shorter. On HARD two signs pass and are answered in the order they passed, under a 1ST and a 2ND tag; the two never share a sign or a meaning, and a round costs one heart at most. Its words are the arcade's word mix. Game over names the FASTEST SIGN answered right. An account keeps its best under `road-signs` and the run as a Word Strike duel, the meaning asked for, answered by PICK.
+_Avoid_: Flash cards, speed reading, billboard
+
+**Sign time**:
+How long a Road signs sign stands still between riding in and being whisked off, shown on a chip in the scene's corner (`1.6 S`): 1.6 seconds on NORMAL and HARD and 2.2 on EASY at stage 1, 15% shorter each stage, down to 0.4 (EASY 0.55) (`ROAD_SIGNS`, `signTime`).
+_Avoid_: Flash time, exposure, display time
 
 **Wave**:
 One batch of Wordbies in a Wordbies run (a duel has stages instead). Each wave sends more Wordbies than the last, walking faster and setting off closer together, down to a floor (`WORDBIES` in `packages/core/src/config/game.ts`); the walk and the gap are scaled by the difficulty and are 0.75× TYPE's with PICK (#858); when the last one of a wave is gone, the WAVE band names the next and it sets off.

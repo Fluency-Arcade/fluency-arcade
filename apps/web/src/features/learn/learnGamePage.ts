@@ -1,6 +1,7 @@
 import {
   LETTER_SOUP_ID,
   RED_PEN_ID,
+  ROAD_SIGNS_ID,
   WORDBIES_ID,
 } from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
@@ -36,7 +37,7 @@ import {
  * game's slug, so it matches the game's own `/arcade/<slug>`.
  */
 
-/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies, every minigame it deals, Letter soup and Red pen. */
+/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies, every minigame it deals, Letter soup, Red pen and Road signs. */
 export function learnGames(pack: LanguagePack): ArcadeGame[] {
   const dealt: readonly string[] = arcadeMinigamesDealt(pack);
 
@@ -45,6 +46,7 @@ export function learnGames(pack: LanguagePack): ArcadeGame[] {
       g === WORDBIES_ID ||
       g === LETTER_SOUP_ID ||
       g === RED_PEN_ID ||
+      g === ROAD_SIGNS_ID ||
       dealt.includes(g),
   );
 }

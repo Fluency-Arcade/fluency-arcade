@@ -68,7 +68,7 @@ describe("seoCopy", () => {
 
     assert.equal(
       copy.descriptions["/arcade"],
-      `Wordbies, Avalanche run, Dance-off, Ticket office, Letter soup and Red pen: six arcade games for your vocabulary, at ${DIFFICULTIES.length} difficulty levels.`,
+      `Wordbies, Avalanche run, Dance-off, Ticket office, Letter soup, Red pen and Road signs: seven vocabulary arcade games, at ${DIFFICULTIES.length} difficulty levels.`,
     );
   });
 

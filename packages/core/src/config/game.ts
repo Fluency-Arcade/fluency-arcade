@@ -230,6 +230,9 @@ export const RED_PEN = {
   rightEvery: 4,
 } as const;
 
+/** Road signs' id where an account keeps a best score per pack, beside Wordbies'. */
+export const ROAD_SIGNS_ID = "road-signs";
+
 /** Difficulties in switch order, and the highest item tier each draws (ADR 0009). */
 export const DIFFICULTIES = ["easy", "normal", "hard"] as const;
 export const DEFAULT_DIFFICULTY = "normal";
