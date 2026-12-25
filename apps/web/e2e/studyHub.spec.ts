@@ -5,10 +5,10 @@ import { test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
 
 /**
- * The study hub (#1220): the hub's STUDY card opens `/study`, two cards,
- * STUDY (study mode's options board) and WORDBOOK, which a guest can open
- * too. BACK from either comes back to it, and its own BACK goes to the hub.
- * A link that picks a deck skips it.
+ * The study hub (#1220): the hub's STUDY card opens `/study`, three cards,
+ * LESSONS (word lessons' topics, #1299), STUDY (study mode's options board)
+ * and WORDBOOK, which a guest can open too. BACK from each comes back to
+ * it, and its own BACK goes to the hub. A link that picks a deck skips it.
  */
 
 const card = (page: Page, name: string) =>
@@ -25,7 +25,7 @@ async function back(page: Page, to: string) {
   await expect(page).toHaveURL(to);
 }
 
-test("the study hub opens study mode and the Wordbook, and BACK comes back to it", async ({
+test("the study hub opens word lessons, study mode and the Wordbook, and BACK comes back to it", async ({
   page,
 }) => {
   const study = page.getByRole("link", { name: new RegExp(en.nav.study) });
@@ -38,7 +38,14 @@ test("the study hub opens study mode and the Wordbook, and BACK comes back to it
     page.getByRole("heading", { name: en.study.title, level: 1 }),
   ).toBeVisible();
 
-  await expectHydrated(card(page, en.nav.study));
+  await expectHydrated(card(page, en.lessons.title));
+  await card(page, en.lessons.title).click();
+  await expect(page).toHaveURL("/study/lessons");
+  await expect(
+    page.getByRole("heading", { name: en.lessons.title, level: 1 }),
+  ).toBeVisible();
+  await back(page, "/study");
+
   await card(page, en.nav.study).click();
   await expect(page).toHaveURL("/study/session");
   await expect(
@@ -54,20 +61,23 @@ test("the study hub opens study mode and the Wordbook, and BACK comes back to it
 
 test("the arrow keys move between the study hub's cards", async ({ page }) => {
   await page.goto("/study");
-  const studyCard = card(page, en.nav.study);
+  const lessonsCard = card(page, en.lessons.title);
 
-  await expectHydrated(studyCard);
+  await expectHydrated(lessonsCard);
   // Side by side on a desktop, one under the other on a phone.
   const [next, previous] =
     (page.viewportSize()?.width ?? 0) < 600
       ? (["ArrowDown", "ArrowUp"] as const)
       : (["ArrowRight", "ArrowLeft"] as const);
 
-  await studyCard.focus();
+  await lessonsCard.focus();
+  await page.keyboard.press(next);
+  await expect(card(page, en.nav.study)).toBeFocused();
   await page.keyboard.press(next);
   await expect(card(page, en.study.wordbook)).toBeFocused();
   await page.keyboard.press(previous);
-  await expect(studyCard).toBeFocused();
+  await page.keyboard.press(previous);
+  await expect(lessonsCard).toBeFocused();
 });
 
 for (const deck of ["deck=due", "missed=word.dog&from=daily", "scene=cafe"]) {
@@ -94,12 +104,11 @@ test("on a tablet or desktop the study hub's cards are the hub's size, where the
     // Measured once the screen has streamed in over its fallback.
     await expectHydrated(cards.last());
 
-    // To the pixel, as the two pages lay their cards out alike.
     return Promise.all(
       (await cards.all()).map(async (c) => {
         const box = await c.boundingBox();
 
-        return box && [box.x, box.y, box.width, box.height].map(Math.round);
+        return box ?? { x: 0, y: 0, width: 0, height: 0 };
       }),
     );
   };
@@ -110,7 +119,22 @@ test("on a tablet or desktop the study hub's cards are the hub's size, where the
   await page.goto("/study");
   const study = await boxes(en.study.hubLabel);
 
-  // The hub's four cards: the study hub's two take the middle two places.
+  // The hub's four cards; the study hub's three are centred on the same row,
+  // so each sits half a step right of the hub's card of the same number.
   expect(hub).toHaveLength(4);
-  expect(study).toEqual([hub[1], hub[2]]);
+  expect(study).toHaveLength(3);
+
+  const halfStep = (hub[1].x - hub[0].x) / 2;
+
+  study.forEach((box, i) => {
+    const moved = [
+      box.x - (hub[i].x + halfStep),
+      box.y - hub[i].y,
+      box.width - hub[i].width,
+      box.height - hub[i].height,
+    ].map(Math.abs);
+
+    // To the pixel, as the two pages lay their cards out alike.
+    expect(Math.max(...moved), `card ${String(i)}`).toBeLessThanOrEqual(1);
+  });
 });
