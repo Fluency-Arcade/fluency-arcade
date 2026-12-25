@@ -1,4 +1,10 @@
 import {
+  drillChoices,
+  linkDrill,
+  steppedDrill,
+  type VisitDrill,
+} from "@fluency-arcade/core/features/study/linkDrill";
+import {
   BOARD_ROWS,
   type BoardRow,
   boardTopic,
@@ -19,7 +25,13 @@ import {
 import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
 import type { StudyShelf } from "@fluency-arcade/core/features/study/studyShelf";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
-import { type RefObject, useEffect, useEffectEvent, useState } from "react";
+import {
+  type RefObject,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useState,
+} from "react";
 import { flushSync } from "react-dom";
 
 import { keyOwnedElsewhere } from "@/lib/keys";
@@ -46,7 +58,8 @@ function pickType(e: StudyExercise) {
  * after; SIZE opens at
  * `STUDY.size` (all of LAST GAME's words from a game over); DIRECTION and
  * TYPE are remembered, TOPIC remembered per pack (#1245), LEVEL is the
- * shared difficulty. Each row steps
+ * shared difficulty; ONE LETTER OFF's deck opens both on a typed drill
+ * for the visit (`linkDrill`, #1296), until the player steps them. Each row steps
  * past the values it can't take now: an empty deck, a type the deck has
  * too few words for, BOTH under a drill. The ▶ cursor's row (`row`) takes
  * the keys while `keysOn` (signed in, no session open or being dealt): ↑/↓
@@ -91,13 +104,14 @@ export function useStudyBoard({
   const visitTopic = linkTopic(linked !== null, asked.topic);
   // Fixed as the screen opens, from the shelf, the topic and a link's TYPE,
   // so no other row's step changes it.
-  const [{ openedOn, openedTopic }] = useState(() => {
+  const [{ openedOn, openedTopic, openedDrill }] = useState(() => {
     const openTopic = asked.topic ?? visitTopic ?? rememberedTopic;
     const topic = boardTopic(topics, openTopic);
     const opened = openingSet(opening, shelf, topic && { topic, difficulty });
 
     return {
       openedTopic: openTopic,
+      openedDrill: linkDrill(linked?.set ?? null, asked.type),
       openedOn: asked.type
         ? typeOpeningSet(opened, asked.type, {
             shelf,
@@ -109,14 +123,30 @@ export function useStudyBoard({
         : opened,
     };
   });
-  // This visit's DECK, SIZE as moved (null until it is) and its own topic
-  // until TOPIC is picked (null: the remembered one).
+  // This visit's DECK, SIZE as moved (null until it is), its own topic
+  // until TOPIC is picked (null: the remembered one), and the TYPE and
+  // DIRECTION its link holds until they are stepped.
   const [visit, setVisit] = useState<{
     set: StudySet;
     chosenSize: number | null;
     topic: "all" | null;
-  }>({ set: openedOn, chosenSize: null, topic: visitTopic });
+    drill: VisitDrill;
+  }>({
+    set: openedOn,
+    chosenSize: null,
+    topic: visitTopic,
+    drill: openedDrill,
+  });
   const { set, chosenSize } = visit;
+
+  // Next keeps the page's state when it is left (Activity), and the link's
+  // TYPE and DIRECTION belong to one visit: the next STUDY from ONE LETTER
+  // OFF opens on its typed drill again, whatever was stepped last time.
+  useLayoutEffect(
+    () => () => setVisit((v) => ({ ...v, drill: openedDrill })),
+    [openedDrill],
+  );
+
   // A link's topic shows from the first render, before it is saved.
   const storedTopic = asked.topic ?? visit.topic ?? rememberedTopic;
   // Until the player steps DIRECTION, a DUE opening takes the way with
@@ -129,9 +159,11 @@ export function useStudyBoard({
     set,
     openedOn,
     wayPicked,
-    remembered,
-    both: both === "both",
-    storedType,
+    ...drillChoices(visit.drill, {
+      storedType,
+      remembered,
+      both: both === "both",
+    }),
     chosenSize,
     difficulty,
     topics,
@@ -171,6 +203,10 @@ export function useStudyBoard({
 
   const step = (r: BoardRow, delta: 1 | -1) => {
     const picked = stepBoard(board, r, delta);
+
+    if (picked) {
+      setVisit((v) => ({ ...v, drill: steppedDrill(v.drill, picked) }));
+    }
 
     switch (picked?.row) {
       case "deck":

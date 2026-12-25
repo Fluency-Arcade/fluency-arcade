@@ -141,6 +141,7 @@ async function setIds(
 
     case "mixed":
     case "slow":
+    case "slips":
       return dealOf(await readFocusDeck(userId, packId, set));
 
     default: {
@@ -163,6 +164,7 @@ const SET_SIZES = {
   missed: Infinity,
   mixed: Infinity,
   slow: Infinity,
+  slips: Infinity,
 } as const satisfies Record<Deal["set"], number>;
 
 /**
@@ -173,8 +175,8 @@ const SET_SIZES = {
  * LEARNING items, JUST MET (the NEW label's) and SOLID the most recently
  * answered of theirs, in either direction; SCENE deals a scene's words and
  * MISSED the missed words it is handed (or, with none, LAST GAME's), the
- * pack has, shuffled; MIXED UP and RIGHT BUT SLOW (#1212) deal FOCUS
- * TODAY's mixed-up or slow words, worst first. A shuffled set keeps its first card first, the one
+ * pack has, shuffled; MIXED UP and RIGHT BUT SLOW (#1212) and ONE LETTER OFF (#1296) deal FOCUS
+ * TODAY's mixed-up, slow or slip words, worst first. A shuffled set keeps its first card first, the one
  * the study screen previews. Each deals the session's `size` (#1090), or
  * its own size (`SET_SIZES`). Gap Guard and Sentence building deal the
  * same way from the set's words they can ask (#882), and with a topic

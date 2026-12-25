@@ -1,5 +1,5 @@
 import type { DeckCounts } from "./studyExercises.ts";
-import type { StudySet } from "./studySets.ts";
+import { isFocusSet, type StudySet } from "./studySets.ts";
 
 /** The deck lines' text: an app's translator (next-intl's on the web, use-intl's in the mobile app), which reads these keys. */
 export type DeckLineCopy = (
@@ -24,8 +24,8 @@ export function deckLine(
   link: { set: StudySet; name: string } | null,
   played: boolean,
 ): string {
-  // MIXED UP's and RIGHT BUT SLOW's links (#1212) are named by the deck itself.
-  if (link?.set === set && set !== "mixed" && set !== "slow") {
+  // FOCUS TODAY's links (#1212, #1296) are named by the deck itself.
+  if (link?.set === set && !isFocusSet(set)) {
     return link.name;
   }
 

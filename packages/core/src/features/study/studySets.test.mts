@@ -259,9 +259,10 @@ describe("solidStudyIds", () => {
 });
 
 describe("focusSetOfParam", () => {
-  it("reads MIXED UP's and RIGHT BUT SLOW's `deck` params (#1213)", () => {
+  it("reads MIXED UP's and RIGHT BUT SLOW's `deck` params (#1213), and ONE LETTER OFF's (#1296)", () => {
     assert.equal(focusSetOfParam("mixed"), "mixed");
     assert.equal(focusSetOfParam("slow"), "slow");
+    assert.equal(focusSetOfParam("slips"), "slips");
   });
 
   it("reads any other deck, or none, as neither", () => {

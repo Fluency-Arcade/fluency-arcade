@@ -4,7 +4,10 @@ import type {
   StudyExercise,
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { StudyDirection } from "@fluency-arcade/core/features/study/studyOptions";
-import type { StudySet } from "@fluency-arcade/core/features/study/studySets";
+import type {
+  FocusSet,
+  StudySet,
+} from "@fluency-arcade/core/features/study/studySets";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
@@ -18,8 +21,9 @@ import { duelsSent } from "../duel/history";
  * The deck a link opens study mode on: a story mode scene's (its STUDY
  * step, `?scene=`), first on DECK, or a game over's missed items (STUDY
  * MISSED, `?missed=`, #925), LAST GAME's in place of the shelf's (#1090),
- * or FOCUS TODAY's MIXED UP or RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
- * #1212), whose words the deal works out again.
+ * or FOCUS TODAY's MIXED UP, RIGHT BUT SLOW (`?deck=mixed`, `?deck=slow`,
+ * #1212) or ONE LETTER OFF (`?deck=slips`, #1296), whose words the deal
+ * works out again.
  * `name` is the set's name (the scene's, or where the words were missed),
  * `deck` what it deals as each exercise, and `href` the address that opens
  * it, where a drill's BACK returns.
@@ -31,7 +35,7 @@ export type LinkedSet = {
 } & (
   | { set: "scene"; id: string }
   | { set: "missed"; itemIds: readonly string[] }
-  | { set: "mixed" | "slow" }
+  | { set: FocusSet }
 );
 
 /** A session dealt: its study set (and the linked deck it is, if any), its topic (none: ALL), direction and size, the pack's words and its cards. */

@@ -129,9 +129,13 @@ export const SHELF_SETS = [
   "solid",
 ] as const;
 
-/** FOCUS TODAY's linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's, opened by their STUDY at `?deck=mixed` and `?deck=slow`. */
-export const FOCUS_SETS = ["mixed", "slow"] as const;
+/** FOCUS TODAY's linked decks (#1212): MIXED UP's and RIGHT BUT SLOW's, and ONE LETTER OFF's (#1296), opened by their STUDY at `?deck=mixed`, `?deck=slow` and `?deck=slips`. */
+export const FOCUS_SETS = ["mixed", "slow", "slips"] as const;
 export type FocusSet = (typeof FOCUS_SETS)[number];
+
+/** Whether a study set is one of FOCUS TODAY's linked decks, named by the deck itself. */
+export const isFocusSet = (set: StudySet | null): set is FocusSet =>
+  FOCUS_SETS.some((s) => s === set);
 
 /** A study link's `deck` param read as FOCUS TODAY's deck it names; null for any other, or none. */
 export const focusSetOfParam = (

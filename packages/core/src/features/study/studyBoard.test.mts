@@ -142,8 +142,8 @@ describe("studyBoard", () => {
     });
   });
 
-  it("puts MIXED UP's or RIGHT BUT SLOW's linked deck first, ten cards to start", () => {
-    for (const set of ["mixed", "slow"] as const) {
+  it("puts MIXED UP's, RIGHT BUT SLOW's or ONE LETTER OFF's linked deck first, ten cards to start", () => {
+    for (const set of ["mixed", "slow", "slips"] as const) {
       const board = studyBoard(state({ link: { set, deck: deck(14) }, set }));
 
       assert.deepEqual(board.sets.slice(0, 2), [set, "missed"]);

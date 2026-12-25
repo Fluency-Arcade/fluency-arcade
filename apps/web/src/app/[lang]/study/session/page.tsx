@@ -4,7 +4,10 @@ import {
   studyMissedHref,
 } from "@fluency-arcade/core/features/study/missedLink";
 import { studyDeckOf } from "@fluency-arcade/core/features/study/studyExercises";
-import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
+import {
+  focusSetOfParam,
+  missedStudyIds,
+} from "@fluency-arcade/core/features/study/studySets";
 import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { loadPack, loadScenes } from "@fluency-arcade/core/packs/index";
@@ -84,8 +87,9 @@ async function Shelf({
 
 /**
  * The deck a link asks for: a game over's STUDY MISSED (`?missed=&from=`,
- * #925), the missed words the pack has, FOCUS TODAY's MIXED UP or RIGHT
- * BUT SLOW (`?deck=mixed`, `?deck=slow`, #1212), the account's words, or a
+ * #925), the missed words the pack has, FOCUS TODAY's MIXED UP, RIGHT
+ * BUT SLOW (`?deck=mixed`, `?deck=slow`, #1212) or ONE LETTER OFF
+ * (`?deck=slips`, #1296), the account's words, or a
  * story mode scene's STUDY step (`?scene=`), the pack's scene if it has
  * that one. Null for none, or nothing to deal.
  */
@@ -114,8 +118,9 @@ async function linkedSet(
       : null;
   }
 
-  if (params.deck === "mixed" || params.deck === "slow") {
-    const set = params.deck;
+  const set = focusSetOfParam(params.deck);
+
+  if (set) {
     const [pack, t, itemIds] = await Promise.all([
       loadPack(packId),
       getTranslations(),

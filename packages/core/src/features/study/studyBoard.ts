@@ -26,7 +26,12 @@ import {
   STUDY_DIRECTIONS,
   type StudyDirection,
 } from "./studyOptions.ts";
-import { SHELF_SETS, type StudySet } from "./studySets.ts";
+import {
+  type FocusSet,
+  isFocusSet,
+  SHELF_SETS,
+  type StudySet,
+} from "./studySets.ts";
 import type { StudyShelf } from "./studyShelf.ts";
 
 /** The options board's rows, top to bottom (round 72 option A). */
@@ -40,9 +45,9 @@ export const BOARD_ROWS = [
 ] as const;
 export type BoardRow = (typeof BOARD_ROWS)[number];
 
-/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or FOCUS TODAY's mixed-up or slow words (#1212). */
+/** The deck a link opened the screen on: a story mode scene's, a game over's missed words (LAST GAME's, over the shelf's), or FOCUS TODAY's mixed-up or slow words (#1212) or slip words (#1296). */
 type BoardLink = {
-  set: "scene" | "missed" | "mixed" | "slow";
+  set: "scene" | "missed" | FocusSet;
   deck: StudyDeck;
 };
 
@@ -55,9 +60,9 @@ export type StudyChoice = {
   size: number;
 };
 
-/** DECK's values, in order: a story mode scene's, MIXED UP's or RIGHT BUT SLOW's when the screen was opened from one, then LAST GAME and the shelf's own. */
+/** DECK's values, in order: a story mode scene's, MIXED UP's, RIGHT BUT SLOW's or ONE LETTER OFF's when the screen was opened from one, then LAST GAME and the shelf's own. */
 export const boardSets = (link: StudySet | null): StudySet[] => [
-  ...(link === "scene" || link === "mixed" || link === "slow" ? [link] : []),
+  ...(link === "scene" || isFocusSet(link) ? [link] : []),
   "missed",
   ...SHELF_SETS,
 ];
@@ -159,6 +164,7 @@ function boardDeck(
     case "scene":
     case "mixed":
     case "slow":
+    case "slips":
       return null;
     default:
       return shelf[set];

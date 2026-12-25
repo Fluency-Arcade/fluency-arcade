@@ -4,6 +4,7 @@ import {
 } from "@fluency-arcade/core/features/study/studyExercises";
 import type { FocusSet } from "@fluency-arcade/core/features/study/studySets";
 import { mixedUpIds } from "@fluency-arcade/core/features/wordbook/mixedUp";
+import { slipIds } from "@fluency-arcade/core/features/wordbook/oneLetterOff";
 import { slowWordIds } from "@fluency-arcade/core/features/wordbook/slowWords";
 import { isPackId, loadPack } from "@fluency-arcade/core/packs/index";
 import { cacheLife, cacheTag } from "next/cache";
@@ -16,7 +17,7 @@ import "server-only";
 
 /**
  * A FOCUS TODAY deck's words for an account in one pack, worst first, as
- * its row counts them (`mixedUpIds`, `slowWordIds`), worked out on read
+ * its row counts them (`mixedUpIds`, `slowWordIds`, `slipIds`), worked out on read
  * from the last days of its round log.
  */
 export async function readFocusDeck(
@@ -30,9 +31,14 @@ export async function readFocusDeck(
     readRecentRows(userId, packId, now),
   ]);
 
-  return deck === "mixed"
-    ? mixedUpIds(pack, rows, now)
-    : slowWordIds(pack, rows, now);
+  switch (deck) {
+    case "mixed":
+      return mixedUpIds(pack, rows, now);
+    case "slow":
+      return slowWordIds(pack, rows, now);
+    case "slips":
+      return slipIds(pack, rows, now);
+  }
 }
 
 /**
@@ -59,7 +65,7 @@ export async function readFocusStudyDeck(
 
 /**
  * The signed-in account's FOCUS TODAY deck (`readFocusDeck`), for
- * `/study/session?deck=mixed` and `?deck=slow`; none for a guest. Kept like
+ * `/study/session?deck=mixed`, `?deck=slow` and `?deck=slips`; none for a guest. Kept like
  * the Wordbook (`WORDBOOK_TAG`), so a session recorded brings it up to date.
  */
 export async function loadFocusDeck(
