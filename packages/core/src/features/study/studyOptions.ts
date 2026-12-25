@@ -42,16 +42,18 @@ export function openingWay(
 }
 
 /**
- * What the Wordbook's PRACTISE N DUE hands study mode (#1090, #1094): DUE
- * in the one direction it counted, with BOTH off, so the board shows the
- * cards it counted; null for a pick that isn't one direction, which leaves
- * DIRECTION as it was. Both apps remember the result as their settings.
+ * What the Wordbook's PRACTISE N DUE hands study mode (#1090, #1329): DUE
+ * on BOTH, so the board holds the cards due either way, as the button
+ * counts them, not only those due the way the latest misses were in; and
+ * that way as the single direction, which a drill (it has no BOTH) plays
+ * in. Null for a pick that isn't one direction, which leaves DIRECTION as
+ * it was. Both apps remember the result as their settings.
  */
 export const dueHandOff = (
   kind: FocusKind,
-): { direction: Direction; both: "one" } | null =>
+): { direction: Direction; both: "both" } | null =>
   kind === "toBase" || kind === "toTarget"
-    ? { direction: kind, both: "one" }
+    ? { direction: kind, both: "both" }
     : null;
 
 /** SIZE's least value: a drill's practice duel needs `PRACTICE_MIN_MISSED` words (fewer when the deck has fewer). */

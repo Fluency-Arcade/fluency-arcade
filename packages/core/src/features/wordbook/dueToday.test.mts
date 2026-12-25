@@ -143,6 +143,11 @@ describe("practiceMinutes", () => {
     assert.equal(practiceMinutes(12, 5_000), 1);
   });
 
+  it("covers every item due, past one session's 20", () => {
+    // PRACTISE 71 DUE at 3.1 s an answer (#1329).
+    assert.equal(practiceMinutes(71, 3_100), 4);
+  });
+
   it("is at least 1", () => {
     assert.equal(practiceMinutes(5, 1_000), 1);
   });

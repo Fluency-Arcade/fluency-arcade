@@ -1,4 +1,5 @@
 import {
+  hintAnswer,
   letterCount,
   maskedAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
@@ -21,8 +22,11 @@ import tm from "@/components/title.module.css";
 import w from "./wordbies.module.css";
 
 /** The last step's tag halfway through filling in: half the answer's letters, rounded down. */
-const halfShown = (answer: string) =>
-  maskedAnswer(answer, Math.floor(letterCount(answer) / 2));
+const halfShown = (round: Round) => {
+  const answer = hintAnswer(round);
+
+  return maskedAnswer(answer, Math.floor(letterCount(answer) / 2));
+};
 
 /**
  * Wordbies' HOW TO PLAY steps, drawn with the run's own parts and the pack's
@@ -81,7 +85,7 @@ export function WordbiesSteps({
               <span className={w.tag}>
                 <LangSpan t={prompt} />
                 <span lang={reveal.lang} dir={reveal.dir} className={w.hint}>
-                  {halfShown(reveal.text)}
+                  {halfShown(round)}
                 </span>
               </span>
             </span>

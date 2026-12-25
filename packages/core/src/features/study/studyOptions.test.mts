@@ -121,14 +121,14 @@ describe("openingWay", () => {
 });
 
 describe("dueHandOff", () => {
-  it("hands study mode the one direction PRACTISE N DUE counted, with BOTH off", () => {
+  it("hands study mode BOTH, and the direction PRACTISE N DUE picked for a drill to fall back to", () => {
     assert.deepEqual(dueHandOff("toBase"), {
       direction: "toBase",
-      both: "one",
+      both: "both",
     });
     assert.deepEqual(dueHandOff("toTarget"), {
       direction: "toTarget",
-      both: "one",
+      both: "both",
     });
   });
 

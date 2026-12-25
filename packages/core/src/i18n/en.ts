@@ -478,11 +478,11 @@ export const en = {
     needsSound: "Needs sound",
     best: "BEST",
     bestWpm: "BEST WPM",
+    /** Avalanche run's best on its ARCADE tile, where the number stands where the other tiles have theirs: the unit alone. */
+    bestUnit: "WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
     keys: "<k>1–7</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
-    /** The mobile app's line under its cards. */
-    keysApp: "Each game's settings are on its ready screen, next to START.",
   },
   /** A game's settings on its ready screen (#823, round 64 look E): one chip per setting under START. */
   readyChips: {

@@ -2807,14 +2807,14 @@ for (const course of [
   });
 }
 
-// The ARCADE page (#1308): six cards in one row were too narrow for an
-// account's BEST beside PLAY, so they sit in two rows. German has the
-// longest BEST and PLAY (BESTWERT, SPIELEN), and only an account has a BEST.
+// The ARCADE page (#1308, #1328): a tile holds its difficulty and an
+// account's BEST inside its edge. German has the longest BEST (BESTWERT),
+// and only an account has a BEST.
 signedIn.describe("the ARCADE page in German", () => {
   const pack = "en-de";
 
   signedIn(
-    "its cards hold an account's BEST and PLAY at every desktop width",
+    "its cards hold an account's BEST at every desktop width",
     async ({ page, signedIn: player }) => {
       await page
         .context()
@@ -2860,9 +2860,20 @@ signedIn.describe("the ARCADE page in German", () => {
             return Math.max(
               0,
               ...[...card.querySelectorAll("*")]
-                .filter(
-                  (part) => getComputedStyle(part).position !== "absolute",
-                )
+                .filter((part) => {
+                  // A badge on the card's corner (its number key, a spoken game's headphones) sits over the edge, and so do the parts drawn inside it.
+                  for (
+                    let el: Element | null = part;
+                    el && el !== card;
+                    el = el.parentElement
+                  ) {
+                    if (getComputedStyle(el).position === "absolute") {
+                      return false;
+                    }
+                  }
+
+                  return true;
+                })
                 .map((part) => {
                   const b = part.getBoundingClientRect();
 

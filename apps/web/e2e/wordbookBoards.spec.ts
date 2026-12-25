@@ -420,6 +420,30 @@ test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each op
   await expect(deck).toContainText(en.study.sets.due);
 });
 
+test("PRACTISE N DUE's minutes are for every DUE item it counts, past one session's 20 (#1329)", async ({
+  page,
+  signedIn,
+}) => {
+  // 25 words missed, so 25 are due, 5 more than one session asks.
+  const due = 25;
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: WORDS.slice(0, due).map((w) => wrong(w)) },
+  ]);
+  await openWordbook(page);
+
+  // No right answer to average, so 5 s each: 125 s is 3 minutes; one
+  // session's 20 would be 100 s, 2 minutes.
+  const practise = duePractise(page, due, 3);
+
+  await expect(practise).toContainText(
+    t("wordbook.focus.practiseDue", { n: due }),
+  );
+  await expect(practise).toContainText(
+    t("wordbook.focus.dueMeta", { min: 3, tomorrow: 0 }),
+  );
+});
+
 test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode on them", async ({
   page,
   signedIn,
