@@ -30,7 +30,7 @@ export function SentencePlayArea(props: PlayAreaProps) {
 function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
   const t = useTranslations();
   const tablet = useTablet();
-  const { tap, height } = useAnswerSizes();
+  const { tap, height, slop } = useAnswerSizes();
   const { round, phase, outcome } = state;
   const live = phase === "playing";
   /** Tile indices in the order the player placed them. */
@@ -67,6 +67,7 @@ function SentenceRound({ state, pack, fuseLit, onSubmit }: PlayAreaProps) {
             label={t("sentence.check")}
             disabled={!live || !complete}
             onPress={() => onSubmit(builtSentence(round, placed))}
+            hitSlop={tablet ? 0 : slop}
             // As tall as a tile on a phone, as an answer box on a tablet.
             style={[styles.check, { minHeight: tablet ? height : tap }]}
             labelStyle={tablet ? styles.checkLabelTablet : styles.checkLabel}

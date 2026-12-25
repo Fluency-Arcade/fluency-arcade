@@ -20,8 +20,13 @@ import { DanceBox, Unseen, useFits } from "./DanceBox";
 /** A tablet's card is no wider than this inside its edges. */
 const CARD_WIDTH = 700;
 
-/** A phone's tile type sizes: the longest sentence's shrink to two rows. */
-const TILE_FONTS = [18, 16, 14];
+/** The tiles' type sizes and side padding: the longest sentence's shrink to two rows, never under 14. */
+const TILE_SIZES = [
+  { font: 18, pad: 6 },
+  { font: 16, pad: 6 },
+  { font: 14, pad: 4 },
+  { font: 14, pad: 2, gap: 4 },
+];
 
 /** The tiles' room under their last row, for its shadows. */
 const SHADOW = 4;
@@ -140,7 +145,7 @@ function DanceBuild({
 }: DanceAnswerProps & { waiting: boolean }) {
   const t = useTranslations();
   const tablet = useTablet();
-  const { height, tap, gap } = useAnswerSizes();
+  const { height, tap, gap, slop, slopRoom } = useAnswerSizes();
   const live = phase === "playing";
   /** Tile indices in the order the player placed them. */
   const [placed, setPlaced] = useState<number[]>([]);
@@ -151,6 +156,7 @@ function DanceBuild({
       label={t("sentence.check")}
       disabled={!live || !complete}
       onPress={() => onSubmit(builtSentence(round, placed))}
+      hitSlop={tablet ? 0 : slop}
       // Before the first round the whole strip is faded already.
       style={[
         styles.check,
@@ -190,21 +196,23 @@ function DanceBuild({
       ) : (
         <>
           {box}
-          <View style={styles.row}>
+          <View style={[styles.row, slopRoom]}>
             <View style={styles.grow}>{replay}</View>
             {check}
           </View>
         </>
       )}
-      <View style={{ minHeight: tablet ? tap : 2 * tap + gap }}>{tiles}</View>
+      {/* Two rows of tiles, kept from the ready screen on. */}
+      <View style={{ minHeight: 2 * tap + gap }}>{tiles}</View>
     </View>
   );
 }
 
 /**
- * The shuffled tiles: on a phone the largest of their sizes at which they
- * take two rows, measured from unseen copies at each, so a long sentence's
- * fit; on a tablet as many rows as they need.
+ * The shuffled tiles at the largest of their sizes at which they take two
+ * rows, measured from unseen copies at each, so a long sentence's fit; drawn
+ * once every copy has been laid out, so a round never starts at a size it
+ * then shrinks from.
  */
 function DanceTiles(props: {
   round: Round;
@@ -212,25 +220,23 @@ function DanceTiles(props: {
   live: boolean;
   onPlace: (tile: number) => void;
 }) {
-  const tablet = useTablet();
   const { tap, gap } = useAnswerSizes();
-  const fits = useFits(TILE_FONTS.length);
+  const fits = useFits(TILE_SIZES.length);
   // Two rows, their shadow under the second.
-  const font =
-    TILE_FONTS[tablet ? 0 : firstFit(fits.heights, 2 * tap + gap + SHADOW)];
+  const size = TILE_SIZES[firstFit(fits.heights, 2 * tap + gap + SHADOW)];
 
   return (
     <>
-      <WordBank {...props} font={font} />
-      {!tablet && (
-        <Unseen>
-          {TILE_FONTS.map((size, i) => (
-            <View key={size} onLayout={fits.onLayout(i)}>
-              <WordBank {...props} font={size} />
-            </View>
-          ))}
-        </Unseen>
-      )}
+      <View style={!fits.measured && styles.unmeasured}>
+        <WordBank {...props} tight={size} />
+      </View>
+      <Unseen>
+        {TILE_SIZES.map((tight, i) => (
+          <View key={i} onLayout={fits.onLayout(i)}>
+            <WordBank {...props} tight={tight} />
+          </View>
+        ))}
+      </Unseen>
     </>
   );
 }
@@ -242,4 +248,5 @@ const styles = StyleSheet.create({
   checkLabel: { fontSize: 16 },
   checkLabelTablet: { fontSize: 20 },
   whole: { opacity: 1 },
+  unmeasured: { opacity: 0 },
 });

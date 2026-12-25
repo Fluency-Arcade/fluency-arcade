@@ -9,9 +9,9 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /**
  * The words still to place, each placed by a tap, as tall as an icon button
  * with the answer controls' gap (#1306). A placed word leaves a space of its
- * own width, so nothing moves. `font` is Dance-off's (#1251): the words'
- * size, set to fit, with their side padding trimmed, so the longest
- * sentence's fit under the floor. `children` (Sentence building's CHECK)
+ * own width, so nothing moves. `tight` is Dance-off's (#1251): the words'
+ * size, side padding and gap, set to fit, so the longest sentence's fit under the
+ * floor. `children` (Sentence building's CHECK)
  * close the last row, wrapping only when it is full (the web's #1305).
  */
 export function WordBank({
@@ -19,29 +19,29 @@ export function WordBank({
   placed,
   live,
   onPlace,
-  font,
+  tight,
   children,
 }: {
   round: Round;
   placed: readonly number[];
   live: boolean;
   onPlace: (tile: number) => void;
-  font?: number;
+  tight?: { font: number; pad: number; gap?: number };
   children?: ReactNode;
 }) {
   const t = useTranslations();
-  const { tap, gap } = useAnswerSizes();
+  const { tap, gap, slop } = useAnswerSizes();
   const { code, dir } = round.answerLang;
   const chip = [
     styles.chip,
     { minHeight: tap },
-    font !== undefined && styles.tightChip,
+    tight && { paddingHorizontal: tight.pad },
   ];
   const text = [
     styles.text,
-    font !== undefined && {
-      fontSize: font,
-      lineHeight: Math.round(font * 1.3),
+    tight && {
+      fontSize: tight.font,
+      lineHeight: Math.round(tight.font * 1.3),
     },
   ];
 
@@ -51,8 +51,13 @@ export function WordBank({
       style={[
         styles.bank,
         // From the row's start, so CHECK can take the last row's end.
+        // The tiles' touch room at the top and start; the shadows' room covers the other sides.
         {
-          gap,
+          marginTop: -slop,
+          marginStart: -slop,
+          paddingTop: slop,
+          paddingStart: slop,
+          gap: tight?.gap ?? gap,
           direction: dir,
           justifyContent: children ? "flex-start" : "center",
         },
@@ -77,6 +82,7 @@ export function WordBank({
             accessibilityState={{ disabled: !live }}
             disabled={!live}
             onPress={() => onPlace(i)}
+            hitSlop={slop}
             style={({ pressed }) => [
               chip,
               styles.tile,
@@ -119,7 +125,6 @@ const styles = StyleSheet.create({
     lineHeight: 26,
     color: colors.ink,
   },
-  tightChip: { paddingHorizontal: 6 },
   // Not a transparent colour: Android draws that as black.
   spaceText: { opacity: 0 },
 });

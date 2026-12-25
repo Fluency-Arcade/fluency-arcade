@@ -22,7 +22,7 @@ const BOX_FONTS = [20, 17, 14];
 /** A line's height over its type size. */
 const LINE = 1.15;
 
-/** Heights reported by `count` unseen copies, each through its `onLayout(i)`. */
+/** Heights reported by `count` unseen copies, each through its `onLayout(i)`, and whether all have. */
 export function useFits(count: number) {
   const [heights, setHeights] = useState<readonly (number | undefined)[]>(() =>
     Array.from({ length: count }, () => undefined),
@@ -30,6 +30,7 @@ export function useFits(count: number) {
 
   return {
     heights,
+    measured: !heights.includes(undefined),
     onLayout: (i: number) => (event: LayoutChangeEvent) => {
       const next = event.nativeEvent.layout.height;
 
@@ -128,7 +129,12 @@ export function DanceBox({
           key={outcome ? "over" : "live"}
           t={{ text, lang: code, dir }}
           numberOfLines={2}
-          style={[styles.built, sized(font), ink]}
+          style={[
+            styles.built,
+            sized(font),
+            ink,
+            !waiting && !fits.measured && styles.unmeasured,
+          ]}
         />
       </View>
       <UndoButton waiting={waiting} canUndo={canUndo} onUndo={onUndo} />
@@ -147,7 +153,7 @@ function UndoButton({
   onUndo: () => void;
 }) {
   const t = useTranslations();
-  const { tap } = useAnswerSizes();
+  const { tap, slop } = useAnswerSizes();
 
   return (
     <Pressable
@@ -156,6 +162,8 @@ function UndoButton({
       accessibilityState={{ disabled: !canUndo }}
       disabled={!canUndo}
       onPress={onUndo}
+      // As tall as the box; wider into it, as its other sides are the box's edges.
+      hitSlop={{ left: 2 * slop }}
       // Before the first round the whole strip is faded already.
       style={[
         styles.undo,
@@ -210,4 +218,6 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
   },
   undoOff: { opacity: 0.45 },
+  // Until the copies are laid out, so the first frame is already the fitted size.
+  unmeasured: { opacity: 0 },
 });

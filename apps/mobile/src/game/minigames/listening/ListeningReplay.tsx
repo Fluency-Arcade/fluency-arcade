@@ -42,7 +42,7 @@ export function ListeningReplay({
   replayAria?: string;
 }) {
   const t = useTranslations();
-  const { tap, gap } = useAnswerSizes();
+  const { tap, gap, slop, slopRoom } = useAnswerSizes();
   const canSay = live && !voiceless && !saidOnce;
   const square = { width: tap, height: tap };
 
@@ -61,13 +61,14 @@ export function ListeningReplay({
   }
 
   return (
-    <View style={[styles.row, { gap }]}>
+    <View style={[styles.row, slopRoom, { gap }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={replayAria ?? t("listening.replayAria")}
         accessibilityState={{ disabled: !canSay }}
         disabled={!canSay}
         onPress={say}
+        hitSlop={slop}
         style={({ pressed }) => [
           styles.button,
           square,
@@ -84,6 +85,7 @@ export function ListeningReplay({
         accessibilityState={{ disabled: !canSay }}
         disabled={!canSay}
         onPress={saySlower}
+        hitSlop={slop}
         style={({ pressed }) => [
           styles.button,
           square,

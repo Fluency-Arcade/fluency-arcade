@@ -14,8 +14,8 @@ const PICK_FONT = { most: 20, least: 9 };
 /** A line's height over its type size. */
 const LINE = 1.2;
 
-/** The strip's room at the sides. */
-export const STRIP_PAD = 10;
+/** The strip's room at the sides: a shadow's, so the longest sentence's tiles fit two rows on a 320dp phone (#1306). */
+export const STRIP_PAD = 4;
 
 /**
  * Which of a few type sizes, largest first, to draw a text at: the first
