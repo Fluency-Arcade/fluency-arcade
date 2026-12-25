@@ -1,5 +1,6 @@
 "use client";
 
+import { answerName } from "@fluency-arcade/core/features/arcade/answerLanguage";
 import type { ArcadeGame } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
@@ -8,7 +9,6 @@ import { useTranslations } from "next-intl";
 import { useChosenPackId } from "@/features/language/ChosenPack";
 
 import { useGameDifficulty, useSoloSettings } from "./soloSettings";
-import { answerName } from "./useChips";
 
 import a from "./arcade.module.css";
 

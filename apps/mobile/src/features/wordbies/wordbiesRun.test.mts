@@ -19,6 +19,8 @@ import {
   startWordbiesDraw,
   type WordbiesDraw,
 } from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
+import { picksFor } from "@fluency-arcade/core/features/wordbies/wordbiesMatch";
+import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import type { RoundDraw } from "@fluency-arcade/core/game/types";
 import { MISSED_EVERY } from "@fluency-arcade/core/lib/random";
 import { loadPack } from "@fluency-arcade/core/packs/index";
@@ -196,5 +198,30 @@ describe("wordbiesDraw", () => {
 
       assert.deepEqual([...first].sort(), pack.words.map((w) => w.id).sort());
     }
+  });
+
+  it("deals EASY's Wordbies with four picks, the right one among them, and picking it knocks the Wordbie out (#1253)", () => {
+    const mode = wordbiesMode("easy");
+    const draw = wordbiesDraw(
+      pack,
+      { ...opts, answerBy: mode.answerBy },
+      undefined,
+    );
+    const run = beat(
+      play(
+        initialWordbies(null),
+        { type: "countdown", mode },
+        { type: "start", at: 0 },
+      ),
+      0,
+      draw,
+    );
+    const front = picksFor(run);
+    const options = front?.round.options ?? [];
+    const right = options.find((o) => front?.round.accepted.includes(o));
+
+    assert.equal(options.length, 4);
+    assert.ok(right);
+    assert.equal(play(run, answerAction(run, pack, right, 100)).score, 1);
   });
 });

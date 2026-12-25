@@ -6,6 +6,7 @@ import {
   type WordbiesState,
 } from "@fluency-arcade/core/features/wordbies/wordbies";
 import type { WordbiesDraw } from "@fluency-arcade/core/features/wordbies/wordbiesDraw";
+import { wordbiesMode } from "@fluency-arcade/core/features/wordbies/wordbiesMode";
 import { wordbiesSounds } from "@fluency-arcade/core/features/wordbies/wordbiesSounds";
 import type {
   ArcadeBook,
@@ -77,7 +78,12 @@ export function useWordbies(
   const begin = useEffectEvent(() => {
     drawRef.current = wordbiesDraw(
       pack,
-      { direction, difficulty, arcade: book },
+      {
+        direction,
+        difficulty,
+        arcade: book,
+        answerBy: stateRef.current.mode.answerBy,
+      },
       missed,
     );
     dispatch({ type: "start", at: performance.now() });
@@ -124,12 +130,9 @@ export function useWordbies(
     };
   }, [phase]);
 
-  /** START on the ready screen, or play again after game over: typed, its tags filling in, at its difficulty's pace (the web's modes are #1252). */
+  /** START on the ready screen, or play again after game over, played as its difficulty sets (#1253). */
   const start = () =>
-    dispatch({
-      type: "countdown",
-      mode: { pace: difficulty, answerBy: "type", letters: true },
-    });
+    dispatch({ type: "countdown", mode: wordbiesMode(difficulty) });
 
   /** BACK to the ready screen (#1175); the screen sends the run first, as leaving does. */
   const ready = () => dispatch({ type: "ready" });

@@ -17,8 +17,8 @@ import { focusStyles } from "./focusStyles";
 
 /**
  * Where each weak way's PLAY opens, as the web's, and the game its label
- * names: each param is saved as the player's own setting. Wordbies in the
- * app is always typed, so typing opens it as it is.
+ * names: each param is saved as the player's own setting. Typing opens
+ * Wordbies on NORMAL, which is typed (#1253).
  */
 const PLAY: Record<
   WeakWayKind,
@@ -37,7 +37,10 @@ const PLAY: Record<
     game: "study",
   },
   listening: { href: "/play/listening", game: "listening" },
-  typing: { href: "/wordbies", game: "wordbies" },
+  typing: {
+    href: { pathname: "/wordbies", params: { difficulty: "normal" } },
+    game: "wordbies",
+  },
 };
 
 /** TRIPS YOU UP, as the web's (#592, #1211): the weak way's name over its share right and the rest's, and PLAY into a game that practises it. */
