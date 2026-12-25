@@ -4321,5 +4321,170 @@
     "options": ["因为", "所以", "虽然"],
     "orders": ["我因为迷路了，所以迟到了。"],
     "tiles": ["因为", "我", "迷路", "了，", "所以", "迟到", "了。"]
+  },
+  {
+    "id": "gap.drink-water-every-day",
+    "kind": "gap",
+    "tests": "水.water",
+    "sentence": "我每天喝___。",
+    "translation": "I drink water every day.",
+    "answer": "水",
+    "options": ["水", "书", "猫"],
+    "topics": ["food"],
+    "tiles": ["我", "每天", "喝", "水。"]
+  },
+  {
+    "id": "gap.my-cat-is-cute",
+    "kind": "gap",
+    "tests": "猫.cat",
+    "sentence": "我的___很可爱。",
+    "translation": "My cat is very cute.",
+    "answer": "猫",
+    "options": ["猫", "水", "书"],
+    "topics": ["nature"],
+    "tiles": ["我", "的", "猫", "很", "可爱。"]
+  },
+  {
+    "id": "gap.like-reading-books",
+    "kind": "gap",
+    "tests": "书.book",
+    "sentence": "我喜欢看___。",
+    "translation": "I like reading books.",
+    "answer": "书",
+    "options": ["书", "水", "医院"],
+    "topics": ["free-time"],
+    "tiles": ["我", "喜欢", "看", "书。"]
+  },
+  {
+    "id": "gap.sick-go-to-hospital",
+    "kind": "gap",
+    "tests": "医院.hospital",
+    "sentence": "他生病了，要去___。",
+    "translation": "He is ill and has to go to the hospital.",
+    "answer": "医院",
+    "options": ["医院", "学校", "机场"],
+    "topics": ["body", "town"],
+    "tiles": ["他", "生病", "了，", "要", "去", "医院。"]
+  },
+  {
+    "id": "gap.children-study-at-school",
+    "kind": "gap",
+    "tests": "学校.school",
+    "sentence": "孩子们在___学习。",
+    "translation": "The children study at school.",
+    "answer": "学校",
+    "options": ["学校", "出租车", "苹果"],
+    "topics": ["work"],
+    "tiles": ["孩子们", "在", "学校", "学习。"]
+  },
+  {
+    "id": "gap.want-to-eat-an-apple",
+    "kind": "gap",
+    "tests": "苹果.apple",
+    "sentence": "我想吃一个___。",
+    "translation": "I want to eat an apple.",
+    "answer": "苹果",
+    "options": ["苹果", "医院", "出租车"],
+    "topics": ["food"],
+    "tiles": ["我", "想", "吃", "一个", "苹果。"]
+  },
+  {
+    "id": "gap.take-taxi-to-airport",
+    "kind": "gap",
+    "tests": "出租车.taxi",
+    "sentence": "我坐___去机场。",
+    "translation": "I take a taxi to the airport.",
+    "answer": "出租车",
+    "options": ["出租车", "苹果", "书"],
+    "topics": ["travel"],
+    "tiles": ["我", "坐", "出租车", "去", "机场。"]
+  },
+  {
+    "id": "gap.clothes-too-expensive",
+    "kind": "gap",
+    "tests": "贵.expensive",
+    "sentence": "这件衣服很___，我买不起。",
+    "translation": "This piece of clothing is very expensive and I can't afford it.",
+    "answer": "贵",
+    "options": ["贵", "便宜", "慢"],
+    "topics": ["shopping"],
+    "tiles": ["这", "件", "衣服", "很", "贵，", "我", "买", "不起。"]
+  },
+  {
+    "id": "gap.cheap-apples-bought-five",
+    "kind": "gap",
+    "tests": "便宜.cheap",
+    "sentence": "这个苹果很___，我买了五个。",
+    "translation": "This apple is very cheap, so I bought five.",
+    "answer": "便宜",
+    "options": ["便宜", "贵", "慢"],
+    "topics": ["shopping", "food"],
+    "tiles": ["这个", "苹果", "很", "便宜，", "我", "买了", "五个。"]
+  },
+  {
+    "id": "gap.raining-outside-bring-umbrella",
+    "kind": "gap",
+    "tests": "下雨.to-rain",
+    "sentence": "外面在___，请带伞。",
+    "translation": "It is raining outside, so please bring an umbrella.",
+    "answer": "下雨",
+    "options": ["下雨", "唱歌", "跳舞"],
+    "topics": ["nature"],
+    "tiles": ["外面", "在", "下雨，", "请", "带", "伞。"]
+  },
+  {
+    "id": "gap.my-friend-is-a-doctor",
+    "kind": "gap",
+    "tests": "朋友.friend",
+    "sentence": "我的___是医生。",
+    "translation": "My friend is a doctor.",
+    "answer": "朋友",
+    "options": ["朋友", "医院", "苹果"],
+    "topics": ["people", "work"],
+    "tiles": ["我", "的", "朋友", "是", "医生。"]
+  },
+  {
+    "id": "gap.so-tired-want-to-sleep",
+    "kind": "gap",
+    "tests": "睡觉.to-sleep",
+    "sentence": "太累了，我想早点___。",
+    "translation": "I'm so tired, I want to go to bed early.",
+    "answer": "睡觉",
+    "options": ["睡觉", "买", "问"],
+    "topics": ["body"],
+    "tiles": ["太", "累", "了，", "我", "想", "早点", "睡觉。"]
+  },
+  {
+    "id": "gap.study-chinese-every-day",
+    "kind": "gap",
+    "tests": "学习.to-study",
+    "sentence": "我每天___汉语。",
+    "translation": "I study Chinese every day.",
+    "answer": "学习",
+    "options": ["学习", "喝", "坐"],
+    "topics": ["work"],
+    "tiles": ["我", "每天", "学习", "汉语。"]
+  },
+  {
+    "id": "gap.so-cold-dont-want-go-out",
+    "kind": "gap",
+    "tests": "冷.cold-temperature",
+    "sentence": "天气很___，我们不想出去。",
+    "translation": "The weather is very cold, so we don't want to go out.",
+    "answer": "冷",
+    "options": ["冷", "快", "高"],
+    "topics": ["nature"],
+    "tiles": ["天气", "很", "冷，", "我们", "不想", "出去。"]
+  },
+  {
+    "id": "gap.three-rooms-at-home",
+    "kind": "gap",
+    "tests": "房间.room",
+    "sentence": "我家有三个___。",
+    "translation": "My home has three rooms.",
+    "answer": "房间",
+    "options": ["房间", "公共汽车", "飞机"],
+    "topics": ["home"],
+    "tiles": ["我家", "有", "三个", "房间。"]
   }
 ]

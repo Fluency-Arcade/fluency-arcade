@@ -8482,5 +8482,204 @@
     "target": "la droite",
     "base": ["right (side)", "right-hand side"],
     "tier": 2
+  },
+  {
+    "id": "la-mairie.town-hall",
+    "kind": "word",
+    "target": "la mairie",
+    "base": ["town hall", "city hall"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-rond-point.roundabout",
+    "kind": "word",
+    "target": "le rond-point",
+    "base": ["roundabout"],
+    "tier": 3,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-poste.post-office",
+    "kind": "word",
+    "target": "la poste",
+    "base": ["post office"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-commissariat.police-station",
+    "kind": "word",
+    "target": "le commissariat",
+    "base": ["police station"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cathédrale.cathedral",
+    "kind": "word",
+    "target": "la cathédrale",
+    "base": ["cathedral"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-fontaine.fountain",
+    "kind": "word",
+    "target": "la fontaine",
+    "base": ["fountain"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-station-service.petrol-station",
+    "kind": "word",
+    "target": "la station-service",
+    "base": ["petrol station", "gas station"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l-autoroute.motorway",
+    "kind": "word",
+    "target": "l'autoroute",
+    "base": ["motorway", "freeway"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-parking.car-park",
+    "kind": "word",
+    "target": "le parking",
+    "base": ["car park", "parking lot"],
+    "tier": 2,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-distributeur.cash-machine",
+    "kind": "word",
+    "target": "le distributeur",
+    "base": ["cash machine", "ATM"],
+    "tier": 3,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-pâtisserie.cake-shop",
+    "kind": "word",
+    "target": "la pâtisserie",
+    "base": ["cake shop", "pastry shop"],
+    "tier": 3,
+    "topics": ["food", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-boucherie.butchers",
+    "kind": "word",
+    "target": "la boucherie",
+    "base": ["butcher's", "butcher's shop"],
+    "tier": 3,
+    "topics": ["food", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-château.castle",
+    "kind": "word",
+    "target": "le château",
+    "base": ["castle"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "réserver.to-book",
+    "kind": "word",
+    "target": "réserver",
+    "base": ["to book (a room, a table)", "to reserve (a room, a table)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-réservation.booking",
+    "kind": "word",
+    "target": "la réservation",
+    "base": ["booking (a room, a table)", "reservation (a room, a table)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-touriste.tourist",
+    "kind": "word",
+    "target": "le touriste",
+    "targetAlt": ["la touriste"],
+    "base": ["tourist"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-frontière.border",
+    "kind": "word",
+    "target": "la frontière",
+    "base": ["border (between countries)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-douane.customs",
+    "kind": "word",
+    "target": "la douane",
+    "base": ["customs (at a border)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-billet-aller-retour.return-ticket",
+    "kind": "word",
+    "target": "le billet aller-retour",
+    "base": ["return ticket", "round-trip ticket"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l-auberge-de-jeunesse.youth-hostel",
+    "kind": "word",
+    "target": "l'auberge de jeunesse",
+    "base": ["youth hostel", "hostel"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-porte-d-embarquement.departure-gate",
+    "kind": "word",
+    "target": "la porte d'embarquement",
+    "base": ["departure gate", "boarding gate"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "enregistrer.to-check-in-luggage",
+    "kind": "word",
+    "target": "enregistrer",
+    "base": ["to check in (luggage)", "to check in (a bag)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "verb"
   }
 ]

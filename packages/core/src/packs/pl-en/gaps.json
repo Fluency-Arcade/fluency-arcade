@@ -4449,5 +4449,115 @@
     "answer": "szufladzie",
     "options": ["szufladzie", "szuflada", "szufladę"],
     "orders": ["W górnej szufladzie są klucze."]
+  },
+  {
+    "id": "gap.dad-works-in-office",
+    "kind": "gap",
+    "tests": "biuro.office",
+    "sentence": "Mój tata pracuje w ___.",
+    "translation": "My dad works in an office.",
+    "answer": "biurze",
+    "options": ["biurze", "sercu", "uchu"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.booking-hotel-beach",
+    "kind": "gap",
+    "tests": "hotel.hotel",
+    "sentence": "Mamy rezerwację w ___ przy plaży.",
+    "translation": "We have a booking at a hotel by the beach.",
+    "answer": "hotelu",
+    "options": ["hotelu", "mózgu", "zębie"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.one-ticket-to-krakow",
+    "kind": "gap",
+    "tests": "bilet.ticket",
+    "sentence": "Poproszę jeden ___ do Krakowa.",
+    "translation": "One ticket to Kraków, please.",
+    "answer": "bilet",
+    "options": ["bilet", "dach", "kolano"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.street-full-of-cars",
+    "kind": "gap",
+    "tests": "ulica.street",
+    "sentence": "Ta ___ jest pełna samochodów.",
+    "translation": "This street is full of cars.",
+    "answer": "ulica",
+    "options": ["ulica", "kuchnia", "ręka"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.doctor-works-in-hospital",
+    "kind": "gap",
+    "tests": "szpital.hospital",
+    "sentence": "Lekarz pracuje w ___.",
+    "translation": "The doctor works in a hospital.",
+    "answer": "szpitalu",
+    "options": ["szpitalu", "kinie", "parku"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.cooking-dinner-today",
+    "kind": "gap",
+    "tests": "kolacja.dinner",
+    "sentence": "Dziś robię pyszną ___.",
+    "translation": "Today I am making a tasty dinner.",
+    "answer": "kolację",
+    "options": ["kolację", "ścianę", "rękę"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.lying-on-the-beach",
+    "kind": "gap",
+    "tests": "plaża.beach",
+    "sentence": "W lecie lubimy leżeć na ___.",
+    "translation": "In summer we like lying on the beach.",
+    "answer": "plaży",
+    "options": ["plaży", "ścianie", "głowie"],
+    "topics": ["travel", "free-time"]
+  },
+  {
+    "id": "gap.lost-the-key-door",
+    "kind": "gap",
+    "tests": "klucz.key",
+    "sentence": "Nie mogę otworzyć drzwi, bo zgubiłem ___.",
+    "translation": "I can't open the door because I lost the key.",
+    "answer": "klucz",
+    "options": ["klucz", "niebo", "deszcz"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.flat-third-floor",
+    "kind": "gap",
+    "tests": "mieszkanie.flat",
+    "sentence": "Mieszkamy w ___ na trzecim piętrze.",
+    "translation": "We live in a flat on the third floor.",
+    "answer": "mieszkaniu",
+    "options": ["mieszkaniu", "wodzie", "głosie"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.cut-bread-with-knife",
+    "kind": "gap",
+    "tests": "nóż.knife",
+    "sentence": "Kroję chleb ___.",
+    "translation": "I cut the bread with a knife.",
+    "answer": "nożem",
+    "options": ["nożem", "kawą", "deszczem"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.flying-to-warsaw-plane",
+    "kind": "gap",
+    "tests": "samolot.plane",
+    "sentence": "Lecimy do Warszawy ___.",
+    "translation": "We are flying to Warsaw by plane.",
+    "answer": "samolotem",
+    "options": ["samolotem", "nożem", "rowerem"],
+    "topics": ["travel"]
   }
 ]

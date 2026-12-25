@@ -4616,5 +4616,170 @@
     "options": ["を", "が", "へ"],
     "orders": ["ハンカチを友達にあげました。"],
     "tiles": ["友達", "に", "ハンカチ", "を", "あげました。"]
+  },
+  {
+    "id": "gap.drink-water-every-day",
+    "kind": "gap",
+    "tests": "水.water",
+    "sentence": "私は毎日___を飲みます。",
+    "translation": "I drink water every day.",
+    "answer": "水",
+    "options": ["水", "本", "電車"],
+    "topics": ["food"],
+    "tiles": ["私", "は", "毎日", "水", "を", "飲み", "ます。"]
+  },
+  {
+    "id": "gap.take-train-at-station",
+    "kind": "gap",
+    "tests": "駅.station-train",
+    "sentence": "私は___で電車に乗ります。",
+    "translation": "I get on the train at the station.",
+    "answer": "駅",
+    "options": ["駅", "猫", "水"],
+    "topics": ["travel"],
+    "tiles": ["私", "は", "駅", "で", "電車", "に", "乗り", "ます。"]
+  },
+  {
+    "id": "gap.go-to-school-by-train",
+    "kind": "gap",
+    "tests": "電車.train",
+    "sentence": "私は毎朝___で学校へ行きます。",
+    "translation": "I go to school by train every morning.",
+    "answer": "電車",
+    "options": ["電車", "水", "猫"],
+    "topics": ["travel", "work"],
+    "tiles": ["私", "は", "毎朝", "電車", "で", "学校", "へ", "行き", "ます。"]
+  },
+  {
+    "id": "gap.read-book-library",
+    "kind": "gap",
+    "tests": "本.book",
+    "sentence": "図書館で___を読みます。",
+    "translation": "I read a book at the library.",
+    "answer": "本",
+    "options": ["本", "水", "窓"],
+    "topics": ["free-time"],
+    "tiles": ["図書館", "で", "本", "を", "読み", "ます。"]
+  },
+  {
+    "id": "gap.my-cat-sleeps-sofa",
+    "kind": "gap",
+    "tests": "猫.cat",
+    "sentence": "私の___はソファで寝ています。",
+    "translation": "My cat is sleeping on the sofa.",
+    "answer": "猫",
+    "options": ["猫", "駅", "本"],
+    "topics": ["home", "nature"],
+    "tiles": ["私", "の", "猫", "は", "ソファ", "で", "寝て", "います。"]
+  },
+  {
+    "id": "gap.eat-bread-breakfast",
+    "kind": "gap",
+    "tests": "食べる.to-eat",
+    "sentence": "朝ご飯にパンを___。",
+    "translation": "I eat bread for breakfast.",
+    "answer": "食べます",
+    "options": ["食べます", "飲みます", "読みます"],
+    "topics": ["food"],
+    "tiles": ["朝ご飯", "に", "パン", "を", "食べます。"]
+  },
+  {
+    "id": "gap.bag-30000-yen-expensive",
+    "kind": "gap",
+    "tests": "高い.expensive",
+    "sentence": "このかばんは三万円です。とても___です。",
+    "translation": "This bag is 30,000 yen. It is very expensive.",
+    "answer": "高い",
+    "options": ["高い", "安い", "小さい"],
+    "topics": ["shopping"],
+    "tiles": ["この", "かばん", "は", "三万円", "です。", "とても", "高い", "です。"]
+  },
+  {
+    "id": "gap.bread-100-yen-cheap",
+    "kind": "gap",
+    "tests": "安い.cheap",
+    "sentence": "このパンは百円です。とても___です。",
+    "translation": "This bread is 100 yen. It is very cheap.",
+    "answer": "安い",
+    "options": ["安い", "高い", "暑い"],
+    "topics": ["shopping", "food"],
+    "tiles": ["この", "パン", "は", "百円", "です。", "とても", "安い", "です。"]
+  },
+  {
+    "id": "gap.buy-bread-at-shop",
+    "kind": "gap",
+    "tests": "店.shop",
+    "sentence": "この___でパンを買います。",
+    "translation": "I buy bread at this shop.",
+    "answer": "店",
+    "options": ["店", "雨", "猫"],
+    "topics": ["shopping", "town"],
+    "tiles": ["この", "店", "で", "パン", "を", "買い", "ます。"]
+  },
+  {
+    "id": "gap.my-dog-walk-every-day",
+    "kind": "gap",
+    "tests": "犬.dog",
+    "sentence": "私の___は毎日散歩に行きます。",
+    "translation": "My dog goes for a walk every day.",
+    "answer": "犬",
+    "options": ["犬", "窓", "雨"],
+    "topics": ["nature"],
+    "tiles": ["私", "の", "犬", "は", "毎日", "散歩", "に", "行き", "ます。"]
+  },
+  {
+    "id": "gap.children-go-to-school",
+    "kind": "gap",
+    "tests": "学校.school",
+    "sentence": "子どもは毎日___へ行きます。",
+    "translation": "The children go to school every day.",
+    "answer": "学校",
+    "options": ["学校", "水", "雨"],
+    "topics": ["work"],
+    "tiles": ["子ども", "は", "毎日", "学校", "へ", "行き", "ます。"]
+  },
+  {
+    "id": "gap.today-it-is-raining",
+    "kind": "gap",
+    "tests": "雨.rain",
+    "sentence": "今日は___が降っています。",
+    "translation": "It is raining today.",
+    "answer": "雨",
+    "options": ["雨", "本", "犬"],
+    "topics": ["nature"],
+    "tiles": ["今日", "は", "雨", "が", "降って", "います。"]
+  },
+  {
+    "id": "gap.open-window-because-hot",
+    "kind": "gap",
+    "tests": "窓.window",
+    "sentence": "暑いので、___を開けます。",
+    "translation": "It is hot, so I open the window.",
+    "answer": "窓",
+    "options": ["窓", "魚", "雨"],
+    "topics": ["home"],
+    "tiles": ["暑い", "ので、", "窓", "を", "開け", "ます。"]
+  },
+  {
+    "id": "gap.headache-go-to-hospital",
+    "kind": "gap",
+    "tests": "病院.hospital",
+    "sentence": "頭が痛いので、___へ行きます。",
+    "translation": "My head hurts, so I am going to the hospital.",
+    "answer": "病院",
+    "options": ["病院", "空港", "銀行"],
+    "topics": ["body", "town"],
+    "tiles": ["頭", "が", "痛い", "ので、", "病院", "へ", "行き", "ます。"]
+  },
+  {
+    "id": "gap.watch-film-with-friend",
+    "kind": "gap",
+    "tests": "映画.movie",
+    "sentence": "週末に友達と___を見ます。",
+    "translation": "At the weekend I watch a film with a friend.",
+    "answer": "映画",
+    "options": ["映画", "水", "駅"],
+    "topics": ["free-time", "people"],
+    "tiles": ["週末", "に", "友達", "と", "映画", "を", "見", "ます。"]
   }
 ]

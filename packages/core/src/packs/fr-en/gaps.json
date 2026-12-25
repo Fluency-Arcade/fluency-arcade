@@ -3963,5 +3963,115 @@
     "translation": "This frying pan is very hot.",
     "answer": "Cette",
     "options": ["Cette", "Ce", "Cet"]
+  },
+  {
+    "id": "gap.speak-to-mayor-town-hall",
+    "kind": "gap",
+    "tests": "la-mairie.town-hall",
+    "sentence": "Pour parler au maire, nous allons à la ___.",
+    "translation": "To speak to the mayor, we go to the town hall.",
+    "answer": "mairie",
+    "options": ["mairie", "piscine", "prison"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.cake-for-party-cake-shop",
+    "kind": "gap",
+    "tests": "la-pâtisserie.cake-shop",
+    "sentence": "Je prends un gâteau à la ___ pour la fête.",
+    "translation": "I get a cake at the cake shop for the party.",
+    "answer": "pâtisserie",
+    "options": ["pâtisserie", "banque", "église"],
+    "topics": ["food", "town"]
+  },
+  {
+    "id": "gap.roundabout-second-exit",
+    "kind": "gap",
+    "tests": "le-rond-point.roundabout",
+    "sentence": "Au ___, prenez la deuxième sortie.",
+    "translation": "At the roundabout, take the second exit.",
+    "answer": "rond-point",
+    "options": ["rond-point", "aéroport", "musée"],
+    "topics": ["town", "travel"]
+  },
+  {
+    "id": "gap.post-letter-post-office",
+    "kind": "gap",
+    "tests": "la-poste.post-office",
+    "sentence": "Je dépose ma lettre à la ___.",
+    "translation": "I drop off my letter at the post office.",
+    "answer": "poste",
+    "options": ["poste", "piscine", "gare"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.check-in-bags-before-flight",
+    "kind": "gap",
+    "tests": "enregistrer.to-check-in-luggage",
+    "sentence": "Nous devons ___ nos bagages avant le vol.",
+    "translation": "We have to check in our luggage before the flight.",
+    "answer": "enregistrer",
+    "options": ["enregistrer", "conduire", "visiter"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.book-table-tonight",
+    "kind": "gap",
+    "tests": "réserver.to-book",
+    "sentence": "Je voudrais ___ une table pour ce soir.",
+    "translation": "I would like to book a table for tonight.",
+    "answer": "réserver",
+    "options": ["réserver", "arriver", "partir"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.tourist-photos-cathedral",
+    "kind": "gap",
+    "tests": "le-touriste.tourist",
+    "sentence": "Le ___ prend des photos de la cathédrale.",
+    "translation": "The tourist takes photos of the cathedral.",
+    "answer": "touriste",
+    "options": ["touriste", "camion", "pont"],
+    "topics": ["travel", "free-time"]
+  },
+  {
+    "id": "gap.show-passport-customs",
+    "kind": "gap",
+    "tests": "la-douane.customs",
+    "sentence": "À la ___, on montre son passeport.",
+    "translation": "At customs, you show your passport.",
+    "answer": "douane",
+    "options": ["douane", "boulangerie", "bibliothèque"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.border-france-spain-mountains",
+    "kind": "gap",
+    "tests": "la-frontière.border",
+    "sentence": "La ___ entre la France et l'Espagne est dans les montagnes.",
+    "translation": "The border between France and Spain is in the mountains.",
+    "answer": "frontière",
+    "options": ["frontière", "gare", "banque"],
+    "topics": ["travel", "nature"]
+  },
+  {
+    "id": "gap.sleep-cheap-youth-hostel",
+    "kind": "gap",
+    "tests": "l-auberge-de-jeunesse.youth-hostel",
+    "sentence": "Nous dormons dans une ___ de jeunesse pas chère.",
+    "translation": "We sleep in a cheap youth hostel.",
+    "answer": "auberge",
+    "options": ["auberge", "valise", "fenêtre"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.withdraw-money-cash-machine",
+    "kind": "gap",
+    "tests": "le-distributeur.cash-machine",
+    "sentence": "Je retire de l'argent au ___ de billets.",
+    "translation": "I take money out at the cash machine.",
+    "answer": "distributeur",
+    "options": ["distributeur", "restaurant", "cinéma"],
+    "topics": ["town", "shopping"]
   }
 ]

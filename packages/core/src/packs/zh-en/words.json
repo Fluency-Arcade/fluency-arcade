@@ -9947,5 +9947,225 @@
     "base": ["to pay", "pay"],
     "tier": 2,
     "topics": ["shopping"]
+  },
+  {
+    "id": "书店.bookshop",
+    "kind": "word",
+    "target": "书店",
+    "reading": "shūdiàn",
+    "base": ["bookshop", "bookstore"],
+    "tier": 1,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "路口.junction",
+    "kind": "word",
+    "target": "路口",
+    "reading": "lùkǒu",
+    "base": ["junction", "crossroads"],
+    "tier": 1,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "汽车站.bus-station",
+    "kind": "word",
+    "target": "汽车站",
+    "reading": "qìchēzhàn",
+    "base": ["bus station", "coach station"],
+    "tier": 1,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "人行道.pavement",
+    "kind": "word",
+    "target": "人行道",
+    "reading": "rénxíngdào",
+    "base": ["pavement", "sidewalk"],
+    "tier": 1,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "停车场.car-park",
+    "kind": "word",
+    "target": "停车场",
+    "reading": "tíngchēchǎng",
+    "base": ["car park", "parking lot"],
+    "tier": 1,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "电影院.cinema",
+    "kind": "word",
+    "target": "电影院",
+    "reading": "diànyǐngyuàn",
+    "base": ["cinema", "movie theatre"],
+    "tier": 1,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "游泳池.swimming-pool",
+    "kind": "word",
+    "target": "游泳池",
+    "reading": "yóuyǒngchí",
+    "base": ["swimming pool"],
+    "tier": 1,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "动物园.zoo",
+    "kind": "word",
+    "target": "动物园",
+    "reading": "dòngwùyuán",
+    "base": ["zoo"],
+    "tier": 1,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "博物馆.museum",
+    "kind": "word",
+    "target": "博物馆",
+    "reading": "bówùguǎn",
+    "base": ["museum"],
+    "tier": 1,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "花店.flower-shop",
+    "kind": "word",
+    "target": "花店",
+    "reading": "huādiàn",
+    "base": ["flower shop", "florist"],
+    "tier": 1,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "面包店.bakery",
+    "kind": "word",
+    "target": "面包店",
+    "reading": "miànbāodiàn",
+    "base": ["bakery"],
+    "tier": 1,
+    "topics": ["food", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "卧室.bedroom",
+    "kind": "word",
+    "target": "卧室",
+    "reading": "wòshì",
+    "base": ["bedroom"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "浴室.bathroom-(for-bathing)",
+    "kind": "word",
+    "target": "浴室",
+    "reading": "yùshì",
+    "base": ["bathroom (for bathing)", "shower room"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "阳台.balcony",
+    "kind": "word",
+    "target": "阳台",
+    "reading": "yángtái",
+    "base": ["balcony"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "门口.doorway",
+    "kind": "word",
+    "target": "门口",
+    "reading": "ménkǒu",
+    "base": ["doorway", "entrance (of a house)"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "被子.quilt",
+    "kind": "word",
+    "target": "被子",
+    "reading": "bèizi",
+    "base": ["quilt", "duvet"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "枕头.pillow",
+    "kind": "word",
+    "target": "枕头",
+    "reading": "zhěntou",
+    "base": ["pillow"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "书包.school-bag",
+    "kind": "word",
+    "target": "书包",
+    "reading": "shūbāo",
+    "base": ["school bag"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "老人.old-person",
+    "kind": "word",
+    "target": "老人",
+    "reading": "lǎorén",
+    "base": ["old person", "elderly person"],
+    "tier": 1,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "房东.landlord",
+    "kind": "word",
+    "target": "房东",
+    "reading": "fángdōng",
+    "base": ["landlord", "landlady"],
+    "tier": 1,
+    "topics": ["people", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "室友.roommate",
+    "kind": "word",
+    "target": "室友",
+    "reading": "shìyǒu",
+    "base": ["roommate", "flatmate"],
+    "tier": 1,
+    "topics": ["people", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "包子.steamed-bun",
+    "kind": "word",
+    "target": "包子",
+    "reading": "bāozi",
+    "base": ["steamed bun", "baozi"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
   }
 ]

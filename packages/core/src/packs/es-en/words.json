@@ -8713,5 +8713,204 @@
     "target": "la derecha",
     "base": ["right (side)", "right-hand side"],
     "tier": 2
+  },
+  {
+    "id": "el-ayuntamiento.town-hall",
+    "kind": "word",
+    "target": "el ayuntamiento",
+    "base": ["town hall", "city hall"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-semáforo.traffic-light",
+    "kind": "word",
+    "target": "el semáforo",
+    "base": ["traffic light", "traffic lights"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-panadería.bakery",
+    "kind": "word",
+    "target": "la panadería",
+    "base": ["bakery", "baker's"],
+    "tier": 2,
+    "topics": ["food", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-oficina-de-correos.post-office",
+    "kind": "word",
+    "target": "la oficina de correos",
+    "base": ["post office"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-comisaría.police-station",
+    "kind": "word",
+    "target": "la comisaría",
+    "base": ["police station"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-acera.pavement",
+    "kind": "word",
+    "target": "la acera",
+    "base": ["pavement (beside a road)", "sidewalk"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-gasolinera.petrol-station",
+    "kind": "word",
+    "target": "la gasolinera",
+    "base": ["petrol station", "gas station"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-autopista.motorway",
+    "kind": "word",
+    "target": "la autopista",
+    "base": ["motorway", "freeway"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-aparcamiento.car-park",
+    "kind": "word",
+    "target": "el aparcamiento",
+    "base": ["car park", "parking lot"],
+    "tier": 3,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-fuente.fountain",
+    "kind": "word",
+    "target": "la fuente",
+    "base": ["fountain (in a square)"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-catedral.cathedral",
+    "kind": "word",
+    "target": "la catedral",
+    "base": ["cathedral"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-cajero-automático.cash-machine",
+    "kind": "word",
+    "target": "el cajero automático",
+    "base": ["cash machine", "ATM"],
+    "tier": 3,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "facturar.to-check-in-luggage",
+    "kind": "word",
+    "target": "facturar",
+    "base": ["to check in (luggage)", "to check in (a bag)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "reservar.to-book",
+    "kind": "word",
+    "target": "reservar",
+    "base": ["to book (a room, a table)", "to reserve (a room, a table)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-reserva.booking",
+    "kind": "word",
+    "target": "la reserva",
+    "base": ["booking (a room, a table)", "reservation (a room, a table)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-turista.tourist",
+    "kind": "word",
+    "target": "el turista",
+    "targetAlt": ["la turista"],
+    "base": ["tourist"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-frontera.border",
+    "kind": "word",
+    "target": "la frontera",
+    "base": ["border (between countries)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-aduana.customs",
+    "kind": "word",
+    "target": "la aduana",
+    "base": ["customs (at a border)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-billete-de-ida-y-vuelta.return-ticket",
+    "kind": "word",
+    "target": "el billete de ida y vuelta",
+    "base": ["return ticket", "round-trip ticket"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-retraso.delay",
+    "kind": "word",
+    "target": "el retraso",
+    "base": ["delay"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-puerta-de-embarque.departure-gate",
+    "kind": "word",
+    "target": "la puerta de embarque",
+    "base": ["departure gate", "boarding gate"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-albergue.hostel",
+    "kind": "word",
+    "target": "el albergue",
+    "base": ["hostel"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
   }
 ]

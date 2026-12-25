@@ -1254,7 +1254,8 @@
     "kind": "word",
     "target": "noc",
     "base": ["night"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["nature"]
   },
   {
     "id": "dokładnie.exactly",
@@ -1984,7 +1985,8 @@
     "kind": "word",
     "target": "plan",
     "base": ["plan"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["work"]
   },
   {
     "id": "wcale.at-all",
@@ -2137,7 +2139,7 @@
     "target": "szkoła",
     "base": ["school"],
     "tier": 1,
-    "topics": ["work"]
+    "topics": ["work", "town"]
   },
   {
     "id": "natychmiast.immediately",
@@ -2212,7 +2214,8 @@
     "kind": "word",
     "target": "blisko",
     "base": ["close (near)", "near", "nearby"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "zły.bad",
@@ -2288,7 +2291,8 @@
     "kind": "word",
     "target": "daleko",
     "base": ["far", "far away"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["travel"]
   },
   {
     "id": "pół.half",
@@ -2510,7 +2514,7 @@
     "target": "góra",
     "base": ["mountain", "top", "up"],
     "tier": 1,
-    "topics": ["nature"]
+    "topics": ["nature", "travel"]
   },
   {
     "id": "nazwisko.surname",
@@ -2767,7 +2771,8 @@
     "kind": "word",
     "target": "obok",
     "base": ["next to", "beside", "nearby"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town"]
   },
   {
     "id": "przykład.example",
@@ -3052,7 +3057,8 @@
     "kind": "word",
     "target": "prosto",
     "base": ["straight", "directly", "simply"],
-    "tier": 1
+    "tier": 1,
+    "topics": ["town", "travel"]
   },
   {
     "id": "dokąd.where-to",
@@ -3445,7 +3451,7 @@
     "target": "biuro",
     "base": ["office"],
     "tier": 2,
-    "topics": ["work"]
+    "topics": ["work", "town"]
   },
   {
     "id": "świetny.great",
@@ -3629,7 +3635,7 @@
     "target": "list",
     "base": ["letter (mail)"],
     "tier": 2,
-    "topics": ["work"]
+    "topics": ["work", "town"]
   },
   {
     "id": "łóżko.bed",
@@ -3798,7 +3804,8 @@
     "target": "przechodzić",
     "targetAlt": ["przejść"],
     "base": ["to cross", "to go through", "to pass"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "ogień.fire",
@@ -4009,7 +4016,8 @@
     "target": "zajęty",
     "targetAlt": ["zajęta"],
     "base": ["busy", "occupied", "taken"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "naprawiać.to-fix",
@@ -4167,7 +4175,8 @@
     "target": "wygrywać",
     "targetAlt": ["wygrać"],
     "base": ["to win"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["free-time"]
   },
   {
     "id": "podróż.journey",
@@ -4197,7 +4206,8 @@
     "kind": "word",
     "target": "decyzja",
     "base": ["decision"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["work"]
   },
   {
     "id": "płacić.to-pay",
@@ -4307,7 +4317,8 @@
     "target": "zimny",
     "targetAlt": ["zimna"],
     "base": ["cold (not warm)"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "niespodzianka.surprise",
@@ -4506,7 +4517,7 @@
     "target": "liceum",
     "base": ["high school", "secondary school"],
     "tier": 2,
-    "topics": ["work"]
+    "topics": ["work", "town"]
   },
   {
     "id": "różnica.difference",
@@ -4678,7 +4689,7 @@
     "target": "park",
     "base": ["park"],
     "tier": 2,
-    "topics": ["town"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "kwiat.flower",
@@ -4900,7 +4911,8 @@
     "kind": "word",
     "target": "północ",
     "base": ["north", "midnight"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "piątek.friday",
@@ -4932,7 +4944,8 @@
     "target": "gorący",
     "targetAlt": ["gorąca"],
     "base": ["hot"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["nature"]
   },
   {
     "id": "cisza.silence",
@@ -5257,7 +5270,7 @@
     "target": "bar",
     "base": ["bar"],
     "tier": 2,
-    "topics": ["town"]
+    "topics": ["town", "free-time"]
   },
   {
     "id": "życzyć.to-wish",
@@ -5288,7 +5301,7 @@
     "target": "wakacje",
     "base": ["holidays", "vacation", "holiday"],
     "tier": 2,
-    "topics": ["travel"]
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "tajemnica.mystery",
@@ -5427,7 +5440,8 @@
     "kind": "word",
     "target": "para",
     "base": ["pair", "couple", "steam"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["shopping"]
   },
   {
     "id": "świadek.witness",
@@ -5592,7 +5606,8 @@
     "target": "odwiedzać",
     "targetAlt": ["odwiedzić"],
     "base": ["to visit"],
-    "tier": 2
+    "tier": 2,
+    "topics": ["travel"]
   },
   {
     "id": "uderzać.to-hit",
@@ -5916,7 +5931,8 @@
     "target": "podpisywać",
     "targetAlt": ["podpisać"],
     "base": ["to sign"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "księżyc.moon",
@@ -5940,7 +5956,8 @@
     "target": "tłumaczyć",
     "targetAlt": ["przetłumaczyć"],
     "base": ["to translate", "to explain"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["work"]
   },
   {
     "id": "podnosić.to-lift",
@@ -5987,7 +6004,8 @@
     "kind": "word",
     "target": "sobota",
     "base": ["Saturday"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "torba.bag",
@@ -6020,7 +6038,7 @@
     "target": "wyspa",
     "base": ["island"],
     "tier": 3,
-    "topics": ["nature"]
+    "topics": ["nature", "travel"]
   },
   {
     "id": "spacer.walk",
@@ -6043,7 +6061,8 @@
     "kind": "word",
     "target": "zachód",
     "base": ["west", "sunset"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "podłoga.floor",
@@ -6326,7 +6345,8 @@
     "kind": "word",
     "target": "wschód",
     "base": ["east", "sunrise"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "koncert.concert",
@@ -6436,7 +6456,7 @@
     "target": "morze",
     "base": ["sea"],
     "tier": 3,
-    "topics": ["nature"]
+    "topics": ["nature", "travel"]
   },
   {
     "id": "wiedza.knowledge",
@@ -6568,7 +6588,8 @@
     "kind": "word",
     "target": "przestępstwo",
     "base": ["crime", "offence", "offense"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "wersja.version",
@@ -6692,7 +6713,8 @@
     "kind": "word",
     "target": "tłum",
     "base": ["crowd"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["town"]
   },
   {
     "id": "dług.debt",
@@ -6969,7 +6991,7 @@
     "target": "wesele",
     "base": ["wedding reception", "wedding"],
     "tier": 3,
-    "topics": ["people"]
+    "topics": ["people", "free-time"]
   },
   {
     "id": "ciężarówka.truck",
@@ -7047,7 +7069,7 @@
     "target": "trener",
     "base": ["coach", "trainer"],
     "tier": 3,
-    "topics": ["work"]
+    "topics": ["work", "free-time"]
   },
   {
     "id": "spokojny.calm",
@@ -7364,7 +7386,7 @@
     "target": "sąsiad",
     "base": ["neighbour", "neighbor"],
     "tier": 3,
-    "topics": ["people"]
+    "topics": ["people", "town"]
   },
   {
     "id": "mapa.map",
@@ -7389,7 +7411,7 @@
     "target": "rower",
     "base": ["bicycle", "bike"],
     "tier": 3,
-    "topics": ["travel"]
+    "topics": ["travel", "free-time"]
   },
   {
     "id": "ciasteczko.cookie",
@@ -7491,7 +7513,8 @@
     "kind": "word",
     "target": "odległość",
     "base": ["distance"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["travel"]
   },
   {
     "id": "głęboki.deep",
@@ -7912,7 +7935,8 @@
     "target": "przegrywać",
     "targetAlt": ["przegrać"],
     "base": ["to lose (a game)"],
-    "tier": 3
+    "tier": 3,
+    "topics": ["free-time"]
   },
   {
     "id": "winda.lift",
@@ -7981,7 +8005,7 @@
     "base": ["entrance"],
     "tier": 1,
     "everyday": true,
-    "topics": ["travel"]
+    "topics": ["travel", "town"]
   },
   {
     "id": "supermarket.supermarket",

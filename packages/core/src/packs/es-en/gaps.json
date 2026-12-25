@@ -4384,5 +4384,115 @@
     "answer": "por",
     "options": ["por", "para", "de"],
     "orders": ["Todos los días hablamos por teléfono."]
+  },
+  {
+    "id": "gap.speak-to-mayor-town-hall",
+    "kind": "gap",
+    "tests": "el-ayuntamiento.town-hall",
+    "sentence": "Para hablar con el alcalde, vamos al ___.",
+    "translation": "To speak to the mayor, we go to the town hall.",
+    "answer": "ayuntamiento",
+    "options": ["ayuntamiento", "gimnasio", "aeropuerto"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.red-light-cars-stop",
+    "kind": "gap",
+    "tests": "el-semáforo.traffic-light",
+    "sentence": "Cuando el ___ está en rojo, los coches paran.",
+    "translation": "When the traffic light is red, the cars stop.",
+    "answer": "semáforo",
+    "options": ["semáforo", "puente", "mapa"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.bread-from-bakery",
+    "kind": "gap",
+    "tests": "la-panadería.bakery",
+    "sentence": "Compro el pan caliente en la ___.",
+    "translation": "I buy the warm bread at the bakery.",
+    "answer": "panadería",
+    "options": ["panadería", "farmacia", "biblioteca"],
+    "topics": ["food", "town"]
+  },
+  {
+    "id": "gap.flight-delay-hour",
+    "kind": "gap",
+    "tests": "el-retraso.delay",
+    "sentence": "Hay un ___ de una hora en nuestro vuelo.",
+    "translation": "There is a one-hour delay on our flight.",
+    "answer": "retraso",
+    "options": ["retraso", "pasaporte", "taxi"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.book-room-saturday",
+    "kind": "gap",
+    "tests": "reservar.to-book",
+    "sentence": "Quiero ___ una habitación para el sábado.",
+    "translation": "I want to book a room for Saturday.",
+    "answer": "reservar",
+    "options": ["reservar", "aterrizar", "aparcar"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.check-in-bags-before-flight",
+    "kind": "gap",
+    "tests": "facturar.to-check-in-luggage",
+    "sentence": "Tenemos que ___ las maletas antes del vuelo.",
+    "translation": "We have to check in the suitcases before the flight.",
+    "answer": "facturar",
+    "options": ["facturar", "conducir", "visitar"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.border-spain-france",
+    "kind": "gap",
+    "tests": "la-frontera.border",
+    "sentence": "La ___ entre España y Francia está en las montañas.",
+    "translation": "The border between Spain and France is in the mountains.",
+    "answer": "frontera",
+    "options": ["frontera", "estación", "piscina"],
+    "topics": ["travel", "nature"]
+  },
+  {
+    "id": "gap.tourist-photos-castle",
+    "kind": "gap",
+    "tests": "el-turista.tourist",
+    "sentence": "El ___ saca fotos del castillo con su teléfono.",
+    "translation": "The tourist takes photos of the castle with his phone.",
+    "answer": "turista",
+    "options": ["turista", "puente", "mapa"],
+    "topics": ["travel", "free-time"]
+  },
+  {
+    "id": "gap.stop-petrol-station",
+    "kind": "gap",
+    "tests": "la-gasolinera.petrol-station",
+    "sentence": "Tenemos que parar en la ___ porque no hay gasolina.",
+    "translation": "We have to stop at the petrol station because there is no petrol.",
+    "answer": "gasolinera",
+    "options": ["gasolinera", "biblioteca", "escuela"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.sleep-cheap-hostel",
+    "kind": "gap",
+    "tests": "el-albergue.hostel",
+    "sentence": "Dormimos en un ___ barato cerca de la estación.",
+    "translation": "We sleep in a cheap hostel near the station.",
+    "answer": "albergue",
+    "options": ["albergue", "puente", "túnel"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.money-from-cash-machine",
+    "kind": "gap",
+    "tests": "el-cajero-automático.cash-machine",
+    "sentence": "Saco dinero del ___ automático.",
+    "translation": "I take money out of the cash machine.",
+    "answer": "cajero",
+    "options": ["cajero", "tren", "parque"],
+    "topics": ["town", "shopping"]
   }
 ]
