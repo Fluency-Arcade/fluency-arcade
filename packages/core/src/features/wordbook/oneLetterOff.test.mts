@@ -57,7 +57,11 @@ const KO = packOf({ code: "ko", script: "hangul" }, { normalization: "NFC" }, [
 const JA = packOf(
   { code: "ja", script: "japanese" },
   { normalization: "NFKC" },
-  [word("school", "学校", ["school"], { reading: "がっこう" })],
+  [
+    word("school", "学校", ["school"], { reading: "がっこう" }),
+    word("mother", "お母さん", ["mother"], { reading: "おかあさん" }),
+    word("rice", "ご飯", ["rice"], { reading: "ごはん" }),
+  ],
   [word("morning", "おはよう", ["good morning"])],
 );
 
@@ -292,9 +296,41 @@ describe("slipOf", () => {
     assert.deepEqual(slipOf(KO, typed("water", "뭄"))?.form, "물");
   });
 
-  it("takes the main target over another accepted form, then the first", () => {
-    assert.equal(slipOf(ES, typed("colour", "colou"))?.form, "color");
+  it("takes the accepted form that shares the most letters with what was typed", () => {
+    // "colour" has all five typed letters, "color" four of them.
+    assert.equal(slipOf(ES, typed("colour", "colou"))?.form, "colour");
     assert.equal(slipOf(ES, typed("car", "coce"))?.form, "el coche");
+  });
+
+  it("marks a kana answer on the reading, where the letter left out shows", () => {
+    assert.deepEqual(slipOf(JA, typed("mother", "おかさん")), {
+      form: "おかあさん",
+      given: "おかさん",
+      mark: { from: 2, to: 3 },
+    });
+    assert.deepEqual(slipOf(JA, typed("rice", "ごは")), {
+      form: "ごはん",
+      given: "ごは",
+      mark: { from: 2, to: 3 },
+    });
+  });
+
+  it("marks an answer in kanji on the kanji form", () => {
+    assert.deepEqual(slipOf(JA, typed("mother", "お毋さん")), {
+      form: "お母さん",
+      given: "お毋さん",
+      mark: { from: 1, to: 2 },
+    });
+  });
+
+  it("takes the main target when forms share as many letters, then the first in pack order", () => {
+    const pack = packOf({ code: "es", script: "latin" }, {}, [
+      word("house", "casa", ["house"], { targetAlt: ["cosa"] }),
+      word("thing", "objeto", ["thing"], { targetAlt: ["cosa", "casa"] }),
+    ]);
+
+    assert.equal(slipOf(pack, typed("house", "cusa"))?.form, "casa");
+    assert.equal(slipOf(pack, typed("thing", "cusa"))?.form, "cosa");
   });
 
   it("leaves a typed answer that is another word to MIXED UP", () => {

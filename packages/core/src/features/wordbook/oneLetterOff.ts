@@ -82,6 +82,10 @@ export function oneChange(
   }
 }
 
+/** How many of the right letters were typed: all but one swapped or left out. */
+const lettersShared = (right: readonly string[], { kind }: Change) =>
+  right.length - (kind === "swapped" || kind === "missing" ? 1 : 0);
+
 /** A round with the answer given and how its game was answered, which a slip is read from. */
 export type SlipRow = MixRow & Pick<WayRow, "answerBy">;
 
@@ -186,8 +190,10 @@ function markOf(
  * its accepted target forms of `WORDBOOK.slipLetters` letters or more, as
  * the game matches answers (the pack's matching settings, so nothing it
  * ignores is a slip). An answer another word accepts is a mix-up, MIXED
- * UP's. The main target wins over the other forms, then pack order. Null
- * for any other round.
+ * UP's. Of several forms one letter off, the one sharing the most letters
+ * with what was typed wins (a kana answer is marked on the reading, not on
+ * the kanji), then the main target, then pack order. Null for any other
+ * round.
  */
 export function slipOf(pack: LanguagePack, row: SlipRow): Slip | null {
   const { items, taken } = tables(pack);
@@ -214,20 +220,23 @@ export function slipOf(pack: LanguagePack, row: SlipRow): Slip | null {
   const forms =
     item.kind === "word" ? acceptedOn(pack, item, "target") : [item.target];
 
+  let best: { slip: Slip; shared: number } | null = null;
+
   for (const form of forms) {
     for (const key of acceptedKeys([form], pack.matching, lang)) {
       const right = decomposed(key);
       const change =
         right.length >= WORDBOOK.slipLetters ? oneChange(right, typed) : null;
       const mark = change && markOf(pack, form, right, change);
+      const shared = change ? lettersShared(right, change) : 0;
 
-      if (mark) {
-        return { form, given: row.given.trim(), mark };
+      if (mark && shared > (best?.shared ?? 0)) {
+        best = { slip: { form, given: row.given.trim(), mark }, shared };
       }
     }
   }
 
-  return null;
+  return best?.slip ?? null;
 }
 
 /** A slip word: its slips in the last days, and the latest of them. */
