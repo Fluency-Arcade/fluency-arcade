@@ -30,7 +30,7 @@ const realOf = (tiles: { id: string; real: boolean }[]) =>
 
 describe("dealTopicBand", () => {
   it("deals 10 of the topic's words from the difficulty's tiers and 5 made-up words", () => {
-    const tiles = dealTopicBand(deck, "easy", "food", "seed");
+    const tiles = dealTopicBand(deck, "easy", "food", "seed", 0);
     const real = realOf(tiles);
 
     assert.equal(tiles.length, 15);
@@ -42,7 +42,7 @@ describe("dealTopicBand", () => {
   it("draws every tier on HARD", () => {
     const tiers = new Set(
       Array.from({ length: 20 }, (_, i) =>
-        realOf(dealTopicBand(deck, "hard", "food", String(i))).map(
+        realOf(dealTopicBand(deck, "hard", "food", String(i), 0)).map(
           (w) => w?.tier,
         ),
       ).flat(),
@@ -62,7 +62,7 @@ describe("dealTopicBand", () => {
           .concat(topicWords(pack, "food").filter((w) => w.tier > 1)),
       },
     };
-    const real = realOf(dealTopicBand(short, "easy", "food", "seed"));
+    const real = realOf(dealTopicBand(short, "easy", "food", "seed", 0));
 
     assert.equal(real.length, 10);
     assert.equal(real.filter((w) => w?.tier === 1).length, 4);
@@ -70,7 +70,7 @@ describe("dealTopicBand", () => {
 
   it("shows no text twice", () => {
     for (let i = 0; i < 30; i++) {
-      const texts = dealTopicBand(deck, "hard", "work", String(i)).map(
+      const texts = dealTopicBand(deck, "hard", "work", String(i), 0).map(
         (t) => t.text,
       );
 
@@ -80,8 +80,8 @@ describe("dealTopicBand", () => {
 
   it("deals the same band for the same seed", () => {
     assert.deepEqual(
-      dealTopicBand(deck, "normal", "travel", "a"),
-      dealTopicBand(deck, "normal", "travel", "a"),
+      dealTopicBand(deck, "normal", "travel", "a", 0),
+      dealTopicBand(deck, "normal", "travel", "a", 0),
     );
   });
 });
@@ -158,12 +158,12 @@ describe("picking topics", () => {
     );
 
     assert.equal(s.step, "band");
-    assert.deepEqual(s.tiles, dealTopicBand(deck, "easy", "travel", "s"));
+    assert.deepEqual(s.tiles, dealTopicBand(deck, "easy", "travel", "s", 0));
 
     const second = tapAndNext(s, 9);
 
     assert.equal(second.step, "band");
-    assert.deepEqual(second.tiles, dealTopicBand(deck, "easy", "food", "s"));
+    assert.deepEqual(second.tiles, dealTopicBand(deck, "easy", "food", "s", 1));
   });
 });
 
@@ -230,7 +230,7 @@ describe("what is saved", () => {
   });
 
   it("asks and saves a word tapped in two passed bands once", () => {
-    const tiles = dealTopicBand(deck, "easy", "food", "s");
+    const tiles = dealTopicBand(deck, "easy", "food", "s", 0);
     const ids = tiles.filter((t) => t.real).map((t) => t.id);
     const result = answerAll(
       run(

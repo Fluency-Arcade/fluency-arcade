@@ -1,6 +1,6 @@
 "use client";
 
-import type { Tile } from "@fluency-arcade/core/features/level-check/levelCheck";
+import type { Tile } from "@fluency-arcade/core/features/level-check/tiles";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useId } from "react";

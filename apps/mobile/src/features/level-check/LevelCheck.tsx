@@ -62,7 +62,7 @@ export function LevelCheck({
       />
       {state.step === "topics" ? (
         <TopicCheck
-          deck={deck}
+          deck={{ ...deck, madeUp: state.madeUpLeft }}
           difficulty={state.difficulty}
           busy={leaving}
           onLeave={leave}

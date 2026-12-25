@@ -10,12 +10,8 @@ import { choiceRound } from "../../game/minigames/multiple-choice/multipleChoice
 import type { Difficulty, Round, WordLevel } from "../../game/types.ts";
 import { seededRandom, seededShuffle, shuffle } from "../../lib/random.ts";
 import { askableWords } from "../../packs/index.ts";
-import type {
-  LanguagePack,
-  PackShell,
-  Script,
-  WordItem,
-} from "../../packs/types.ts";
+import type { LanguagePack, PackShell, Script } from "../../packs/types.ts";
+import { bandMadeUp, dealTiles, madeUpOrder, type Tile } from "./tiles.ts";
 
 /** A band of the check: the pack's tier of the same number (ADR 0009). */
 export type Band = 1 | 2 | 3;
@@ -144,48 +140,21 @@ export interface LevelDeck {
   madeUp: readonly string[];
 }
 
-/** One tile of a band: a word of its tier (its id) or a made-up word. */
-export interface Tile {
-  id: string;
-  text: string;
-  real: boolean;
-}
-
-/**
- * Tiles from `words`, by `random`: the first `realTiles` of them (no two
- * with the same text) and `madeUpTiles` made-up words, shuffled together. A level
- * band and a topic band (#996) both deal this way.
- */
-export function dealTiles(
+/** A band's tiles, by `seed`: `dealTiles` from the tier's words, shuffled, and the made-up words of the `index`th band dealt. */
+export function dealBand(
   deck: LevelDeck,
-  words: readonly WordItem[],
-  random: () => number,
+  band: Band,
+  seed: string,
+  index: number,
 ): Tile[] {
-  const real: Tile[] = [];
-
-  for (const w of words) {
-    if (real.length === LEVEL_CHECK.realTiles) {
-      break;
-    }
-
-    if (!real.some((t) => t.text === w.target)) {
-      real.push({ id: w.id, text: w.target, real: true });
-    }
-  }
-
-  const madeUp = shuffle(deck.madeUp, random)
-    .slice(0, LEVEL_CHECK.madeUpTiles)
-    .map((text) => ({ id: `madeUp:${text}`, text, real: false }));
-
-  return shuffle([...real, ...madeUp], random);
-}
-
-/** A band's tiles, by `seed`: `dealTiles` from the tier's words, shuffled. */
-export function dealBand(deck: LevelDeck, band: Band, seed: string): Tile[] {
   const random = seededRandom(`${seed}:${String(band)}`);
   const words = askableWords(deck.pack).filter((w) => w.tier === band);
 
-  return dealTiles(deck, shuffle(words, random), random);
+  return dealTiles(
+    shuffle(words, random),
+    bandMadeUp(madeUpOrder(deck.madeUp, seed), index),
+    random,
+  );
 }
 
 /** The check's steps: CAN YOU READ …? on a pack `askedScript` names, then WHERE ARE YOU?, the bands, the quick check, the result and TOPICS YOU KNOW?. */
@@ -210,6 +179,8 @@ export type LevelCheckState =
       rounds: Round[];
       answered: number;
       misses: number;
+      /** The made-up words no band showed, for the topic bands. */
+      madeUpLeft: string[];
     }
   | {
       step: "result";
@@ -217,9 +188,14 @@ export type LevelCheckState =
       level: number;
       /** Null when no band passed, so there was no quick check. */
       quick: { right: number; of: number } | null;
+      madeUpLeft: string[];
     }
-  /** TOPICS YOU KNOW? and its topic bands (`topicCheck.ts`), after START PLAYING set `difficulty`. */
-  | { step: "topics"; difficulty: Difficulty };
+  /**
+   * TOPICS YOU KNOW? and its topic bands (`topicCheck.ts`), after START
+   * PLAYING set `difficulty`; they deal from `madeUpLeft`, so they show no
+   * made-up word a band showed (#1320).
+   */
+  | { step: "topics"; difficulty: Difficulty; madeUpLeft: string[] };
 
 export type LevelCheckAction =
   /** CONTINUE on CAN YOU READ …? with YES. */
@@ -320,9 +296,12 @@ function afterBands(
     .filter((b) => b.passed)
     .sort((a, b) => b.band - a.band)
     .at(0);
+  const madeUpLeft = madeUpOrder(deck.madeUp, seed).slice(
+    checked.length * LEVEL_CHECK.madeUpTiles,
+  );
 
   if (!best) {
-    return { step: "result", checked, level: 0, quick: null };
+    return { step: "result", checked, level: 0, quick: null, madeUpLeft };
   }
 
   return {
@@ -331,6 +310,7 @@ function afterBands(
     rounds: quickRounds(deck, best.known, seed),
     answered: 0,
     misses: 0,
+    madeUpLeft,
   };
 }
 
@@ -349,7 +329,7 @@ export function levelCheck(
         start: action.band,
         band: action.band,
         seed: action.seed,
-        tiles: dealBand(deck, action.band, action.seed),
+        tiles: dealBand(deck, action.band, action.seed, 0),
         tapped: [],
         checked: [],
       };
@@ -380,7 +360,7 @@ export function levelCheck(
         ? {
             ...state,
             band,
-            tiles: dealBand(deck, band, state.seed),
+            tiles: dealBand(deck, band, state.seed, checked.length),
             tapped: [],
             checked,
           }
@@ -405,12 +385,17 @@ export function levelCheck(
             checked: state.checked,
             level: checkedLevel(state.checked, misses),
             quick: { right: answered - misses, of: answered },
+            madeUpLeft: state.madeUpLeft,
           };
     }
 
     case "topics":
       return state.step === "result"
-        ? { step: "topics", difficulty: difficultyForLevel(state.level) }
+        ? {
+            step: "topics",
+            difficulty: difficultyForLevel(state.level),
+            madeUpLeft: state.madeUpLeft,
+          }
         : state;
   }
 }
