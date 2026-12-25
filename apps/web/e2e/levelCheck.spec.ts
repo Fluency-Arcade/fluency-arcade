@@ -310,8 +310,9 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
       }),
     ),
   ).toBeVisible();
+  // Inside the result: on a phone the bar's step reads 4/5 too.
   await expect(
-    page.getByText(
+    page.getByRole("region", { name: en.levelCheck.resultHeading }).getByText(
       t(isMobile ? "levelCheck.quickRightShort" : "levelCheck.quickRight", {
         n: 4,
         of: 5,
@@ -322,9 +323,12 @@ test("A new account finds its level: band 2 fails, band 1 passes, 4 of 5 in the 
   // TOPICS YOU KNOW? is still to come: the result counts on and offers
   // CONTINUE, not DONE and START PLAYING (#1339).
   const stepText = (n: number) =>
-    page.getByText(
-      t(isMobile ? "levelCheck.stepShort" : "levelCheck.step", { n, of: 5 }),
-    );
+    page
+      .locator("header")
+      .getByText(
+        t(isMobile ? "levelCheck.stepShort" : "levelCheck.step", { n, of: 5 }),
+        { exact: true },
+      );
 
   await expect(stepText(4)).toBeVisible();
   await expect(page.getByText(en.levelCheck.done, { exact: true })).toHaveCount(
