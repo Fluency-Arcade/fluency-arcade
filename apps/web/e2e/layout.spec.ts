@@ -2213,12 +2213,14 @@ test("a story row keeps its line and word counts on one line on a phone", async 
 
   await expect(counts.first()).toBeVisible();
 
+  // A second line would make it at least twice its text size tall (WebKit
+  // gives no line height in px to divide by).
   const lines = await counts.evaluateAll((all) =>
     all.map((el) =>
-      Math.round(
-        el.getBoundingClientRect().height /
-          Number.parseFloat(getComputedStyle(el).lineHeight),
-      ),
+      el.getBoundingClientRect().height <
+      2 * Number.parseFloat(getComputedStyle(el).fontSize)
+        ? 1
+        : 2,
     ),
   );
 
