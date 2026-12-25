@@ -6,6 +6,7 @@ import {
 import { gameSettingKey } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
+import { es } from "@fluency-arcade/core/i18n/es";
 import {
   askableGaps,
   listPacks,
@@ -799,6 +800,48 @@ const sameRow = (
   b: { y: number; height: number },
 ) => a.y < b.y + b.height && b.y < a.y + a.height;
 
+/** The longest sentence the packs build (fr-en: 53 characters in 8 tiles). */
+const LONGEST_SENTENCE =
+  "Nous allons déménager dans un appartement plus grand.";
+
+/**
+ * Deals the longest sentence into the round on screen: its 8 tiles in the
+ * tile row and, in Dance-off, all of it built in the box and said again in
+ * a miss's note under the tiles. Then the text fitting measures again, as
+ * it does on a resize.
+ */
+const dealLongestSentence = (page: Page, tileRow: string) =>
+  page.getByRole("group", { name: tileRow }).evaluate((bank, sentence) => {
+    const tile = bank.querySelector("button");
+    const floor = bank.parentElement?.parentElement;
+    const box = floor?.querySelector("output span");
+    const note = floor?.querySelector(":scope > p");
+
+    if (!tile) {
+      return;
+    }
+
+    bank.replaceChildren(
+      ...sentence.split(" ").map((word) => {
+        const copy = tile.cloneNode(true);
+
+        copy.textContent = word;
+
+        return copy;
+      }),
+    );
+
+    if (box) {
+      box.textContent = sentence;
+    }
+
+    if (note) {
+      note.textContent = `${sentence} · We are moving into a bigger flat.`;
+    }
+
+    window.dispatchEvent(new Event("resize"));
+  }, LONGEST_SENTENCE);
+
 for (const size of [
   { width: 320, height: 568 },
   { width: 390, height: 844 },
@@ -830,9 +873,14 @@ for (const size of [
         .first(),
     ).toBeVisible();
 
-    const built = await boxOf(
-      page.getByRole("status", { name: en.listening.builtLabel }),
-    );
+    await dealLongestSentence(page, en.sentence.tileRow);
+
+    const builtBox = page.getByRole("status", {
+      name: en.listening.builtLabel,
+    });
+    const built = await boxOf(builtBox);
+    const words = await boxOf(builtBox.locator("span"));
+    const note = await boxOf(builtBox.locator("xpath=../../p"));
     const undo = await boxOf(
       page.getByRole("button", { name: en.listening.undoAria }),
     );
@@ -854,8 +902,12 @@ for (const size of [
     expect(undo.x + undo.width).toBeLessThanOrEqual(built.x + built.width);
     expect(undo.x).toBeGreaterThan(built.x);
     expect(sameRow(check, slower)).toBe(true);
+    // The sentence keeps to one line, clear of UNDO; the tiles keep their tap size.
+    expect(words.height).toBeLessThan(built.height);
+    expect(words.x + words.width).toBeLessThanOrEqual(undo.x);
+    expect(lastTile.height).toBeGreaterThanOrEqual(44);
 
-    for (const at of [built, check, lastTile]) {
+    for (const at of [built, check, lastTile, note]) {
       expect(at.x + at.width).toBeLessThanOrEqual(size.width);
       expect(at.y + at.height).toBeLessThanOrEqual(size.height);
     }
@@ -868,6 +920,45 @@ for (const size of [
     ).toEqual([size.width, size.height]);
   });
 }
+
+test("Sentence building's longest sentence fits a 320x568 phone with the longest CHECK, its tiles full width under CHECK and at least 44px tall (#1305)", async ({
+  page,
+  context,
+}) => {
+  // English for Spanish speakers: CHECK is COMPROBAR, the longest.
+  await context.addCookies([
+    { name: PACK_COOKIE, value: "en-es", domain: "localhost", path: "/" },
+  ]);
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/arcade/sentence-building");
+  const start = page.getByRole("button", { name: es.start });
+
+  await expectHydrated(start);
+  await start.click();
+  const tiles = page
+    .getByRole("group", { name: es.sentence.tileRow })
+    .getByRole("button");
+
+  await expect(tiles.first()).toBeVisible();
+  await dealLongestSentence(page, es.sentence.tileRow);
+
+  const bank = await boxOf(
+    page.getByRole("group", { name: es.sentence.tileRow }),
+  );
+  const check = await boxOf(
+    page.getByRole("button", { name: es.sentence.check }),
+  );
+  const first = await boxOf(tiles.first());
+  const last = await boxOf(tiles.last());
+
+  expect(check.y + check.height).toBeLessThanOrEqual(first.y);
+  expect(last.height).toBeGreaterThanOrEqual(44);
+  expect(last.y + last.height).toBeLessThanOrEqual(bank.y + bank.height);
+  expect(last.y + last.height).toBeLessThanOrEqual(568);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(
+    568,
+  );
+});
 
 test("from 600px up, Dance-off's REPLAY, SLOWER, sentence box and CHECK share one row, and EASY's four take the box's place (#1305)", async ({
   page,
