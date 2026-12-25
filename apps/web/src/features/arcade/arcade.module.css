@@ -1,8 +1,10 @@
 /*
  * The ARCADE page (#823, round 64 option B, boards Ar64BDesk and Ar64BPhone):
- * six equal cards in a row on a desktop, a column on a phone, each with its
- * game's art from the card sheet (public/brand/arcade/cards.png: six
- * 128×72 art-pixel pictures side by side).
+ * equal cards in two rows on a desktop (#1308: three and three, four and
+ * three once there is a seventh; one row of six was too narrow for BEST and
+ * PLAY), a column on a phone, each with its game's art from the card sheet
+ * (public/brand/arcade/cards.png: six 128×72 art-pixel pictures side by
+ * side).
  */
 
 /* The page's main landmark, spaced like the frame it sits in. */
@@ -14,9 +16,9 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: calc(16px * var(--s));
-  margin-top: calc(48px * var(--s));
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: calc(16px * var(--s)) calc(20px * var(--s));
+  margin-top: calc(12px * var(--s));
 }
 
 .card {
@@ -29,7 +31,7 @@
   flex-direction: column;
   gap: calc(12px * var(--s));
   min-width: 0;
-  padding: calc(14px * var(--s));
+  padding: calc(16px * var(--s));
   color: var(--board);
   text-decoration: none;
   background: #332c4e;
@@ -102,22 +104,18 @@
   background-position: 100% 0;
 }
 
-/* Two lines' room: six cards across are narrow, and a two-word name (AVALANCHE RUN) wraps, so every card's line starts level.
-   A name of one long word (BUCHSTABENSUPPE) is hyphenated, and broken anywhere by a browser with no rules for the language. */
+/* A name of one long word (BUCHSTABENSUPPE) that outgrows its card is hyphenated, and broken anywhere by a browser with no rules for the language. */
 .name {
-  min-height: 2.2em;
-  margin-top: calc(6px * var(--s));
   font-size: calc(18px * var(--s));
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
   hyphens: auto;
   overflow-wrap: anywhere;
 }
 
 .line {
-  min-height: 2.7em;
   font-family: var(--font-words);
   font-size: calc(16px * var(--s));
   line-height: 1.35;
@@ -131,6 +129,60 @@
   justify-content: space-between;
   min-height: calc(36px * var(--s));
   margin-top: auto;
+}
+
+/* A desktop and a tablet on its side: the name over the picture, the line
+   beside the picture, then BEST and PLAY, then what is set. The picture's
+   row takes a tall line's room, so every card of a row has PLAY level. */
+@media (width >= 1200px), (width >= 600px) and (orientation: landscape) {
+  .card {
+    display: grid;
+    grid-template:
+      "name name" auto
+      "art line" 1fr
+      "foot foot" auto
+      "meta meta" auto / minmax(0, 3fr) minmax(0, 5fr);
+    gap: calc(8px * var(--s)) calc(12px * var(--s));
+    align-items: start;
+    padding: calc(12px * var(--s)) calc(16px * var(--s));
+  }
+
+  /* Four across (a seventh game): too narrow for the line beside the
+     picture, so the picture sits small beside the name and the line runs
+     the card's width under them. */
+  .tight .card {
+    grid-template:
+      "art name" auto
+      "line line" 1fr
+      "foot foot" auto
+      "meta meta" auto / minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .tight .name {
+    align-self: center;
+  }
+
+  .name {
+    grid-area: name;
+  }
+
+  .art {
+    grid-area: art;
+  }
+
+  .line {
+    grid-area: line;
+    font-size: calc(15px * var(--s));
+    line-height: 1.3;
+  }
+
+  .foot {
+    grid-area: foot;
+  }
+
+  .meta {
+    grid-area: meta;
+  }
 }
 
 .best {
@@ -173,7 +225,7 @@
   gap: calc(10px * var(--s));
   align-items: flex-start;
   justify-content: space-between;
-  min-height: calc(44px * var(--s));
+  min-height: calc(26px * var(--s));
 }
 
 /* Two art pixels a pixel, in the colour of the card's other small marks. */
@@ -198,7 +250,7 @@
 }
 
 .keys {
-  margin: calc(48px * var(--s)) 0 0;
+  margin: calc(8px * var(--s)) 0 0;
   font-family: var(--font-words);
   font-size: calc(16px * var(--s));
   color: var(--line);
@@ -231,7 +283,6 @@
   }
 
   .name {
-    min-height: 0;
     font-size: calc(20px * var(--s));
   }
 
@@ -241,7 +292,6 @@
   }
 
   .line {
-    min-height: 0;
     font-size: calc(15px * var(--s));
   }
 }
