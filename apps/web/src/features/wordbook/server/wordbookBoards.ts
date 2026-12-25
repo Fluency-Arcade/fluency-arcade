@@ -3,6 +3,7 @@ import {
   dueItems,
 } from "@fluency-arcade/core/features/wordbook/dueToday";
 import { mixedUpPairs } from "@fluency-arcade/core/features/wordbook/mixedUp";
+import { oneLetterOff } from "@fluency-arcade/core/features/wordbook/oneLetterOff";
 import { progressWeeks } from "@fluency-arcade/core/features/wordbook/progressWeeks";
 import { slowWords } from "@fluency-arcade/core/features/wordbook/slowWords";
 import { troubleWords } from "@fluency-arcade/core/features/wordbook/troubleWords";
@@ -42,7 +43,7 @@ async function readLabelled(
 }
 
 /**
- * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033, #592, #1212), for the
+ * FOCUS TODAY and PROGRESS for an account in one pack (#599, #661, #1033, #592, #1212, #1296), for the
  * `/wordbook` page and the mobile app's Wordbook route (#691), worked out
  * from its round log on read with the Wordbook's labels: nothing is stored.
  * `answers` is the log when the caller has already started that read. The
@@ -78,6 +79,7 @@ export async function readWordbookBoards(
             ),
             mixedUp: mixedUpPairs(pack, recent, now).at(0) ?? null,
             slow: slowest ? { count: slow.length, slowest } : null,
+            slips: oneLetterOff(pack, recent, now),
           },
   };
 }

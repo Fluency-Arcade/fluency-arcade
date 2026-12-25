@@ -8,6 +8,7 @@ import { useId } from "react";
 
 import { DuePractice } from "./DuePractice";
 import { MixedUp } from "./MixedUp";
+import { OneLetterOff } from "./OneLetterOff";
 import { RightButSlow } from "./RightButSlow";
 import { TripsYouUp } from "./TripsYouUp";
 import { TroubleWords } from "./TroubleWords";
@@ -20,7 +21,8 @@ import w from "./wordbook.module.css";
  * FOCUS TODAY (round 56, option F, boards Wb56FDesk and Wb56FPhone): one
  * wide PRACTISE N DUE over the DUE items, then the trouble words and the
  * weakest topic (#1033), the way that trips the player up (#592), and
- * the words mixed up and slow (#1212), each left out when there is none. A new
+ * the words mixed up and slow (#1212), and the words typed one letter
+ * off (#1296), each left out when there is none. A new
  * account, with nothing answered: a line and PLAY.
  */
 export function FocusBoard({
@@ -50,6 +52,7 @@ export function FocusBoard({
           {today.weakWay && <TripsYouUp weak={today.weakWay} />}
           {today.mixedUp && <MixedUp pair={today.mixedUp} />}
           {today.slow && <RightButSlow slow={today.slow} />}
+          {today.slips && <OneLetterOff slips={today.slips} />}
         </>
       ) : (
         <>

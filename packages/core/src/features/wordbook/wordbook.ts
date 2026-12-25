@@ -2,6 +2,7 @@ import type { PromptKind } from "../../game/types.ts";
 import type { DueItem } from "./dueToday.ts";
 import type { Label } from "./itemLabel.ts";
 import type { MixedPair } from "./mixedUp.ts";
+import type { OneLetterOff } from "./oneLetterOff.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { SlowWord } from "./slowWords.ts";
 import type { WordLanes } from "./speedLanes.ts";
@@ -74,7 +75,7 @@ export type WordbookGroups = {
   at: Date;
 };
 
-/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, the trouble words, the weakest topic (#1033), the weak way (#592), and the words mixed up and slow (#1212). */
+/** FOCUS TODAY (#661): the DUE items PRACTISE picks from, the answer time ABOUT N MIN reads, the trouble words, the weakest topic (#1033), the weak way (#592), the words mixed up and slow (#1212), and the slip words (#1296). */
 export type FocusToday = {
   /** Every DUE item, lowest recall chance first; the browser keeps the ones its search and filters match. */
   due: DueItem[];
@@ -90,6 +91,8 @@ export type FocusToday = {
   mixedUp: MixedPair | null;
   /** RIGHT BUT SLOW (#1212): how many words are known but slow over the last 30 days, and the slowest; null with none (`slowWords`). */
   slow: SlowWords | null;
+  /** ONE LETTER OFF (#1296): the slip words of the last 30 days, their slips and the worst; null with none (`oneLetterOff`). */
+  slips: OneLetterOff | null;
 };
 
 /** RIGHT BUT SLOW's row: the slow words' count and the slowest of them. */

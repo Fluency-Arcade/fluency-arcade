@@ -295,6 +295,47 @@
   letter-spacing: 0;
 }
 
+/* ONE LETTER OFF (#1296): the right spelling, its slipped letter on gold, then what was typed, struck through; it wraps under the spelling when the two don't fit one line. */
+.slipSpelling {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  font-size: calc(18px * var(--s));
+  overflow-wrap: anywhere;
+}
+
+/* When the words don't fit beside the counts and STUDY (a phrase, a phone), they take a line of their own and those two go under it, still on the right. */
+.slipRow {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.slipWord {
+  flex: 1 1 auto;
+}
+
+/* The counts and STUDY, kept together. */
+.slipEnd {
+  display: flex;
+  flex: none;
+  gap: 12px;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+/* A gold block two pixels larger than the letter all round. */
+.slipMark {
+  padding: 2px;
+  color: inherit;
+  background: var(--accent);
+}
+
+.slipTyped {
+  color: var(--wrong-ink);
+  text-decoration: line-through 2px;
+}
+
 /* ---------- PROGRESS ---------- */
 
 .counts {

@@ -9,7 +9,7 @@ import { duel, roundResult } from "../../../../server/schema";
 
 import "server-only";
 
-/** A round as TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW read it. */
+/** A round as TRIPS YOU UP, MIXED UP, RIGHT BUT SLOW and ONE LETTER OFF (#1296) read it. */
 export type RecentRow = WayRow & MixRow & SlowRow;
 
 /**

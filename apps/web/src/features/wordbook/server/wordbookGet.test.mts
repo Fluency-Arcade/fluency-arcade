@@ -52,6 +52,7 @@ const WORDBOOK: AppWordbook = {
       weakWay: null,
       mixedUp: null,
       slow: null,
+      slips: null,
     },
   },
   missed: 1,

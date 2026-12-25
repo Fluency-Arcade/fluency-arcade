@@ -61,11 +61,21 @@ const answer = (over: Record<string, unknown> = {}) => ({
       weakWay: { way: "toTarget", right: 48, rest: 71 },
       mixedUp: { itemIds: ["m1", "m2"], times: 4 },
       slow: { count: 12, slowest: { itemId: "s1", typicalMs: 4200 } },
+      slips: { words: 7, slips: 11, worst: SLIP },
     },
   },
   missed: 12,
   ...over,
 });
+
+/** ONE LETTER OFF's worst slip word (#1296). */
+const SLIP = {
+  itemId: "o1",
+  slips: 3,
+  form: "서다",
+  given: "소다",
+  mark: { from: 0, to: 1 },
+};
 
 describe("appWordbookFromJson", () => {
   it("reads the groups and the boards, their days back as dates", () => {
@@ -179,6 +189,69 @@ describe("appWordbookFromJson", () => {
       assert.equal(read.boards.today.mixedUp, null);
       assert.equal(read.boards.today.slow, null);
     }
+  });
+
+  it("reads ONE LETTER OFF's counts and worst slip word", () => {
+    assert.deepEqual(appWordbookFromJson(answer())?.boards.today?.slips, {
+      words: 7,
+      slips: 11,
+      worst: SLIP,
+    });
+  });
+
+  it("reads ONE LETTER OFF sent null, missing (a server from before #1296) or in another shape as none, and the rest still", () => {
+    const base = answer();
+    const before: Record<string, unknown> = { ...base.boards.today };
+
+    delete before.slips;
+
+    for (const today of [
+      { ...before, slips: null },
+      before,
+      { ...before, slips: { words: 7, slips: 11 } },
+      {
+        ...before,
+        slips: { words: 7, slips: 11, worst: { ...SLIP, mark: 0 } },
+      },
+      {
+        ...before,
+        slips: {
+          words: 7,
+          slips: 11,
+          worst: { ...SLIP, mark: { from: 1, to: 3 } },
+        },
+      },
+      {
+        ...before,
+        slips: {
+          words: 7,
+          slips: 11,
+          worst: { ...SLIP, mark: { from: 1, to: 1 } },
+        },
+      },
+    ]) {
+      const read = appWordbookFromJson({
+        ...base,
+        boards: { ...base.boards, today },
+      });
+
+      assert.ok(read?.boards.today);
+      assert.equal(read.boards.today.slips, null);
+      assert.equal(read.boards.today.slow?.count, 12);
+    }
+  });
+
+  it("reads the rest when a later server sends a part this core doesn't know", () => {
+    const base = answer();
+    const read = appWordbookFromJson({
+      ...base,
+      boards: {
+        ...base.boards,
+        today: { ...base.boards.today, later: { words: 1 } },
+      },
+    });
+
+    assert.equal(read?.boards.today?.mixedUp?.times, 4);
   });
 
   it("keeps a DUE item never missed, and boards for a new account", () => {

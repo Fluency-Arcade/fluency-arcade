@@ -3,6 +3,7 @@ import { TOPICS } from "../../packs/topics.ts";
 import type { DueItem } from "./dueToday.ts";
 import { FOCUS_KINDS, type FocusKind } from "./focusKinds.ts";
 import type { MixedPair } from "./mixedUp.ts";
+import type { OneLetterOff, SlipWord } from "./oneLetterOff.ts";
 import type { ProgressWeek } from "./progressWeeks.ts";
 import type { TroubleWord } from "./troubleWords.ts";
 import type { WeakTopic } from "./weakestTopic.ts";
@@ -56,8 +57,23 @@ const isSlowWords = (v: unknown): v is SlowWords =>
   typeof v.slowest.itemId === "string" &&
   typeof v.slowest.typicalMs === "number";
 
-/** The parts a server from before them leaves out: TRIPS YOU UP (#1211), MIXED UP and RIGHT BUT SLOW (#1212). */
-type Later = "weakWay" | "mixedUp" | "slow";
+const isSlipWord = (v: unknown): v is SlipWord =>
+  isRecord(v) &&
+  typeof v.itemId === "string" &&
+  isCount(v.slips) &&
+  typeof v.form === "string" &&
+  typeof v.given === "string" &&
+  isRecord(v.mark) &&
+  isCount(v.mark.from) &&
+  isCount(v.mark.to) &&
+  v.mark.from < v.mark.to &&
+  v.mark.to <= v.form.length;
+
+const isOneLetterOff = (v: unknown): v is OneLetterOff =>
+  isRecord(v) && isCount(v.words) && isCount(v.slips) && isSlipWord(v.worst);
+
+/** The parts a server from before them leaves out: TRIPS YOU UP (#1211), MIXED UP and RIGHT BUT SLOW (#1212), ONE LETTER OFF (#1296). */
+type Later = "weakWay" | "mixedUp" | "slow" | "slips";
 
 /** FOCUS TODAY but its later parts (`Later`). */
 const isTodayRest = (
@@ -86,6 +102,7 @@ function todayFromJson(v: unknown): FocusToday | undefined {
     weakWay: isWeakWay(v.weakWay) ? v.weakWay : null,
     mixedUp: isMixedPair(v.mixedUp) ? v.mixedUp : null,
     slow: isSlowWords(v.slow) ? v.slow : null,
+    slips: isOneLetterOff(v.slips) ? v.slips : null,
   };
 }
 
