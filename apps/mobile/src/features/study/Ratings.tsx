@@ -11,14 +11,12 @@ import {
   type CardRating,
   RATINGS,
 } from "@fluency-arcade/core/game/fsrs/cardOf";
+import type { ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
 import { colors } from "@/theme/theme";
-
-/** A rating's height, which FLIP's room matches, so nothing moves on FLIP (#1306). */
-export const RATE_HEIGHT = 64;
 
 /** Each rating's colour, as the web's session styles give them. */
 export const RATING_COLORS = {
@@ -76,8 +74,46 @@ export function Ratings({
   );
 }
 
+/**
+ * The ratings' room under a card's front: the four, unseen, with `children`
+ * (FLIP) centred over them, so the card keeps its size on FLIP at any text
+ * size (#1306).
+ */
+export function RatingsRoom({ children }: { children: ReactNode }) {
+  const t = useTranslations();
+
+  return (
+    <View>
+      <View
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.ratings, styles.unseen]}
+      >
+        {RATINGS.map((rating) => (
+          <PixelButton
+            key={rating}
+            label={t(`study.ratings.${rating}`)}
+            detail={t("study.comeBack.soon")}
+            onPress={() => undefined}
+            style={styles.rate}
+            labelStyle={styles.name}
+          />
+        ))}
+      </View>
+      <View style={styles.over}>{children}</View>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  unseen: { opacity: 0 },
+  over: {
+    ...StyleSheet.absoluteFill,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   ratings: { flexDirection: "row", gap: 10 },
-  rate: { flex: 1, gap: 4, minHeight: RATE_HEIGHT, paddingHorizontal: 4 },
+  rate: { flex: 1, gap: 4, minHeight: 64, paddingHorizontal: 4 },
   name: { fontSize: 14, letterSpacing: 1 },
 });
