@@ -1,18 +1,10 @@
-import { LEVEL_CHECK } from "@fluency-arcade/core/config/game";
-import {
-  difficultyForLevel,
-  wordLevelFor,
-} from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import { createContext, type ReactNode, use, useState } from "react";
 
-import {
-  APP_ARCADE_GAMES,
-  type AppArcadeGame,
-} from "@/game/minigames/mobileMinigames";
+import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 import {
   saveOwnDifficulty,
@@ -23,6 +15,7 @@ import {
   difficultyOf,
   type GameSettings,
   type StoredSettings,
+  withLevelResult,
 } from "./storedSettings";
 
 interface Settings extends StoredSettings {
@@ -45,8 +38,9 @@ interface Settings extends StoredSettings {
   /**
    * The level check's result (START PLAYING), by the level found: sets the
    * shared difficulty and the word level (#1247), and starts the game over
-   * nudges. An arcade game still on the shared difficulty keeps the one it
-   * plays now, so the check changes no arcade game's difficulty.
+   * nudges (`withLevelResult`). An arcade game whose difficulty the player
+   * never changed starts on the level found; one they set keeps its own
+   * (#1344).
    */
   setLevelResult: (level: number) => void;
   /**
@@ -82,26 +76,11 @@ export function SettingsProvider({ stored, children }: ProviderProps) {
   };
 
   const setLevelResult = (level: number) => {
-    const played = settings.difficulty;
-    const unset = APP_ARCADE_GAMES.filter(
-      (game) => settings.ownDifficulty[game] === undefined,
-    );
+    const result = withLevelResult(settings, level);
 
-    setSettings((s) => ({
-      ...s,
-      ownDifficulty: {
-        ...Object.fromEntries(unset.map((game) => [game, played])),
-        ...s.ownDifficulty,
-      },
-    }));
-
-    for (const game of unset) {
-      void saveOwnDifficulty(game, played);
-    }
-
-    set("difficulty", difficultyForLevel(level));
-    set("wordLevel", wordLevelFor(level));
-    set("levelNudges", LEVEL_CHECK.nudgeGames);
+    set("difficulty", result.difficulty);
+    set("wordLevel", result.wordLevel);
+    set("levelNudges", result.levelNudges);
   };
 
   return (

@@ -9,7 +9,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { difficultyOf, parseSettings } from "./storedSettings.ts";
+import {
+  difficultyOf,
+  parseSettings,
+  withLevelResult,
+} from "./storedSettings.ts";
 
 /** Nothing stored: a first launch. */
 const NONE = {
@@ -194,5 +198,36 @@ describe("difficultyOf", () => {
 
   it("is the shared difficulty until then", () => {
     assert.equal(difficultyOf(settings, "listening"), "hard");
+  });
+});
+
+describe("withLevelResult", () => {
+  const before = parseSettings(NONE);
+
+  it("starts a game whose difficulty was never changed on the level's", () => {
+    const after = withLevelResult(before, 0);
+
+    assert.equal(after.difficulty, "easy");
+    assert.equal(difficultyOf(after, "listening"), "easy");
+    // Nothing is kept for the game: it follows the shared difficulty.
+    assert.deepEqual(after.ownDifficulty, {});
+  });
+
+  it("leaves a game the player set on its own difficulty", () => {
+    const after = withLevelResult(
+      { ...before, ownDifficulty: { wordbies: "hard" } },
+      0,
+    );
+
+    assert.equal(difficultyOf(after, "wordbies"), "hard");
+    assert.equal(difficultyOf(after, "listening"), "easy");
+  });
+
+  it("sets the word level and the game over nudges with it", () => {
+    const after = withLevelResult(before, 2);
+
+    assert.equal(after.difficulty, "hard");
+    assert.equal(after.wordLevel, 3);
+    assert.equal(after.levelNudges, 5);
   });
 });

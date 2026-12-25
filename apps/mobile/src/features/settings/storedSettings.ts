@@ -7,6 +7,10 @@ import {
   STORY_DIFFICULTIES,
   WORD_LEVELS,
 } from "@fluency-arcade/core/config/game";
+import {
+  difficultyForLevel,
+  wordLevelFor,
+} from "@fluency-arcade/core/features/level-check/levelCheck";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import {
   STUDY_EXERCISES,
@@ -73,6 +77,24 @@ export const difficultyOf = (
   settings: Pick<StoredSettings, "difficulty" | "ownDifficulty">,
   game: AppArcadeGame,
 ): Difficulty => settings.ownDifficulty[game] ?? settings.difficulty;
+
+/**
+ * The settings once a level check ends on `level`: the shared difficulty and
+ * the word level it sets (#1247), and the game over nudges started. Each
+ * game's own difficulty is left alone, so a game the player never changed
+ * starts on the level found and a game they set keeps its own (#1344).
+ */
+export function withLevelResult(
+  settings: StoredSettings,
+  level: number,
+): StoredSettings {
+  return {
+    ...settings,
+    difficulty: difficultyForLevel(level),
+    wordLevel: wordLevelFor(level),
+    levelNudges: LEVEL_CHECK.nudgeGames,
+  };
+}
 
 /** The nudge counts the device can hold, "0" to "5". */
 const NUDGE_COUNTS = Array.from(
