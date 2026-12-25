@@ -461,6 +461,12 @@
   .charts {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* With the switch's tighter text at this width (progress.module.css), the
+     longest tab name (SCHWIERIGKEIT) stays inside its tab (#1346). */
+  .top > .switch > a {
+    padding-inline: 6px;
+  }
 }
 
 /* ---------- Under 320px: a grammar row's label line without its caption ---------- */
