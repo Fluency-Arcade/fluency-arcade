@@ -2812,7 +2812,7 @@ for (const course of [
 for (const meta of learnCourses().filter((c) =>
   [PACK, "en-de"].includes(c.id),
 )) {
-  test(`the Learn page's ARCADE names in ${meta.target.name} for ${meta.base.name} speakers break only between words at 820x1180 and 1280x800`, async ({
+  test(`the Learn page's ARCADE cards in ${meta.target.name} for ${meta.base.name} speakers wrap three across at 820x1180 and four at 1280x800, one width each, names breaking only between words`, async ({
     page,
   }) => {
     const cards = page
@@ -2821,17 +2821,27 @@ for (const meta of learnCourses().filter((c) =>
       })
       .getByRole("link");
 
-    for (const size of [
-      { width: 820, height: 1180 },
-      { width: 1280, height: 800 },
+    for (const { across, ...size } of [
+      { width: 820, height: 1180, across: 3 },
+      { width: 1280, height: 800, across: 4 },
     ]) {
       await page.setViewportSize(size);
       await page.goto(learnPath(meta));
       // The page is drawn on the server, so its cards come all at once.
       await expect(cards.first()).toBeVisible();
-      expect(await brokenNames(cards), `at ${String(size.width)}px`).toEqual(
-        [],
+
+      const boxes = await cards.evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect()),
       );
+      const at = `at ${String(size.width)}px`;
+
+      // One row of 66 to 136px cards squeezed the names into narrow strips.
+      expect(new Set(boxes.map((b) => Math.round(b.top))).size, at).toBe(
+        Math.ceil(boxes.length / across),
+      );
+      expect(new Set(boxes.map((b) => Math.round(b.width))).size, at).toBe(1);
+      expect(boxes[0]?.width, at).toBeGreaterThanOrEqual(180);
+      expect(await brokenNames(cards), at).toEqual([]);
       expect(await scrollsSideways(page)).toBe(false);
     }
   });
