@@ -1,6 +1,7 @@
 /**
  * Unit tests for FOCUS TODAY's weakest topic (#1033): the played offered
- * topic with the lowest SOLID share, once two are played (#1339).
+ * topic with the lowest SOLID share, once the answered words are not all one
+ * topic's (#1339).
  *
  *   pnpm test
  */
@@ -9,7 +10,9 @@ import { describe, it } from "node:test";
 
 import type { AnswerRow } from "../../game/fsrs/dueCards.ts";
 import type { PromptKind, Reason } from "../../game/types.ts";
+import { listPacks, loadPack } from "../../packs/index.ts";
 import type { LanguagePack } from "../../packs/types.ts";
+import { breakdownTopics } from "../progress-page/breakdown.ts";
 import type { Label } from "./itemLabel.ts";
 import { weakestTopic } from "./weakestTopic.ts";
 
@@ -98,6 +101,25 @@ describe("weakestTopic", () => {
     assert.equal(weakestTopic(PACK, answered("food", 10, 0), []), null);
   });
 
+  it("is none while one topic holds every answered word, though one of them is also in a second topic (#1339)", () => {
+    // `shared` is a food word and a home word, as 병원 is BODY and TOWN.
+    const pack = packOf([
+      ...many("food"),
+      ...many("home"),
+      word("shared", ["food", "home"]),
+    ]);
+    const run = [...answered("food", 9), row("shared")];
+
+    assert.equal(weakestTopic(pack, run, []), null);
+    assert.equal(weakestTopic(pack, [row("shared", "wrong")], []), null);
+    // A word only home has: no one topic holds them all.
+    assert.deepEqual(weakestTopic(pack, [...run, row("home0", "wrong")], []), {
+      topic: "home",
+      solid: 0,
+      total: 21,
+    });
+  });
+
   it("counts an all-SOLID topic as one of the two played", () => {
     const rows = [...answered("food", 20), ...answered("home", 1)];
 
@@ -129,4 +151,21 @@ describe("weakestTopic", () => {
       null,
     );
   });
+});
+
+describe("weakestTopic over the real packs", () => {
+  for (const { id } of listPacks()) {
+    it(`${id}: all of one topic's words answered names no weakest topic, for every topic`, async () => {
+      const pack = await loadPack(id);
+      const topics = [...breakdownTopics(pack)];
+
+      assert.ok(topics.length > 0);
+
+      for (const [topic, words] of topics) {
+        const rows = [...words].map((itemId) => row(itemId, "wrong"));
+
+        assert.equal(weakestTopic(pack, rows, []), null, topic);
+      }
+    });
+  }
 });
