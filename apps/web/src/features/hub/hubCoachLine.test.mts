@@ -104,6 +104,15 @@ describe("the welcome tip", () => {
   });
 });
 
+describe("the new guest's tip", () => {
+  it("invites a guest to their first five words, promising no stats, beside its button", () => {
+    const line = lineFor({ kind: "firstWords" }, null, t);
+
+    assert.deepEqual(line?.text, ["Learn your first five words."]);
+    assert.equal(fitsBeside(line.text), true);
+  });
+});
+
 describe("fitsBeside", () => {
   it("keeps the button beside a short tip and puts it under a long one", () => {
     assert.equal(fitsBeside(["Sign in and I'll keep your stats."]), true);
