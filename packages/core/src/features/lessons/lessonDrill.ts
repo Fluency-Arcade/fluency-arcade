@@ -172,6 +172,11 @@ export function wordLesson(
 ): LessonState {
   switch (action.type) {
     case "start":
+      // START is MEET 5 WORDS' own: a drill under way keeps its picks.
+      if (state.step !== "meet") {
+        return state;
+      }
+
       return {
         step: "drill",
         rounds: lessonRounds(words, action.seed),

@@ -210,9 +210,22 @@ describe("the lesson's steps", () => {
       FIRST_STEP,
     );
     assert.equal(
-      wordLesson(WORDS, started(), { type: "start", seed: "x", at: 0 }).step,
+      wordLesson(WORDS, FIRST_STEP, { type: "start", seed: "x", at: 0 }).step,
       "drill",
     );
+  });
+
+  it("START only starts from MEET 5 WORDS: a drill keeps its picks, and LESSON DONE stays", () => {
+    const state = started();
+    const picked = wordLesson(WORDS, state, {
+      type: "pick",
+      wordId: state.rounds[0].word.id,
+      at: 1500,
+    });
+    const start = { type: "start", seed: "y", at: 6000 } as const;
+
+    assert.equal(wordLesson(WORDS, picked, start), picked);
+    assert.equal(wordLesson(WORDS, playAll(), start).step, "done");
   });
 });
 
