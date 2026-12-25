@@ -49,6 +49,13 @@ export function HelpButton({
         listening: focusKindName("toTarget", pack, t),
         danceOff: t("modes.listening"),
         sentenceBuilding: t("modes.sentence-building"),
+        nounsRow: t("progressPage.breakdown.skills.noun").toUpperCase(),
+        listeningRow: t(
+          "progressPage.breakdown.skills.listening",
+        ).toUpperCase(),
+        sentenceOrderRow: t(
+          "progressPage.breakdown.skills.sentence-order",
+        ).toUpperCase(),
         typingRace,
       }),
     },

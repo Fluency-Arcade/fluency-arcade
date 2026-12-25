@@ -1534,7 +1534,8 @@ export const en = {
       name: "BREAKDOWN",
       switchLabel: "Break down by",
       by: {
-        skill: "SKILL",
+        skill:
+          "A word row counts every round of the pack's words of that type, and a grammar row every round of its group's grammar points, in any game; its SOLID is out of all of them, played or not. {listeningRow} counts {danceOff}'s rounds and {sentenceOrderRow} {sentenceBuilding}'s, an item from its first round there. A round can count in two rows: a noun heard in {danceOff} counts under {nounsRow} and {listeningRow}. {typingRace} isn't counted.",
         difficulty: "DIFFICULTY",
         prompt: "PROMPT",
         topic: "TOPIC",
@@ -1587,7 +1588,7 @@ export const en = {
       /** A row's SOLID, read out in the app's row label. */
       solidAria: "{n, plural, one {# item solid} other {# items solid}}",
       foot: {
-        /** {danceOff}, {sentenceBuilding} and {typingRace} are `modes`' names. */
+        /** {danceOff}, {sentenceBuilding} and {typingRace} are `modes`' names, {nounsRow}, {listeningRow} and {sentenceOrderRow} the rows' (`skills`, in capitals). */
         skill:
           "A word row counts every round of the pack's words of that type, and a grammar row every round of its group's grammar points, in any game; its SOLID is out of all of them, played or not. LISTENING counts {danceOff}'s rounds and SENTENCE ORDER {sentenceBuilding}'s, an item from its first round there. A round can count in two rows: a noun heard in {danceOff} counts under NOUNS and LISTENING. {typingRace} isn't counted.",
         difficulty:

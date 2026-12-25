@@ -1264,7 +1264,8 @@ export const zh = {
       name: "细分",
       switchLabel: "细分方式",
       by: {
-        skill: "技能",
+        skill:
+          "单词行计入这个语言包里该词类单词的每一轮，语法行计入该组语法点的每一轮，在任何游戏里都算；已掌握按全部项目计算，玩过没玩过都算在内。{listeningRow}计入{danceOff}的轮次，{sentenceOrderRow}计入{sentenceBuilding}的轮次，一个项目从它在该游戏的第一轮开始计入。一轮可以计入两行：在{danceOff}里听到的名词同时计入{nounsRow}和{listeningRow}。{typingRace}不计入。",
         difficulty: "难度",
         prompt: "题型",
         topic: "主题",

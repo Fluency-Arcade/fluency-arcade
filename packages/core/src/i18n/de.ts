@@ -1270,7 +1270,8 @@ export const de = {
       name: "AUFSCHLÜSSELUNG",
       switchLabel: "Aufschlüsseln nach",
       by: {
-        skill: "FERTIGKEIT",
+        skill:
+          "Eine Wortzeile zählt jede Runde der Wörter dieser Art im Paket, eine Grammatikzeile jede Runde der Grammatikpunkte ihrer Gruppe, in jedem Spiel; ihr SICHER zählt von allen, gespielt oder nicht. {listeningRow} zählt die Runden in {danceOff}, {sentenceOrderRow} die in {sentenceBuilding}, einen Eintrag ab seiner ersten Runde dort. Eine Runde kann in zwei Zeilen zählen: Ein in {danceOff} gehörtes Nomen zählt unter {nounsRow} und {listeningRow}. {typingRace} zählt nicht.",
         difficulty: "SCHWIERIGKEIT",
         prompt: "AUFGABE",
         topic: "THEMA",

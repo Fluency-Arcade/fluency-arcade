@@ -1290,7 +1290,8 @@ export const ja = {
       name: "内訳",
       switchLabel: "内訳の分け方",
       by: {
-        skill: "スキル",
+        skill:
+          "単語の行はパックのその種類の単語を、文法の行はそのグループの文法項目を、どのゲームのラウンドでも数えます。定着は遊んだかどうかにかかわらず、その全体のうちの数です。{listeningRow}は{danceOff}の、{sentenceOrderRow}は{sentenceBuilding}のラウンドを数え、項目はそのゲームで初めて遊んだラウンドから数えます。1つのラウンドが2つの行に入ることがあります。{danceOff}で聞いた名詞は、{nounsRow}と{listeningRow}の両方に数えられます。{typingRace}は数えません。",
         difficulty: "むずかしさ",
         prompt: "出題",
         topic: "トピック",

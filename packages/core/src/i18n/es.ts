@@ -1264,7 +1264,8 @@ export const es = {
       name: "DESGLOSE",
       switchLabel: "Desglosar por",
       by: {
-        skill: "HABILIDAD",
+        skill:
+          "Una fila de palabras cuenta cada ronda de las palabras de ese tipo del paquete, y una de gramática cada ronda de los puntos de su grupo, en cualquier juego; sus SABIDAS son sobre todos ellos, jugados o no. {listeningRow} cuenta las rondas de {danceOff} y {sentenceOrderRow} las de {sentenceBuilding}, un elemento desde su primera ronda allí. Una ronda puede contar en dos filas: un sustantivo oído en {danceOff} cuenta en {nounsRow} y en {listeningRow}. {typingRace} no cuenta.",
         difficulty: "DIFICULTAD",
         prompt: "PREGUNTA",
         topic: "TEMA",
