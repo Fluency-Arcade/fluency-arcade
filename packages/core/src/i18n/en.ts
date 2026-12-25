@@ -468,6 +468,7 @@ export const en = {
       "typing-race": "Type fast to keep Stik ahead of the snow.",
       listening: "Answer what Boom calls before the beat reaches Stik.",
       numbers: "Give travellers the times, dates and fares they ask for.",
+      "letter-soup": "Find the words hiding in the soup.",
     },
     /** The line of a spoken game's card when the device has no voice for the language; the card is dimmed. */
     noVoice: "No {language} voice on this device.",
@@ -477,7 +478,7 @@ export const en = {
     bestWpm: "BEST WPM",
     play: "PLAY",
     /** Under the cards on a desktop. */
-    keys: "<k>1–4</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it.",
+    keys: "<k>1–5</k> open a game · <k>← →</k> move · <k>ENTER</k> opens it.",
     /** The mobile app's line under its cards. */
     keysApp: "Each game's settings are on its ready screen, next to START.",
   },
@@ -528,6 +529,50 @@ export const en = {
     knockedOut: "KNOCKED OUT · {n}",
     /** The scene, for screen readers: the words walking at Stik, closest first. */
     sceneAria: "Wordbies walking at Stik",
+  },
+  /** Letter soup (#1290): find the words hiding in a pot of letters, with TODAY'S BOWL each UTC day. */
+  letterSoup: {
+    /** The page title. */
+    title: "Letter soup",
+    name: "LETTER SOUP",
+    /** HOW TO PLAY, from the ? chip on the ready screen: step 1 by what the difficulty's clue shows, and how its words run. */
+    howTo: {
+      stepRead: "Read the clue and recall the word",
+      stepReadEasy: "Read the clue: the word and what it means",
+      stepFirst: "Press the word's first letter in the pot",
+      stepLast: "Then its last letter: the word is found",
+      rule: "Find every word before the flames go out, or a heart breaks. A wrong pick costs nothing.",
+      ways: "Words read across or down.",
+      waysHard: "Words read across, down or diagonally down.",
+    },
+    /** The HUD's bowl, and the band as a bowl is cleared. */
+    bowl: "BOWL {n}",
+    /** Beside BOWL n in the HUD during TODAY'S BOWL. */
+    today: "TODAY",
+    /** The stall's sign: the day's first run, then the bowl streak (also under game over's score). */
+    todaysBowl: "TODAY'S BOWL",
+    day: "DAY {n}",
+    potAria: "Pot of letters, {side} by {side}",
+    /** A letter of the pot for screen readers, by how it looks (`cellLook`). */
+    cellAria:
+      "{letter}, row {row}, column {column}{look, select, held {, held} found {, found} left {, not found} other {}}",
+    timeAria: "Time left: {n} of {max} flames",
+    cluesLabel: "Clues",
+    /** A clue's tick and cross, for screen readers. */
+    clueFound: "Found",
+    clueLeft: "Not found",
+    result: "SCORE {score} · {bowls, plural, one {# BOWL} other {# BOWLS}}",
+    leftInPot: "LEFT IN THE POT · {n}",
+    /** Game over's folded list of the words found this run. */
+    found: "FOUND · {n}",
+    share: "SHARE",
+    /** SHARE for 2 s once the result is copied. */
+    copied: "COPIED",
+    /** The shared result's lines: {site} is GAME_NAME, {date} the run's UTC day as the interface language writes it (DEC 24, `shareDay`). */
+    shareTitle: "{site} · LETTER SOUP",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary:
+      "{bowls, plural, one {# BOWL} other {# BOWLS}} · {words, plural, one {# WORD} other {# WORDS}} · DAY {day}",
   },
   /** The daily challenge: its hub card, its duel and its game over. */
   daily: {
@@ -1582,9 +1627,13 @@ export const en = {
         "Hear {language} words and sentences and answer what you hear before the beat reaches Stik.",
       numbers:
         "Travellers ask for times, dates and other numbers in {language}: answer on their ticket.",
+      "letter-soup":
+        "Read a meaning, recall the {language} word and find it in a pot of letters. A new bowl every day.",
     },
     /** Ticket office's page: a few prompts as travellers say them, each with its ticket. */
     ticketHeading: "TRAVELLERS ASK FOR",
+    /** Letter soup's page: three clues as a bowl shows them. */
+    soupHeading: "CLUES TO FIND",
   },
   /** The Privacy Policy and Terms of Service: their titles and the links to them. Their prose sits in their pages. */
   legal: {
@@ -1623,7 +1672,7 @@ export const en = {
     homeDescription:
       "{game} is free pixel-art vocabulary practice in {languages}. A miss breaks a heart.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening} and {numbers}: four arcade games for your vocabulary, at {difficulties} difficulty levels.",
+      "{wordbies}, {typingRace}, {listening}, {numbers} and {letterSoup}: five arcade games for your vocabulary, at {difficulties} difficulty levels.",
     privacyDescription:
       "What {game} keeps about you, why, who processes it, and how to delete your account and its data.",
     learnTitle: "Learn {language} vocabulary with arcade word games",
@@ -1639,6 +1688,7 @@ export const en = {
       "typing-race": "a {language} typing game",
       listening: "a {language} listening game",
       numbers: "{language} numbers practice",
+      "letter-soup": "a {language} word search",
     },
     creditsDescription:
       "Thanks and licences for the word lists, libraries and fonts {game} is built from.",

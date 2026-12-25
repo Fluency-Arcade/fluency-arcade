@@ -44,6 +44,7 @@ export function seoCopy(
         typingRace: t("modes.typing-race"),
         listening: t("modes.listening"),
         numbers: t("modes.numbers"),
+        letterSoup: t("letterSoup.title"),
         difficulties: DIFFICULTIES.length,
       }),
       "/privacy": t("seo.privacyDescription", { game }),

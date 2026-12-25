@@ -406,13 +406,14 @@ export const fr = {
         "Réponds à ce que crie Boom avant que le rythme n'atteigne Stik.",
       numbers:
         "Donne aux voyageurs les heures, les dates et les tarifs qu'ils demandent.",
+      "letter-soup": "Trouve les mots cachés dans la soupe.",
     },
     noVoice: "Pas de voix en {language} sur cet appareil.",
     needsSound: "Il faut du son",
     best: "MEILLEUR",
     bestWpm: "MEILLEUR MPM",
     play: "JOUER",
-    keys: "<k>1–4</k> ouvrent un jeu · <k>← →</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
+    keys: "<k>1–5</k> ouvrent un jeu · <k>← →</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
     keysApp:
       "Les réglages de chaque jeu sont sur son écran de départ, à côté de COMMENCER.",
   },
@@ -449,6 +450,40 @@ export const fr = {
     gotThrough: "PASSÉS · {n}",
     knockedOut: "MIS K.O. · {n}",
     sceneAria: "Des Wordbies marchent vers Stik",
+  },
+  letterSoup: {
+    title: "Soupe de lettres",
+    name: "SOUPE DE LETTRES",
+    howTo: {
+      stepRead: "Lis l'indice et retrouve le mot",
+      stepReadEasy: "Lis l'indice : le mot et son sens",
+      stepFirst: "Appuie sur la première lettre du mot dans la marmite",
+      stepLast: "Puis sur la dernière : le mot est trouvé",
+      rule: "Trouve tous les mots avant que les flammes s'éteignent, sinon un cœur se brise. Un mauvais choix ne coûte rien.",
+      ways: "Les mots se lisent à l'horizontale ou à la verticale.",
+      waysHard:
+        "Les mots se lisent à l'horizontale, à la verticale ou en diagonale vers le bas.",
+    },
+    bowl: "BOL {n}",
+    today: "AUJOURD'HUI",
+    todaysBowl: "BOL DU JOUR",
+    day: "JOUR {n}",
+    potAria: "Marmite de lettres, {side} sur {side}",
+    cellAria:
+      "{letter}, ligne {row}, colonne {column}{look, select, held {, tenue} found {, trouvée} left {, non trouvée} other {}}",
+    timeAria: "Temps restant : {n} flammes sur {max}",
+    cluesLabel: "Indices",
+    clueFound: "Trouvé",
+    clueLeft: "Non trouvé",
+    result: "SCORE {score} · {bowls, plural, one {# BOL} other {# BOLS}}",
+    leftInPot: "RESTÉS DANS LA MARMITE · {n}",
+    found: "TROUVÉS · {n}",
+    share: "PARTAGER",
+    copied: "COPIÉ",
+    shareTitle: "{site} · SOUPE DE LETTRES",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary:
+      "{bowls, plural, one {# BOL} other {# BOLS}} · {words, plural, one {# MOT} other {# MOTS}} · JOUR {day}",
   },
   daily: {
     tag: "QUOTIDIEN",
@@ -1349,8 +1384,11 @@ export const fr = {
         "Écoute des mots et des phrases en {language} et réponds à ce que tu entends avant que le rythme n'atteigne Stik.",
       numbers:
         "Des voyageurs demandent des heures, des dates et d'autres nombres en {language} : réponds sur leur billet.",
+      "letter-soup":
+        "Lis le sens, retrouve le mot en {language} et repère-le dans une marmite de lettres. Chaque jour, un nouveau bol.",
     },
     ticketHeading: "LES VOYAGEURS DEMANDENT",
+    soupHeading: "INDICES À TROUVER",
   },
   legal: {
     privacyTitle: "Politique de confidentialité",
@@ -1377,7 +1415,7 @@ export const fr = {
     homeDescription:
       "{game} est un entraînement de vocabulaire en pixel art, gratuit, en {languages}. Monte de niveau ; une erreur brise un cœur.",
     arcadeDescription:
-      "{wordbies}, {typingRace}, {listening} et {numbers} : quatre jeux d'arcade pour ton vocabulaire, à {difficulties} niveaux de difficulté.",
+      "{wordbies}, {typingRace}, {listening}, {numbers} et {letterSoup} : cinq jeux d'arcade pour ton vocabulaire, à {difficulties} niveaux de difficulté.",
     privacyDescription:
       "Ce que {game} garde sur toi, pourquoi, qui le traite, et comment supprimer ton compte et ses données.",
     learnTitle:
@@ -1392,6 +1430,7 @@ export const fr = {
       "typing-race": "un jeu de frappe en {language}",
       listening: "un jeu d'écoute en {language}",
       numbers: "un entraînement aux nombres en {language}",
+      "letter-soup": "des mots mêlés en {language}",
     },
     creditsDescription:
       "Remerciements et licences des listes de mots, des bibliothèques et des polices dont {game} est fait.",
