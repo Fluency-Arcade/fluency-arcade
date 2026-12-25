@@ -17,6 +17,7 @@ import { AppState } from "react-native";
 
 import { authClient } from "@/features/account/authClient";
 import { feedbackIntegration } from "@/features/feedback/feedbackIntegration";
+import { signedOutScreen } from "@/features/level-check/firstScreen";
 import { useDailyReminder } from "@/features/reminder/useDailyReminder";
 import { readSettings } from "@/features/settings/deviceSettings";
 import {
@@ -74,11 +75,14 @@ function Ready() {
 
 /**
  * The screens: a signed-out player reaches
- * only sign-in, and a signed-in one every other screen (ADR 0008: the app
- * has no guests). Expo Router's protected routes send a player to the
- * screens they may see as the session changes, and drop the others from the
- * back stack, so signing out can't go back to the hub. A new screen goes in
- * the signed-in list. The stack is always drawn, as Expo Router's
+ * only the language step (`start`) and sign-in, and a signed-in one every
+ * other screen (ADR 0008: the app has no guests). Signed out, the first
+ * screen is the language step until a language is chosen on the device,
+ * then sign-in (`signedOutScreen`, #1341). Expo Router's protected routes
+ * send a player to the screens they may see as the session changes, and
+ * drop the others from the back stack, so signing out can't go back to the
+ * hub and signing in leaves no language step behind it. A new screen goes
+ * in the signed-in list. The stack is always drawn, as Expo Router's
  * authentication guide does: only the splash waits for the first read of
  * the stored session, so a later read (the app back in front) never
  * redraws the screens.
@@ -91,6 +95,7 @@ function Ready() {
 function Screens() {
   const { data, error, isPending } = authClient.useSession();
   const signedIn = data != null;
+  const { packId } = useSettings();
   const userId = data?.user.id;
 
   // No session with an error is a failed read (offline), not signed out.
@@ -114,7 +119,7 @@ function Screens() {
           contentStyle: { backgroundColor: colors.screen },
         }}
       >
-        <Stack.Protected guard={signedIn}>
+        <Stack.Protected guard={signedIn} redirectTo={signedOutScreen(packId)}>
           <Stack.Screen name="index" />
           <Stack.Screen name="language" />
           <Stack.Screen name="arcade" />
@@ -138,6 +143,7 @@ function Screens() {
           />
         </Stack.Protected>
         <Stack.Protected guard={!signedIn}>
+          <Stack.Screen name="start" />
           <Stack.Screen name="sign-in" />
         </Stack.Protected>
       </Stack>
