@@ -519,12 +519,11 @@ for (const name of dirs.filter((d) => d.includes("-"))) {
         : "  sentence topics: none tagged yet",
     );
 
-    // Word types and grammar groups (#1204): words stay untagged until
-    // their pack's content PR, grammar points never are.
+    // Word types and grammar groups (#1204), each count SKILL's rows read (#604).
     const points = pack.grammar.filter((g) => !g.retired);
 
     console.log(
-      `  word types: ${perId(WORD_TYPES, (type) => words.filter((w) => w.wordType === type).length)}, none ${String(words.filter((w) => !w.wordType).length)}`,
+      `  word types: ${perId(WORD_TYPES, (type) => words.filter((w) => w.wordType === type).length)}`,
     );
     console.log(
       points.length > 0

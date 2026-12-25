@@ -68,6 +68,15 @@ describe("rowName", () => {
       where: "ProgressPage.breakdown.inTopic(name=topics.names.food)",
     });
   });
+
+  it("names a skill in capitals, as it is when read out and in its captions", () => {
+    assert.deepEqual(rowName({ by: "skill", key: "noun-forms" }, ko, t), {
+      name: "PROGRESSPAGE.BREAKDOWN.SKILLS.NOUN-FORMS",
+      spoken: "ProgressPage.breakdown.skills.noun-forms",
+      where:
+        "ProgressPage.breakdown.forSkill(name=ProgressPage.breakdown.skills.noun-forms)",
+    });
+  });
 });
 
 describe("grammarRowName", () => {

@@ -1,8 +1,9 @@
 import {
-  type Breakdown,
   breakdownsOf,
+  type ShownBreakdown,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
+  offeredIds,
   type OfferedRows,
   offeredRows,
 } from "@fluency-arcade/core/features/progress-page/offeredRows";
@@ -81,13 +82,7 @@ async function Page({
   const pack = getPackShell(packId);
   // TOPIC's and GRAMMAR's rows, and each link only where the pack offers them.
   const offered = offeredRows(await loadPack(packId));
-  const by = readBy(
-    params,
-    breakdownsOf({
-      topics: offered.topics,
-      grammar: offered.grammar.map((g) => g.id),
-    }),
-  );
+  const by = readBy(params, breakdownsOf(offeredIds(offered)), "skill");
   const language = pack.meta.target.name;
 
   return (
@@ -147,7 +142,7 @@ async function Charts({
   pack: PackShell;
   language: string;
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
 }) {
   const progress = await orFailed(loadProgress(packId, window));
 
@@ -180,7 +175,7 @@ async function Table({
   pack: PackShell;
   offered: OfferedRows;
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
 }) {
   const rows = await orFailed(loadBreakdown(packId, window, by));
 

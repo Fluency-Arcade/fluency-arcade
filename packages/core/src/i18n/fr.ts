@@ -1313,11 +1313,26 @@ export const fr = {
       name: "DÉTAIL",
       switchLabel: "Détailler par",
       by: {
-        game: "JEU",
+        skill: "COMPÉTENCE",
         difficulty: "DIFFICULTÉ",
         prompt: "QUESTION",
         topic: "THÈME",
         grammar: "GRAMMAIRE",
+      },
+      skills: {
+        noun: "noms",
+        verb: "verbes",
+        adjective: "adjectifs",
+        other: "autres mots",
+        listening: "écoute",
+        "sentence-order": "ordre de la phrase",
+        particles: "particules",
+        "verb-forms": "formes verbales",
+        "noun-forms": "articles et terminaisons",
+        pronouns: "pronoms",
+        prepositions: "prépositions",
+        counters: "classificateurs",
+        patterns: "structures de phrase",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "{change} cette semaine",
@@ -1328,16 +1343,19 @@ export const fr = {
       inPrompt: "dans les questions {name}",
       inTopic: "dans {name}",
       forGrammar: "pour {name}",
+      forSkill: "pour {name}",
       wasLabel: "ÉTAIT {label}",
       grammarLabelAria:
         "{name} : {label}{was, select, none {} other {, était {was} il y a une semaine}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{solid} mots {name} solides sur {words}, {share} %",
+      skillSolidAria: "{name} : {solid} solides sur {words}, {share} %",
       per: "{where}, {per}",
       solidAria:
         "{n, plural, one {# élément solide} other {# éléments solides}}",
       foot: {
-        game: "{typingRace} n'est pas compté : écrire un mot qu'on voit, ce n'est pas s'en souvenir. Les manches du quotidien et d'entraînement comptent sous leur jeu, et un élément compte dans tous les jeux où il a été joué.",
+        skill:
+          "Une ligne de mots compte chaque manche des mots de ce type du pack, et une ligne de grammaire chaque manche des points de son groupe, dans tous les jeux ; ses SOLIDES sont sur le total, joués ou non. {listeningRow} compte les manches de {danceOff} et {sentenceOrderRow} celles de {sentenceBuilding}, un élément à partir de sa première manche dans ce jeu. Une manche peut compter dans deux lignes : un nom entendu dans {danceOff} compte dans {nounsRow} et dans {listeningRow}. {typingRace} n'est pas compté.",
         difficulty:
           "La difficulté est le palier de l'élément, comme le nomme le filtre Difficulté du carnet.",
         prompt:

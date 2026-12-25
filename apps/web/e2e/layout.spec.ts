@@ -1723,7 +1723,7 @@ signedIn(
   async ({ page, signedIn: player }) => {
     await seedPlayed(page, player.id);
 
-    for (const by of ["game", "topic"]) {
+    for (const by of ["skill", "topic"]) {
       const url = `/wordbook/progress?by=${by}`;
 
       await page.goto(url);

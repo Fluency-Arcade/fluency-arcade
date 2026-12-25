@@ -37,6 +37,7 @@ const pack: LanguagePack = {
     {
       id: "불.fire",
       kind: "word",
+      wordType: "noun",
       target: "불",
       base: ["fire", "light"],
       tier: 1,
@@ -44,6 +45,7 @@ const pack: LanguagePack = {
     {
       id: "odd",
       kind: "word",
+      wordType: "noun",
       target: "<b>\t가&나",
       base: ['say "hi"\n'],
       tier: 3,

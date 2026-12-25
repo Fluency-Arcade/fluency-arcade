@@ -22,6 +22,7 @@ const pack: LanguagePack = {
     {
       id: "불.fire",
       kind: "word",
+      wordType: "noun",
       target: "불",
       base: ["fire", "light"],
       tier: 1,
@@ -29,6 +30,7 @@ const pack: LanguagePack = {
     {
       id: "물.water",
       kind: "word",
+      wordType: "noun",
       target: "물",
       targetAlt: ["믈"],
       base: ["water"],
@@ -37,6 +39,7 @@ const pack: LanguagePack = {
     {
       id: "old.word",
       kind: "word",
+      wordType: "noun",
       target: "옛",
       base: ["old"],
       tier: 3,

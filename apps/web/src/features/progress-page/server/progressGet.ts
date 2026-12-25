@@ -69,7 +69,8 @@ export const progressGet = (deps: {
 /**
  * The breakdown route's GET, for the mobile app's BREAKDOWN (#1055): the
  * account's rows in the pack for the breakdown `?by=` names (GAME when
- * missing or unknown) over the window `?window=` names, as the web's
+ * missing or unknown: app builds already installed ask for GAME or name
+ * none, #604) over the window `?window=` names, as the web's
  * table reads them (`readBreakdown`).
  */
 export const breakdownGet = (deps: {
@@ -87,6 +88,6 @@ export const breakdownGet = (deps: {
       userId,
       packId,
       readWindow(params),
-      readBy(params, BREAKDOWNS),
+      readBy(params, BREAKDOWNS, "game"),
     ),
   );

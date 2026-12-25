@@ -1,19 +1,26 @@
 /**
  * The Progress page's breakdown table (#605): the charts' figures for each
- * game, difficulty, prompt kind, offered topic (#1003) or offered grammar
+ * skill (#604), game, difficulty, prompt kind, offered topic (#1003) or offered grammar
  * point (#1032), worked out on read with the same series
  * as the page's charts (`progressSeries`); nothing is stored.
  */
 import { DIFFICULTIES, MAX_TIER } from "../../config/game.ts";
 import type { TimedAnswerRow } from "../../game/fsrs/dueCards.ts";
+import { offeredGrammar } from "../../game/minigames/shared/grammarGaps.ts";
 import type { RoundMinigameId } from "../../game/minigames/shared/ids.ts";
 import {
   offeredTopics,
   topicWords,
 } from "../../game/minigames/shared/topicWords.ts";
 import type { Difficulty } from "../../game/types.ts";
+import {
+  GRAMMAR_GROUPS,
+  type GrammarGroup,
+} from "../../packs/grammarGroups.ts";
+import { askableWords } from "../../packs/index.ts";
 import type { Topic } from "../../packs/topics.ts";
 import type { LanguagePack } from "../../packs/types.ts";
+import { WORD_TYPES, type WordType } from "../../packs/wordTypes.ts";
 import {
   FOCUS_KINDS,
   type FocusKind,
@@ -32,29 +39,75 @@ import {
 /** A round with the minigame it was played in (its duel's). */
 export type GameAnswerRow = TimedAnswerRow & { game: string };
 
-/** The table's switch: GAME first, TOPIC and GRAMMAR only in a pack that offers them (`breakdownsOf`). */
-export const BREAKDOWNS = [
-  "game",
+/** The table's switch: SKILL first and the default, TOPIC and GRAMMAR only in a pack that offers them (`breakdownsOf`). */
+export const SHOWN_BREAKDOWNS = [
+  "skill",
   "difficulty",
   "prompt",
   "topic",
   "grammar",
 ] as const;
+export type ShownBreakdown = (typeof SHOWN_BREAKDOWNS)[number];
+
+/**
+ * Every breakdown the breakdown route answers: the switch's, and GAME,
+ * which players no longer see (#604) but app builds already installed
+ * still ask for, and get by default, until every install has a build
+ * with SKILL (architecture-and-data.md).
+ */
+export const BREAKDOWNS = [...SHOWN_BREAKDOWNS, "game"] as const;
 export type Breakdown = (typeof BREAKDOWNS)[number];
 
-/** A pack's TOPIC and GRAMMAR rows: its offered topics and the ids of its offered grammar points, each in its order. */
+/** A pack's TOPIC and GRAMMAR rows and SKILL's grammar rows: its offered topics, the ids of its offered grammar points and the groups they are in, each in its order. */
 export interface Offered {
   topics: readonly Topic[];
   grammar: readonly string[];
+  groups: readonly GrammarGroup[];
 }
 
 /** The switches a pack offering these shows: TOPIC and GRAMMAR only when they have a row. */
-export const breakdownsOf = ({ topics, grammar }: Offered): Breakdown[] =>
-  BREAKDOWNS.filter(
+export const breakdownsOf = ({ topics, grammar }: Offered): ShownBreakdown[] =>
+  SHOWN_BREAKDOWNS.filter(
     (b) =>
       (b !== "topic" || topics.length > 0) &&
       (b !== "grammar" || grammar.length > 0),
   );
+
+/** SKILL's rows that count a game's rounds, as its GAME row did: Dance-off's and Sentence building's. */
+const SKILL_GAMES = {
+  listening: "listening",
+  "sentence-order": "sentence-building",
+} as const satisfies Record<string, RoundMinigameId>;
+
+type SkillGame = keyof typeof SKILL_GAMES;
+
+/** A SKILL row: a word type, a way of using the language (`SKILL_GAMES`) or a grammar group. */
+type Skill = WordType | SkillGame | GrammarGroup;
+
+const isSkillGame = (key: Skill): key is SkillGame => key in SKILL_GAMES;
+
+/** The items of SKILL's word and grammar rows: each word type's askable words, and each grammar group's offered grammar points (`offeredGrammar`), a group with none left out, in the groups' order. */
+export function breakdownSkills(
+  pack: LanguagePack,
+): Map<WordType | GrammarGroup, Set<string>> {
+  const words = askableWords(pack);
+  const points = offeredGrammar(pack);
+
+  return new Map([
+    ...WORD_TYPES.map(
+      (type) =>
+        [
+          type,
+          new Set(words.filter((w) => w.wordType === type).map((w) => w.id)),
+        ] as const,
+    ),
+    ...GRAMMAR_GROUPS.flatMap((group) => {
+      const ids = points.filter((g) => g.group === group).map((g) => g.id);
+
+      return ids.length > 0 ? [[group, new Set(ids)] as const] : [];
+    }),
+  ]);
+}
 
 /** Each topic the TOPIC setting offers with words (`offeredTopics`), in its order, with the ids of its askable words. */
 export const breakdownTopics = (pack: LanguagePack): Map<Topic, Set<string>> =>
@@ -65,11 +118,12 @@ export const breakdownTopics = (pack: LanguagePack): Map<Topic, Set<string>> =>
     ]),
   );
 
-/** What the rows need to know of the pack's items: an item's tier, the offered topics' words (`breakdownTopics`) and the offered grammar points' ids (`offeredGrammar`). */
+/** What the rows need to know of the pack's items: an item's tier, the offered topics' words (`breakdownTopics`), the offered grammar points' ids (`offeredGrammar`) and SKILL's words and points (`breakdownSkills`). */
 export interface BreakdownItems {
   tierOf: (itemId: string) => number | undefined;
   topics: ReadonlyMap<Topic, ReadonlySet<string>>;
   grammar: readonly string[];
+  skills: ReadonlyMap<WordType | GrammarGroup, ReadonlySet<string>>;
 }
 
 /** The GAME rows, in the minigame registry's order; Typing race never counts. */
@@ -84,8 +138,9 @@ const BREAKDOWN_GAMES = [
 
 type BreakdownGame = (typeof BREAKDOWN_GAMES)[number];
 
-/** Which row: a game, a difficulty (the item's tier), a prompt kind as players see it, a topic or a grammar point (its item id). */
+/** Which row: a skill, a game, a difficulty (the item's tier), a prompt kind as players see it, a topic or a grammar point (its item id). */
 export type RowKey =
+  | { by: "skill"; key: Skill }
   | { by: "game"; key: BreakdownGame }
   | { by: "difficulty"; key: Difficulty }
   | { by: "prompt"; key: FocusKind }
@@ -98,7 +153,7 @@ export type BreakdownRow = RowKey & {
   series: ProgressSeries | null;
   /** This week's changes; null in the row's first week, or never played. */
   week: ReturnType<typeof weekChange> | null;
-  /** A topic row's words in the pack, played or not, that its SOLID is out of; null on other rows. */
+  /** A topic row's or a SKILL word or grammar row's items in the pack, played or not, that its SOLID is out of; null on other rows. */
   words: number | null;
   /** A played grammar row's label now, and the one it had a week ago when that differs (else null); null on other rows. */
   label: { now: Label; was: Label | null } | null;
@@ -193,9 +248,23 @@ function cardLabels(rows: readonly TimedAnswerRow[]): LabelsAt {
     );
 }
 
-/** The table's rows for `by`, in order, every one always shown; TOPIC's and GRAMMAR's are the `offered` ones. */
-export function rowKeys(by: Breakdown, { topics, grammar }: Offered): RowKey[] {
+/** The table's rows for `by`, in order, every one always shown; TOPIC's, GRAMMAR's and SKILL's grammar rows are the `offered` ones, so SKILL's first six are in every pack. */
+export function rowKeys(
+  by: Breakdown,
+  { topics, grammar, groups }: Offered,
+): RowKey[] {
   switch (by) {
+    case "skill": {
+      const skills: Skill[] = [
+        ...WORD_TYPES,
+        "listening",
+        "sentence-order",
+        ...groups,
+      ];
+
+      return skills.map((key) => ({ by, key }));
+    }
+
     case "game":
       return BREAKDOWN_GAMES.map((key) => ({ by, key }));
     case "difficulty":
@@ -213,11 +282,11 @@ export function rowKeys(by: Breakdown, { topics, grammar }: Offered): RowKey[] {
 export function breakdownRows(
   by: Breakdown,
   rows: readonly GameAnswerRow[],
-  { tierOf, topics, grammar }: BreakdownItems,
+  { tierOf, topics, grammar, skills }: BreakdownItems,
   window: ProgressWindow,
   now: Date,
 ): BreakdownRow[] {
-  // Every item's labels, replayed only when a row needs them (only GAME's do: an item counts there by its label from every game).
+  // Every item's labels, replayed only when a row needs them (only GAME's and their SKILL rows do: an item counts there by its label from every game).
   let whole: LabelsAt | undefined;
   const labelsAt: LabelsAt = (at) => (whole ??= labelTimeline(rows))(at);
   // Each item's rounds, grouped once: a grammar row reads only its own.
@@ -230,6 +299,15 @@ export function breakdownRows(
   };
   const subset = (k: RowKey) => {
     switch (k.by) {
+      // LISTENING and SENTENCE ORDER as their games' rows; the rest like TOPIC, every round of their items in any game.
+      case "skill": {
+        const { key } = k;
+
+        return isSkillGame(key)
+          ? gameRow(SKILL_GAMES[key], rows, labelsAt)
+          : within((id) => skills.get(key)?.has(id) === true);
+      }
+
       case "game":
         return gameRow(k.key, rows, labelsAt);
 
@@ -255,10 +333,24 @@ export function breakdownRows(
     }
   };
 
-  return rowKeys(by, { topics: [...topics.keys()], grammar }).map((k) => {
-    const s = subset(k);
-    const words = k.by === "topic" ? (topics.get(k.key)?.size ?? 0) : null;
+  const groups = GRAMMAR_GROUPS.filter((g) => skills.has(g));
 
-    return rowOf(k, s.rows, s.labelsAt, window, now, words);
-  });
+  /** The items a row's SOLID is out of: a topic's, a word type's or a grammar group's. */
+  const wordsOf = (k: RowKey) => {
+    if (k.by === "topic") {
+      return topics.get(k.key)?.size ?? 0;
+    }
+
+    return k.by === "skill" && !isSkillGame(k.key)
+      ? (skills.get(k.key)?.size ?? 0)
+      : null;
+  };
+
+  return rowKeys(by, { topics: [...topics.keys()], grammar, groups }).map(
+    (k) => {
+      const s = subset(k);
+
+      return rowOf(k, s.rows, s.labelsAt, window, now, wordsOf(k));
+    },
+  );
 }

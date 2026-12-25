@@ -21,6 +21,7 @@ const word = (target: string, reading: string, tier: 1 | 2 | 3 = 1) =>
   ({
     id: `${target}.x`,
     kind: "word",
+    wordType: "noun",
     target,
     reading,
     base: ["x"],

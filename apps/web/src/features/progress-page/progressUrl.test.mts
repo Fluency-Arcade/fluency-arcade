@@ -1,6 +1,6 @@
 /**
  * Unit tests for the Progress page's URL (#596): the defaults, 4 WEEKS
- * and GAME (#605), are left out.
+ * and SKILL (#604), are left out.
  *
  *   pnpm test
  */
@@ -15,8 +15,8 @@ describe("progressHref", () => {
     assert.equal(progressHref("all"), "/wordbook/progress?window=all");
   });
 
-  it("keeps the breakdown, leaving GAME out", () => {
-    assert.equal(progressHref("4w", "game"), "/wordbook/progress");
+  it("keeps the breakdown, leaving SKILL out", () => {
+    assert.equal(progressHref("4w", "skill"), "/wordbook/progress");
     assert.equal(progressHref("4w", "prompt"), "/wordbook/progress?by=prompt");
     assert.equal(
       progressHref("3m", "difficulty"),
