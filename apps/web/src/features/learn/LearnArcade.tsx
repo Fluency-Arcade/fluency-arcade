@@ -31,7 +31,7 @@ export async function LearnArcade({
       <h2 id="learn-arcade" className={l.heading}>
         {t("learn.arcadeHeading")}
       </h2>
-      <ul className={l.games}>
+      <ul className={`${l.games} ${l.wrapGames}`}>
         {games.map((game, i) => (
           <li key={game} className={g.arcadeItem}>
             <Link
