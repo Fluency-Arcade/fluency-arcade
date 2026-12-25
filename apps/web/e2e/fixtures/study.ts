@@ -29,10 +29,14 @@ export const TO_BASE = t("study.board.way", {
   to: meta.base.code.toUpperCase(),
 });
 
+/** Waits until the options board has hydrated, so its arrows take a press. */
+export const studyHydrated = (page: Page) =>
+  expectHydrated(next(page, en.study.board.deck));
+
 /** Study mode, once its board has hydrated. */
 export async function openStudy(page: Page, url = "/study/session") {
   await page.goto(url);
-  await expectHydrated(next(page, en.study.board.deck));
+  await studyHydrated(page);
 }
 
 /**

@@ -16,7 +16,14 @@ import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
 import { test } from "./fixtures/signedIn";
-import { openStudy, option, startStudy } from "./fixtures/study";
+import {
+  openStudy,
+  option,
+  startStudy,
+  stepOnce,
+  studyHydrated,
+  TO_TARGET,
+} from "./fixtures/study";
 import { t } from "./fixtures/text";
 import { group, openWordbook, wordRow } from "./fixtures/wordbook";
 
@@ -24,7 +31,8 @@ import { group, openWordbook, wordRow } from "./fixtures/wordbook";
  * FOCUS TODAY and PROGRESS over the Wordbook's list (#599, #661): a new
  * account's first week, the trouble words, the weakest topic and its STUDY
  * into study mode on that topic (#1245), TRIPS YOU UP and its PLAY with the settings it
- * saves (#592), MIXED UP and RIGHT BUT SLOW and their STUDY decks (#1212), DUE TODAY
+ * saves (#592), MIXED UP and RIGHT BUT SLOW and their STUDY decks (#1212), ONE
+ * LETTER OFF and its typed drill (#1296), DUE TODAY
  * following the search,
  * PROGRESS's counts jumping to their groups over its weekly charts, and
  * the charts' oldest bar named by its own week.
@@ -54,6 +62,7 @@ test("a new account sees its first week and nothing to practise yet", async ({
     en.wordbook.focus.tripsTitle,
     en.wordbook.focus.mixedTitle,
     en.wordbook.focus.slowTitle,
+    en.wordbook.focus.slipsTitle,
   ]) {
     await expect(focus(page).getByRole("group", { name })).toHaveCount(0);
   }
@@ -362,6 +371,128 @@ test("RIGHT BUT SLOW counts the words known but slow, and STUDY opens study mode
   await expect(
     page.getByRole("heading", {
       name: t("study.sessionTitle", { set: en.study.sets.slow }),
+    }),
+  ).toBeVisible();
+});
+
+/** Word Strike, typed: `word` with a letter too many at its end, one letter off. */
+const slip = (word: (typeof WORDS)[number]) => wrong(word, `${word.target}q`);
+
+test("ONE LETTER OFF shows the worst slip word, and STUDY opens a typed drill on the slip words at every visit", async ({
+  page,
+  signedIn,
+}) => {
+  const words = WORDS.slice(10, 15);
+  const [worst] = words;
+  const typed = `${worst.target}q`;
+
+  // The first word typed a letter over three times, the others once.
+  await seedHistory(signedIn.id, [
+    {
+      daysAgo: 1,
+      answerBy: "type",
+      rounds: [slip(worst), slip(worst), ...words.map(slip)],
+    },
+  ]);
+  await openWordbook(page);
+
+  const part = focus(page).getByRole("group", {
+    name: en.wordbook.focus.slipsTitle,
+  });
+
+  await expect(
+    part.getByRole("img", {
+      name: t("wordbook.focus.slipsRow", { word: worst.target, typed }),
+    }),
+  ).toBeVisible();
+  // The gold block is on the letter before the one added.
+  await expect(part.locator("mark")).toHaveText(worst.target.slice(-1));
+  await expect(part).toContainText(worst.base[0]);
+  await expect(part).toContainText(t("wordbook.focus.slipsWords", { n: 5 }));
+  await expect(part).toContainText(t("wordbook.focus.slipsCount", { n: 7 }));
+  // A letter too many is no other word: MIXED UP stays out.
+  await expect(
+    focus(page).getByRole("group", { name: en.wordbook.focus.mixedTitle }),
+  ).toHaveCount(0);
+
+  const study = part.getByRole("link", {
+    name: t("wordbook.focus.slipsStudyAria", { n: 5, word: worst.target }),
+  });
+  const type = option(page, en.study.board.type);
+  const wordStrike = en.modes["word-strike"].toUpperCase();
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(/\/study\/session\?deck=slips$/);
+  await studyHydrated(page);
+  await expect(option(page, en.study.board.deck)).toContainText(
+    `${en.study.sets.slips}5`,
+  );
+  await expect(option(page, en.study.board.deck)).toContainText(
+    en.study.board.lines.slips,
+  );
+  // A typed drill, though this browser remembers FLASHCARDS, target → base.
+  await expect(type).toContainText(wordStrike);
+  await expect(option(page, en.study.board.direction)).toContainText(TO_TARGET);
+
+  // TYPE stepped is the player's, and only TYPE moves.
+  await stepOnce(page, en.study.board.type);
+  await expect(type).not.toContainText(wordStrike);
+  await expect(option(page, en.study.board.direction)).toContainText(TO_TARGET);
+
+  // The next STUDY from the Wordbook opens the typed drill again.
+  await page.goBack();
+  await expectHydrated(study);
+  await study.click();
+  await studyHydrated(page);
+  await expect(type).toContainText(wordStrike);
+  await expect(option(page, en.study.board.direction)).toContainText(TO_TARGET);
+});
+
+test("ONE LETTER OFF drops a word typed right since, and under a drill's five words STUDY opens FLASHCARDS", async ({
+  page,
+  signedIn,
+}) => {
+  const [a, b, gone] = WORDS.slice(10, 13);
+
+  await seedHistory(signedIn.id, [
+    { daysAgo: 2, answerBy: "type", rounds: [slip(a), slip(b), slip(gone)] },
+    { daysAgo: 1, answerBy: "type", rounds: [right(gone)] },
+  ]);
+  await openWordbook(page);
+
+  const part = focus(page).getByRole("group", {
+    name: en.wordbook.focus.slipsTitle,
+  });
+
+  // One slip each: the later one is the row.
+  await expect(
+    part.getByRole("img", {
+      name: t("wordbook.focus.slipsRow", {
+        word: b.target,
+        typed: `${b.target}q`,
+      }),
+    }),
+  ).toBeVisible();
+  await expect(part).toContainText(t("wordbook.focus.slipsWords", { n: 2 }));
+  await expect(part).toContainText(t("wordbook.focus.slipsCount", { n: 2 }));
+
+  const study = part.getByRole("link", {
+    name: t("wordbook.focus.slipsStudyAria", { n: 2, word: b.target }),
+  });
+
+  await expectHydrated(study);
+  await study.click();
+  await expect(page).toHaveURL(/\/study\/session\?deck=slips$/);
+  await expectHydrated(startStudy(page, 2));
+  await expect(option(page, en.study.board.type)).toContainText(
+    en.study.flashcards.toUpperCase(),
+  );
+  await expect(option(page, en.study.board.direction)).toContainText(TO_TARGET);
+  await startStudy(page, 2).click();
+  await expect(
+    page.getByRole("heading", {
+      name: t("study.sessionTitle", { set: en.study.sets.slips }),
     }),
   ).toBeVisible();
 });

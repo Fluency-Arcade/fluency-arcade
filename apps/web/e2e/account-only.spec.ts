@@ -151,6 +151,16 @@ test("study mode from the hub: YOUR SESSION holds the sign-in ask, and SIGN IN c
   await expectSignInOffer(page, studySignIn(page));
 });
 
+test("study mode from ONE LETTER OFF's link shows a guest no such deck, and still asks to sign in", async ({
+  page,
+}) => {
+  await openStudy(page, "/study/session?deck=slips");
+  await expect(option(page, en.study.board.deck)).not.toContainText(
+    en.study.sets.slips,
+  );
+  await expect(guestAsk(page)).toBeVisible();
+});
+
 test("study mode from a scene: DECK shows the scene and its count, YOUR SESSION the size and first card", async ({
   page,
 }) => {

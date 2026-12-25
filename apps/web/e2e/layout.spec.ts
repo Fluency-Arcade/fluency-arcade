@@ -8,6 +8,8 @@ import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/gramm
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import {
   askableGaps,
+  askablePhrases,
+  askableWords,
   listPacks,
   loadPack,
 } from "@fluency-arcade/core/packs/index";
@@ -1028,6 +1030,67 @@ signedIn(
     expect(await scrollsSideways(page)).toBe(false);
   },
 );
+
+// The right spelling and what was typed are a pack's text, as long as its longest phrase (#1296).
+for (const meta of listPacks()) {
+  signedIn(
+    `ONE LETTER OFF's row holds the longest entry in ${meta.target.name} for ${meta.base.name} speakers whole at 320px`,
+    async ({ page, signedIn: player }) => {
+      const pack = await loadPack(meta.id);
+      const [longest] = [...askableWords(pack), ...askablePhrases(pack)].sort(
+        (a, b) => b.target.length - a.target.length,
+      );
+
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page
+        .context()
+        .addCookies([
+          { name: PACK_COOKIE, value: meta.id, domain: "localhost", path: "/" },
+        ]);
+      // Typed with a letter too many at its end: one letter off.
+      await seedHistory(
+        player.id,
+        [
+          {
+            daysAgo: 1,
+            answerBy: "type",
+            rounds: [
+              {
+                itemId: longest.id,
+                promptId: longest.id,
+                promptKind: "toTarget",
+                outcome: "wrong",
+                given: `${longest.target}q`,
+                answerMs: 3000,
+              },
+            ],
+          },
+        ],
+        meta.id,
+      );
+      await page.goto("/wordbook");
+
+      const part = page
+        .getByRole("group")
+        .filter({ has: page.locator("mark") });
+
+      await expect(part.locator("mark")).toBeVisible();
+      await expect(part.getByRole("link")).toBeVisible();
+      // Both spellings, the meaning, the counts and STUDY sit whole inside the part.
+      expect(
+        await part.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+
+          return [...el.querySelectorAll("mark, s, span, a")]
+            .map((piece) => piece.getBoundingClientRect())
+            .filter((r) => r.left < box.left - 1 || r.right > box.right + 1)
+            .length;
+        }),
+      ).toBe(0);
+      expect(await scrollsSideways(page)).toBe(false);
+    },
+  );
+}
 
 test("the hub shows Stik's strip and ARCADE on the first screen", async ({
   page,
