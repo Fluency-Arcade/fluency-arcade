@@ -636,7 +636,7 @@
   container-type: inline-size;
 }
 
-/* The study hub's two cards (#1220): each as wide as one of the hub's four,
+/* The study hub's cards (#1220): each as wide as one of the hub's four,
    centred. */
 .hubPair {
   grid-auto-columns: calc((100% - 3 * 30px * var(--s)) / 4);

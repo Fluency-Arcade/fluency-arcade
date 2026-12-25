@@ -1,4 +1,8 @@
-import { DAILY_ITEMS, STUDY } from "@fluency-arcade/core/config/game";
+import {
+  DAILY_ITEMS,
+  STUDY,
+  WORD_LESSON,
+} from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import {
   DEFAULT_INTERFACE_LANG,
@@ -212,6 +216,47 @@ guest("Study hub: the cards don't move", async ({ page, browser }) => {
 });
 
 const ALL_SIDES = ["x", "y", "width", "height"] as const;
+
+guest(
+  "Word lessons: the topics' tiles don't move",
+  async ({ page, browser }) => {
+    await page.goto("/study/lessons");
+    const tiles = page.getByRole("navigation", {
+      name: en.lessons.topicsLabel,
+    });
+
+    await expectHydrated(tiles.getByRole("link").first());
+    // Each tile's name, squares and count have their room in the skeleton's.
+    await expectNoShift(page, browser, "/study/lessons", [
+      tiles,
+      { at: tiles.getByRole("link").first(), sides: ALL_SIDES },
+      { at: tiles.getByRole("link").last(), nth: 9, sides: ALL_SIDES },
+    ]);
+  },
+);
+
+guest(
+  "A word lesson: MEET's heading, its rows and START don't move",
+  async ({ page, browser }) => {
+    const url = "/study/lessons/food?n=1";
+
+    await page.goto(url);
+    const start = page.getByRole("button", {
+      name: en.lessons.start,
+      exact: true,
+    });
+
+    await expectHydrated(start);
+    // The pack's notes are in the rows: a row with one stands no taller.
+    await expectNoShift(page, browser, url, [
+      page.getByRole("heading", {
+        name: t("lessons.meet", { n: WORD_LESSON.words }),
+      }),
+      page.getByRole("list", { name: en.lessons.wordsLabel }),
+      { at: start, sides: ALL_SIDES },
+    ]);
+  },
+);
 
 // The language step's shell can't know the player language: its tile area
 // and heading take the same room for every one (#1059). CONTINUE's width
