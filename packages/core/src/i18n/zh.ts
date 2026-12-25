@@ -780,7 +780,7 @@ export const zh = {
       missed: "上一局",
       mixed: "容易混淆",
       slow: "对但慢",
-      slips: "错一个字母",
+      slips: "差一个字母",
     },
     board: {
       title: "学习选项",
@@ -979,9 +979,9 @@ export const zh = {
       slowCount: "{n, plural, other {# 个单词}}",
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria: "学习你答得慢的{n, plural, other {# 个单词}}",
-      slipsTitle: "错一个字母",
+      slipsTitle: "差一个字母",
       slipsWords: "{n, plural, other {# 个单词}}",
-      slipsCount: "{n, plural, other {# 次打错}}",
+      slipsCount: "{n, plural, other {打错 # 次}}",
       slipsRow: "{word}，你打成了 {typed}",
       slipsStudyAria:
         "学习你打错一个字母的{n, plural, other {# 个单词}}，从 {word} 开始",
