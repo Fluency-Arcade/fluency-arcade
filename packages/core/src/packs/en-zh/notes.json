@@ -1,0 +1,602 @@
+[
+  {
+    "itemId": "water.물",
+    "note": "作动词 to water 还有“浇水”的意思：to water the plants。"
+  },
+  {
+    "itemId": "time.시간-때",
+    "note": "指时间、钟点。“一小时”这种 60 分钟的时长要用 hour。"
+  },
+  {
+    "itemId": "back.등-신체",
+    "note": "这里指身体的“背”。副词 back 是“回来、向后”。"
+  },
+  {
+    "itemId": "way.방법",
+    "note": "这里指“方法”。way 也可以是“路、方向”。"
+  },
+  {
+    "itemId": "work.일",
+    "note": "名词 work 是“工作”，动词 to work 是“工作、运转”。"
+  },
+  {
+    "itemId": "to-work.일하다",
+    "note": "指人“工作”。机器“运转”也用 to work，但要看另一个义项。"
+  },
+  {
+    "itemId": "to-work.작동하다",
+    "note": "指机器“运转、管用”：The phone doesn't work.（手机坏了）"
+  },
+  {
+    "itemId": "room.방",
+    "note": "指房子里的“房间”。no room 是“没有空间”。"
+  },
+  {
+    "itemId": "watch.손목시계",
+    "note": "指“手表”。“挂钟、座钟”要用 clock。"
+  },
+  {
+    "itemId": "clock.시계",
+    "note": "指“挂钟、座钟”。“手表”要用 watch。"
+  },
+  {
+    "itemId": "to-watch.지켜보다",
+    "note": "指看会动的东西：watch TV。watch 作名词是“手表”。"
+  },
+  {
+    "itemId": "to-see.보다",
+    "note": "see 是“看见”，不用费力；认真地看用 look 或 watch。"
+  },
+  {
+    "itemId": "to-look.바라보다",
+    "note": "“看某物”要说 look at，不能漏掉 at。"
+  },
+  {
+    "itemId": "to-look-for.찾아보다",
+    "note": "look for 是“寻找”（过程），find 是“找到”（结果）。"
+  },
+  {
+    "itemId": "to-find.찾다",
+    "note": "find 是“找到”（结果）。还在找的过程中要用 look for。"
+  },
+  {
+    "itemId": "to-say.말하다",
+    "note": "say 后面接说的内容：say hello。“告诉某人”用 tell。"
+  },
+  {
+    "itemId": "to-tell.알려주다",
+    "note": "tell 后面接人：tell me a story。直接说内容用 say。"
+  },
+  {
+    "itemId": "to-talk.이야기하다",
+    "note": "talk 是“谈话、聊”；“说某种语言”用 speak。"
+  },
+  {
+    "itemId": "to-speak.말하다",
+    "note": "说语言用 speak：speak English。“聊天”用 talk。"
+  },
+  {
+    "itemId": "to-hear.듣다",
+    "note": "hear 是“听见”（不是有意的）；认真听用 listen to。"
+  },
+  {
+    "itemId": "to-listen.귀-기울이다",
+    "note": "几乎总是 listen to ...，后面要加 to。无意听见是 hear。"
+  },
+  {
+    "itemId": "second.초",
+    "note": "指“秒”。second 还表示顺序上的“第二”。"
+  },
+  {
+    "itemId": "minute.분",
+    "note": "指“分钟”。形容词 minute（读 mai-NYOOT）是“微小的”。"
+  },
+  {
+    "itemId": "party.파티",
+    "note": "指“聚会、派对”。party 也可以是“政党”。"
+  },
+  {
+    "itemId": "story.이야기",
+    "note": "指“故事”。“历史”是 history，不要混淆。"
+  },
+  {
+    "itemId": "to-call.전화하다",
+    "note": "指“打电话”。to call 也有“称呼”的意思：They call him Tom。"
+  },
+  {
+    "itemId": "to-leave.떠나다",
+    "note": "指“离开、出发”。leave 也可以是“把东西留在某处”。"
+  },
+  {
+    "itemId": "to-miss.그리워하다",
+    "note": "I miss you 是“我想你”。“错过公交车”也用 to miss。"
+  },
+  {
+    "itemId": "to-miss.놓치다",
+    "note": "指“错过、没赶上”（公交车）。“想念”也用 to miss。"
+  },
+  {
+    "itemId": "to-play.놀다",
+    "note": "玩游戏、做运动都用 play。弹奏乐器也用 play。"
+  },
+  {
+    "itemId": "to-play.연주하다",
+    "note": "乐器前要加 the：play the piano。中文没有这个 the。"
+  },
+  {
+    "itemId": "to-rest.쉬다",
+    "note": "指“休息”。the rest 是“其余的部分”。"
+  },
+  {
+    "itemId": "right.맞다",
+    "note": "指“对、正确”。表示方向的“右”也叫 right。"
+  },
+  {
+    "itemId": "right.오른쪽의",
+    "note": "指方向“右”。right 也有“对、正确”的意思。"
+  },
+  {
+    "itemId": "left.왼쪽의",
+    "note": "指方向“左”。left 也是 leave 的过去式。"
+  },
+  {
+    "itemId": "mean.못되다",
+    "note": "指“刻薄、小气”。to mean（意思是）是另一个词。"
+  },
+  {
+    "itemId": "to-mean.의미하다",
+    "note": "指“意思是”。形容词 mean 是“刻薄的”。"
+  },
+  {
+    "itemId": "fine.괜찮다",
+    "note": "指“好、没问题”。名词 fine 是“罚款”。"
+  },
+  {
+    "itemId": "kind.친절하다",
+    "note": "指“善良、体贴”。a kind of 是“一种……”。"
+  },
+  {
+    "itemId": "old.낡다",
+    "note": "指东西“旧”，反义词是 new。"
+  },
+  {
+    "itemId": "old.늙다",
+    "note": "指年龄“老”：How old are you? 反义词是 young。"
+  },
+  {
+    "itemId": "hard.단단하다",
+    "note": "指“硬”，反义词是 soft。hard 也可以是“难”。"
+  },
+  {
+    "itemId": "hard.힘들다",
+    "note": "指“难、辛苦”。hard 也可以是“硬”。"
+  },
+  {
+    "itemId": "open.열려-있는",
+    "note": "形容词 open 是“开着的、营业的”。动词 to open 是“打开”。"
+  },
+  {
+    "itemId": "close.가까이-있는",
+    "note": "形容词 close 读 /s/，是“近”。动词 close（关）读 /z/。"
+  },
+  {
+    "itemId": "to-close.닫다",
+    "note": "动词 close（关）读 /z/。形容词 close（近）读 /s/。"
+  },
+  {
+    "itemId": "free.무료의",
+    "note": "指“免费”。free 也可以是“有空”。"
+  },
+  {
+    "itemId": "free.한가하다",
+    "note": "指“有空”。free 也可以是“免费”。"
+  },
+  {
+    "itemId": "cool.시원하다",
+    "note": "指“凉爽”。cool 还常表示“酷、很棒”。"
+  },
+  {
+    "itemId": "line.선",
+    "note": "指“线”。排队的“队伍”也叫 line。"
+  },
+  {
+    "itemId": "light.불빛",
+    "note": "指“灯、光”。light 还可以是“轻的”或“浅的”。"
+  },
+  {
+    "itemId": "light.가볍다",
+    "note": "指“轻”，反义词是 heavy。light 也可以是“灯、光”。"
+  },
+  {
+    "itemId": "light.연하다",
+    "note": "指颜色“浅”，反义词是 dark。"
+  },
+  {
+    "itemId": "country.나라",
+    "note": "指“国家”。in the country 是“在乡下”。"
+  },
+  {
+    "itemId": "book.책",
+    "note": "名词 book 是“书”。动词 to book 是“预订”。"
+  },
+  {
+    "itemId": "to-book.예약하다",
+    "note": "指“预订”。名词 book 是“书”。"
+  },
+  {
+    "itemId": "sound.소리",
+    "note": "名词 sound 是“声音”。动词 sound 是“听起来”：That sounds good。"
+  },
+  {
+    "itemId": "company.회사",
+    "note": "指“公司”。company 也可以是“陪伴”。"
+  },
+  {
+    "itemId": "cold.감기",
+    "note": "指“感冒”：catch a cold。形容词 cold 是“冷”。"
+  },
+  {
+    "itemId": "cold.차갑다",
+    "note": "指“冷”。名词 a cold 是“感冒”。"
+  },
+  {
+    "itemId": "lie.거짓말",
+    "note": "名词 lie 是“谎言”：tell a lie。动词 lie 是“说谎”或“躺”。"
+  },
+  {
+    "itemId": "to-lie.거짓말하다",
+    "note": "指“说谎”，过去式是 lied。“躺”也是 lie，过去式不同。"
+  },
+  {
+    "itemId": "to-lie.눕다",
+    "note": "指“躺”，过去式是 lay。“说谎”也是 lie，过去式是 lied。"
+  },
+  {
+    "itemId": "dream.꿈",
+    "note": "指睡觉时的“梦”。dream 也可以是“梦想”。"
+  },
+  {
+    "itemId": "fall.가을",
+    "note": "美式英语“秋天”。英式多说 autumn。"
+  },
+  {
+    "itemId": "to-fall.떨어지다",
+    "note": "指“掉落、摔倒”。名词 fall 在美式英语是“秋天”。"
+  },
+  {
+    "itemId": "class.수업",
+    "note": "指“课、班”。class 也可以是“阶层”。"
+  },
+  {
+    "itemId": "train.기차",
+    "note": "名词 train 是“火车”。动词 to train 是“训练”。"
+  },
+  {
+    "itemId": "to-train.훈련하다",
+    "note": "动词 train 是“训练”。名词 train 是“火车”。"
+  },
+  {
+    "itemId": "table.탁자",
+    "note": "指“桌子”。table 也可以是“表格”。"
+  },
+  {
+    "itemId": "floor.바닥",
+    "note": "指“地板”。建筑的“楼层”也叫 floor。"
+  },
+  {
+    "itemId": "ring.반지",
+    "note": "名词 ring 是“戒指”。动词 ring 是“（铃）响”。"
+  },
+  {
+    "itemId": "letter.편지",
+    "note": "指“信”。letter 也可以是“字母”。"
+  },
+  {
+    "itemId": "test.시험",
+    "note": "名词 test 是“考试、测验”，动词 test 是“测试”。"
+  },
+  {
+    "itemId": "box.상자",
+    "note": "名词 box 是“盒子”。动词 box 是“打拳击”。"
+  },
+  {
+    "itemId": "ball.공",
+    "note": "指运动用的“球”。ball 也可以是“舞会”。"
+  },
+  {
+    "itemId": "key.열쇠",
+    "note": "指“钥匙”。键盘上的“键”也叫 key。"
+  },
+  {
+    "itemId": "lock.자물쇠",
+    "note": "名词 lock 是“锁”，动词 lock 是“锁上”。钥匙是 key。"
+  },
+  {
+    "itemId": "star.별",
+    "note": "指天上的“星星”。明星也叫 star。"
+  },
+  {
+    "itemId": "bank.은행",
+    "note": "指“银行”。bank 也可以是“河岸”。"
+  },
+  {
+    "itemId": "park.공원",
+    "note": "名词 park 是“公园”。动词 to park 是“停车”。"
+  },
+  {
+    "itemId": "to-park.주차하다",
+    "note": "动词 park 是“停车”。名词 park 是“公园”。"
+  },
+  {
+    "itemId": "dress.드레스",
+    "note": "指“连衣裙”。to get dressed 是“穿好衣服”。"
+  },
+  {
+    "itemId": "store.가게",
+    "note": "美式英语“商店”。动词 store 是“储存”。"
+  },
+  {
+    "itemId": "glass.유리잔",
+    "note": "指“玻璃杯”。“眼镜”是 glasses，总是复数。"
+  },
+  {
+    "itemId": "cup.컵",
+    "note": "指带把手的“杯子”。玻璃杯用 glass。"
+  },
+  {
+    "itemId": "plane.비행기",
+    "note": "指“飞机”（airplane）。plane 也可以是“平面”。"
+  },
+  {
+    "itemId": "bear.곰",
+    "note": "名词 bear 是“熊”。动词 bear 是“忍受”。"
+  },
+  {
+    "itemId": "wind.바람",
+    "note": "名词 wind 是“风”。动词 wind（读 waind）是“缠绕”。"
+  },
+  {
+    "itemId": "spring.봄",
+    "note": "指“春天”。spring 也可以是“弹簧”或“泉水”。"
+  },
+  {
+    "itemId": "page.페이지",
+    "note": "指书的“页”。网页也叫 page。"
+  },
+  {
+    "itemId": "cook.요리사",
+    "note": "名词 cook 是“厨师”。动词 to cook 是“做饭”。"
+  },
+  {
+    "itemId": "to-cook.요리하다",
+    "note": "动词 cook 是“做饭”。厨师是 a cook。"
+  },
+  {
+    "itemId": "iron.철",
+    "note": "指“铁”。an iron 也是“熨斗”。"
+  },
+  {
+    "itemId": "plate.접시",
+    "note": "指平的“盘子”。盘子里的“一道菜”是 dish。"
+  },
+  {
+    "itemId": "duck.오리",
+    "note": "名词 duck 是“鸭子”。动词 duck 是“低头躲避”。"
+  },
+  {
+    "itemId": "orange.오렌지",
+    "note": "指水果“橙子”。颜色“橙色”也叫 orange。"
+  },
+  {
+    "itemId": "orange.주황색",
+    "note": "指颜色“橙色”。水果“橙子”也叫 orange。"
+  },
+  {
+    "itemId": "bat.박쥐",
+    "note": "指“蝙蝠”。球棒也叫 bat。"
+  },
+  {
+    "itemId": "bat.방망이",
+    "note": "指棒球的“球棒”。“蝙蝠”也叫 bat。"
+  },
+  {
+    "itemId": "mouse.쥐",
+    "note": "指动物“老鼠”。电脑“鼠标”也叫 mouse。"
+  },
+  {
+    "itemId": "to-save.저축하다",
+    "note": "指“存钱、节省”。“拯救”也用 to save。"
+  },
+  {
+    "itemId": "to-save.구하다",
+    "note": "指“拯救”。“存钱、节省”也用 to save。"
+  },
+  {
+    "itemId": "to-order.주문하다",
+    "note": "指“点餐、订购”。order 也可以是“顺序、命令”。"
+  },
+  {
+    "itemId": "to-lose.잃어버리다",
+    "note": "指“丢失”（东西）。比赛“输”也用 to lose。"
+  },
+  {
+    "itemId": "to-win.이기다",
+    "note": "指比赛“赢”。反义词是 to lose。"
+  },
+  {
+    "itemId": "to-fly.날다",
+    "note": "指“飞”。名词 fly 是“苍蝇”。"
+  },
+  {
+    "itemId": "to-smell.냄새-맡다",
+    "note": "动词 smell 是“闻、有气味”。名词 smell 是“气味”。"
+  },
+  {
+    "itemId": "smell.냄새",
+    "note": "名词 smell 是“气味”。动词 to smell 是“闻”。"
+  },
+  {
+    "itemId": "to-draw.그리다",
+    "note": "指“画画”。draw 也有“拉”和“平局”的意思。"
+  },
+  {
+    "itemId": "single.미혼의",
+    "note": "指“单身、未婚”。single 也可以是“单个的”。"
+  },
+  {
+    "itemId": "safe.안전하다",
+    "note": "形容词 safe 是“安全的”。名词 a safe 是“保险箱”。"
+  },
+  {
+    "itemId": "short.짧다",
+    "note": "指“短”。人“矮”也说 short。"
+  },
+  {
+    "itemId": "sweet.달다",
+    "note": "指味道“甜”。形容人时是“贴心、可爱”。"
+  },
+  {
+    "itemId": "round.둥글다",
+    "note": "形容词 round 是“圆的”。名词 a round 是“一轮”。"
+  },
+  {
+    "itemId": "hot.뜨겁다",
+    "note": "指“热、烫”。食物“辣”有时也说 hot。"
+  },
+  {
+    "itemId": "bill-check",
+    "note": "指餐厅的“账单”。美式英语里 bill 也是“钞票”。"
+  },
+  {
+    "itemId": "aunt",
+    "note": "指“阿姨、姑姑、姨妈、婶婶”，英语不区分，都是 aunt。"
+  },
+  {
+    "itemId": "uncle.삼촌",
+    "note": "指“叔叔、舅舅、伯伯、姑父”，英语不区分，都是 uncle。"
+  },
+  {
+    "itemId": "cousin",
+    "note": "堂、表兄弟姐妹，英语不区分，都是 cousin。"
+  },
+  {
+    "itemId": "brother.남자-형제",
+    "note": "英语不分“哥哥、弟弟”，都是 brother。需要时说 older brother。"
+  },
+  {
+    "itemId": "sister.여자-형제",
+    "note": "英语不分“姐姐、妹妹”，都是 sister。需要时说 older sister。"
+  },
+  {
+    "itemId": "grandfather.할아버지",
+    "note": "英语不分“爷爷、外公”，都是 grandfather。"
+  },
+  {
+    "itemId": "grandmother.할머니",
+    "note": "英语不分“奶奶、外婆”，都是 grandmother。"
+  },
+  {
+    "itemId": "never",
+    "note": "never 本身就是否定，不能再加 not：I never eat meat。"
+  },
+  {
+    "itemId": "actually",
+    "note": "注意：actually 是“其实”，不是“现在”（“现在”是 currently）。"
+  },
+  {
+    "itemId": "library.도서관",
+    "note": "指“图书馆”。“书店”是 bookstore。"
+  },
+  {
+    "itemId": "to-realize",
+    "note": "指“意识到”：突然明白某事。“实现梦想”是 realize a dream。"
+  },
+  {
+    "itemId": "to-succeed",
+    "note": "指“成功”。succeed 也有“继承”的意思。"
+  },
+  {
+    "itemId": "parents.부모님",
+    "note": "parents 只指“父母”。“亲戚”是 relatives。"
+  },
+  {
+    "itemId": "to-introduce",
+    "note": "指“介绍”（某人）。也可以是“引进”。"
+  },
+  {
+    "itemId": "to-be.이다",
+    "note": "to be 是“是、在”，说年龄也用 be：I am twenty。"
+  },
+  {
+    "itemId": "exit",
+    "note": "exit 是“出口”，也指高速公路的“出口”。"
+  },
+  {
+    "itemId": "to-wait.기다리다",
+    "note": "“等某人”要说 wait for，不能漏掉 for。"
+  },
+  {
+    "itemId": "to-expect",
+    "note": "指“预料、预期”。“期待”（盼望）是 look forward to。"
+  },
+  {
+    "itemId": "to-become.되다",
+    "note": "become 是“变成”，不是“得到”（那是 get）。"
+  },
+  {
+    "itemId": "gift.선물",
+    "note": "gift 是“礼物”，也可以说 present。"
+  },
+  {
+    "itemId": "fast.빠르다",
+    "note": "指“快”。fast 也可以是副词“快地”，形式不变。"
+  },
+  {
+    "itemId": "bad.나쁘다",
+    "note": "bad 是“坏、不好”。反义词是 good。"
+  },
+  {
+    "itemId": "art.예술",
+    "note": "指“艺术”。art 也可以是“美术课”。"
+  },
+  {
+    "itemId": "also",
+    "note": "also 是“也”，通常放在动词前或句中，不放句末。"
+  },
+  {
+    "itemId": "if",
+    "note": "if 是“如果”。表示时间的“当……时”要用 when。"
+  },
+  {
+    "itemId": "phrase.how-are-you",
+    "note": "How are you? 是打招呼，通常简单回答 I'm fine 即可。"
+  },
+  {
+    "itemId": "phrase.nice-to-meet-you",
+    "note": "第一次见面时说。回答：Nice to meet you, too。"
+  },
+  {
+    "itemId": "phrase.excuse-me",
+    "note": "Excuse me 用来引起别人注意，或礼貌地请对方让路。"
+  },
+  {
+    "itemId": "phrase.im-sorry",
+    "note": "I'm sorry 表示道歉，也可以表示同情。"
+  },
+  {
+    "itemId": "yard",
+    "note": "指房子周围的“院子”。英式英语多说 garden。"
+  },
+  {
+    "itemId": "trash",
+    "note": "美式英语的“垃圾”。英式多说 rubbish。"
+  },
+  {
+    "itemId": "pants.바지",
+    "note": "美式英语“裤子”。英式 pants 是“内裤”。"
+  },
+  {
+    "itemId": "soccer.축구",
+    "note": "soccer 是“足球”（美式英语）；英式英语说 football，美国的 football 是橄榄球。"
+  }
+]
