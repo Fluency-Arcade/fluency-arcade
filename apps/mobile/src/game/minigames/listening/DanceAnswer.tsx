@@ -4,30 +4,27 @@ import {
 } from "@fluency-arcade/core/game/minigames/sentence-building/sentenceBuildingRounds";
 import type { Outcome, Phase, Round } from "@fluency-arcade/core/game/types";
 import { type ReactNode, useState } from "react";
-import {
-  StyleSheet,
-  type TextStyle,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { WordBank } from "@/game/minigames/sentence-building/WordBank";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
-import { BORDER, colors, pixelShadow } from "@/theme/theme";
+import { useAnswerSizes } from "@/lib/useAnswerSizes";
+import { useTablet } from "@/lib/useTablet";
+import { BORDER } from "@/theme/theme";
 
-import { BUILD, pickFont, STRIP_PAD } from "./answerRoom";
-
-/** The gap between two options. */
-const GAP = 10;
+import { firstFit, pickFont, STRIP_PAD } from "./answerRoom";
+import { DanceBox, Unseen, useFits } from "./DanceBox";
 
 /** A tablet's card is no wider than this inside its edges. */
 const CARD_WIDTH = 700;
 
-/** Narrower than this REPLAY, SLOWER and CHECK don't fit in one row, as on the web: CHECK goes under the tiles. */
-const NARROW = 400;
+/** A phone's tile type sizes: the longest sentence's shrink to two rows. */
+const TILE_FONTS = [18, 16, 14];
+
+/** The tiles' room under their last row, for its shadows. */
+const SHADOW = 4;
 
 interface DanceAnswerProps {
   round: Round;
@@ -36,27 +33,17 @@ interface DanceAnswerProps {
   phase: Phase;
   outcome: Outcome | null;
   onSubmit: (answer: string) => void;
-  /** REPLAY and SLOWER, in the row above the answer. */
+  /** REPLAY and SLOWER. */
   replay: ReactNode;
-}
-
-/** The strip's inner width, whether it is a narrow phone's, and the phone's own text size. */
-function useStrip() {
-  const { width, fontScale } = useWindowDimensions();
-
-  return {
-    room: Math.min(width, CARD_WIDTH) - 2 * STRIP_PAD,
-    narrow: width < NARROW,
-    fontScale,
-  };
 }
 
 /**
  * Dance-off's answer under the floor by the difficulty (#1251, the web's
- * `DanceAnswer`): a word's four meanings to pick from, or a sentence's
- * tiles to build it from. Before the first round it holds the same room
- * with nothing in it, so neither START nor stepping the difficulty moves
- * the floor.
+ * `DanceAnswer`), in the web's compact rows (#1306, the web's #1305): a
+ * word's four meanings to pick from, or a sentence's tiles to build it
+ * from. Picking and building take one height, and before the first round
+ * the same room holds nothing, so neither START nor stepping the
+ * difficulty moves the floor.
  */
 export function DanceAnswer(props: DanceAnswerProps) {
   const { round, phase, roundNo } = props;
@@ -73,7 +60,11 @@ export function DanceAnswer(props: DanceAnswerProps) {
   );
 }
 
-/** A word's four meanings, two by two, together as tall as BUILD's box, tiles and (on a narrow phone) CHECK. */
+/**
+ * A word's four meanings. On a phone REPLAY and SLOWER take a slim row over
+ * the four, two by two, centred in BUILD's room; on a tablet all six share
+ * one row over the tiles' empty one.
+ */
 function DancePicks({
   round,
   phase,
@@ -82,43 +73,62 @@ function DancePicks({
   replay,
 }: DanceAnswerProps) {
   const t = useTranslations();
-  const { room, narrow, fontScale } = useStrip();
-  const { box, tiles, foot } = BUILD;
-  const rows =
-    box + tiles.above + tiles.height + (narrow ? foot.above + foot.height : 0);
-  const height = (rows - GAP) / 2;
+  const tablet = useTablet();
+  const { height, tap, gap } = useAnswerSizes();
+  const { width, fontScale } = useWindowDimensions();
+  const strip = Math.min(width, CARD_WIDTH) - 2 * STRIP_PAD;
+  // Four in the row beside REPLAY and SLOWER, or two across the strip.
+  const option = tablet
+    ? (strip - 2 * (tap + gap) - 3 * gap) / 4
+    : (strip - gap) / 2;
+  // BUILD's box, buttons and two rows of tiles, less the four's and the slim row's height, split above and below.
+  const spare = (2 * tap + gap - height) / 2;
+  const picks = (
+    <View
+      accessibilityLabel={t("listening.meaningPicksLabel")}
+      style={styles.grow}
+    >
+      <ChoiceControls
+        round={round}
+        phase={phase}
+        outcome={outcome}
+        onSubmit={onSubmit}
+        across={tablet}
+        fit={{
+          height,
+          font: pickFont(round.options ?? [], {
+            // Inside an option's padding (6) and edges.
+            width: option - 2 * (6 + BORDER),
+            height: height - 2 * BORDER,
+            fontScale,
+          }),
+        }}
+      />
+    </View>
+  );
 
-  return (
-    <>
-      {replay}
-      <View
-        accessibilityLabel={t("listening.meaningPicksLabel")}
-        style={styles.picks}
-      >
-        <ChoiceControls
-          round={round}
-          phase={phase}
-          outcome={outcome}
-          onSubmit={onSubmit}
-          fit={{
-            height,
-            font: pickFont(round.options ?? [], {
-              // Inside an option's padding (6) and edges.
-              width: (room - GAP) / 2 - 2 * (6 + BORDER),
-              height: height - 2 * BORDER,
-              fontScale,
-            }),
-          }}
-        />
+  return tablet ? (
+    <View style={{ gap, marginTop: gap }}>
+      <View style={[styles.row, { gap }]}>
+        {replay}
+        {picks}
       </View>
-    </>
+      <View style={{ height: tap }} />
+    </View>
+  ) : (
+    <View style={{ gap, marginTop: gap, paddingVertical: spare }}>
+      <View style={styles.row}>{replay}</View>
+      {picks}
+    </View>
   );
 }
 
 /**
- * The sentence as built so far in its box, the shuffled tiles under it with
- * UNDO, which takes the last word back, and CHECK, which checks the order
- * once every tile is placed.
+ * The sentence as built so far in its box with UNDO in its end, which takes
+ * the last word back, CHECK, which checks the order once every tile is
+ * placed, and the shuffled tiles. On a phone the box spans the strip over
+ * REPLAY, SLOWER and CHECK, and two rows of tiles are kept from the ready
+ * screen on; on a tablet REPLAY, SLOWER, the box and CHECK share one row.
  */
 function DanceBuild({
   round,
@@ -129,175 +139,107 @@ function DanceBuild({
   waiting,
 }: DanceAnswerProps & { waiting: boolean }) {
   const t = useTranslations();
-  const { narrow } = useStrip();
+  const tablet = useTablet();
+  const { height, tap, gap } = useAnswerSizes();
   const live = phase === "playing";
   /** Tile indices in the order the player placed them. */
   const [placed, setPlaced] = useState<number[]>([]);
   const complete = placed.length === (round.options?.length ?? 0);
-  // Before the first round the whole strip is faded already.
-  const whole = waiting && styles.whole;
 
   const check = (
     <PixelButton
       label={t("sentence.check")}
       disabled={!live || !complete}
       onPress={() => onSubmit(builtSentence(round, placed))}
-      style={[styles.check, whole]}
-      labelStyle={styles.checkLabel}
+      // Before the first round the whole strip is faded already.
+      style={[
+        styles.check,
+        { minHeight: tablet ? height : tap },
+        waiting && styles.whole,
+      ]}
+      labelStyle={tablet ? styles.checkLabelTablet : styles.checkLabel}
     />
   );
-  const undo = (
-    <PixelButton
-      label={t("listening.undo")}
-      accessibilityLabel={t("listening.undoAria")}
-      disabled={!live || placed.length === 0}
-      onPress={() => setPlaced(placed.slice(0, -1))}
-      style={[styles.undo, whole]}
-      labelStyle={styles.undoLabel}
+  const box = (
+    <DanceBox
+      round={round}
+      text={builtSoFar(round, placed)}
+      outcome={outcome}
+      waiting={waiting}
+      canUndo={live && placed.length > 0}
+      onUndo={() => setPlaced(placed.slice(0, -1))}
+    />
+  );
+  const tiles = !waiting && (
+    <DanceTiles
+      round={round}
+      placed={placed}
+      live={live}
+      onPlace={(tile) => setPlaced([...placed, tile])}
     />
   );
 
   return (
-    <>
-      <View style={styles.row}>
-        <View style={styles.grow}>{replay}</View>
-        {!narrow && check}
-      </View>
-      <BuiltBox
-        round={round}
-        text={builtSoFar(round, placed)}
-        outcome={outcome}
-        waiting={waiting}
-      />
-      <View style={styles.tiles}>
-        <View style={styles.grow}>
-          {!waiting && (
-            <WordBank
-              round={round}
-              placed={placed}
-              live={live}
-              onPlace={(tile) => setPlaced([...placed, tile])}
-              tight
-            />
-          )}
-        </View>
-        {!narrow && undo}
-      </View>
-      {narrow && (
-        <View style={styles.foot}>
-          {undo}
+    <View style={{ gap, marginTop: gap }}>
+      {tablet ? (
+        <View style={[styles.row, { gap }]}>
+          {replay}
+          <View style={styles.grow}>{box}</View>
           {check}
         </View>
+      ) : (
+        <>
+          {box}
+          <View style={styles.row}>
+            <View style={styles.grow}>{replay}</View>
+            {check}
+          </View>
+        </>
+      )}
+      <View style={{ minHeight: tablet ? tap : 2 * tap + gap }}>{tiles}</View>
+    </View>
+  );
+}
+
+/**
+ * The shuffled tiles: on a phone the largest of their sizes at which they
+ * take two rows, measured from unseen copies at each, so a long sentence's
+ * fit; on a tablet as many rows as they need.
+ */
+function DanceTiles(props: {
+  round: Round;
+  placed: readonly number[];
+  live: boolean;
+  onPlace: (tile: number) => void;
+}) {
+  const tablet = useTablet();
+  const { tap, gap } = useAnswerSizes();
+  const fits = useFits(TILE_FONTS.length);
+  // Two rows, their shadow under the second.
+  const font =
+    TILE_FONTS[tablet ? 0 : firstFit(fits.heights, 2 * tap + gap + SHADOW)];
+
+  return (
+    <>
+      <WordBank {...props} font={font} />
+      {!tablet && (
+        <Unseen>
+          {TILE_FONTS.map((size, i) => (
+            <View key={size} onLayout={fits.onLayout(i)}>
+              <WordBank {...props} font={size} />
+            </View>
+          ))}
+        </Unseen>
       )}
     </>
   );
 }
 
-/** The sentence built so far: teal when right, pink and struck through when missed, and left grey when late, as it was never sent. */
-function BuiltBox({
-  round,
-  text,
-  outcome,
-  waiting,
-}: {
-  round: Round;
-  text: string;
-  outcome: Outcome | null;
-  waiting: boolean;
-}) {
-  const t = useTranslations();
-  const { code, dir } = round.answerLang;
-  const late = outcome?.reason === "timeout";
-  const right = outcome?.loser === "rival";
-  const ink: TextStyle | null | false =
-    outcome &&
-    (right ? styles.rightInk : late ? styles.lateInk : styles.struck);
-
-  return (
-    <View
-      accessible
-      accessibilityLabel={t("listening.builtLabel")}
-      accessibilityValue={{ text }}
-      style={[
-        styles.box,
-        outcome && (right ? styles.boxRight : styles.boxMissed),
-      ]}
-    >
-      {!waiting && (
-        // The whole sentence unseen, so the box is its height from the round's start and placing a tile never moves the ones under it.
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={styles.unseen}
-        >
-          <LangText
-            t={{ text: round.reveal.text, lang: code, dir }}
-            style={styles.built}
-          />
-        </View>
-      )}
-      <View style={[StyleSheet.absoluteFill, styles.over]}>
-        <LangText
-          // Mounted afresh as the round ends: Android doesn't add the strike to a text already drawn.
-          key={outcome ? "over" : "live"}
-          t={{ text, lang: code, dir }}
-          style={[styles.built, ink]}
-        />
-      </View>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  picks: { marginTop: GAP },
-  row: { flexDirection: "row", alignItems: "flex-end", gap: 8 },
+  row: { flexDirection: "row", alignItems: "center" },
   grow: { flex: 1 },
-  check: { minHeight: BUILD.foot.height, paddingHorizontal: 10 },
-  checkLabel: { fontSize: 14 },
-  box: {
-    justifyContent: "center",
-    minHeight: BUILD.box,
-    marginTop: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    backgroundColor: colors.board,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-  },
-  boxRight: {
-    backgroundColor: colors.playerPale,
-    borderColor: colors.playerInk,
-  },
-  boxMissed: {
-    backgroundColor: colors.wrongPale,
-    borderColor: colors.wrongInk,
-  },
-  unseen: { opacity: 0 },
-  // As wide as the unseen sentence, so both wrap alike.
-  over: { justifyContent: "center", paddingHorizontal: 10 },
-  built: { fontSize: 20, lineHeight: 24, color: colors.ink },
-  rightInk: { color: colors.playerInk },
-  struck: { color: colors.wrongInk, textDecorationLine: "line-through" },
-  lateInk: { color: colors.muted },
-  // One row of tiles' room, so START doesn't move the strip.
-  tiles: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    minHeight: BUILD.tiles.height,
-    marginTop: BUILD.tiles.above,
-  },
-  foot: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: BUILD.foot.above,
-  },
-  undo: {
-    minHeight: BUILD.foot.height,
-    paddingHorizontal: 10,
-    backgroundColor: colors.board,
-    boxShadow: pixelShadow(4, colors.ink),
-  },
-  undoLabel: { fontSize: 14 },
+  check: { paddingHorizontal: 12, paddingVertical: 0 },
+  checkLabel: { fontSize: 16 },
+  checkLabelTablet: { fontSize: 20 },
   whole: { opacity: 1 },
 });

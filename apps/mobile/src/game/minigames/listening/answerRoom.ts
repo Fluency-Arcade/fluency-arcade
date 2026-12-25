@@ -1,6 +1,7 @@
 /**
- * How Dance-off's answers fit under the floor (#1251): the strip's sizes,
- * and the type size the four meanings share. Plain values and functions
+ * How Dance-off's answers fit under the floor (#1251): the strip's room,
+ * the type size the four meanings share, and the step its sentence box and
+ * tiles are drawn at (#1306). Plain values and functions
  * with no React; loadable by `node --test`.
  */
 import { graphemes } from "@fluency-arcade/core/lib/graphemes";
@@ -16,12 +17,23 @@ const LINE = 1.2;
 /** The strip's room at the sides. */
 export const STRIP_PAD = 10;
 
-/** The strip's parts as BUILD stacks them before the first round, which PICK's options match in height: the sentence's box, a row of tiles, and a narrow phone's UNDO and CHECK, each with the space above it. */
-export const BUILD = {
-  box: 52,
-  tiles: { above: 8, height: 48 },
-  foot: { above: 10, height: 44 },
-};
+/**
+ * Which of a few type sizes, largest first, to draw a text at: the first
+ * whose unseen copy, laid out by React Native, is at most `most` tall, else
+ * the smallest. Until every copy is laid out (`undefined`), the largest.
+ */
+export function firstFit(
+  heights: readonly (number | undefined)[],
+  most: number,
+): number {
+  if (heights.includes(undefined)) {
+    return 0;
+  }
+
+  const fit = heights.findIndex((height = 0) => height <= most);
+
+  return fit === -1 ? heights.length - 1 : fit;
+}
 
 /** Scripts written without spaces, which wrap between any two characters. */
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
