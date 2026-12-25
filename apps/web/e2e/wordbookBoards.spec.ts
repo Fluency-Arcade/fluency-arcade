@@ -326,7 +326,7 @@ test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each op
   page,
   signedIn,
 }) => {
-  const [a, b] = WORDS;
+  const [a, b, ...rest] = WORDS.slice(0, PRACTICE_MIN_MISSED);
   const deck = option(page, en.study.board.deck);
   /** The study screen's WORDBOOK, to the Wordbook once it takes a tap. */
   const toWordbook = async () => {
@@ -338,9 +338,16 @@ test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each op
     await wordbookReady(page);
   };
 
-  // Both words were missed, so both are due and mixed up.
+  // Every word was missed, so all are due, enough to PRACTISE; a and b are mixed up.
   await seedHistory(signedIn.id, [
-    { daysAgo: 1, rounds: [wrong(a, b.target), wrong(b, a.target)] },
+    {
+      daysAgo: 1,
+      rounds: [
+        wrong(a, b.target),
+        wrong(b, a.target),
+        ...rest.map((w) => wrong(w)),
+      ],
+    },
   ]);
   // Plain study mode first: Next keeps its page's state from here on.
   await openStudy(page);
@@ -357,10 +364,10 @@ test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each op
   await expectHydrated(startStudy(page, 2));
   await expect(deck).toContainText(en.study.sets.mixed);
   await toWordbook();
-  await expectHydrated(duePractise(page, 2));
-  await duePractise(page, 2).click();
+  await expectHydrated(duePractise(page, PRACTICE_MIN_MISSED));
+  await duePractise(page, PRACTICE_MIN_MISSED).click();
   await expect(page).toHaveURL("/study/session?deck=due");
-  await expectHydrated(startStudy(page, 2));
+  await expectHydrated(startStudy(page, PRACTICE_MIN_MISSED));
   await expect(deck).toContainText(en.study.sets.due);
 });
 
