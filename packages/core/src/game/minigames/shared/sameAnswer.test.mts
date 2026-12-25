@@ -17,7 +17,15 @@ const word = (
   target: string,
   base: string[],
   targetAlt?: string[],
-): WordItem => ({ kind: "word", id: target, tier: 1, target, base, targetAlt });
+): WordItem => ({
+  kind: "word",
+  wordType: "noun",
+  id: target,
+  tier: 1,
+  target,
+  base,
+  targetAlt,
+});
 
 /** The rule must not depend on which word comes first. */
 function check(

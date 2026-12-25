@@ -21,6 +21,7 @@ const chinese = await loadPack("zh-en");
 const word = (id: string, retired?: boolean): WordItem => ({
   id,
   kind: "word",
+  wordType: "noun",
   target: id,
   base: [id],
   tier: 1,

@@ -19,6 +19,7 @@ const es = await loadPack("es-en");
 
 const word = (id: string, tier: WordItem["tier"]): WordItem => ({
   kind: "word",
+  wordType: "noun",
   id,
   tier,
   target: id,

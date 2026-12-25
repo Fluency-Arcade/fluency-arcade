@@ -12,8 +12,15 @@ import type { Course, CourseScene } from "./types.ts";
 
 const course: Pick<Course, "words" | "phrases" | "grammar" | "gaps"> = {
   words: [
-    { id: "water", kind: "word", target: "water", tier: 1 },
-    { id: "old", kind: "word", target: "old", tier: 2, retired: true },
+    { id: "water", kind: "word", wordType: "noun", target: "water", tier: 1 },
+    {
+      id: "old",
+      kind: "word",
+      wordType: "noun",
+      target: "old",
+      tier: 2,
+      retired: true,
+    },
   ],
   phrases: [{ id: "hi", kind: "phrase", target: "Hi!", tier: 1 }],
   grammar: [
@@ -51,6 +58,7 @@ describe("joinContent", () => {
         {
           id: "water",
           kind: "word",
+          wordType: "noun",
           target: "water",
           base: ["물"],
           tier: 1,
@@ -156,6 +164,7 @@ describe("joinContent with a retired entry", () => {
     assert.deepEqual(words.at(-1), {
       id: "old",
       kind: "word",
+      wordType: "noun",
       target: "old",
       base: ["늙은"],
       tier: 2,
