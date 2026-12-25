@@ -17,6 +17,9 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { colors } from "@/theme/theme";
 
+/** A rating's height, which FLIP's room matches, so nothing moves on FLIP (#1306). */
+export const RATE_HEIGHT = 64;
+
 /** Each rating's colour, as the web's session styles give them. */
 export const RATING_COLORS = {
   again: colors.rival,
@@ -75,6 +78,6 @@ export function Ratings({
 
 const styles = StyleSheet.create({
   ratings: { flexDirection: "row", gap: 10 },
-  rate: { flex: 1, gap: 4, minHeight: 64, paddingHorizontal: 4 },
+  rate: { flex: 1, gap: 4, minHeight: RATE_HEIGHT, paddingHorizontal: 4 },
   name: { fontSize: 14, letterSpacing: 1 },
 });

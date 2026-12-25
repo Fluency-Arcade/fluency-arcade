@@ -22,7 +22,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { DottedRule } from "@/features/wordbook/DottedRule";
 import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { Ratings } from "./Ratings";
+import { RATE_HEIGHT, Ratings } from "./Ratings";
 
 /** A prompt this long or longer shows smaller, so a base meaning fits the card. */
 const LONG_PROMPT = 8;
@@ -137,13 +137,21 @@ function Front({
           />
         </View>
       </Pressable>
-      <PixelButton label={t("study.flip")} onPress={onFlip} />
+      {/* Only as wide as its word, centred in the ratings' height (#1306). */}
+      <View style={styles.flipRoom}>
+        <PixelButton label={t("study.flip")} onPress={onFlip} />
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   stage: { flex: 1, gap: 22, paddingRight: 8, paddingBottom: 8 },
+  flipRoom: {
+    minHeight: RATE_HEIGHT,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   card: { flex: 1, padding: 18, backgroundColor: colors.board },
   front: { boxShadow: pixelShadow(8) },
   back: { boxShadow: pixelShadow(8, colors.player) },
