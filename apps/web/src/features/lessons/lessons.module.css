@@ -596,6 +596,33 @@ h1.topicStrip {
   }
 }
 
+/*
+ * A phone held sideways (844x390): the step starts under the bar (the page
+ * is taller than the screen), the prompt's box is lower and the four
+ * options share one row, so a round fits the screen.
+ */
+@media (width >= 600px) and (height < 500px) {
+  .main {
+    justify-content: flex-start;
+  }
+
+  .promptBox {
+    height: 72px;
+  }
+
+  .promptWord {
+    font-size: calc(40px * var(--fit, 1));
+  }
+
+  .promptMeaning {
+    font-size: calc(28px * var(--fit, 1));
+  }
+
+  .picks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tile,
   .go {
