@@ -1,0 +1,477 @@
+/*
+ * The gallery (#1292): a frame per topic, a 16 × 16 pixel picture in a
+ * wooden frame over the topic's name, its painted words and STUDY.
+ * Pixel rules: 4px borders, square corners, unblurred offset shadows,
+ * steps() motion only.
+ *
+ * Layout breaks on the screen frame's width (the `gallery` container), not
+ * the viewport's: two frames across, then five from 740px, which is wider
+ * than a portrait tablet's frame ever is (728px here) and narrower than a
+ * landscape one's. A picture's pixel (--cell) is a whole number of px at
+ * every step, so the art stays sharp; each step starts at the width its
+ * frames and their gaps take.
+ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  /* Room for the frames' shadows. */
+  padding: 0 8px 8px 0;
+  container: gallery / inline-size;
+}
+
+.skeleton {
+  display: contents;
+}
+
+/* Where a word or a number will be: a flat block, no shimmer (pixel rules). */
+.block {
+  display: block;
+  background: var(--heart-empty);
+}
+
+/* ---------- The pack and how many pictures are finished ---------- */
+
+/* Narrow: two lines, so the head's height never depends on its words. */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  margin: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.lang {
+  font-size: calc(16px * var(--s));
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.done {
+  font-size: calc(13px * var(--s));
+  color: var(--line);
+  letter-spacing: 1px;
+}
+
+.langBlock {
+  width: 120px;
+}
+
+.doneBlock {
+  width: 200px;
+}
+
+/* ---------- The frames ---------- */
+
+.frames {
+  /* The narrowest: a 320px window whose scrollbar takes room. */
+  --cell: 6px;
+  --text: 11px;
+
+  display: grid;
+  grid-template-columns: repeat(2, calc(16 * var(--cell) + 24px));
+  gap: 24px 8px;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* A 4px ink line, 8px of wood lit from the top left, then the canvas. */
+.wood {
+  --focus-shadow: 6px;
+  --wood: #b5743a;
+  --wood-light: #d99a5b;
+  --wood-dark: #8a5326;
+
+  position: relative;
+  display: block;
+  padding: 8px;
+  background: var(--wood);
+  border: 4px solid var(--ink);
+  box-shadow:
+    inset 2px 2px 0 var(--wood-light),
+    inset -2px -2px 0 var(--wood-dark),
+    6px 6px 0 var(--night);
+}
+
+/* A finished picture's frame. */
+.goldWood {
+  --wood: #ffd23f;
+  --wood-light: #fff1b8;
+  --wood-dark: #c99a12;
+}
+
+.picture {
+  display: block;
+  width: calc(16 * var(--cell));
+  height: calc(16 * var(--cell));
+  background: var(--board);
+}
+
+.dot,
+.pencil {
+  fill: var(--line);
+}
+
+.pencilEdge {
+  fill: var(--track-edge);
+}
+
+/* A pixel new since the last visit: hidden until its step, then its own
+   self. Filled backwards only: a 1ms animation filled forwards after a
+   delay of a second or more ends on its first frame in Chrome. */
+.fresh {
+  animation: drawIn 1ms steps(1, end) backwards;
+}
+
+@keyframes drawIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Four pixels at the corners of a frame just finished, blinking twice once its last pixels are in. */
+.sparkle span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--board);
+  opacity: 0;
+  animation: sparkle 800ms steps(1, end) 1300ms both;
+}
+
+.sparkle span:nth-child(1) {
+  top: -12px;
+  left: -12px;
+}
+
+.sparkle span:nth-child(2) {
+  top: -12px;
+  right: -12px;
+  animation-delay: 1400ms;
+}
+
+.sparkle span:nth-child(3) {
+  bottom: -12px;
+  left: -12px;
+  animation-delay: 1500ms;
+}
+
+.sparkle span:nth-child(4) {
+  right: -12px;
+  bottom: -12px;
+  animation-delay: 1600ms;
+}
+
+@keyframes sparkle {
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  25%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Always two lines tall, so a one-line name and a two-line one keep the frames level. */
+.name {
+  width: 100%;
+  min-height: calc(2 * 1.2 * var(--text));
+  margin: 0;
+  font-size: var(--text);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1px;
+}
+
+.line {
+  font-size: calc(var(--text) - 1px);
+  line-height: 1.2;
+  color: var(--line);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.nameBlock {
+  width: 80%;
+}
+
+.lineBlock {
+  width: 90%;
+}
+
+.studyRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+}
+
+.studyRow .study,
+.opened .study {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.studyBlock {
+  width: 76px;
+  height: 40px;
+}
+
+/* How many pixels are new since the last visit. */
+.plus {
+  font-size: calc(var(--text) + 1px);
+  font-weight: 700;
+  color: var(--player);
+  letter-spacing: 1px;
+}
+
+/* ---------- A guest: the blank frames, dimmed, under the sign-in ask ---------- */
+
+.dimmed {
+  opacity: 0.4;
+}
+
+.guestFrames {
+  position: relative;
+}
+
+/* The ask lies over the frames and takes no room in their grid, so they
+   stay where the skeleton drew them. Two across, it starts under the first
+   row's count, in the room of a guest's empty STUDY row (44px, the frame's
+   8px gap and the rows' 24px), so that row of frames stays on show. */
+.ask {
+  position: absolute;
+  inset: -68px 0 auto;
+  z-index: 1;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* ---------- A picture opened big ---------- */
+
+/* As wide as the picture in its frame; a long topic name wraps over it. */
+.dialog {
+  --cell: 20px;
+
+  width: min-content;
+  max-width: calc(100% - 32px);
+}
+
+.dialog h2 {
+  margin-inline-end: 12px;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: 2px;
+}
+
+.opened {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  list-style: none;
+}
+
+.count {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Each count's state as a pixel of it. */
+.swatch {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+}
+
+.painted {
+  background: var(--rival);
+}
+
+.sketched {
+  background: var(--line);
+}
+
+.blank {
+  background: var(--board);
+}
+
+/* ---------- Wider frames: bigger pixels, then five across ---------- */
+
+@container gallery (width >= 280px) {
+  .frames {
+    --cell: 7px;
+    --text: 12px;
+  }
+}
+
+@container gallery (width >= 316px) {
+  .frames {
+    --cell: 8px;
+
+    column-gap: 12px;
+  }
+}
+
+@container gallery (width >= 452px) {
+  .frames {
+    --cell: 12px;
+    --text: 15px;
+
+    column-gap: 20px;
+  }
+}
+
+@container gallery (width >= 552px) {
+  .frames {
+    --cell: 15px;
+    --text: 17px;
+
+    gap: 32px 24px;
+  }
+
+  .head {
+    flex-direction: row;
+    gap: 12px;
+    align-items: baseline;
+  }
+
+  /* The rows are 32px apart here. */
+  .ask {
+    top: -76px;
+  }
+}
+
+@container gallery (width >= 740px) {
+  .frames {
+    --cell: 7px;
+    --text: 12px;
+
+    grid-template-columns: repeat(5, calc(16 * var(--cell) + 24px));
+    gap: 28px 12px;
+  }
+
+  /* Five across the ask lies over the middle of the frames, as wide as the Wordbook's. */
+  .ask {
+    top: 32px;
+    grid-row: auto;
+    max-width: 520px;
+  }
+}
+
+@container gallery (width >= 808px) {
+  .frames {
+    --cell: 8px;
+  }
+}
+
+@container gallery (width >= 904px) {
+  .frames {
+    --cell: 9px;
+    --text: 13px;
+
+    column-gap: 16px;
+  }
+}
+
+@container gallery (width >= 1000px) {
+  .frames {
+    --cell: 10px;
+    --text: 14px;
+
+    column-gap: 20px;
+  }
+}
+
+@container gallery (width >= 1208px) {
+  .frames {
+    --cell: 12px;
+    --text: 16px;
+
+    gap: 36px 32px;
+  }
+}
+
+@container gallery (width >= 1480px) {
+  .frames {
+    --cell: 15px;
+    --text: 19px;
+
+    column-gap: 40px;
+  }
+}
+
+/* ---------- Phone: the opened picture at 240px ---------- */
+
+/* The phone layout in globals.css. */
+@media (width < 600px) {
+  .dialog {
+    --cell: 15px;
+
+    padding: 16px;
+  }
+
+  .counts {
+    gap: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Too narrow for 240px in its frame and the dialog's own. */
+@media (width < 360px) {
+  .dialog {
+    --cell: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh {
+    animation: none;
+  }
+
+  .sparkle span {
+    animation: none;
+  }
+}
