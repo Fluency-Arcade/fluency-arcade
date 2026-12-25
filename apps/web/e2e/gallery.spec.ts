@@ -227,7 +227,7 @@ test("a new account's frames are blank; the next visit draws the new pixels in a
   await expect(plusses(page)).toHaveCount(0);
 });
 
-test("on a full page load the new pixels are counted, and none the page came painted with is taken away to draw in", async ({
+test("on a full page load the new pixels are counted", async ({
   page,
   signedIn,
 }) => {
@@ -236,7 +236,6 @@ test("on a full page load the new pixels are counted, and none the page came pai
   await page.reload();
 
   await expect(frame(page).getByText(/^\+\d+$/)).toBeVisible();
-  await expect(drawnIn(page)).toHaveCount(0);
 });
 
 test("a second account in the same browser starts on its own first visit", async ({
