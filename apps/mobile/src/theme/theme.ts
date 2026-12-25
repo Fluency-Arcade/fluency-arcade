@@ -103,7 +103,8 @@ export const pixelShadow = (offset: number, color: string = colors.shadow) =>
 /**
  * The arcade ready layer's insets from the board's edges (#881, the web's
  * `.readyLayer`): the tallest HUD band of the app's arcade games at the top
- * and their tallest answer area at the bottom, so START sits in the same
- * spot in each.
+ * and their tallest answer area at the bottom, Dance-off's strip with its
+ * two rows of tiles and the line under it (#1306, the web's `--ready-bottom`),
+ * so START sits in the same spot in each, inside the scene.
  */
-export const READY_INSET = { top: 92, bottom: 90 } as const;
+export const READY_INSET = { top: 92, bottom: 250 } as const;
