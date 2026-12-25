@@ -1,4 +1,4 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import type {
   ProgressSeries,
@@ -45,7 +45,7 @@ async function Since({ series }: { series: ProgressSeries | null }) {
 }
 
 /** The ? button's dialog: what each figure means, and what the chosen breakdown counts. */
-async function Help({ by, pack }: { by: Breakdown; pack: PackShell }) {
+async function Help({ by, pack }: { by: ShownBreakdown; pack: PackShell }) {
   const t = await getTranslations();
   const typingRace = t("modes.typing-race");
 
@@ -80,6 +80,15 @@ async function Help({ by, pack }: { by: Breakdown; pack: PackShell }) {
           term: t("progressPage.breakdown.name"),
           text: t(`progressPage.breakdown.foot.${by}`, {
             listening: focusKindName("toTarget", pack, t),
+            danceOff: t("modes.listening"),
+            sentenceBuilding: t("modes.sentence-building"),
+            nounsRow: t("progressPage.breakdown.skills.noun").toUpperCase(),
+            listeningRow: t(
+              "progressPage.breakdown.skills.listening",
+            ).toUpperCase(),
+            sentenceOrderRow: t(
+              "progressPage.breakdown.skills.sentence-order",
+            ).toUpperCase(),
             typingRace,
           }),
         },
@@ -108,7 +117,7 @@ export function ProgressView({
   pack: PackShell;
   window: ProgressWindow;
   /** The breakdown's switch, which the window switch keeps and the ? dialog explains. */
-  by: Breakdown;
+  by: ShownBreakdown;
   /** Null while loading. */
   progress: Progress | null;
 }) {

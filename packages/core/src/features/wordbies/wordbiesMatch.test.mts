@@ -17,6 +17,7 @@ import { dealWordbie, wordbieHit } from "./wordbiesMatch.ts";
 
 const word = (target: string, base: string[]): WordItem => ({
   kind: "word",
+  wordType: "noun",
   id: target,
   tier: 1,
   target,

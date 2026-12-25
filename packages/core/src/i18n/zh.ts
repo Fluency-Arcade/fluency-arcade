@@ -603,7 +603,7 @@ export const zh = {
         "回答你听到的内容：输入、选择或拼出来",
         "在音符到达斯蒂克之前回答。答错或太晚会打碎一颗心",
       ],
-      rule: "按“重播”再听一遍，按“慢放”放慢再听，或按空格和 S。困难难度只读一次。音符在读完后出发，16 拍后到达斯蒂克；每过一关，节拍就更快。",
+      rule: "按喇叭再听一遍，按蜗牛放慢再听，或按空格和 S。困难难度只读一次。音符在读完后出发，16 拍后到达斯蒂克；每过一关，节拍就更快。",
     },
     numbers: {
       steps: [
@@ -1264,11 +1264,26 @@ export const zh = {
       name: "细分",
       switchLabel: "细分方式",
       by: {
-        game: "游戏",
+        skill: "技能",
         difficulty: "难度",
         prompt: "题型",
         topic: "主题",
         grammar: "语法",
+      },
+      skills: {
+        noun: "名词",
+        verb: "动词",
+        adjective: "形容词",
+        other: "其他词",
+        listening: "听力",
+        "sentence-order": "语序",
+        particles: "助词",
+        "verb-forms": "动词形式",
+        "noun-forms": "冠词和词尾",
+        pronouns: "代词",
+        prepositions: "介词",
+        counters: "量词",
+        patterns: "句型",
       },
       change: "{n, select, 0 {±0} other {{n, number, ::sign-always}}}",
       changeAria: "本周 {change}",
@@ -1279,15 +1294,18 @@ export const zh = {
       inPrompt: "在{name}题型中",
       inTopic: "在{name}中",
       forGrammar: "{name}方面",
+      forSkill: "{name}方面",
       wasLabel: "原为 {label}",
       grammarLabelAria:
         "{name}：{label}{was, select, none {} other {，一周前是 {was}}}",
       topicSolid: "{solid}/{words}",
       topicSolidAria: "{name}单词中，{words} 个里已掌握 {solid} 个，{share}%",
+      skillSolidAria: "{name}中，{words} 个里已掌握 {solid} 个，{share}%",
       per: "{where}，{per}",
       solidAria: "{n, plural, other {已掌握 # 个项目}}",
       foot: {
-        game: "{typingRace}不计入：输入你看得到的单词不算记住它。每日挑战和练习计入对应的游戏，一个项目在它玩过的每个游戏里都会计入。",
+        skill:
+          "单词行计入这个语言包里该词类单词的每一轮，语法行计入该组语法点的每一轮，在任何游戏里都算；已掌握按全部项目计算，玩过没玩过都算在内。{listeningRow}计入{danceOff}的轮次，{sentenceOrderRow}计入{sentenceBuilding}的轮次，一个项目从它在该游戏的第一轮开始计入。一轮可以计入两行：在{danceOff}里听到的名词同时计入{nounsRow}和{listeningRow}。{typingRace}不计入。",
         difficulty: "难度就是项目的等级，和单词本的“难度”筛选里的名称一致。",
         prompt:
           "舞蹈对决里的单词计入{listening}；它的句子和造句计入填空句子。题型一行统计的是已掌握的卡片：一个项目可能一种方式已掌握，另一种还没有。",

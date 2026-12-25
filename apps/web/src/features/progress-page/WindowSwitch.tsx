@@ -1,4 +1,4 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   type ProgressWindow,
   WINDOWS,
@@ -20,7 +20,7 @@ export async function WindowSwitch({
   by,
 }: {
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
 }) {
   const t = await getTranslations();
 

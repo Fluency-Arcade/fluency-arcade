@@ -344,8 +344,16 @@
     justify-content: flex-start;
   }
 
+  /* The card takes the room the foot leaves (#1305): FLIP, then the four ratings, as tall as each other, so nothing moves on FLIP. */
   .card {
-    min-height: calc(420px * var(--s));
+    flex: 1 1 auto;
+    min-height: calc(220px * var(--s));
+  }
+
+  /* FLIP only as wide as its word, centred in the ratings' height. */
+  .flip {
+    width: auto;
+    margin-block: calc(10px * var(--s));
   }
 
   .prompt {

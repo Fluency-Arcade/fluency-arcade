@@ -19,6 +19,7 @@ describe("offeredRows", () => {
     assert.deepEqual(offeredRows(pack), {
       topics: offeredTopics(pack, "words"),
       grammar: offeredGrammar(pack),
+      groups: ["particles", "verb-forms", "counters", "patterns"],
     });
   });
 
@@ -28,6 +29,7 @@ describe("offeredRows", () => {
     assert.deepEqual(offeredIds(offered), {
       topics: offered.topics,
       grammar: offered.grammar.map((g) => g.id),
+      groups: offered.groups,
     });
   });
 });

@@ -1,8 +1,8 @@
 import {
-  type Breakdown,
   type BreakdownRow,
   type Offered,
   rowKeys,
+  type ShownBreakdown,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { breakdownFromJson } from "@fluency-arcade/core/features/progress-page/breakdownJson";
 import {
@@ -102,7 +102,7 @@ export const progressQuery = (packId: string, window: ProgressWindow) =>
 export const breakdownQuery = (
   packId: string,
   window: ProgressWindow,
-  by: Breakdown,
+  by: ShownBreakdown,
   /** The pack's offered topics and grammar points, TOPIC's and GRAMMAR's rows. */
   offered: Offered,
 ) =>

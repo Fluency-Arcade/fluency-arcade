@@ -1,4 +1,4 @@
-import { BREAKDOWNS } from "@fluency-arcade/core/features/progress-page/breakdown";
+import { SHOWN_BREAKDOWNS } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   readBy,
   readWindow,
@@ -8,7 +8,7 @@ import { Redirect, useLocalSearchParams } from "expo-router";
 import { ProgressPage } from "@/features/progress-page/ProgressPage";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
-/** The window switch's and the breakdown switch's route params, 4 WEEKS and GAME when missing. */
+/** The window switch's and the breakdown switch's route params, 4 WEEKS and SKILL when missing. */
 type Params = Partial<Record<"window" | "by", string | string[]>>;
 
 /**
@@ -29,7 +29,7 @@ export default function ProgressRoute() {
     <ProgressPage
       packId={packId}
       window={readWindow(params)}
-      by={readBy(params, BREAKDOWNS)}
+      by={readBy(params, SHOWN_BREAKDOWNS, "skill")}
     />
   );
 }

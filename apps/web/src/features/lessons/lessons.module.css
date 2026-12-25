@@ -298,7 +298,7 @@ h1.topicStrip {
   font-size: calc(40px * var(--s) * var(--fit, 1));
 }
 
-/* The four options: two by two, one per row on a phone (below). */
+/* The four options: two by two, on a phone too (#1305). */
 .picks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -527,8 +527,15 @@ h1.topicStrip {
     letter-spacing: 1px;
   }
 
+  /* The drill's card takes the room the two-by-two picks leave (#1305), its word centred, the picks at the foot. */
+  .main .board {
+    flex: 1 1 auto;
+  }
+
   .promptBox {
-    height: 104px;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 104px;
   }
 
   .promptWord {
@@ -540,13 +547,14 @@ h1.topicStrip {
   }
 
   .picks {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: var(--answer-gap);
   }
 
+  /* Two lines of a long meaning, or a word with its reading, still fit the shared height. */
   .main .pick {
-    min-height: 54px;
-    font-size: 18px;
+    min-height: var(--answer-h);
+    padding-block: 2px;
+    font-size: 16px;
   }
 
   .doneWords {
@@ -580,15 +588,7 @@ h1.topicStrip {
  */
 @media (width < 600px) and (height < 640px) {
   .promptBox {
-    height: 84px;
-  }
-
-  .picks {
-    gap: 8px;
-  }
-
-  .main .pick {
-    min-height: 46px;
+    min-height: 84px;
   }
 
   .doneWord {

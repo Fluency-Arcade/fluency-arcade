@@ -1,4 +1,4 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   type OfferedRows,
   offeredRows,
@@ -27,7 +27,7 @@ export async function BreakdownSkeleton({
   status = true,
 }: {
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
   pack: PackShell;
   /** The pack's offered topics and grammar points, as the loaded table has them. */
   offered: OfferedRows;
@@ -60,20 +60,21 @@ export async function BreakdownSkeleton({
  * board): the page itself with no figures, so every name and key is in
  * place, the rings are tracks and the numbers and lanes flat blocks.
  * `shell` is the static page's, before the pack and the URL are read: it
- * stands in its own `<main>`, over BREAKDOWN's skeleton (GAME, as a first
- * visit).
+ * stands in its own `<main>`, over BREAKDOWN's skeleton (SKILL, as a first
+ * visit), its first six rows: the grammar groups after them
+ * differ by pack.
  */
 export async function ProgressSkeleton({
   language = null,
   pack = getPackShell(shownPackId(null)),
   window = "4w",
-  by = "game",
+  by = "skill",
   shell = false,
 }: {
   language?: string | null;
   pack?: PackShell;
   window?: ProgressWindow;
-  by?: Breakdown;
+  by?: ShownBreakdown;
   shell?: boolean;
 }) {
   const t = await getTranslations();
@@ -106,7 +107,10 @@ export async function ProgressSkeleton({
         window={window}
         by={by}
         pack={pack}
-        offered={offeredRows(await loadPack(shownPackId(null)))}
+        offered={{
+          ...offeredRows(await loadPack(shownPackId(null))),
+          groups: [],
+        }}
         status={false}
       />
     </main>

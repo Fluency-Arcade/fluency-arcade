@@ -1,9 +1,9 @@
 import {
-  type Breakdown,
   type BreakdownRow,
   breakdownsOf,
   type RowKey,
   rowKeys,
+  type ShownBreakdown,
 } from "@fluency-arcade/core/features/progress-page/breakdown";
 import {
   offeredIds,
@@ -39,14 +39,14 @@ async function rowNameOf(k: RowKey, pack: PackShell, offered: OfferedRows) {
   );
 }
 
-/** The GAME / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (TOPIC and GRAMMAR only where the pack offers them), each a link to its URL so Back and reload keep it. */
+/** The SKILL / DIFFICULTY / PROMPT / TOPIC / GRAMMAR switch (TOPIC and GRAMMAR only where the pack offers them), each a link to its URL so Back and reload keep it. */
 async function BreakdownSwitch({
   window,
   by,
   offered,
 }: {
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
   offered: OfferedRows;
 }) {
   const t = await getTranslations();
@@ -86,7 +86,7 @@ export async function BreakdownTable({
   rows,
 }: {
   window: ProgressWindow;
-  by: Breakdown;
+  by: ShownBreakdown;
   pack: PackShell;
   /** TOPIC's and GRAMMAR's rows, and neither switch when it has none. */
   offered: OfferedRows;

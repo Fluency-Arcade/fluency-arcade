@@ -1,4 +1,4 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import type { Progress } from "@fluency-arcade/core/features/progress-page/progressJson";
 import type {
   ProgressSeries,
@@ -62,7 +62,7 @@ export function ProgressHead({
   pack: PackShell;
   window: ProgressWindow;
   /** The breakdown's switch, which the ? dialog explains. */
-  by: Breakdown;
+  by: ShownBreakdown;
   /** Null while loading. */
   series: ProgressSeries | null;
 }) {

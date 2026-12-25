@@ -115,13 +115,13 @@
   background: var(--accent);
 }
 
-/* The strip: two rows of words, with CHECK beside them. */
+/* The strip: the words, with CHECK closing their last row at every size (#1305). */
 .strip {
   position: relative;
   display: flex;
   flex-shrink: 0;
-  gap: calc(20px * var(--s));
-  align-items: center;
+  gap: var(--answer-gap);
+  align-items: flex-end;
   height: calc(148px * var(--s));
   padding: calc(14px * var(--s)) calc(20px * var(--s)) calc(16px * var(--s));
   overflow: hidden;
@@ -176,10 +176,40 @@
   border: 4px dashed var(--line);
 }
 
+/* The tiles from the row's start, so CHECK can take the last row's end. */
+.strip .bank {
+  justify-content: flex-start;
+}
+
+/* CHECK at the end of the tiles' last row, as tall as an answer box and only as wide as its word; it wraps only when that row is full. */
 .strip .check {
   flex-shrink: 0;
-  min-width: calc(140px * var(--s));
-  min-height: calc(52px * var(--s));
+  min-width: 0;
+  min-height: var(--answer-h);
+  margin-inline-start: auto;
+}
+
+/* From 600px up the tiles are centred and CHECK keeps the strip's bottom
+   right corner, so a short round isn't lopsided and CHECK never moves. A
+   spacer the size of CHECK's longest word (COMPROBAR) ends the tiles' last
+   row, which sits at the strip's foot, keeping CHECK's room there only; when
+   the tiles fill that row it wraps to a row of its own below them. */
+@media (width >= 600px) {
+  .strip .bank {
+    place-content: safe flex-end center;
+  }
+
+  .strip .bank::after {
+    flex: 0 0 calc(188px * var(--s));
+    min-height: var(--answer-h);
+    content: "";
+  }
+
+  .strip .check {
+    position: absolute;
+    inset-block-end: calc(16px * var(--s));
+    inset-inline-end: calc(20px * var(--s));
+  }
 }
 
 /* Stays focusable between rounds (aria-disabled), so it dims and stops pressing in by hand. */
@@ -189,7 +219,7 @@
   opacity: 0.5;
 }
 
-/* Tablet portrait and phones: CHECK centred under the words. */
+/* Tablet portrait and phones: a taller sentence box. */
 @media (orientation: portrait), (width < 600px) {
   .built {
     height: calc(116px * var(--s));
@@ -198,19 +228,6 @@
   .word,
   .cursor {
     font-size: calc(40px * var(--s) * var(--fit, 1));
-  }
-
-  .strip {
-    flex-direction: column;
-    gap: calc(12px * var(--s));
-    height: calc(210px * var(--s));
-    padding-block: calc(14px * var(--s));
-  }
-
-  .bank {
-    flex: 1;
-    align-self: auto;
-    width: calc(100% + 12px);
   }
 }
 
@@ -239,25 +256,28 @@
     font-size: calc(26px * var(--fit, 1));
   }
 
+  /* The strip grows with the tiles' rows, up to four, then they shrink to
+     fit (WordBank's useFitHeight). */
   .strip {
-    gap: 10px;
-    height: 250px;
+    height: auto;
+    max-height: calc(4 * var(--tap) + 3 * var(--answer-gap) + 32px);
     padding: 12px;
   }
 
   .bank {
-    gap: 8px;
+    gap: var(--answer-gap);
   }
 
   .chip {
-    padding: 6px 10px;
+    min-height: var(--tap);
+    padding: 0 10px;
     font-size: calc(22px * var(--fit, 1));
   }
 
   .strip .check {
-    min-width: 150px;
-    min-height: 52px;
-    font-size: 20px;
+    min-height: var(--tap);
+    padding-inline: 12px;
+    font-size: 16px;
   }
 }
 
@@ -275,12 +295,7 @@
     font-size: calc(24px * var(--fit, 1));
   }
 
-  .strip {
-    height: 232px;
-  }
-
   .chip {
-    padding: 5px 9px;
     font-size: calc(20px * var(--fit, 1));
   }
 }
@@ -314,9 +329,8 @@
   }
 
   .strip {
-    flex-direction: row;
-    gap: 12px;
     height: calc(108px * var(--s));
+    max-height: none;
     padding: 8px 12px;
   }
 
@@ -331,8 +345,13 @@
   }
 
   .strip .check {
-    min-width: 96px;
-    min-height: 44px;
+    inset-block-end: 8px;
+    inset-inline-end: 12px;
+    min-height: var(--tap);
+  }
+
+  .strip .bank::after {
+    min-height: var(--tap);
   }
 }
 

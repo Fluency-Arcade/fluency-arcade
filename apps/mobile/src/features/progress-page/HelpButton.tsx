@@ -1,4 +1,4 @@
-import type { Breakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
+import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page/breakdown";
 import { focusKindName } from "@fluency-arcade/core/features/wordbook/focusKindName";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
 import { useState } from "react";
@@ -15,7 +15,13 @@ import { colors, fonts } from "@/theme/theme";
  * breakdown mean, the only place the page explains itself. CLOSE, × and
  * the device's back close it.
  */
-export function HelpButton({ by, pack }: { by: Breakdown; pack: PackShell }) {
+export function HelpButton({
+  by,
+  pack,
+}: {
+  by: ShownBreakdown;
+  pack: PackShell;
+}) {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const typingRace = t("modes.typing-race");
@@ -41,6 +47,15 @@ export function HelpButton({ by, pack }: { by: Breakdown; pack: PackShell }) {
       term: t("progressPage.breakdown.name"),
       text: t(`progressPage.breakdown.foot.${by}`, {
         listening: focusKindName("toTarget", pack, t),
+        danceOff: t("modes.listening"),
+        sentenceBuilding: t("modes.sentence-building"),
+        nounsRow: t("progressPage.breakdown.skills.noun").toUpperCase(),
+        listeningRow: t(
+          "progressPage.breakdown.skills.listening",
+        ).toUpperCase(),
+        sentenceOrderRow: t(
+          "progressPage.breakdown.skills.sentence-order",
+        ).toUpperCase(),
         typingRace,
       }),
     },
