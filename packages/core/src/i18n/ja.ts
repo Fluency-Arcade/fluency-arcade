@@ -799,6 +799,7 @@ export const ja = {
       missed: "前回のゲーム",
       mixed: "取りちがえ",
       slow: "正解だけど遅い",
+      slips: "一文字ちがい",
     },
     board: {
       title: "学習オプション",
@@ -822,6 +823,7 @@ export const ja = {
         missed: "前回のゲームでまちがえた",
         mixed: "取りちがえやすい",
         slow: "正解だけど時間がかかる",
+        slips: "一文字まちがえて入力した単語",
       },
       noGame: "先にゲームをプレイしてください",
       noneMissed: "前回のゲームにまちがいはありません",
@@ -997,6 +999,12 @@ export const ja = {
       slowCount: "{n, number}語",
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria: "答えるのが遅い単語{n, number}語を勉強する",
+      slipsTitle: "一文字ちがい",
+      slipsWords: "{n, number}語",
+      slipsCount: "ミス{n, number}回",
+      slipsRow: "{word}、入力は{typed}",
+      slipsStudyAria:
+        "一文字まちがえて入力した単語{n, number}語を勉強する（{word}から）",
     },
     progress: {
       title: "進み具合",

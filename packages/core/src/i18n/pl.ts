@@ -792,6 +792,7 @@ export const pl = {
       missed: "OSTATNIA GRA",
       mixed: "MYLONE",
       slow: "DOBRZE, ALE WOLNO",
+      slips: "O JEDNĄ LITERĘ",
     },
     board: {
       title: "Opcje nauki",
@@ -815,6 +816,7 @@ export const pl = {
         missed: "błędne w ostatniej grze",
         mixed: "mylisz je ze sobą",
         slow: "dobrze, ale powoli",
+        slips: "słowa wpisane z jedną błędną literą",
       },
       noGame: "Najpierw zagraj w grę",
       noneMissed: "W ostatniej grze bez błędów",
@@ -985,6 +987,14 @@ export const pl = {
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria:
         "Ucz się {n, plural, one {# słowa} few {# słów} many {# słów} other {# słowa}}, na które odpowiadasz powoli",
+      slipsTitle: "O JEDNĄ LITERĘ",
+      slipsWords:
+        "{n, plural, one {# SŁOWO} few {# SŁOWA} many {# SŁÓW} other {# SŁOWA}}",
+      slipsCount:
+        "{n, plural, one {# POMYŁKA} few {# POMYŁKI} many {# POMYŁEK} other {# POMYŁKI}}",
+      slipsRow: "{word}, wpisano {typed}",
+      slipsStudyAria:
+        "Ucz się {n, plural, one {# słowa wpisanego} few {# słów wpisanych} many {# słów wpisanych} other {# słowa wpisanego}} z jedną błędną literą, zaczynając od {word}",
     },
     progress: {
       title: "POSTĘPY",

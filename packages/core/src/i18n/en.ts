@@ -964,6 +964,7 @@ export const en = {
       missed: "LAST GAME",
       mixed: "MIXED UP",
       slow: "RIGHT BUT SLOW",
+      slips: "ONE LETTER OFF",
     },
     /** The options board (#1090, round 72 option A): a row per choice, and YOUR SESSION beside it. */
     board: {
@@ -992,6 +993,7 @@ export const en = {
         missed: "missed in your last game",
         mixed: "words you mix up",
         slow: "right, but slow to answer",
+        slips: "words you typed one letter wrong",
       },
       /** LAST GAME before the account's first game. */
       noGame: "Play a game first",
@@ -1185,6 +1187,13 @@ export const en = {
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria:
         "Study the {n, plural, one {word} other {# words}} you answer slowly",
+      /** ONE LETTER OFF (#1296): the slip words and their slips over 30 days, beside the worst: its right spelling ({word}) and what was typed ({typed}). */
+      slipsTitle: "ONE LETTER OFF",
+      slipsWords: "{n, plural, one {# WORD} other {# WORDS}}",
+      slipsCount: "{n, plural, one {# SLIP} other {# SLIPS}}",
+      slipsRow: "{word}, you typed {typed}",
+      slipsStudyAria:
+        "Study the {n, plural, one {word} other {# words}} you typed one letter wrong, starting with {word}",
     },
     /** PROGRESS, over the list (board Wb52Progress): the label counts and two weekly charts. */
     progress: {

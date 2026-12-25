@@ -814,6 +814,7 @@ export const fr = {
       missed: "DERNIÈRE PARTIE",
       mixed: "CONFONDUS",
       slow: "JUSTE MAIS LENT",
+      slips: "À UNE LETTRE PRÈS",
     },
     board: {
       title: "Options d'étude",
@@ -837,6 +838,7 @@ export const fr = {
         missed: "ratés à ta dernière partie",
         mixed: "tu les confonds",
         slow: "justes, mais lents à venir",
+        slips: "mots écrits avec une lettre fausse",
       },
       noGame: "Joue d'abord une partie",
       noneMissed: "Rien de raté à la dernière partie",
@@ -1016,6 +1018,12 @@ export const fr = {
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria:
         "Étudier {n, plural, one {le mot} other {les # mots}} auxquels tu réponds lentement",
+      slipsTitle: "À UNE LETTRE PRÈS",
+      slipsWords: "{n, plural, one {# MOT} other {# MOTS}}",
+      slipsCount: "{n, plural, one {# FAUTE} other {# FAUTES}}",
+      slipsRow: "{word}, tu as écrit {typed}",
+      slipsStudyAria:
+        "Étudier {n, plural, one {le mot écrit} other {les # mots écrits}} avec une lettre fausse, en commençant par {word}",
     },
     progress: {
       title: "PROGRÈS",

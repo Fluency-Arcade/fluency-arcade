@@ -797,6 +797,7 @@ export const ko = {
       missed: "지난 게임",
       mixed: "헷갈리는 단어",
       slow: "맞지만 느린 단어",
+      slips: "한 글자 실수",
     },
     board: {
       title: "공부 옵션",
@@ -820,6 +821,7 @@ export const ko = {
         missed: "지난 게임에서 틀림",
         mixed: "서로 헷갈리는 단어",
         slow: "맞히지만 오래 걸림",
+        slips: "한 글자 틀리게 쓴 단어",
       },
       noGame: "먼저 게임을 하세요",
       noneMissed: "지난 게임에서 틀린 게 없어요",
@@ -991,6 +993,12 @@ export const ko = {
       slowCount: "{n, number}개 단어",
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria: "느리게 답하는 단어 {n, number}개 공부하기",
+      slipsTitle: "한 글자 실수",
+      slipsWords: "{n, number}개 단어",
+      slipsCount: "실수 {n, number}번",
+      slipsRow: "{word}, 입력한 답은 {typed}",
+      slipsStudyAria:
+        "한 글자 틀리게 쓴 단어 {n, number}개 공부하기, {word}부터",
     },
     progress: {
       title: "진행 상황",

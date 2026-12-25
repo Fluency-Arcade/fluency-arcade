@@ -792,6 +792,7 @@ export const es = {
       missed: "ÚLTIMA PARTIDA",
       mixed: "CONFUNDIDAS",
       slow: "BIEN PERO LENTO",
+      slips: "POR UNA LETRA",
     },
     board: {
       title: "Opciones de estudio",
@@ -815,6 +816,7 @@ export const es = {
         missed: "falladas en tu última partida",
         mixed: "las confundes entre sí",
         slow: "bien, pero tardas en responder",
+        slips: "palabras que escribiste con una letra mal",
       },
       noGame: "Juega primero una partida",
       noneMissed: "Nada fallado en la última partida",
@@ -985,6 +987,12 @@ export const es = {
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria:
         "Estudiar {n, plural, one {la palabra} other {las # palabras}} que respondes despacio",
+      slipsTitle: "POR UNA LETRA",
+      slipsWords: "{n, plural, one {# PALABRA} other {# PALABRAS}}",
+      slipsCount: "{n, plural, one {# FALLO} other {# FALLOS}}",
+      slipsRow: "{word}, escribiste {typed}",
+      slipsStudyAria:
+        "Estudiar {n, plural, one {la palabra} other {las # palabras}} que escribiste con una letra mal, empezando por {word}",
     },
     progress: {
       title: "PROGRESO",

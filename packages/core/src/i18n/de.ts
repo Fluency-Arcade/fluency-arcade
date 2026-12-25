@@ -806,6 +806,7 @@ export const de = {
       missed: "LETZTES SPIEL",
       mixed: "VERWECHSELT",
       slow: "LANGSAM",
+      slips: "KNAPP DANEBEN",
     },
     board: {
       title: "Lernoptionen",
@@ -829,6 +830,7 @@ export const de = {
         missed: "in deinem letzten Spiel verpasst",
         mixed: "die verwechselst du",
         slow: "richtig, aber du brauchst lange",
+        slips: "mit einem falschen Buchstaben getippt",
       },
       noGame: "Spiele zuerst ein Spiel",
       noneMissed: "Im letzten Spiel nichts verpasst",
@@ -991,6 +993,12 @@ export const de = {
       slowest: "<word>{word}</word> · {seconds}",
       slowStudyAria:
         "{n, plural, one {Das Wort lernen, bei dem du lange brauchst} other {Die # Wörter lernen, bei denen du lange brauchst}}",
+      slipsTitle: "EIN BUCHSTABE DANEBEN",
+      slipsWords: "{n, plural, one {# WORT} other {# WÖRTER}}",
+      slipsCount: "{n, number} FEHLER",
+      slipsRow: "{word}, getippt: {typed}",
+      slipsStudyAria:
+        "{n, plural, one {Das Wort lernen, das du mit einem falschen Buchstaben getippt hast: {word}} other {Die # Wörter lernen, die du mit einem falschen Buchstaben getippt hast, zuerst {word}}}",
     },
     progress: {
       title: "FORTSCHRITT",
