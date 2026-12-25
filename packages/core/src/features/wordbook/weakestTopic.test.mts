@@ -1,6 +1,6 @@
 /**
  * Unit tests for FOCUS TODAY's weakest topic (#1033): the played offered
- * topic with the lowest SOLID share.
+ * topic with the lowest SOLID share, once two are played (#1339).
  *
  *   pnpm test
  */
@@ -84,10 +84,28 @@ describe("weakestTopic", () => {
   });
 
   it("never picks a topic none of whose words were answered", () => {
-    const rows = answered("food", 20);
-    const items = labelled("food", 19);
+    const rows = [...answered("food", 20), ...answered("travel", 20)];
+    const items = [...labelled("food", 19), ...labelled("travel", 19)];
 
     assert.equal(weakestTopic(PACK, rows, items)?.topic, "food");
+  });
+
+  it("is none while only one topic has a word answered (#1339)", () => {
+    assert.equal(
+      weakestTopic(PACK, answered("food", 10), labelled("food", 3)),
+      null,
+    );
+    assert.equal(weakestTopic(PACK, answered("food", 10, 0), []), null);
+  });
+
+  it("counts an all-SOLID topic as one of the two played", () => {
+    const rows = [...answered("food", 20), ...answered("home", 1)];
+
+    assert.deepEqual(weakestTopic(PACK, rows, labelled("food", 20)), {
+      topic: "home",
+      solid: 0,
+      total: 20,
+    });
   });
 
   it("never picks a topic whose words are all SOLID", () => {

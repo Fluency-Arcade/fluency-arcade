@@ -17,7 +17,9 @@ export type WeakTopic = { topic: Topic; solid: number; total: number };
  * The weakest topic among the pack's offered topics with at least one of
  * their words answered outside Typing race, and not all of them SOLID: the
  * lowest SOLID share, then the lowest share of answers right, then the
- * topics' order. Null when none is.
+ * topics' order. Null when none is, and while fewer than two topics have a
+ * word answered (an all-SOLID one counts): one topic played has nothing to
+ * be weaker than (#1339).
  */
 export function weakestTopic(
   pack: LanguagePack,
@@ -29,11 +31,20 @@ export function weakestTopic(
   );
   const played = rows.filter((r) => r.promptKind !== "typing");
 
-  const ranked = [...breakdownTopics(pack)].flatMap(([topic, words]) => {
+  const answered = [...breakdownTopics(pack)].flatMap(([topic, words]) => {
     const answers = played.filter((r) => words.has(r.itemId));
+
+    return answers.length > 0 ? [{ topic, words, answers }] : [];
+  });
+
+  if (answered.length < 2) {
+    return null;
+  }
+
+  const ranked = answered.flatMap(({ topic, words, answers }) => {
     const solidWords = [...words].filter((id) => solid.has(id)).length;
 
-    if (answers.length === 0 || solidWords === words.size) {
+    if (solidWords === words.size) {
       return [];
     }
 

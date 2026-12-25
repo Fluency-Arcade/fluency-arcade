@@ -179,6 +179,33 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY o
   await expect(startStudy(page, 1)).toBeVisible();
 });
 
+test("WEAKEST TOPIC waits until two topics have a word answered", async ({
+  page,
+  signedIn,
+}) => {
+  const pack = await loadPack(PACK);
+  const [topic] = offeredTopics(pack, "words");
+  const word = WORDS.find(
+    (w) => "topics" in w && w.topics?.length === 1 && w.topics[0] === topic,
+  );
+
+  // One topic played, and missed: nothing to be weaker than yet (#1339).
+  await seedHistory(signedIn.id, [
+    { daysAgo: 1, rounds: word ? [wrong(word)] : [] },
+  ]);
+  await openWordbook(page);
+
+  // The board has loaded: its trouble words are in.
+  await expect(
+    focus(page).getByRole("group", { name: en.wordbook.focus.troubleTitle }),
+  ).toBeVisible();
+  await expect(
+    focus(page).getByRole("group", {
+      name: en.wordbook.focus.weakTopicTitle,
+    }),
+  ).toHaveCount(0);
+});
+
 test("TRIPS YOU UP names the weak way with both shares, and PLAY opens Wordbies in that direction", async ({
   page,
   signedIn,
