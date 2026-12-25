@@ -1,4 +1,8 @@
-import { LETTER_SOUP_ID, WORDBIES_ID } from "@fluency-arcade/core/config/game";
+import {
+  LETTER_SOUP_ID,
+  RED_PEN_ID,
+  WORDBIES_ID,
+} from "@fluency-arcade/core/config/game";
 import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import {
   ARCADE_GAMES,
@@ -6,10 +10,11 @@ import {
   arcadeMinigamesDealt,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { potWords } from "@fluency-arcade/core/features/letter-soup/soupWords";
+import { samplePenRound } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { GAME_SLUGS } from "@fluency-arcade/core/game/gamePaths";
 import { startNumberDraw } from "@fluency-arcade/core/game/minigames/numbers/numberPrompts";
 import { buildRound } from "@fluency-arcade/core/game/minigames/word-strike/wordStrikeRounds";
-import type { LangText } from "@fluency-arcade/core/game/types";
+import type { LangText, PenSentence } from "@fluency-arcade/core/game/types";
 import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { seededRandom } from "@fluency-arcade/core/lib/random";
 import { askableWords, loadPack } from "@fluency-arcade/core/packs/index";
@@ -31,12 +36,16 @@ import {
  * game's slug, so it matches the game's own `/arcade/<slug>`.
  */
 
-/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies, every minigame it deals, and Letter soup. */
+/** The ARCADE games a pack has a page for, in the ARCADE page's order: Wordbies, every minigame it deals, Letter soup and Red pen. */
 export function learnGames(pack: LanguagePack): ArcadeGame[] {
   const dealt: readonly string[] = arcadeMinigamesDealt(pack);
 
   return ARCADE_GAMES.filter(
-    (g) => g === WORDBIES_ID || g === LETTER_SOUP_ID || dealt.includes(g),
+    (g) =>
+      g === WORDBIES_ID ||
+      g === LETTER_SOUP_ID ||
+      g === RED_PEN_ID ||
+      dealt.includes(g),
   );
 }
 
@@ -165,4 +174,25 @@ export function soupSamples(pack: LanguagePack): SoupSample[] {
         word: { ...reveal, text: withoutClarifier(reveal.text) },
       };
     });
+}
+
+/** A Red pen sentence with its wrong word, and what the sentence means. */
+export interface PenSample {
+  /** The sentence as chalked, wrong word and all. */
+  sentence: LangText;
+  pen: PenSentence & { wrong: NonNullable<PenSentence["wrong"]> };
+  meaning: LangText;
+}
+
+/** Red pen's sample: the pack's first sentence that fits the board, chalked wrong, so every build shows the same one. */
+export function penSample(pack: LanguagePack): PenSample | null {
+  const { prompt, pen, translation } = samplePenRound(pack, "normal");
+
+  return pen?.wrong && translation
+    ? {
+        sentence: prompt,
+        pen: { ...pen, wrong: pen.wrong },
+        meaning: translation,
+      }
+    : null;
 }
