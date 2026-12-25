@@ -166,13 +166,42 @@ export function buildPenRound(
     options: shuffle(gap.options, random),
     pen: {
       tiles,
-      wrong: filling === gap.answer ? null : { index, right },
+      wrong: filling === gap.answer ? null : { index, right, filling },
       allGood: mode !== "easy",
       fix: mode === "hard",
     },
     // EASY's longer time; HARD adds the fix, not less time.
     fuse: { of: "red-pen", difficulty: mode === "easy" ? "easy" : "normal" },
     ...(gap.tiles && { joined: true }),
+  };
+}
+
+/**
+ * A wrong sentence's right sentence in three parts, for TO REVIEW to colour
+ * the corrected word (#1326): its tiles put back together, spaced unless
+ * hand-split. Null for a right sentence.
+ */
+export function correctedParts(
+  round: Round,
+): { before: string; corrected: string; after: string } | null {
+  const wrong = round.pen?.wrong;
+
+  if (!round.pen || !wrong) {
+    return null;
+  }
+
+  const gapBetween = round.joined ? "" : " ";
+  const side = (tiles: string[], edge: "start" | "end") =>
+    tiles.length === 0
+      ? ""
+      : edge === "end"
+        ? tiles.join(gapBetween) + gapBetween
+        : gapBetween + tiles.join(gapBetween);
+
+  return {
+    before: side(round.pen.tiles.slice(0, wrong.index), "end"),
+    corrected: wrong.right,
+    after: side(round.pen.tiles.slice(wrong.index + 1), "start"),
   };
 }
 

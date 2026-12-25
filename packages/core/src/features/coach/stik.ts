@@ -51,7 +51,7 @@ export function stikReaction(
     };
   }
 
-  const reactMs = holdMs(outcome, round.board != null);
+  const reactMs = holdMs(outcome, round);
 
   // The more specific moment wins: last heart, then stage clear or combo cap.
   if (outcome.loser === "rival") {

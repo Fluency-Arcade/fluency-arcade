@@ -1,15 +1,18 @@
 import { RED_PEN_ID } from "@fluency-arcade/core/config/game";
-import { ALL_GOOD } from "@fluency-arcade/core/features/red-pen/redPenRounds";
+import {
+  ALL_GOOD,
+  correctedParts,
+} from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import { missedStudyIds } from "@fluency-arcade/core/features/study/studySets";
 import { missesOf, padScore } from "@fluency-arcade/core/game/duel";
-import type { Miss } from "@fluency-arcade/core/game/types";
+import type { Miss, Round } from "@fluency-arcade/core/game/types";
 import type { LanguagePack } from "@fluency-arcade/core/packs/types";
 import { useTranslations } from "next-intl";
 import { useId } from "react";
 
 import { CrossIcon, TickIcon } from "../../components/icons/MarkIcons";
-import { LangSpan } from "../../components/LangSpan";
+import { LangSpan, wordBreakStyle } from "../../components/LangSpan";
 import { GameOverCoach } from "../coach/GameOverCoach";
 import { duelCoachGame } from "../duel/duelCoachGame";
 import { GameOverPanel } from "../duel/GameOverPanel";
@@ -18,6 +21,27 @@ import { LevelNudge } from "../level-check/LevelNudge";
 
 import game from "../duel/game.module.css";
 import o from "../duel/gameOver.module.css";
+
+/** The right sentence, its corrected word marked as a gap sentence's missing piece is (#1326); a sentence that was all good stays plain. */
+function RightSentence({ round }: { round: Round }) {
+  const parts = correctedParts(round);
+
+  if (!parts) {
+    return <LangSpan t={round.reveal} />;
+  }
+
+  return (
+    <span
+      lang={round.reveal.lang}
+      dir={round.reveal.dir}
+      style={wordBreakStyle(round.reveal)}
+    >
+      {parts.before}
+      <span className={o.piece}>{parts.corrected}</span>
+      {parts.after}
+    </span>
+  );
+}
 
 /** A missed round: its meaning, the right sentence, and what the player did (the tile tapped or ALL GOOD struck, or TOO SLOW). */
 function MissedSentence({ miss }: { miss: Miss }) {
@@ -31,7 +55,7 @@ function MissedSentence({ miss }: { miss: Miss }) {
       )}
       <span className={`${o.line} ${o.answer}`}>
         <TickIcon className={o.icon} />
-        <LangSpan t={round.reveal} />
+        <RightSentence round={round} />
       </span>
       {miss.given === ALL_GOOD ? (
         <span className={`${o.line} ${o.given}`}>

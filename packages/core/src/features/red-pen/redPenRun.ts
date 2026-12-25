@@ -106,7 +106,9 @@ export function redPenReducer(
         state.phase !== "playing" ||
         state.step !== "fix" ||
         typeof tapped !== "number" ||
-        !round.options?.includes(action.option)
+        !round.options?.includes(action.option) ||
+        // The option ringed on the board is already known to be wrong (#1326).
+        action.option === pen?.wrong?.filling
       ) {
         return state;
       }

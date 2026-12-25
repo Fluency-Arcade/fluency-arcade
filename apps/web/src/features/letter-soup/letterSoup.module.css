@@ -775,6 +775,12 @@
   visibility: hidden;
 }
 
+/* A word left in the pot: no tick, lined up with the ticked words' text. */
+.leftWord {
+  padding-inline-start: calc(var(--icon) + var(--icon-gap));
+  line-height: 1.3;
+}
+
 /* FOUND, under LEFT IN THE POT: folded until the player opens it. */
 .foundList {
   margin-block-start: calc(14px * var(--s));

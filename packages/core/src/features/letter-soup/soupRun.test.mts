@@ -277,7 +277,7 @@ describe("a bowl's time", () => {
     assert.equal(s.hearts, 2);
     assert.equal(s.hurtKey, 1);
     assert.equal(s.bowl, 1);
-    assert.deepEqual(s.band, { kind: "timeUp", until: end + 2500 });
+    assert.deepEqual(s.band, { kind: "timeUp", until: end + 4000 });
     assert.deepEqual(s.bowls, [{ found: 1, left: 1 }]);
     assert.deepEqual(s.rounds.at(-1), {
       round: BOWL.rounds[1],
@@ -289,13 +289,13 @@ describe("a bowl's time", () => {
     assert.equal(s.held, null);
   });
 
-  it("deals a new bowl 2.5 s later with the same time", () => {
+  it("deals a new bowl 4 s later, time enough to read the words left with the same time", () => {
     const s = play(started(), clock(end));
 
-    assert.equal(dealDue(s, end + 2499), false);
-    assert.equal(dealDue(s, end + 2500), true);
+    assert.equal(dealDue(s, end + 3999), false);
+    assert.equal(dealDue(s, end + 4000), true);
 
-    const next = soupReducer(s, { type: "deal", bowl: BOWL, at: end + 2500 });
+    const next = soupReducer(s, { type: "deal", bowl: BOWL, at: end + 4000 });
 
     assert.equal(next.timeMs, NORMAL_MS);
     assert.equal(next.bowl, 1);
@@ -310,15 +310,15 @@ describe("a bowl's time", () => {
       s = soupReducer(s, clock(at));
 
       if (heart < 2) {
-        at += 2500;
+        at += 4000;
         s = soupReducer(s, { type: "deal", bowl: BOWL, at });
       }
     }
 
     assert.equal(s.hearts, 0);
     assert.equal(s.phase, "playing");
-    assert.equal(dealDue(s, at + 2500), false);
-    s = soupReducer(s, clock(at + 2500));
+    assert.equal(dealDue(s, at + 4000), false);
+    s = soupReducer(s, clock(at + 4000));
     assert.equal(s.phase, "gameOver");
     assert.equal(s.band, null);
     assert.equal(s.rounds.length, 6);
@@ -334,8 +334,8 @@ describe("the best score", () => {
       at += 200_000;
       s = soupReducer(s, clock(at));
 
-      if (dealDue(s, at + 2500)) {
-        at += 2500;
+      if (dealDue(s, at + 4000)) {
+        at += 4000;
         s = soupReducer(s, { type: "deal", bowl: BOWL, at });
       }
     }

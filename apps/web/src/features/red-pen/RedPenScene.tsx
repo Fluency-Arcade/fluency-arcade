@@ -1,4 +1,4 @@
-import { RULES } from "@fluency-arcade/core/config/game";
+import { RED_PEN, RULES } from "@fluency-arcade/core/config/game";
 import type { RedPenState } from "@fluency-arcade/core/features/red-pen/redPenRun";
 import type { ReactNode } from "react";
 
@@ -27,7 +27,7 @@ export function RedPenScene({
         ? "right"
         : "miss";
   // A reaction plays over its outcome's hold, then Stik idles.
-  const reactMs = pose === "miss" ? RULES.revealMs : RULES.hitPauseMs;
+  const reactMs = pose === "miss" ? RED_PEN.missHoldMs : RULES.hitPauseMs;
 
   return (
     <div className={p.scene}>

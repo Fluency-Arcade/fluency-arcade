@@ -154,10 +154,10 @@ test("HARD: the wrong word spotted, its fix is picked from the gap's three optio
   const gaps = await startRun(page, "hard");
   const full = RULES.startHearts;
 
-  /** Plays right sentences away until a wrong one is up, taps its wrong word, and returns its gap with the fix step showing. */
+  /** Plays right sentences away until a wrong one is up, taps its wrong word, and returns its gap and the option chalked in it, with the fix step showing. */
   async function spotNext() {
     for (let i = 0; i < 4; i++) {
-      const { gap, wrong } = await onBoard(page, gaps);
+      const { gap, wrong, filling } = await onBoard(page, gaps);
 
       if (wrong !== null) {
         await tapTile(page, isMobile, wrong);
@@ -165,7 +165,7 @@ test("HARD: the wrong word spotted, its fix is picked from the gap's three optio
         await expect(fixes(page)).toHaveCount(3);
         await expect(allGood(page)).toHaveCount(0);
 
-        return gap;
+        return { gap, filling };
       }
 
       await press(page, isMobile, "0", allGood(page));
@@ -175,27 +175,44 @@ test("HARD: the wrong word spotted, its fix is picked from the gap's three optio
     throw new Error("Four sentences in a row were right.");
   }
 
+  /** Where the option reading `text` is in the row. */
+  async function placeOf(text: string) {
+    const options = (await fixes(page).allInnerTexts()).map(ownText);
+
+    return options.indexOf(text);
+  }
+
   /** Picks the option reading `text`: its number key, or a finger. */
   async function pick(text: string) {
-    const options = (await fixes(page).allInnerTexts()).map(ownText);
-    const at = options.indexOf(text);
+    const at = await placeOf(text);
 
     await press(page, isMobile, String(at + 1), fixes(page).nth(at));
   }
 
   // The right fix: the round is won.
   const won = await spotNext();
+  const ringed = await placeOf(won.filling);
 
-  await pick(won.answer);
+  // The option ringed on the board is greyed and can't be picked, by its key either (#1326).
+  await expect(fixes(page).nth(ringed)).toBeDisabled();
+  await expect(fixes(page).nth(ringed === 0 ? 1 : 0)).toBeFocused();
+  await page.keyboard.press(String(ringed + 1));
+  await expect(fixes(page)).toHaveCount(3);
+  await expect(hearts(page, full)).toBeVisible();
+
+  await pick(won.gap.answer);
   await nextSentence(page, "hit");
   await expect(hearts(page, full)).toBeVisible();
   // ALL GOOD is back in its place.
   await expect(allGood(page)).toBeVisible();
 
-  // A wrong fix: a miss, though the word was spotted.
+  // A wrong fix, the option that is neither ringed nor right: a miss, though the word was spotted.
   const lost = await spotNext();
 
-  await pick(lost.options.find((o) => o !== lost.answer) ?? "");
+  await pick(
+    lost.gap.options.find((o) => o !== lost.gap.answer && o !== lost.filling) ??
+      "",
+  );
   await expect(band(page, en.wrong)).toBeVisible();
   await expect(hearts(page, full - 1)).toBeVisible();
 });

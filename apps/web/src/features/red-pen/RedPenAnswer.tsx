@@ -26,10 +26,10 @@ function FixOptions({
   const t = useTranslations();
   const groupRef = useRef<HTMLDivElement>(null);
 
-  // The spotted tile went inert as the options showed: focus moves to the first of them.
+  // The spotted tile went inert as the options showed: focus moves to the first that can be picked.
   useEffect(() => {
     groupRef.current
-      ?.querySelector<HTMLButtonElement>("button")
+      ?.querySelector<HTMLButtonElement>("button:enabled")
       ?.focus({ preventScroll: true });
   }, []);
 
@@ -47,6 +47,7 @@ function FixOptions({
         animating={state.animating}
         onSubmit={onFix}
         className={p.fixRow}
+        barred={state.round.pen?.wrong?.filling}
       />
     </div>
   );

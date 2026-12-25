@@ -228,6 +228,8 @@ export const RED_PEN_ID = "red-pen";
 export const RED_PEN = {
   /** On NORMAL and HARD one sentence in this many is right, never two running; EASY has none. */
   rightEvery: 4,
+  /** How long a miss holds the corrected sentence on the board (#1326): longer than `RULES.revealMs`, which is a word's. */
+  missHoldMs: 2_500,
 } as const;
 
 /** Road signs' id where an account keeps a best score per pack, beside Wordbies'. */

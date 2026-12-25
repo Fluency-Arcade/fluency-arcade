@@ -24,18 +24,31 @@ import { SoupShare } from "./SoupShare";
 import o from "../duel/gameOver.module.css";
 import s from "./letterSoup.module.css";
 
-/** Words, each with its meaning over it, in the shipped review list's rows (the heading says whether they were found). */
-function WordRows({ rounds }: { rounds: PlayedRound[] }) {
+/** Words, each with its meaning over it, in the shipped review list's rows: ticked when `found`, plain when left in the pot, where a tick read as a success (#1326). */
+function WordRows({
+  rounds,
+  found = false,
+}: {
+  rounds: PlayedRound[];
+  found?: boolean;
+}) {
   return (
     <ol className={o.list}>
       {/* Index keys: the list is fixed at game over. */}
       {rounds.map(({ round }, i) => (
         <li key={i} className={o.row}>
           <LangSpan t={round.prompt} className={o.asked} />
-          <span className={`${o.line} ${o.answer}`}>
-            <TickIcon className={o.icon} />
-            <LangSpan t={round.reveal} />
-          </span>
+          {found ? (
+            <span className={`${o.line} ${o.answer}`}>
+              <TickIcon className={o.icon} />
+              <LangSpan t={round.reveal} />
+            </span>
+          ) : (
+            <LangSpan
+              t={round.reveal}
+              className={`${o.answer} ${s.leftWord}`}
+            />
+          )}
         </li>
       ))}
     </ol>
@@ -61,7 +74,7 @@ function Review({ state }: { state: SoupState }) {
           <summary className={`${o.heading} ${s.foundHeading}`}>
             {t("letterSoup.found", { n: found.length })}
           </summary>
-          <WordRows rounds={found} />
+          <WordRows rounds={found} found />
         </details>
       )}
     </section>

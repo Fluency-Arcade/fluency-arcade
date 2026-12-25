@@ -20,7 +20,7 @@ import {
 
 const ko = await loadPack("ko-en");
 const gap = redPenGaps(ko)[0];
-const [wrongOption] = gap.options.filter((o) => o !== gap.answer);
+const [wrongOption, thirdOption] = gap.options.filter((o) => o !== gap.answer);
 const wrongRound = (mode: Difficulty): Round =>
   buildPenRound(ko, gap, { filling: wrongOption, mode });
 const rightRound = (mode: Difficulty): Round =>
@@ -216,10 +216,10 @@ describe("HARD's fix step", () => {
     assert.equal(state.rounds[0].answerMs, 4000);
   });
 
-  it("is a miss when another option is picked, kept as what was given", () => {
+  it("is a miss when the third option is picked, kept as what was given", () => {
     const state = run(spotted(), {
       type: "fix",
-      option: wrongOption,
+      option: thirdOption,
       at: 5000,
     });
 
@@ -227,8 +227,18 @@ describe("HARD's fix step", () => {
       [state.outcome?.loser, state.outcome?.reason],
       ["you", "wrong"],
     );
-    assert.equal(state.rounds[0].given, wrongOption);
+    assert.equal(state.rounds[0].given, thirdOption);
     assert.equal(state.hearts.you, RULES.startHearts - 1);
+  });
+
+  it("can't pick the option chalked on the board, already known to be wrong", () => {
+    const state = spotted();
+
+    assert.equal(round.pen?.wrong?.filling, wrongOption);
+    assert.equal(
+      redPenReducer(state, { type: "fix", option: wrongOption, at: 5000 }),
+      state,
+    );
   });
 
   it("is a miss when the time runs out in it", () => {

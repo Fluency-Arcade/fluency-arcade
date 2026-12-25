@@ -19,6 +19,7 @@ import type { GapPrompt } from "../../packs/types.ts";
 import {
   buildPenRound,
   chalked,
+  correctedParts,
   fitsBoard,
   redPenGaps,
   samplePenRound,
@@ -403,5 +404,57 @@ describe("startRedPenDraw", () => {
     const dealt = Array.from({ length: 60 }, () => draw.next());
 
     assert.ok(dealt.some((r) => r.itemId === tested.tests));
+  });
+});
+
+describe("correctedParts", () => {
+  it("splits the right sentence around the corrected word, in a spaced and an unspaced script", () => {
+    const spaced = gap({ tests: redPenGaps(ko)[0].tests });
+    const split = redPenGaps(ja)[0];
+    const [wrong] = wrongFillings(split);
+
+    assert.deepEqual(
+      correctedParts(
+        buildPenRound(ko, spaced, { filling: "가", mode: "normal" }),
+      ),
+      { before: "저는 ", corrected: "사과를", after: " 먹어요." },
+    );
+
+    const parts = correctedParts(
+      buildPenRound(ja, split, { filling: wrong, mode: "normal" }),
+    );
+
+    assert.ok(parts);
+    assert.equal(parts.corrected, chalked(split, wrong).right);
+    assert.ok(!parts.before.endsWith(" ") && !parts.after.startsWith(" "));
+  });
+
+  it("is null for a right sentence, which has no corrected word", () => {
+    const g = redPenGaps(ko)[0];
+
+    assert.equal(
+      correctedParts(buildPenRound(ko, g, { filling: g.answer, mode: "hard" })),
+      null,
+    );
+  });
+
+  it("reads as the right sentence for every sentence and wrong option of every pack", async () => {
+    for (const meta of listPacks()) {
+      const pack = await loadPack(meta.id);
+
+      for (const g of redPenGaps(pack)) {
+        for (const filling of wrongFillings(g)) {
+          const round = buildPenRound(pack, g, { filling, mode: "normal" });
+          const parts = correctedParts(round);
+
+          assert.ok(parts, g.id);
+          assert.equal(
+            parts.before + parts.corrected + parts.after,
+            round.reveal.text,
+            g.id,
+          );
+        }
+      }
+    }
   });
 });
