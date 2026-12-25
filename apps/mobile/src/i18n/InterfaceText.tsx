@@ -9,6 +9,7 @@ import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { ja } from "@fluency-arcade/core/i18n/ja";
 import { ko } from "@fluency-arcade/core/i18n/ko";
 import { pl } from "@fluency-arcade/core/i18n/pl";
+import { zh } from "@fluency-arcade/core/i18n/zh";
 import type { ReactNode } from "react";
 import { IntlProvider } from "use-intl";
 
@@ -21,6 +22,7 @@ const MESSAGES: Record<InterfaceLang, Messages> = {
   de,
   ja,
   ko,
+  zh,
 };
 
 /**
