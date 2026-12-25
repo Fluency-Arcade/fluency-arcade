@@ -59,6 +59,10 @@ export function topicLessons(pack: LanguagePack, topic: Topic): WordItem[][] {
   return lessons;
 }
 
+/** The meanings MEET 5 WORDS shows for a word: its main one and the next two. The rest are other ways to type the same answers. */
+export const lessonMeanings = (word: WordItem): string[] =>
+  word.base.slice(0, WORD_LESSON.meaningsShown);
+
 /** How many ids a problem lists before it counts the rest. */
 const NAMED = 3;
 

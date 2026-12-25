@@ -22,7 +22,7 @@ export interface LessonRound {
 }
 
 /** One round's pick: the option's word, how long it took from the round showing, and when, in ms since the drill's first round showed. */
-export interface LessonPick {
+interface LessonPick {
   wordId: string;
   answerMs: number;
   atMs: number;

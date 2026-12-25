@@ -527,6 +527,8 @@ export const LEVEL_CHECK = {
 export const WORD_LESSON = {
   /** The words a lesson teaches. */
   words: 5,
+  /** The most meanings MEET 5 WORDS shows for a word, the main one first. */
+  meaningsShown: 3,
   /** A drill round's options: the right one and three of the lesson's other words. */
   options: 4,
   /** How long a right pick shows before the next round, and a wrong one (long enough to read the right one). */

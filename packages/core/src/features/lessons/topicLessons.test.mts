@@ -16,13 +16,21 @@ import {
 import { listPacks, loadPack } from "../../packs/index.ts";
 import { type Topic, TOPICS } from "../../packs/topics.ts";
 import type { LanguagePack, WordItem } from "../../packs/types.ts";
-import { lessonProblems, topicLessons } from "./topicLessons.ts";
+import {
+  lessonMeanings,
+  lessonProblems,
+  topicLessons,
+} from "./topicLessons.ts";
 
 const es = await loadPack("es-en");
 
 const word = (
   id: string,
-  { tier = 1, base = [`meaning of ${id}`], topics = ["food"] } = {},
+  {
+    tier = 1,
+    base = [`meaning of ${id}`],
+    topics = ["food"],
+  }: { tier?: 1 | 2 | 3; base?: string[]; topics?: Topic[] } = {},
 ): WordItem => ({
   kind: "word",
   id,
@@ -147,6 +155,20 @@ describe("two words that accept each other's answer", () => {
       ["f", "g", "h", "j", "k"],
       ["g", "h", "i", "j", "k"],
     ]);
+  });
+});
+
+describe("the meanings a lesson shows for a word", () => {
+  it("are its first three, the main one first", () => {
+    assert.deepEqual(
+      lessonMeanings(
+        word("a", {
+          base: ["old person", "elder", "senior", "old man", "old woman"],
+        }),
+      ),
+      ["old person", "elder", "senior"],
+    );
+    assert.deepEqual(lessonMeanings(word("a", { base: ["water"] })), ["water"]);
   });
 });
 
