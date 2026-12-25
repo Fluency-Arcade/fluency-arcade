@@ -364,7 +364,7 @@ test("TYPE's arrows skip the drills a deck has too few words for", async ({
   await expect(startStudy(page, missed.length)).toBeVisible();
 });
 
-test("the Wordbook's PRACTISE N DUE opens study mode on DUE, in the way it counted", async ({
+test("the Wordbook's PRACTISE N DUE opens study mode on DUE and BOTH, and a drill plays in the way it counted", async ({
   page,
   signedIn,
 }) => {
@@ -381,9 +381,12 @@ test("the Wordbook's PRACTISE N DUE opens study mode on DUE, in the way it count
 
   await expectHydrated(deckRow.getByRole("button").first());
   await expect(deckRow).toContainText(en.study.sets.due);
-  // English → target, as PRACTISE counted, not study mode's first way.
-  await expect(option(page, direction)).toContainText(TO_TARGET);
+  // Every card due either way, as PRACTISE counts them (#1329).
+  await expect(option(page, direction)).toContainText(en.study.board.both);
   await stepTo(page, type, "MULTIPLE CHOICE");
+  // A drill has no BOTH: English → target, the way PRACTISE counted, not
+  // study mode's first way.
+  await expect(option(page, direction)).toContainText(TO_TARGET);
   await startStudy(page, missed.length).click();
   await expect(page).toHaveURL("/arcade/multiple-choice");
 });

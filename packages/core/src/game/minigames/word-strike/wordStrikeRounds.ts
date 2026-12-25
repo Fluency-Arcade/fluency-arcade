@@ -2,6 +2,7 @@
  * Word Strike's rounds: plain functions with no React, so they can be tested
  * with `node --test`. Relative imports keep it loadable there.
  */
+import { MEANINGS_JOIN } from "../../../config/game.ts";
 import { drawWords } from "../../../features/arcade/arcadeWords.ts";
 import { normalizeAnswer } from "../../../lib/matching.ts";
 import { drawOrder, dueRankOf } from "../../../lib/random.ts";
@@ -121,7 +122,7 @@ export function buildRound(
     ...ids,
     prompt: targetText(target, word),
     accepted: acceptedBases(pack, word),
-    reveal: langText(base, word.base.slice(0, 3).join(" / ")),
+    reveal: langText(base, word.base.slice(0, 3).join(MEANINGS_JOIN)),
     answerLang: answerLang(base),
   };
 }

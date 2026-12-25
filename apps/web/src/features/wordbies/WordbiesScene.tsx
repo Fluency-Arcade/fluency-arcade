@@ -12,9 +12,8 @@ import {
 import { inDanger } from "@fluency-arcade/core/features/wordbies/wordbiesDanger";
 import {
   heldTag,
-  hintLetters,
+  hintAt,
   knockoutPoints,
-  maskedAnswer,
 } from "@fluency-arcade/core/features/wordbies/wordbiesHints";
 import {
   type CSSProperties,
@@ -92,13 +91,6 @@ function Walker({
 /** One of the room lengths the walkers' list computes (`--room-walk`, ...), in pixels. */
 const roomPx = (style: CSSStyleDeclaration, name: string) =>
   Number.parseFloat(style.getPropertyValue(name));
-
-/** The masked answer a walking Wordbie's tag shows at `at`; null before its first letter. */
-function hintAt(wordbie: Wordbie, at: number): string | null {
-  const shown = hintLetters(wordbie, at);
-
-  return shown > 0 ? maskedAnswer(wordbie.round.reveal.text, shown) : null;
-}
 
 /** A Wordbie just knocked out, held where it stood: its answer on a teal tag (only its word with PICK, `heldTag`), its points (+0 once letters showed; none when a wrong pick cleared it), and its knockout frames. */
 function Knockout({ fallen: { wordbie, at, wrong } }: { fallen: Fallen }) {

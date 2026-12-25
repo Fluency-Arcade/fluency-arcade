@@ -1,8 +1,9 @@
 /*
- * The ARCADE page (#823, round 64 option B, boards Ar64BDesk and Ar64BPhone):
- * equal cards in two rows on a desktop (#1308: three and three, four and
- * three once there is a seventh; one row of six was too narrow for BEST and
- * PLAY), a column on a phone, each with its game's art from the card sheet
+ * The ARCADE page (#1328, round 76, D1 with the last row centred): every
+ * game as a tile, its whole picture over its name, then its difficulty and
+ * BEST. Four across on a desktop and a tablet on its side, three on a
+ * portrait tablet, two on a phone, so all seven are on one screen; a row
+ * that isn't full is centred. The pictures are the card sheet's
  * (public/brand/arcade/cards.png: seven 128×72 art-pixel pictures side by
  * side).
  */
@@ -14,24 +15,37 @@
   gap: calc(22px * var(--s));
 }
 
+/* A wrapping row, not a grid: a grid can't centre its last row. */
 .cards {
-  display: grid;
-  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
-  gap: calc(16px * var(--s)) calc(20px * var(--s));
+  --gap: calc(16px * var(--s));
+  --across: 4;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  justify-content: center;
   margin-top: calc(12px * var(--s));
 }
 
+/* A hair under an equal share, so rounding never wraps a row's last tile. */
 .card {
   --edge: #5a4f78;
   --card-shadow: #1b1630;
   --focus-shadow: calc(10px * var(--s));
 
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: calc(12px * var(--s));
+  display: grid;
+  flex: 0 0
+    calc((100% - (var(--across) - 1) * var(--gap)) / var(--across) - 0.1px);
+  grid-template:
+    "art art" auto
+    "name name" 1fr
+    "chip best" auto / auto minmax(0, 1fr);
+  gap: calc(8px * var(--s)) calc(10px * var(--s));
+  align-items: start;
   min-width: 0;
-  padding: calc(16px * var(--s));
+  padding: calc(10px * var(--s));
+  container-type: inline-size;
   color: var(--board);
   text-decoration: none;
   background: #332c4e;
@@ -45,7 +59,12 @@
   --card-shadow: #b8941b;
 }
 
-.off {
+/* A spoken game with no voice on this device: nothing to hover. */
+.off,
+.off:hover {
+  --edge: #5a4f78;
+  --card-shadow: #1b1630;
+
   opacity: 0.55;
 }
 
@@ -65,7 +84,7 @@
   border: 3px solid #5a4f78;
 }
 
-.card:hover .key,
+.card:not(.off):hover .key,
 .card:focus-visible .key {
   color: var(--accent);
   border-color: var(--accent);
@@ -108,136 +127,118 @@
   background-position: 100% 0;
 }
 
-/* A name of one long word (BUCHSTABENSUPPE) that outgrows its card is hyphenated, and broken anywhere by a browser with no rules for the language. */
+/* The Learn pages show the pictures too, outside a tile. */
+.card > .art {
+  grid-area: art;
+}
+
+/*
+ * A name breaks only between words. A long word (BUCHSTABENSUPPE) shrinks to
+ * fit a narrow tile, by its own letters (`--letters`, its longest word's;
+ * the pixel font's are 0.6 of its size wide) and never under 11px: past
+ * that it is hyphenated, and broken anywhere by a browser with no rules for
+ * the language.
+ */
 .name {
-  font-size: calc(18px * var(--s));
+  --size: calc(16px * var(--s));
+  --track: 2px;
+
+  grid-area: name;
+  font-size: clamp(
+    11px,
+    calc(((100cqi - 2px) / var(--letters, 1) - var(--track)) / 0.6),
+    var(--size)
+  );
   font-weight: 700;
   line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: var(--track);
   hyphens: auto;
   overflow-wrap: anywhere;
 }
 
-.line {
-  font-family: var(--font-words);
-  font-size: calc(16px * var(--s));
-  line-height: 1.35;
-  color: var(--line);
-}
-
-.foot {
-  display: flex;
-  gap: calc(10px * var(--s));
-  align-items: center;
-  justify-content: space-between;
-  min-height: calc(36px * var(--s));
-  margin-top: auto;
-}
-
-/* A desktop and a tablet on its side: the name over the picture, the line
-   beside the picture, then BEST and PLAY, then what is set. The name's row
-   spans the card even four across, so a name breaks only between words
-   (#1322). The picture's row takes a tall line's room, so every card of a
-   row has PLAY level. */
-@media (width >= 1200px), (width >= 600px) and (orientation: landscape) {
-  .card {
-    display: grid;
-    grid-template:
-      "name name" auto
-      "art line" 1fr
-      "foot foot" auto
-      "meta meta" auto / minmax(0, 3fr) minmax(0, 5fr);
-    gap: calc(8px * var(--s)) calc(12px * var(--s));
-    align-items: start;
-    padding: calc(12px * var(--s)) calc(16px * var(--s));
-  }
-
-  .name {
-    grid-area: name;
-  }
-
-  .art {
-    grid-area: art;
-  }
-
-  .line {
-    grid-area: line;
-    font-size: calc(15px * var(--s));
-    line-height: 1.3;
-  }
-
-  .foot {
-    grid-area: foot;
-  }
-
-  .meta {
-    grid-area: meta;
-  }
-}
-
-.best {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.best b {
-  font-size: calc(20px * var(--s));
-  letter-spacing: 2px;
-}
-
-.best small {
-  margin-top: 3px;
-  font-size: calc(11px * var(--s));
-  color: var(--line);
-  letter-spacing: 2px;
-}
-
-.play {
-  display: flex;
-  gap: calc(10px * var(--s));
-  align-items: center;
-  font-size: calc(18px * var(--s));
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 2px;
-}
-
-.chevron {
-  width: calc(8px * var(--s));
-  height: calc(14px * var(--s));
-  transform: scaleX(-1);
-}
-
-/* The card's last row: what is set, then a spoken game's headphones mark at its end (#1036). Two lines' room, as Wordbies' wraps in a narrow card, so every card's PLAY sits level. */
-.meta {
-  display: flex;
-  gap: calc(10px * var(--s));
-  align-items: flex-start;
-  justify-content: space-between;
-  min-height: calc(26px * var(--s));
-}
-
-/* Two art pixels a pixel, in the colour of the card's other small marks. */
-.spoken {
-  flex: none;
-  width: calc(24px * var(--s));
-  height: calc(20px * var(--s));
-  color: var(--line);
-}
-
+/* What is set: the game's difficulty. */
 .settings {
+  grid-area: chip;
+  place-self: end start;
   min-height: calc(26px * var(--s));
   padding: calc(4px * var(--s)) calc(8px * var(--s));
   font-size: calc(12px * var(--s));
   color: var(--line);
   letter-spacing: 1px;
+  white-space: nowrap;
   border: 2px solid #5a4f78;
 }
 
 .settingsEmpty {
   visibility: hidden;
+}
+
+/* BEST's room (its number, the gap and its label) is kept for a guest and while it loads, so nothing moves. */
+.best {
+  display: flex;
+  flex-direction: column;
+  grid-area: best;
+  align-items: flex-end;
+  align-self: end;
+  justify-content: flex-end;
+  min-height: calc(26px * var(--s) + 3px);
+  line-height: 1;
+}
+
+.best b {
+  font-size: calc(16px * var(--s));
+  letter-spacing: 2px;
+}
+
+.best small {
+  margin-top: 3px;
+  font-size: calc(10px * var(--s));
+  color: var(--line);
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/*
+ * A tile too narrow for the longest difficulty beside BEST, in any interface
+ * language (French: DIFFICILE and MEILLEUR), puts BEST on a line of its own
+ * under the difficulty, its number then its label: a small phone, and a
+ * phone held sideways. A guest's tile keeps that line too. Each layout has
+ * its own width, as its text sizes differ.
+ */
+@media (width >= 1200px), (width >= 600px) and (orientation: landscape) {
+  @container (width < 160px) {
+    .settings {
+      grid-column: 1 / -1;
+    }
+
+    .best {
+      flex-direction: row;
+      grid-row: 4;
+      grid-column: 1 / -1;
+      gap: calc(6px * var(--s));
+      align-items: baseline;
+      min-height: calc(16px * var(--s));
+    }
+
+    .best small {
+      margin-top: 0;
+    }
+  }
+}
+
+/* A spoken game's headphones (#1036), two art pixels a pixel, as a badge on the tile's corner. */
+.spoken {
+  position: absolute;
+  top: calc(-10px * var(--s));
+  right: calc(-10px * var(--s));
+  box-sizing: content-box;
+  width: calc(24px * var(--s));
+  height: calc(20px * var(--s));
+  padding: calc(3px * var(--s)) calc(4px * var(--s));
+  color: var(--line);
+  background: var(--night);
+  border: 2px solid #5a4f78;
 }
 
 .keys {
@@ -254,18 +255,20 @@
   letter-spacing: 1px;
 }
 
-/* A phone and a portrait tablet: one card under another, no keys. */
+/* A phone and a portrait tablet (the layouts in globals.css): smaller tiles, two across, no keys. */
 @media (width < 600px), (width < 1200px) and (orientation: portrait) {
   .cards {
-    grid-template-columns: minmax(0, 1fr);
-    gap: calc(18px * var(--s));
-    margin-top: calc(24px * var(--s));
+    --gap: calc(10px * var(--s));
+    --across: 2;
+
+    margin-top: calc(4px * var(--s));
   }
 
   .card {
-    padding: calc(12px * var(--s));
+    gap: calc(6px * var(--s)) calc(10px * var(--s));
+    padding: calc(8px * var(--s));
     border-width: 3px;
-    box-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 var(--card-shadow);
+    box-shadow: calc(4px * var(--s)) calc(4px * var(--s)) 0 var(--card-shadow);
   }
 
   .key,
@@ -273,16 +276,82 @@
     display: none;
   }
 
+  .card > .art {
+    outline-width: 3px;
+  }
+
   .name {
-    font-size: calc(20px * var(--s));
+    --size: calc(15px * var(--s));
+    --track: 1px;
   }
 
-  .meta {
-    align-items: center;
-    min-height: 0;
+  .settings {
+    min-height: calc(24px * var(--s));
+    padding: calc(3px * var(--s)) calc(6px * var(--s));
+    font-size: calc(11px * var(--s));
   }
 
-  .line {
+  .best {
+    min-height: calc(24px * var(--s) + 2px);
+  }
+
+  .best b {
     font-size: calc(15px * var(--s));
+    letter-spacing: 1px;
+  }
+
+  .best small {
+    margin-top: 2px;
+    font-size: calc(9px * var(--s));
+  }
+
+  .spoken {
+    top: calc(-7px * var(--s));
+    right: calc(-7px * var(--s));
+  }
+
+  @container (width < 140px) {
+    .settings {
+      grid-column: 1 / -1;
+    }
+
+    .best {
+      flex-direction: row;
+      grid-row: 4;
+      grid-column: 1 / -1;
+      gap: calc(6px * var(--s));
+      align-items: baseline;
+      min-height: calc(15px * var(--s));
+    }
+
+    .best small {
+      margin-top: 0;
+    }
+  }
+}
+
+/* A portrait tablet: three across, and its text a size step up. */
+@media (600px <= width < 1200px) and (orientation: portrait) {
+  .cards {
+    --across: 3;
+  }
+
+  @container (width < 162px) {
+    .settings {
+      grid-column: 1 / -1;
+    }
+
+    .best {
+      flex-direction: row;
+      grid-row: 4;
+      grid-column: 1 / -1;
+      gap: calc(6px * var(--s));
+      align-items: baseline;
+      min-height: calc(15px * var(--s));
+    }
+
+    .best small {
+      margin-top: 0;
+    }
   }
 }

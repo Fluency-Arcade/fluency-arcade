@@ -1,4 +1,3 @@
-import { Jua_400Regular } from "@expo-google-fonts/jua/400Regular";
 import { PixelifySans_400Regular } from "@expo-google-fonts/pixelify-sans/400Regular";
 import { PixelifySans_700Bold } from "@expo-google-fonts/pixelify-sans/700Bold";
 import { courseLang } from "@fluency-arcade/core/i18n/courseLang";
@@ -30,6 +29,8 @@ import { breadcrumbWithoutQuery } from "@/lib/breadcrumbWithoutQuery";
 import { envText } from "@/lib/envText";
 import { ReduceMotionProvider } from "@/lib/ReduceMotionProvider";
 import { colors } from "@/theme/theme";
+
+import wordsFont from "../../assets/fonts/FluencyWords-Regular.ttf";
 
 // Hermes has no Intl.PluralRules, which use-intl needs for the shared ICU
 // plural messages ("# ITEMS", "Due again in # days"): the polyfill adds it,
@@ -168,7 +169,7 @@ function RootLayout() {
   const [fontsLoaded] = useFonts({
     PixelifySans_400Regular,
     PixelifySans_700Bold,
-    Jua_400Regular,
+    FluencyWords: wordsFont,
   });
 
   // The remembered settings, read once each time the frame mounts, not once

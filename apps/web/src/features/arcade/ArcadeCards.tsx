@@ -11,13 +11,15 @@ import type { CSSProperties } from "react";
 import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
 import { ArcadeNav } from "./ArcadeNav";
+import { nameLetters } from "./nameLetters";
 
 import a from "./arcade.module.css";
 
 /**
- * The ARCADE page's list (#823, round 64 option B, `Ar64BDesk`): every game
- * as an equal card, numbered 1 to 7, in two rows on a desktop (#1308), and
- * under them the keys that open one. `bests` is the account's best scores in the pack: null
+ * The ARCADE page's list (#1328, round 76, D1): every game as an equal
+ * tile, numbered 1 to 7, four across on a desktop, three on a portrait
+ * tablet and two on a phone, a last row that isn't full centred, and under
+ * them the keys that open one. `bests` is the account's best scores in the pack: null
  * for a guest and undefined in the page's fallback, which show no BEST.
  */
 export async function ArcadeCards({
@@ -26,8 +28,6 @@ export async function ArcadeCards({
   bests?: Readonly<Record<string, number>> | null;
 }) {
   const t = await getTranslations();
-  // Two rows on a desktop: three and three, four and three with a seventh game.
-  const across = Math.ceil(ARCADE_GAMES.length / 2);
 
   const name = (game: ArcadeGame) =>
     game === "wordbies" ? t("wordbies.title") : modeName(t, game);
@@ -43,7 +43,7 @@ export async function ArcadeCards({
     return (
       <span className={a.best}>
         <b>{wpm ? score : padScore(score)}</b>
-        <small>{t(wpm ? "arcadePage.bestWpm" : "arcadePage.best")}</small>
+        <small>{t(wpm ? "arcadePage.bestUnit" : "arcadePage.best")}</small>
       </span>
     );
   };
@@ -53,7 +53,6 @@ export async function ArcadeCards({
       <ArcadeNav
         live={bests !== undefined}
         className={a.cards}
-        style={{ "--across": across } as CSSProperties}
         aria-label={t("arcadePage.listLabel")}
       >
         {ARCADE_GAMES.map((game, i) => (
@@ -66,7 +65,14 @@ export async function ArcadeCards({
                   {i + 1}
                 </span>
                 <span className={`${a.art} ${ARCADE_ART[game]}`} />
-                <span className={a.name}>{name(game)}</span>
+                <span
+                  className={a.name}
+                  style={
+                    { "--letters": nameLetters(name(game)) } as CSSProperties
+                  }
+                >
+                  {name(game)}
+                </span>
               </>
             }
             line={t(`arcadePage.lines.${game}`)}

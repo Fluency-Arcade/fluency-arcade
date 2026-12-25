@@ -3,8 +3,8 @@
  * who doesn't know the word still learns it. Plain functions, the same in
  * every app; relative imports keep it loadable by `node --test`.
  */
-import { WORDBIES } from "../../config/game.ts";
-import type { LangText } from "../../game/types.ts";
+import { MEANINGS_JOIN, WORDBIES } from "../../config/game.ts";
+import type { LangText, Round } from "../../game/types.ts";
 import { graphemes } from "../../lib/graphemes.ts";
 import { withoutClarifier } from "../../lib/matching.ts";
 import type { Wordbie } from "./wordbies.ts";
@@ -17,13 +17,26 @@ export const letterCount = (answer: string): number =>
   graphemes(withoutClarifier(answer)).filter(isLetter).length;
 
 /**
- * How many of a Wordbie's answer letters (`round.reveal`, counted by
+ * The answer a tag fills in for `round`: one of those it reveals, so the
+ * line stays short enough to read (#1329); the first with two or more
+ * letters, as a tag never shows a whole answer and so none of a one-letter
+ * one ("水 / みず" fills in みず), else the first. Any accepted answer still
+ * knocks it out, and its tag after a miss lists them all (`heldTag`).
+ */
+export function hintAnswer(round: Round): string {
+  const answers = round.reveal.text.split(MEANINGS_JOIN).map(withoutClarifier);
+
+  return answers.find((a) => letterCount(a) >= 2) ?? answers[0];
+}
+
+/**
+ * How many of a Wordbie's answer letters (`hintAnswer`, counted by
  * grapheme) its tag shows at `at`: none for the first `hintFrom` of its walk,
  * then one more at even steps, so the last is still hidden at Stik. None
  * ever on a tag that doesn't fill in (PICK, #977, or HARD, #1252).
  */
 export function hintLetters(wordbie: Wordbie, at: number): number {
-  const letters = letterCount(wordbie.round.reveal.text);
+  const letters = letterCount(hintAnswer(wordbie.round));
   const from = wordbie.walkMs * WORDBIES.hintFrom;
   const walked = at - wordbie.spawnAt;
 
@@ -38,7 +51,7 @@ export function hintLetters(wordbie: Wordbie, at: number): number {
 
 /** When a Wordbie's tag shows its next letter after `at`; Infinity once it shows all it will (`hintLetters`). */
 export function nextHintAt(wordbie: Wordbie, at: number): number {
-  const letters = letterCount(wordbie.round.reveal.text);
+  const letters = letterCount(hintAnswer(wordbie.round));
   const shown = hintLetters(wordbie, at);
 
   if (!wordbie.fillsIn || shown >= letters - 1) {
@@ -61,6 +74,13 @@ export function maskedAnswer(answer: string, shown: number): string {
   return graphemes(withoutClarifier(answer))
     .map((g) => (isLetter(g) && ++letters > shown ? "_" : g))
     .join("");
+}
+
+/** The answer a walking Wordbie's tag shows at `at` (`hintAnswer`), a `_` for each letter still hidden; null before its first letter. */
+export function hintAt(wordbie: Wordbie, at: number): string | null {
+  const shown = hintLetters(wordbie, at);
+
+  return shown > 0 ? maskedAnswer(hintAnswer(wordbie.round), shown) : null;
 }
 
 /** A knockout's points: 1, or 0 once its tag shows a letter. */
