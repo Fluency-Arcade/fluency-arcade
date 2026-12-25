@@ -298,7 +298,7 @@ export const es = {
       "Un viajero dice una hora, una fecha, una suma, un precio o una cantidad, sin mostrar las palabras",
     appDone: "LISTO",
     appRule:
-      "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Pulsa REPETIR para volver a oírlo y MÁS LENTO para oírlo más despacio.",
+      "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Puedes oírlo otra vez, o más despacio.",
   },
   arcade: {
     stage: "NIVEL {stage}",
@@ -644,7 +644,7 @@ export const es = {
         "Escribe sus cifras en el billete",
         "Si aciertas, se imprime el billete. Si fallas o tardas, se rompe un corazón",
       ],
-      rule: "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Pulsa REPETIR para oírlo otra vez y MÁS LENTO para oírlo más despacio: Espacio lo repite mientras el billete está vacío, y S siempre lo dice más despacio.",
+      rule: "Las horas admiten los dos relojes: las 3:45 de la tarde son 03:45 o 15:45. Las fechas admiten los dos órdenes: el 4 de diciembre es 04/12 o 12/04. Una suma, un precio o una cantidad es un número entero. Puedes oírlo otra vez, o más despacio: Espacio lo repite mientras el billete está vacío, y S siempre lo dice más despacio.",
     },
   },
   sharedRules: {
