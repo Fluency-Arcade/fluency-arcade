@@ -1,3 +1,5 @@
+import { interfaceLangInfo, isInterfaceLang } from "../i18n/interfaceLangs.ts";
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -33,22 +35,11 @@ export function dayText(d: Date, t: DayCopy): string {
   return n === 1 ? t("days.yesterday") : t("days.ago", { n });
 }
 
-/** TODAY, or the short month and day ("NOV 26") in the interface language `lang`. */
-export function dateText(d: Date, lang: string, t: DayCopy): string {
-  if (daysSince(d) === 0) {
-    return t("days.today");
-  }
-
-  return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short" })
-    .format(d)
-    .toUpperCase();
-}
-
 /**
- * TODAY, or the day before the short month ("21 NOV") whatever the interface
- * language `lang` puts first: the Wordbook card's dates read day first. A
- * server page passes `now`, the time its data was read, as Next.js won't
- * prerender a fresh clock.
+ * TODAY, or the short day and month in the interface language `lang`, as the
+ * platform writes it ("21 NOV", "11月21日"), in its date locale where it has
+ * one (English reads day first). A server page passes `now`, the
+ * time its data was read, as Next.js won't prerender a fresh clock.
  */
 export function dayDateText(
   d: Date,
@@ -60,12 +51,13 @@ export function dayDateText(
     return t("days.today");
   }
 
-  const parts = new Intl.DateTimeFormat(lang, {
+  const locale =
+    (isInterfaceLang(lang) && interfaceLangInfo(lang).dateLocale) || lang;
+
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "short",
-  }).formatToParts(d);
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((p) => p.type === type)?.value ?? "";
-
-  return `${part("day")} ${part("month")}`.toUpperCase();
+  })
+    .format(d)
+    .toUpperCase();
 }
