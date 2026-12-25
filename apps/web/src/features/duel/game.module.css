@@ -1186,9 +1186,16 @@
    app's games do (#1168), with no margin, border or shadow around it; only
    the bar over it keeps its inset. */
 @media (width < 600px) {
-  .edgeScreen {
+  /* Every arcade game's board starts at one height on a phone, straight
+     under the bar at the top of the screen, as the edge-to-edge boards
+     do; the room goes to the scene (#1347). */
+  .arcadeScreen {
     --screen-gap: 0;
 
+    padding-block-start: 0;
+  }
+
+  .edgeScreen {
     padding: 0;
   }
 
@@ -1202,16 +1209,15 @@
   }
 
   /* START sits where it does in the other arcade games (round 65): the
-     ready layer's insets grow by the frame they still have, the screen's
-     padding and gap and the board's border. */
+     ready layer's insets grow by the frame they still have, the board's
+     border and, under it, the screen's padding. */
   .edgeScreen .readyLayer {
-    --ready-top: calc(100px + 38px * var(--s) + 4px);
+    --ready-top: calc(100px + 4px);
     --ready-bottom: calc(246px + 24px * var(--s) + 4px);
   }
 
   @media (width <= 520px) {
     .edgeScreen .readyLayer {
-      --ready-top: calc(100px + 24px);
       --ready-bottom: calc(246px + 14px);
     }
   }
