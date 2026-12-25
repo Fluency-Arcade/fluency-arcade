@@ -136,8 +136,10 @@
 }
 
 /* A desktop and a tablet on its side: the name over the picture, the line
-   beside the picture, then BEST and PLAY, then what is set. The picture's
-   row takes a tall line's room, so every card of a row has PLAY level. */
+   beside the picture, then BEST and PLAY, then what is set. The name's row
+   spans the card even four across, so a name breaks only between words
+   (#1322). The picture's row takes a tall line's room, so every card of a
+   row has PLAY level. */
 @media (width >= 1200px), (width >= 600px) and (orientation: landscape) {
   .card {
     display: grid;
@@ -149,21 +151,6 @@
     gap: calc(8px * var(--s)) calc(12px * var(--s));
     align-items: start;
     padding: calc(12px * var(--s)) calc(16px * var(--s));
-  }
-
-  /* Four across (a seventh game): too narrow for the line beside the
-     picture, so the picture sits small beside the name and the line runs
-     the card's width under them. */
-  .tight .card {
-    grid-template:
-      "art name" auto
-      "line line" 1fr
-      "foot foot" auto
-      "meta meta" auto / minmax(0, 2fr) minmax(0, 3fr);
-  }
-
-  .tight .name {
-    align-self: center;
   }
 
   .name {
