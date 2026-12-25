@@ -755,6 +755,11 @@ span.count:not([class*="countGo"]) {
     --time-h: 16px;
   }
 
+  /* Room under the board for its chalk tray, which a floor holds elsewhere: hanging out of the scene, it let the scene scroll. */
+  .scene {
+    padding-bottom: calc(2 * var(--art));
+  }
+
   .teacher,
   .art > .floor {
     display: none;
