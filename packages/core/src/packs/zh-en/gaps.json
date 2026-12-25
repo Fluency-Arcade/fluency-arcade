@@ -30,7 +30,7 @@
     "answer": "是",
     "options": ["是", "很", "在"],
     "tiles": ["她", "是", "医生。"],
-    "topics": ["work", "body"]
+    "topics": ["work"]
   },
   {
     "id": "gap.this-is-a-book",
@@ -113,8 +113,7 @@
     "translation": "Today is Monday.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["今天", "是", "星期", "一。"],
-    "topics": ["work"]
+    "tiles": ["今天", "是", "星期", "一。"]
   },
   {
     "id": "gap.we-are-classmates",
@@ -146,8 +145,7 @@
     "translation": "This is my computer.",
     "answer": "是",
     "options": ["是", "很", "在"],
-    "tiles": ["这", "是", "我", "的", "电脑。"],
-    "topics": ["work", "free-time"]
+    "tiles": ["这", "是", "我", "的", "电脑。"]
   },
   {
     "id": "gap.that-is-an-apple",
@@ -467,7 +465,7 @@
     "answer": "的",
     "options": ["的", "吗", "呢"],
     "tiles": ["他们", "的", "老师", "是", "中国", "人。"],
-    "topics": ["work"]
+    "topics": ["people"]
   },
   {
     "id": "gap.todays-weather-is-nice",
@@ -584,8 +582,7 @@
     "translation": "I don't know.",
     "answer": "不",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "不", "知道。"],
-    "topics": ["free-time"]
+    "tiles": ["我", "不", "知道。"]
   },
   {
     "id": "gap.we-dont-have-time",
@@ -595,8 +592,7 @@
     "translation": "We don't have time.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["我们", "没", "有", "时间。"],
-    "topics": ["work"]
+    "tiles": ["我们", "没", "有", "时间。"]
   },
   {
     "id": "gap.i-dont-know-that-person",
@@ -706,8 +702,7 @@
     "translation": "Don't you have a mobile phone?",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["你", "没", "有", "手机", "吗？"],
-    "topics": ["shopping"]
+    "tiles": ["你", "没", "有", "手机", "吗？"]
   },
   {
     "id": "gap.the-school-is-not-far",
@@ -728,8 +723,7 @@
     "translation": "My watch hasn't been found.",
     "answer": "没",
     "options": ["不", "没", "吗"],
-    "tiles": ["我", "的", "手表", "没", "找到。"],
-    "topics": ["shopping"]
+    "tiles": ["我", "的", "手表", "没", "找到。"]
   },
   {
     "id": "gap.we-are-not-chinese",
@@ -1266,8 +1260,7 @@
     "translation": "A week has seven days.",
     "answer": "个",
     "options": ["个", "本", "张"],
-    "tiles": ["一", "个", "星期", "有", "七", "天。"],
-    "topics": ["free-time"]
+    "tiles": ["一", "个", "星期", "有", "七", "天。"]
   },
   {
     "id": "gap.there-is-a-dog-behind-the-restaurant",
@@ -1355,7 +1348,7 @@
     "answer": "在",
     "options": ["在", "是", "有"],
     "tiles": ["医院", "在", "前面。"],
-    "topics": ["town", "body"]
+    "topics": ["town"]
   },
   {
     "id": "gap.where-is-your-phone",
@@ -1420,8 +1413,7 @@
     "translation": "The money is in my clothes.",
     "answer": "在",
     "options": ["在", "是", "有"],
-    "tiles": ["钱", "在", "我", "的", "衣服", "里。"],
-    "topics": ["shopping"]
+    "tiles": ["钱", "在", "我", "的", "衣服", "里。"]
   },
   {
     "id": "gap.the-teacher-is-behind-the-students",
@@ -1585,8 +1577,7 @@
     "translation": "I am happy.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["我", "很", "高兴。"],
-    "topics": ["free-time"]
+    "tiles": ["我", "很", "高兴。"]
   },
   {
     "id": "gap.he-is-tall",
@@ -1718,7 +1709,7 @@
     "answer": "很",
     "options": ["很", "和", "吗"],
     "tiles": ["那个", "医院", "很", "近。"],
-    "topics": ["town", "body"]
+    "topics": ["town"]
   },
   {
     "id": "gap.he-has-a-lot-of-money",
@@ -1728,8 +1719,7 @@
     "translation": "He has a lot of money.",
     "answer": "很",
     "options": ["很", "和", "吗"],
-    "tiles": ["他", "的", "钱", "很", "多。"],
-    "topics": ["shopping"]
+    "tiles": ["他", "的", "钱", "很", "多。"]
   },
   {
     "id": "gap.apples-are-cheap",
@@ -1806,7 +1796,7 @@
     "answer": "很",
     "options": ["很", "和", "吗"],
     "tiles": ["西瓜", "很", "大。"],
-    "topics": ["food", "nature"]
+    "topics": ["food"]
   },
   {
     "id": "gap.it-is-cold-here-at-night",
@@ -2029,8 +2019,7 @@
     "translation": "My watch broke.",
     "answer": "了",
     "options": ["了", "吗", "很"],
-    "tiles": ["我", "的", "手表", "坏", "了。"],
-    "topics": ["shopping"]
+    "tiles": ["我", "的", "手表", "坏", "了。"]
   },
   {
     "id": "gap.i-slept-for-ten-hours-yesterday",
@@ -2362,8 +2351,7 @@
     "translation": "Have you ever written him a letter?",
     "answer": "过",
     "options": ["过", "吗", "很"],
-    "tiles": ["你", "给", "他", "写", "过", "信", "吗？"],
-    "topics": ["work"]
+    "tiles": ["你", "给", "他", "写", "过", "信", "吗？"]
   },
   {
     "id": "gap.i-miss-you-a-lot",
@@ -2880,7 +2868,7 @@
     "answer": "也",
     "options": ["和", "也", "吗"],
     "tiles": ["妹妹", "也", "想", "去。"],
-    "topics": ["people", "free-time"]
+    "topics": ["people"]
   },
   {
     "id": "gap.i-bought-clothes-and-shoes",
@@ -2903,8 +2891,7 @@
     "answer": "也",
     "options": ["和", "也", "吗"],
     "orders": ["我明天也有时间。"],
-    "tiles": ["明天", "我", "也", "有", "时间。"],
-    "topics": ["work"]
+    "tiles": ["明天", "我", "也", "有", "时间。"]
   },
   {
     "id": "gap.i-want-a-cup-of-tea",
@@ -3358,7 +3345,7 @@
     "answer": "的",
     "options": ["的", "得", "地"],
     "tiles": ["穿", "黑", "衣服", "的", "人", "是", "谁？"],
-    "topics": ["shopping"]
+    "topics": ["people"]
   },
   {
     "id": "gap.he-checks-the-passport-carefully",
@@ -4003,7 +3990,7 @@
     "answer": "比",
     "options": ["比", "很", "也"],
     "tiles": ["苹果", "比", "西瓜", "小。"],
-    "topics": ["food", "nature"]
+    "topics": ["food"]
   },
   {
     "id": "gap.beijing-is-colder-than-shanghai",
@@ -4080,7 +4067,7 @@
     "answer": "比",
     "options": ["比", "很", "也"],
     "tiles": ["这", "本", "书", "比", "那", "本", "有意思。"],
-    "topics": ["work"]
+    "topics": ["free-time"]
   },
   {
     "id": "gap.is-chinese-harder-than-maths",
@@ -4148,7 +4135,7 @@
     "options": ["比", "很", "也"],
     "orders": ["妈妈起得比爸爸早。"],
     "tiles": ["妈妈", "比", "爸爸", "起", "得", "早。"],
-    "topics": ["people", "body"]
+    "topics": ["people"]
   },
   {
     "id": "gap.things-here-are-cheaper-than-over-there",
@@ -4786,12 +4773,12 @@
     "id": "gap.cheap-apples-bought-five",
     "kind": "gap",
     "tests": "便宜.cheap",
-    "sentence": "这个苹果很___，我买了五个。",
+    "sentence": "这个苹果很___，所以我买了五个。",
     "translation": "This apple is very cheap, so I bought five.",
     "answer": "便宜",
     "options": ["便宜", "贵", "慢"],
     "topics": ["shopping", "food"],
-    "tiles": ["这个", "苹果", "很", "便宜，", "我", "买了", "五个。"]
+    "tiles": ["这个", "苹果", "很", "便宜，", "所以", "我", "买了", "五个。"]
   },
   {
     "id": "gap.raining-outside-bring-umbrella",

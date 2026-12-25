@@ -5243,7 +5243,8 @@
       "next to",
       "beside"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "hinter.behind",
@@ -5377,7 +5378,8 @@
       "near",
       "close"
     ],
-    "tier": 2
+    "tier": 2,
+    "topics": ["town"]
   },
   {
     "id": "offen.open",
@@ -11258,8 +11260,7 @@
     "base": [
       "prison"
     ],
-    "tier": 3,
-    "topics": ["town"]
+    "tier": 3
   },
   {
     "id": "die-gefahr.danger",
@@ -11649,9 +11650,7 @@
       "walk (stroll)"
     ],
     "tier": 3,
-    "topics": [
-      "free-time"
-    ]
+    "topics": ["free-time", "town"]
   },
   {
     "id": "die-strafe.punishment",
@@ -11725,7 +11724,7 @@
       "accident"
     ],
     "tier": 3,
-    "topics": ["travel", "town"]
+    "topics": ["travel"]
   },
   {
     "id": "das-verbrechen.crime",
@@ -11735,8 +11734,7 @@
     "base": [
       "crime"
     ],
-    "tier": 3,
-    "topics": ["town"]
+    "tier": 3
   },
   {
     "id": "der-verein.club",

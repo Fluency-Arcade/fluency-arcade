@@ -1445,7 +1445,7 @@
     "targetAlt": ["pierwsza"],
     "base": ["first"],
     "tier": 1,
-    "wordType": "adjective"
+    "wordType": "other"
   },
   {
     "id": "czuć.to-feel",
@@ -2231,7 +2231,8 @@
     "target": "wiadomość",
     "base": ["message", "news"],
     "tier": 1,
-    "wordType": "noun"
+    "wordType": "noun",
+    "topics": ["work"]
   },
   {
     "id": "pięć.five",
@@ -2721,7 +2722,7 @@
     "base": ["water"],
     "tier": 1,
     "everyday": true,
-    "topics": ["food"],
+    "topics": ["food", "nature"],
     "wordType": "noun"
   },
   {
@@ -2940,7 +2941,7 @@
     "targetAlt": ["druga"],
     "base": ["second (in order)", "second", "other"],
     "tier": 1,
-    "wordType": "adjective"
+    "wordType": "other"
   },
   {
     "id": "przyjaciel.friend",
@@ -3194,7 +3195,8 @@
     "target": "okazja",
     "base": ["opportunity", "occasion", "chance"],
     "tier": 1,
-    "wordType": "noun"
+    "wordType": "noun",
+    "topics": ["shopping"]
   },
   {
     "id": "moment.moment",
@@ -3339,7 +3341,8 @@
     "targetAlt": ["zabawna"],
     "base": ["funny", "amusing"],
     "tier": 1,
-    "wordType": "adjective"
+    "wordType": "adjective",
+    "topics": ["free-time"]
   },
   {
     "id": "pewny.sure",
@@ -4198,7 +4201,8 @@
     "target": "światło",
     "base": ["light (a lamp, daylight)"],
     "tier": 2,
-    "wordType": "noun"
+    "wordType": "noun",
+    "topics": ["nature"]
   },
   {
     "id": "własny.own",
@@ -4766,7 +4770,6 @@
     "target": "decyzja",
     "base": ["decision"],
     "tier": 2,
-    "topics": ["work"],
     "wordType": "noun"
   },
   {
@@ -4891,7 +4894,6 @@
     "targetAlt": ["zimna"],
     "base": ["cold (not warm)"],
     "tier": 2,
-    "topics": ["nature"],
     "wordType": "adjective"
   },
   {
@@ -5596,7 +5598,6 @@
     "targetAlt": ["gorąca"],
     "base": ["hot"],
     "tier": 2,
-    "topics": ["nature"],
     "wordType": "adjective"
   },
   {
@@ -5632,7 +5633,7 @@
     "targetAlt": ["trzecia"],
     "base": ["third"],
     "tier": 2,
-    "wordType": "adjective"
+    "wordType": "other"
   },
   {
     "id": "ząb.tooth",
@@ -6155,7 +6156,6 @@
     "target": "para",
     "base": ["pair", "couple", "steam"],
     "tier": 2,
-    "topics": ["shopping"],
     "wordType": "noun"
   },
   {
@@ -6342,7 +6342,7 @@
     "targetAlt": ["odwiedzić"],
     "base": ["to visit"],
     "tier": 2,
-    "topics": ["travel"],
+    "topics": ["people", "travel"],
     "wordType": "verb"
   },
   {
@@ -6790,7 +6790,6 @@
     "target": "sobota",
     "base": ["Saturday"],
     "tier": 3,
-    "topics": ["free-time"],
     "wordType": "noun"
   },
   {

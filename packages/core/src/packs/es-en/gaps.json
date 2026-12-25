@@ -3856,7 +3856,7 @@
     "translation": "As a child, she used to be afraid of dogs.",
     "answer": "tenía",
     "options": ["tenía", "tiene", "tuvo"],
-    "topics": ["people", "nature"]
+    "topics": ["people"]
   },
   {
     "id": "gap.after-eating-my-grandparents-used-drink-coffee",
@@ -4293,8 +4293,7 @@
     "sentence": "___ mapa es muy viejo.",
     "translation": "This map is very old.",
     "answer": "Este",
-    "options": ["Este", "Esta", "Estos"],
-    "topics": ["travel"]
+    "options": ["Este", "Esta", "Estos"]
   },
   {
     "id": "gap.yesterday-went-cinema",
@@ -4371,8 +4370,7 @@
     "translation": "I lost my wallet, but my brother found it.",
     "answer": "la",
     "options": ["la", "lo", "las"],
-    "orders": ["Perdí la cartera, pero la encontró mi hermano."],
-    "topics": ["shopping"]
+    "orders": ["Perdí la cartera, pero la encontró mi hermano."]
   },
   {
     "id": "gap.going-iron-shirt",
@@ -4826,7 +4824,7 @@
     "translation": "The border between Spain and France is in the mountains.",
     "answer": "frontera",
     "options": ["frontera", "estación", "piscina"],
-    "topics": ["travel", "nature"]
+    "topics": ["travel"]
   },
   {
     "id": "gap.tourist-photos-castle",

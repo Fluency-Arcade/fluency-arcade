@@ -128,8 +128,7 @@
       "Das",
       "Der",
       "Die"
-    ],
-    "topics": ["travel"]
+    ]
   },
   {
     "id": "gap.the-sun-is-shining-today",
@@ -578,8 +577,7 @@
       "bin",
       "bist",
       "sind"
-    ],
-    "topics": ["travel"]
+    ]
   },
   {
     "id": "gap.where-are-you",
@@ -929,8 +927,7 @@
       "sprichst",
       "spreche",
       "sprechen"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.he-works-every-day",
@@ -1159,8 +1156,7 @@
       "deine",
       "dein",
       "deinen"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.he-loves-his-wife",
@@ -1271,8 +1267,7 @@
       "ihr",
       "ihre",
       "ihren"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.that-is-my-car-not-yours",
@@ -1339,8 +1334,7 @@
       "deine",
       "dein",
       "deinen"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.that-is-his-daughter",
@@ -1621,8 +1615,7 @@
       "keine",
       "keinen",
       "kein"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.he-is-not-tired",
@@ -1681,8 +1674,7 @@
     ],
     "orders": [
       "Das verstehe ich nicht."
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.she-has-no-money",
@@ -1781,8 +1773,7 @@
     ],
     "orders": [
       "Heute komme ich nicht."
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.he-has-no-car",
@@ -1808,8 +1799,7 @@
       "nicht",
       "kein",
       "keine"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.today-i-am-at-home",
@@ -2008,8 +1998,7 @@
     ],
     "orders": [
       "Mein Bruder wohnt dort."
-    ],
-    "topics": ["town"]
+    ]
   },
   {
     "id": "gap.later-she-will-call-you",
@@ -2129,8 +2118,7 @@
       "den",
       "der",
       "dem"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.i-am-looking-for-the-key",
@@ -2185,8 +2173,7 @@
       "den",
       "die",
       "dem"
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.i-see-the-woman",
@@ -2356,8 +2343,7 @@
       "dem",
       "den",
       "der"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.i-show-the-girl-the-picture",
@@ -2459,8 +2445,7 @@
       "mir",
       "mich",
       "ich"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.she-writes-him-a-letter",
@@ -2693,8 +2678,7 @@
       "Karten",
       "Karte",
       "Kartes"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.the-shoes-are-expensive",
@@ -2870,8 +2854,7 @@
       "darf",
       "darfst"
     ],
-    "keepCapital": true,
-    "topics": ["people"]
+    "keepCapital": true
   },
   {
     "id": "gap.my-wife-can-speak-german-well",
@@ -2884,8 +2867,7 @@
       "kann",
       "kannst",
       "können"
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.what-should-i-do",
@@ -2956,8 +2938,7 @@
       "darfst",
       "darf",
       "dürfen"
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.can-you-play-the-piano",
@@ -2987,8 +2968,7 @@
     ],
     "orders": [
       "Morgen muss ich früh aufstehen."
-    ],
-    "topics": ["body"]
+    ]
   },
   {
     "id": "gap.we-want-to-eat-an-ice",
@@ -3018,8 +2998,7 @@
     ],
     "orders": [
       "Um sieben Uhr stehe ich auf."
-    ],
-    "topics": ["body"]
+    ]
   },
   {
     "id": "gap.the-train-arrives-at-eight-oclock",
@@ -3288,8 +3267,7 @@
       "gegen",
       "mit",
       "zu"
-    ],
-    "topics": ["town"]
+    ]
   },
   {
     "id": "gap.she-comes-without-her-brother",
@@ -3378,8 +3356,7 @@
       "gegen",
       "bei",
       "von"
-    ],
-    "topics": ["town"]
+    ]
   },
   {
     "id": "gap.she-goes-through-the-gate",
@@ -3392,8 +3369,7 @@
       "durch",
       "aus",
       "nach"
-    ],
-    "topics": ["town"]
+    ]
   },
   {
     "id": "gap.we-play-against-the-other-team",
@@ -3626,8 +3602,7 @@
       "aus",
       "zu",
       "bei"
-    ],
-    "topics": ["travel"]
+    ]
   },
   {
     "id": "gap.she-drives-to-berlin",
@@ -3849,8 +3824,7 @@
       "gemacht",
       "machen",
       "gemachen"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.i-saw-a-cat",
@@ -3918,8 +3892,7 @@
       "verloren",
       "verlieren",
       "geverloren"
-    ],
-    "topics": ["shopping"]
+    ]
   },
   {
     "id": "gap.he-wrote-the-letter",
@@ -3932,8 +3905,7 @@
       "geschrieben",
       "schreiben",
       "geschreibt"
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.she-learned-german",
@@ -3946,8 +3918,7 @@
       "gelernt",
       "lernen",
       "gelernen"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.i-went-home-yesterday",
@@ -4005,8 +3976,7 @@
       "ist",
       "hat",
       "haben"
-    ],
-    "topics": ["body"]
+    ]
   },
   {
     "id": "gap.i-stayed-at-home",
@@ -5242,8 +5212,7 @@
       "Telefon",
       "Fenster",
       "Bett"
-    ],
-    "topics": ["home"]
+    ]
   },
   {
     "id": "gap.i-wear-a-hat-on-my",
@@ -5492,8 +5461,7 @@
       "Wort",
       "Bein",
       "Brot"
-    ],
-    "topics": ["work"]
+    ]
   },
   {
     "id": "gap.she-writes-a-letter",
@@ -6035,8 +6003,7 @@
       "sehen",
       "regnen",
       "schlafen"
-    ],
-    "topics": ["home"]
+    ]
   },
   {
     "id": "gap.i-cannot-hear-you-well",
@@ -6491,8 +6458,7 @@
       "Handy",
       "Haus",
       "Brot"
-    ],
-    "topics": ["people"]
+    ]
   },
   {
     "id": "gap.he-works-on-the-computer",
@@ -6672,8 +6638,7 @@
       "Jahr",
       "Tag",
       "Mal"
-    ],
-    "topics": ["nature"]
+    ]
   },
   {
     "id": "gap.a-week-has-seven-days",
@@ -6686,8 +6651,7 @@
       "Woche",
       "Stunde",
       "Minute"
-    ],
-    "topics": ["nature"]
+    ]
   },
   {
     "id": "gap.after-sunday-comes-monday",

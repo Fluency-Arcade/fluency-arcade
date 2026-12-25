@@ -47,8 +47,7 @@
     "sentence": "___ voiture de mon père est rouge.",
     "translation": "My father's car is red.",
     "answer": "La",
-    "options": ["La", "Le", "L'"],
-    "topics": ["travel"]
+    "options": ["La", "Le", "L'"]
   },
   {
     "id": "gap.i-m-looking-for-keys",
@@ -289,8 +288,7 @@
     "sentence": "Il porte ___ chaussures noires.",
     "translation": "He's wearing black shoes.",
     "answer": "des",
-    "options": ["des", "un", "une"],
-    "topics": ["shopping"]
+    "options": ["des", "un", "une"]
   },
   {
     "id": "gap.paris-big-city",
@@ -457,8 +455,7 @@
     "sentence": "Nous avons une ___ voiture.",
     "translation": "We have a new car.",
     "answer": "nouvelle",
-    "options": ["nouvelle", "nouveau", "nouvel"],
-    "topics": ["shopping"]
+    "options": ["nouvelle", "nouveau", "nouvel"]
   },
   {
     "id": "gap.girls-ready",
@@ -722,8 +719,7 @@
     "sentence": "Elles ___ peur du noir.",
     "translation": "They are afraid of the dark.",
     "answer": "ont",
-    "options": ["ont", "a", "avons"],
-    "topics": ["nature"]
+    "options": ["ont", "a", "avons"]
   },
   {
     "id": "gap.thirsty",
@@ -800,8 +796,7 @@
     "sentence": "J'___ besoin d'aide.",
     "translation": "I need help.",
     "answer": "ai",
-    "options": ["ai", "as", "a"],
-    "topics": ["body"]
+    "options": ["ai", "as", "a"]
   },
   {
     "id": "gap.they-have-dog-two-cats",
@@ -1330,8 +1325,7 @@
     "sentence": "Nous ___avons pas de voiture.",
     "translation": "We don't have a car.",
     "answer": "n'",
-    "options": ["n'", "ne", "pas"],
-    "topics": ["travel"]
+    "options": ["n'", "ne", "pas"]
   },
   {
     "id": "gap.cat-on-table",
@@ -1633,7 +1627,7 @@
     "translation": "My father is washing the car.",
     "answer": "lave",
     "options": ["lave", "laves", "lavent"],
-    "topics": ["people"]
+    "topics": ["home"]
   },
   {
     "id": "gap.phone-my-mother-every-day",
@@ -1765,7 +1759,7 @@
     "translation": "He's waiting for his sister.",
     "answer": "sa",
     "options": ["sa", "son", "ses"],
-    "topics": ["people", "travel"]
+    "topics": ["people"]
   },
   {
     "id": "gap.her-parents-on-holiday",
@@ -1815,7 +1809,7 @@
     "translation": "He's washing his car.",
     "answer": "sa",
     "options": ["sa", "son", "ses"],
-    "topics": ["people"]
+    "topics": ["home"]
   },
   {
     "id": "gap.my-story-true",
@@ -2083,8 +2077,7 @@
     "sentence": "Les enfants ___ à la question.",
     "translation": "The children are answering the question.",
     "answer": "répondent",
-    "options": ["répondent", "répond", "répondez"],
-    "topics": ["work"]
+    "options": ["répondent", "répond", "répondez"]
   },
   {
     "id": "gap.we-always-finish-late",
@@ -2102,8 +2095,7 @@
     "sentence": "Tu ___ toujours !",
     "translation": "You always succeed!",
     "answer": "réussis",
-    "options": ["réussis", "réussit", "réussissez"],
-    "topics": ["work"]
+    "options": ["réussis", "réussit", "réussissez"]
   },
   {
     "id": "gap.i-m-waiting-for-my-friend-outside-school",
@@ -2264,8 +2256,7 @@
     "sentence": "Je vais ___ une lettre.",
     "translation": "I'm going to write a letter.",
     "answer": "écrire",
-    "options": ["écrire", "écris", "écrit"],
-    "topics": ["people"]
+    "options": ["écrire", "écris", "écrit"]
   },
   {
     "id": "gap.my-sister-going-leave-tomorrow",
@@ -2364,8 +2355,7 @@
     "sentence": "Je ___ lève à sept heures.",
     "translation": "I get up at seven.",
     "answer": "me",
-    "options": ["me", "te", "se"],
-    "topics": ["body"]
+    "options": ["me", "te", "se"]
   },
   {
     "id": "gap.you-go-bed-late",
@@ -2374,8 +2364,7 @@
     "sentence": "Tu ___ couches tard.",
     "translation": "You go to bed late.",
     "answer": "te",
-    "options": ["te", "me", "se"],
-    "topics": ["body"]
+    "options": ["te", "me", "se"]
   },
   {
     "id": "gap.she-s-getting-ready-for-party",
@@ -2474,8 +2463,7 @@
     "sentence": "Tu ___ réveilles tôt le dimanche ?",
     "translation": "Do you wake up early on Sundays?",
     "answer": "te",
-    "options": ["te", "me", "se"],
-    "topics": ["body"]
+    "options": ["te", "me", "se"]
   },
   {
     "id": "gap.he-sits-down-near-window",
@@ -2515,8 +2503,7 @@
     "sentence": "Mes frères ___ cachent dans le jardin.",
     "translation": "My brothers are hiding in the garden.",
     "answer": "se",
-    "options": ["se", "nous", "vous"],
-    "topics": ["nature", "people"]
+    "options": ["se", "nous", "vous"]
   },
   {
     "id": "gap.i-apologise-for-delay",
@@ -2525,8 +2512,7 @@
     "sentence": "Je ___excuse pour le retard.",
     "translation": "I apologise for the delay.",
     "answer": "m'",
-    "options": ["m'", "t'", "s'"],
-    "topics": ["travel"]
+    "options": ["m'", "t'", "s'"]
   },
   {
     "id": "gap.yesterday-saw-film",
@@ -2824,8 +2810,7 @@
     "sentence": "Il y a sept jours dans une ___.",
     "translation": "There are seven days in a week.",
     "answer": "semaine",
-    "options": ["semaine", "maison", "voiture"],
-    "topics": ["free-time"]
+    "options": ["semaine", "maison", "voiture"]
   },
   {
     "id": "gap.i-m-going-market-buy-vegetables",
@@ -2915,7 +2900,7 @@
     "translation": "The baby is hungry, so he starts to cry.",
     "answer": "pleurer",
     "options": ["pleurer", "conduire", "vendre"],
-    "topics": ["people", "food"]
+    "topics": ["people"]
   },
   {
     "id": "gap.fridge-empty-we-need-go-shopping",
@@ -3283,8 +3268,7 @@
     "sentence": "Ce mur est trop ___, je ne peux pas sauter par-dessus.",
     "translation": "This wall is too high, I can't jump over it.",
     "answer": "haut",
-    "options": ["haut", "gratuit", "honnête"],
-    "topics": ["town"]
+    "options": ["haut", "gratuit", "honnête"]
   },
   {
     "id": "gap.he-isn-t-here-suppose-he-s-ill",
@@ -3293,8 +3277,7 @@
     "sentence": "Il n'est pas là, je ___ qu'il est malade.",
     "translation": "He isn't here, I suppose he's ill.",
     "answer": "suppose",
-    "options": ["suppose", "coupe", "lave"],
-    "topics": ["body"]
+    "options": ["suppose", "coupe", "lave"]
   },
   {
     "id": "gap.on-saturdays-sundays-don-t-work-it-s-weekend",
@@ -3423,8 +3406,7 @@
     "sentence": "J'ai mis les clés dans ma ___.",
     "translation": "I put the keys in my pocket.",
     "answer": "poche",
-    "options": ["poche", "viande", "joie"],
-    "topics": ["shopping"]
+    "options": ["poche", "viande", "joie"]
   },
   {
     "id": "gap.sit-on-chair",
@@ -4067,8 +4049,7 @@
     "sentence": "J'ai ___ parapluie dans mon sac.",
     "translation": "I have an umbrella in my bag.",
     "answer": "un",
-    "options": ["un", "une", "des"],
-    "topics": ["nature"]
+    "options": ["un", "une", "des"]
   },
   {
     "id": "gap.she-eats-strawberry",
@@ -4087,8 +4068,7 @@
     "sentence": "Les chaussettes sont ___.",
     "translation": "The socks are wet.",
     "answer": "mouillées",
-    "options": ["mouillées", "mouillé", "mouillés"],
-    "topics": ["shopping"]
+    "options": ["mouillées", "mouillé", "mouillés"]
   },
   {
     "id": "gap.my-neighbour-very-kind",

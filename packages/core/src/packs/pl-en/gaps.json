@@ -104,8 +104,7 @@
     "sentence": "Gdzie ___ moje buty?",
     "translation": "Where are my shoes?",
     "answer": "są",
-    "options": ["są", "jest", "jesteś"],
-    "topics": ["shopping"]
+    "options": ["są", "jest", "jesteś"]
   },
   {
     "id": "gap.you-hungry",
@@ -525,8 +524,7 @@
     "sentence": "Ona ___ list.",
     "translation": "She's reading a letter.",
     "answer": "czyta",
-    "options": ["czyta", "czytasz", "czytają"],
-    "topics": ["people"]
+    "options": ["czyta", "czytasz", "czytają"]
   },
   {
     "id": "gap.we-live-kraków",
@@ -970,8 +968,7 @@
     "sentence": "Jej sukienka jest ___.",
     "translation": "Her dress is red.",
     "answer": "czerwona",
-    "options": ["czerwona", "czerwony", "czerwone"],
-    "topics": ["shopping"]
+    "options": ["czerwona", "czerwony", "czerwone"]
   },
   {
     "id": "gap.his-car-black",
@@ -1858,8 +1855,7 @@
     "sentence": "Czy to jest ___ kurtka?",
     "translation": "Is this your jacket?",
     "answer": "twoja",
-    "options": ["twoja", "twój", "twoje"],
-    "topics": ["shopping"]
+    "options": ["twoja", "twój", "twoje"]
   },
   {
     "id": "gap.what-your-child-s-name",
@@ -2008,8 +2004,7 @@
     "sentence": "___ zegarek jest nowy.",
     "translation": "My watch is new.",
     "answer": "Mój",
-    "options": ["Mój", "Moja", "Moje"],
-    "topics": ["shopping"]
+    "options": ["Mój", "Moja", "Moje"]
   },
   {
     "id": "gap.home-2",
@@ -2049,7 +2044,7 @@
     "translation": "I live in Poland.",
     "answer": "Polsce",
     "options": ["Polsce", "Polska", "Polskę"],
-    "topics": ["travel"]
+    "topics": ["town"]
   },
   {
     "id": "gap.dog-sleeping-on-sofa",
@@ -2239,8 +2234,7 @@
     "sentence": "Portfel jest w ___.",
     "translation": "The wallet is in my pocket.",
     "answer": "kieszeni",
-    "options": ["kieszeni", "kieszeń", "kieszenią"],
-    "topics": ["shopping"]
+    "options": ["kieszeni", "kieszeń", "kieszenią"]
   },
   {
     "id": "gap.milk-bottle",
@@ -2269,8 +2263,7 @@
     "sentence": "Ja ___ po polsku.",
     "translation": "I speak Polish.",
     "answer": "mówię",
-    "options": ["mówię", "mówisz", "mówi"],
-    "topics": ["work"]
+    "options": ["mówię", "mówisz", "mówi"]
   },
   {
     "id": "gap.you-speak-very-fast",
@@ -2506,8 +2499,7 @@
     "translation": "You keep talking about money.",
     "answer": "mówisz",
     "options": ["mówisz", "mówią", "mówimy"],
-    "orders": ["Ty mówisz ciągle o pieniądzach."],
-    "topics": ["shopping"]
+    "orders": ["Ty mówisz ciągle o pieniądzach."]
   },
   {
     "id": "gap.what-your-name",
@@ -2656,7 +2648,7 @@
     "answer": "się",
     "options": ["się", "sobie", "sobą"],
     "orders": ["Oni często się kłócą o pieniądze."],
-    "topics": ["shopping"]
+    "topics": ["people"]
   },
   {
     "id": "gap.my-brother-getting-married-on-saturday",
@@ -2731,8 +2723,7 @@
     "translation": "Can you imagine a life like that?",
     "answer": "sobie",
     "options": ["sobie", "się", "sobą"],
-    "orders": ["Czy sobie wyobrażasz takie życie?"],
-    "topics": ["people"]
+    "orders": ["Czy sobie wyobrażasz takie życie?"]
   },
   {
     "id": "gap.he-only-talks-about-himself",
@@ -3094,8 +3085,7 @@
     "sentence": "To ___ bardzo miłe.",
     "translation": "That was very nice.",
     "answer": "było",
-    "options": ["było", "był", "była"],
-    "topics": ["free-time"]
+    "options": ["było", "był", "była"]
   },
   {
     "id": "gap.was-very-tired-then-woman",
@@ -3346,7 +3336,7 @@
       "Czy wy w sobotę będziecie w domu?",
       "Czy wy będziecie w domu w sobotę?"
     ],
-    "topics": ["people"]
+    "topics": ["home"]
   },
   {
     "id": "gap.they-will-live-poland",
@@ -3355,8 +3345,7 @@
     "sentence": "Oni ___ mieszkać w Polsce.",
     "translation": "They will live in Poland.",
     "answer": "będą",
-    "options": ["będą", "będzie", "będziecie"],
-    "topics": ["travel"]
+    "options": ["będą", "będzie", "będziecie"]
   },
   {
     "id": "gap.it-will-rain-tomorrow",
@@ -3443,8 +3432,7 @@
       "Ty i Ola tam będziecie bezpieczni.",
       "Ola i ty będziecie tam bezpieczni.",
       "Ola i ty tam będziecie bezpieczni."
-    ],
-    "topics": ["free-time"]
+    ]
   },
   {
     "id": "gap.when-will-you-be-ready",
@@ -3533,8 +3521,7 @@
     "translation": "In a year I will speak Polish.",
     "answer": "będę",
     "options": ["będę", "będzie", "będą"],
-    "orders": ["Ja za rok będę mówić po polsku."],
-    "topics": ["work"]
+    "orders": ["Ja za rok będę mówić po polsku."]
   },
   {
     "id": "gap.film-will-be-very-interesting",
@@ -3643,8 +3630,7 @@
     "translation": "I've been waiting for five minutes.",
     "answer": "minut",
     "options": ["minut", "minuta", "minuty"],
-    "orders": ["Już pięć minut czekam."],
-    "topics": ["travel"]
+    "orders": ["Już pięć minut czekam."]
   },
   {
     "id": "gap.only-slept-for-six-hours",
@@ -3806,8 +3792,7 @@
     "sentence": "Dostałam dziesięć ___.",
     "translation": "I got ten flowers.",
     "answer": "kwiatów",
-    "options": ["kwiatów", "kwiat", "kwiaty"],
-    "topics": ["shopping"]
+    "options": ["kwiatów", "kwiat", "kwiaty"]
   },
   {
     "id": "gap.boy-five-years-old",
@@ -3929,7 +3914,7 @@
     "translation": "My sisters live in Poland.",
     "answer": "siostry",
     "options": ["siostry", "siostra", "sióstr"],
-    "topics": ["people", "travel"]
+    "topics": ["people"]
   },
   {
     "id": "gap.where-our-keys",
@@ -4083,8 +4068,7 @@
     "translation": "My phone is ringing.",
     "answer": "telefon",
     "options": ["telefon", "dom", "świat"],
-    "orders": ["Dzwoni mój telefon."],
-    "topics": ["free-time"]
+    "orders": ["Dzwoni mój telefon."]
   },
   {
     "id": "gap.fish-can-t-live-without-water",
@@ -4208,8 +4192,7 @@
     "translation": "I don't understand this word.",
     "answer": "rozumiem",
     "options": ["rozumiem", "otwieram", "zabieram"],
-    "orders": ["Tego słowa nie rozumiem."],
-    "topics": ["work"]
+    "orders": ["Tego słowa nie rozumiem."]
   },
   {
     "id": "gap.lunch-ready-now",
@@ -4242,7 +4225,7 @@
     "answer": "głowie",
     "options": ["głowie", "godzinie", "pogodzie"],
     "orders": ["Na głowie noszę kapelusz."],
-    "topics": ["shopping", "body"]
+    "topics": ["body"]
   },
   {
     "id": "gap.week-has-seven-days",
@@ -4251,8 +4234,7 @@
     "sentence": "Tydzień ma siedem ___.",
     "translation": "A week has seven days.",
     "answer": "dni",
-    "options": ["dni", "domów", "stołów"],
-    "topics": ["free-time"]
+    "options": ["dni", "domów", "stołów"]
   },
   {
     "id": "gap.my-dog-likes-chasing-cat",
@@ -4345,8 +4327,7 @@
     "sentence": "Ten kamień jest za ___, pomóż mi.",
     "translation": "This stone is too heavy, help me.",
     "answer": "ciężki",
-    "options": ["ciężki", "głodny", "pijany"],
-    "topics": ["nature"]
+    "options": ["ciężki", "głodny", "pijany"]
   },
   {
     "id": "gap.sugar-coffee-sweet",
@@ -4391,7 +4372,7 @@
     "translation": "It's raining, take your coat.",
     "answer": "deszcz",
     "options": ["deszcz", "cukier", "papier"],
-    "topics": ["nature", "shopping"]
+    "topics": ["nature"]
   },
   {
     "id": "gap.i-m-buying-fresh-bread-shop",
@@ -4474,8 +4455,7 @@
     "sentence": "Ma dużo pieniędzy, jest ___.",
     "translation": "He has a lot of money, he is rich.",
     "answer": "bogaty",
-    "options": ["bogaty", "pusty", "twardy"],
-    "topics": ["shopping"]
+    "options": ["bogaty", "pusty", "twardy"]
   },
   {
     "id": "gap.it-s-hot-want-eat-ice-cream",
@@ -4495,7 +4475,7 @@
     "translation": "I see badly, so I wear glasses.",
     "answer": "okulary",
     "options": ["okulary", "schody", "sny"],
-    "topics": ["shopping", "body"]
+    "topics": ["body"]
   },
   {
     "id": "gap.can-t-hear-anything-my-left-ear",
@@ -4699,7 +4679,7 @@
     "answer": "szafie",
     "options": ["szafie", "szafa", "szafę"],
     "orders": ["W szafie wisi koszula."],
-    "topics": ["home", "shopping"]
+    "topics": ["home"]
   },
   {
     "id": "gap.no-umbrella-today",

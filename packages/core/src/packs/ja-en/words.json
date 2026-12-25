@@ -10375,7 +10375,7 @@
     "reading": "あとで",
     "base": ["later", "afterwards"],
     "tier": 1,
-    "wordType": "noun"
+    "wordType": "other"
   },
   {
     "id": "ノート.notebook",

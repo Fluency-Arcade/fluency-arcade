@@ -38,8 +38,7 @@
     "translation": "What day is it today?",
     "answer": "は",
     "options": ["は", "が", "を"],
-    "tiles": ["今日", "は", "何曜日", "ですか。"],
-    "topics": ["free-time"]
+    "tiles": ["今日", "は", "何曜日", "ですか。"]
   },
   {
     "id": "gap.when-is-your-birthday",
@@ -146,8 +145,7 @@
     "translation": "What do you want?",
     "answer": "が",
     "options": ["が", "は", "を"],
-    "tiles": ["何", "が", "欲しい", "ですか。"],
-    "topics": ["food"]
+    "tiles": ["何", "が", "欲しい", "ですか。"]
   },
   {
     "id": "gap.which-one-is-your-bag",
@@ -199,8 +197,7 @@
     "translation": "Who speaks Japanese?",
     "answer": "が",
     "options": ["が", "は", "を"],
-    "tiles": ["誰", "が", "日本語", "を", "話しますか。"],
-    "topics": ["work"]
+    "tiles": ["誰", "が", "日本語", "を", "話しますか。"]
   },
   {
     "id": "gap.which-one-is-the-cheapest",
@@ -430,8 +427,7 @@
     "translation": "I take off my hat.",
     "answer": "を",
     "options": ["を", "が", "へ"],
-    "tiles": ["帽子", "を", "脱ぎます。"],
-    "topics": ["shopping"]
+    "tiles": ["帽子", "を", "脱ぎます。"]
   },
   {
     "id": "gap.i-carry-an-umbrella",
@@ -441,8 +437,7 @@
     "translation": "I carry an umbrella.",
     "answer": "を",
     "options": ["を", "が", "へ"],
-    "tiles": ["傘", "を", "持ちます。"],
-    "topics": ["nature"]
+    "tiles": ["傘", "を", "持ちます。"]
   },
   {
     "id": "gap.i-write-my-name-here",
@@ -486,8 +481,7 @@
     "translation": "I put on my clothes.",
     "answer": "を",
     "options": ["を", "が", "へ"],
-    "tiles": ["服", "を", "着ます。"],
-    "topics": ["shopping"]
+    "tiles": ["服", "を", "着ます。"]
   },
   {
     "id": "gap.i-do-my-homework",
@@ -531,8 +525,7 @@
     "translation": "I get up at seven.",
     "answer": "に",
     "options": ["に", "で", "を"],
-    "tiles": ["七時", "に", "起きます。"],
-    "topics": ["body"]
+    "tiles": ["七時", "に", "起きます。"]
   },
   {
     "id": "gap.i-go-to-school",
@@ -690,8 +683,7 @@
     "translation": "What time do you get up?",
     "answer": "に",
     "options": ["に", "で", "を"],
-    "tiles": ["何時", "に", "起きますか。"],
-    "topics": ["body"]
+    "tiles": ["何時", "に", "起きますか。"]
   },
   {
     "id": "gap.i-buy-flowers-on-my-birthday",
@@ -783,7 +775,7 @@
     "options": ["に", "で", "を"],
     "orders": ["銀行に三時に行きます。"],
     "tiles": ["三時", "に", "銀行", "に", "行きます。"],
-    "topics": ["town", "shopping"]
+    "topics": ["town"]
   },
   {
     "id": "gap.i-take-a-bath",
@@ -943,7 +935,7 @@
     "answer": "で",
     "options": ["で", "に", "を"],
     "tiles": ["銀行", "で", "お金", "を", "出します。"],
-    "topics": ["town", "shopping"]
+    "topics": ["town"]
   },
   {
     "id": "gap.i-take-photos-in-the-mountains",
@@ -1077,8 +1069,7 @@
     "translation": "It's my book.",
     "answer": "の",
     "options": ["の", "を", "に"],
-    "tiles": ["私", "の", "本", "です。"],
-    "topics": ["free-time"]
+    "tiles": ["私", "の", "本", "です。"]
   },
   {
     "id": "gap.this-is-the-teachers-bag",
@@ -1422,8 +1413,7 @@
     "translation": "I'll go too.",
     "answer": "も",
     "options": ["も", "を", "に"],
-    "tiles": ["私", "も", "行きます。"],
-    "topics": ["free-time"]
+    "tiles": ["私", "も", "行きます。"]
   },
   {
     "id": "gap.there-is-a-cat-too",
@@ -1444,8 +1434,7 @@
     "translation": "I speak English too.",
     "answer": "も",
     "options": ["も", "が", "に"],
-    "tiles": ["英語", "も", "話します。"],
-    "topics": ["work"]
+    "tiles": ["英語", "も", "話します。"]
   },
   {
     "id": "gap.this-one-is-cheap-too",
@@ -1552,8 +1541,7 @@
     "translation": "He understands Japanese too.",
     "answer": "も",
     "options": ["も", "を", "に"],
-    "tiles": ["彼", "も", "日本語", "が", "分かります。"],
-    "topics": ["work"]
+    "tiles": ["彼", "も", "日本語", "が", "分かります。"]
   },
   {
     "id": "gap.there-is-a-pencil-on-the-desk-too",
@@ -1920,8 +1908,7 @@
     "translation": "I get up at six every morning.",
     "answer": "起きます",
     "options": ["起きます", "起きません", "起きました"],
-    "tiles": ["毎朝", "六時", "に", "起きます。"],
-    "topics": ["body"]
+    "tiles": ["毎朝", "六時", "に", "起きます。"]
   },
   {
     "id": "gap.he-doesnt-speak-english",
@@ -1931,8 +1918,7 @@
     "translation": "He doesn't speak English.",
     "answer": "話しません",
     "options": ["話しません", "話します", "話しました"],
-    "tiles": ["彼", "は", "英語", "を", "話しません。"],
-    "topics": ["work"]
+    "tiles": ["彼", "は", "英語", "を", "話しません。"]
   },
   {
     "id": "gap.i-study-every-day",
@@ -2228,7 +2214,7 @@
     "answer": "へ",
     "options": ["へ", "と", "を"],
     "tiles": ["銀行", "へ", "行きます。"],
-    "topics": ["town", "shopping"]
+    "topics": ["town"]
   },
   {
     "id": "gap.i-watch-a-movie-with-a-friend",
@@ -2456,8 +2442,7 @@
     "translation": "I got up at seven this morning.",
     "answer": "起きました",
     "options": ["起きました", "起きませんでした", "起きます"],
-    "tiles": ["今朝", "七時", "に", "起きました。"],
-    "topics": ["body"]
+    "tiles": ["今朝", "七時", "に", "起きました。"]
   },
   {
     "id": "gap.i-wrote-a-letter-to-my-teacher",
@@ -2724,8 +2709,7 @@
     "translation": "I get up early every morning.",
     "answer": "早く",
     "options": ["早く", "早い", "早くて"],
-    "tiles": ["毎朝", "早く", "起きます。"],
-    "topics": ["body"]
+    "tiles": ["毎朝", "早く", "起きます。"]
   },
   {
     "id": "gap.i-speak-quietly-in-the-library",
@@ -2735,8 +2719,7 @@
     "translation": "I speak quietly in the library.",
     "answer": "静かに",
     "options": ["静かに", "静かな", "静かで"],
-    "tiles": ["図書館", "で", "静かに", "話します。"],
-    "topics": ["free-time"]
+    "tiles": ["図書館", "で", "静かに", "話します。"]
   },
   {
     "id": "gap.i-bought-new-shoes",
@@ -2975,8 +2958,7 @@
     "translation": "There are three umbrellas.",
     "answer": "三本",
     "options": ["三本", "三まい", "三びき"],
-    "tiles": ["傘", "が", "三本", "あります。"],
-    "topics": ["nature"]
+    "tiles": ["傘", "が", "三本", "あります。"]
   },
   {
     "id": "gap.i-took-four-photos",
@@ -3459,8 +3441,7 @@
     "translation": "Please wait a moment.",
     "answer": "待って",
     "options": ["待って", "待った", "待つ"],
-    "tiles": ["ちょっと", "待って", "ください。"],
-    "topics": ["work"]
+    "tiles": ["ちょっと", "待って", "ください。"]
   },
   {
     "id": "gap.please-write-your-name-here",
@@ -3471,8 +3452,7 @@
     "answer": "書いて",
     "options": ["書いて", "書いた", "書く"],
     "orders": ["名前をここに書いてください。"],
-    "tiles": ["ここ", "に", "名前", "を", "書いて", "ください。"],
-    "topics": ["work"]
+    "tiles": ["ここ", "に", "名前", "を", "書いて", "ください。"]
   },
   {
     "id": "gap.my-younger-brother-is-sleeping-now",
@@ -3657,8 +3637,7 @@
     "translation": "He is wearing new clothes.",
     "answer": "着て",
     "options": ["着て", "着た", "着る"],
-    "tiles": ["彼", "は", "新しい", "服", "を", "着て", "います。"],
-    "topics": ["shopping"]
+    "tiles": ["彼", "は", "新しい", "服", "を", "着て", "います。"]
   },
   {
     "id": "gap.please-come-tomorrow",
@@ -4037,8 +4016,7 @@
     "translation": "I'm busy, so I'm not going.",
     "answer": "から",
     "options": ["から", "けど", "を"],
-    "tiles": ["忙しい", "から", "行きません。"],
-    "topics": ["work"]
+    "tiles": ["忙しい", "から", "行きません。"]
   },
   {
     "id": "gap.its-cheap-but-tasty",
@@ -4144,8 +4122,7 @@
     "translation": "It's old but handy.",
     "answer": "けど",
     "options": ["けど", "から", "を"],
-    "tiles": ["古い", "けど", "便利", "です。"],
-    "topics": ["shopping"]
+    "tiles": ["古い", "けど", "便利", "です。"]
   },
   {
     "id": "gap.its-tasty-so-ill-eat-more",
@@ -4447,8 +4424,7 @@
     "translation": "Please don't sit here.",
     "answer": "座らない",
     "options": ["座らない", "座る", "座った"],
-    "tiles": ["ここ", "に", "座らない", "で", "ください。"],
-    "topics": ["town"]
+    "tiles": ["ここ", "に", "座らない", "で", "ください。"]
   },
   {
     "id": "gap.my-mother-doesnt-sing-songs",
@@ -4535,8 +4511,7 @@
     "translation": "The key is in my pocket.",
     "answer": "に",
     "options": ["に", "で", "を"],
-    "tiles": ["鍵", "は", "ポケット", "に", "あります。"],
-    "topics": ["home"]
+    "tiles": ["鍵", "は", "ポケット", "に", "あります。"]
   },
   {
     "id": "gap.i-wash-the-plates-in-the-kitchen",
@@ -4559,7 +4534,7 @@
     "answer": "の",
     "options": ["の", "を", "に"],
     "tiles": ["これ", "は", "父", "の", "靴下", "です。"],
-    "topics": ["people", "shopping"]
+    "topics": ["people"]
   },
   {
     "id": "gap.the-deadline-is-tomorrow",

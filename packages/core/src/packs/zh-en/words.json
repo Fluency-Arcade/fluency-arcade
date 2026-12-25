@@ -6711,7 +6711,7 @@
     "reading": "guójì",
     "base": ["international"],
     "tier": 3,
-    "wordType": "noun"
+    "wordType": "adjective"
   },
   {
     "id": "果然.as-expected",
@@ -8938,7 +8938,7 @@
     "kind": "word",
     "target": "顺利",
     "reading": "shùnlì",
-    "base": ["smoothly", "successful", "without a hitch"],
+    "base": ["smooth (going well)", "successful", "without a hitch"],
     "tier": 3,
     "wordType": "adjective"
   },
@@ -11135,7 +11135,7 @@
     "target": "书店",
     "reading": "shūdiàn",
     "base": ["bookshop", "bookstore"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town", "shopping"],
     "wordType": "noun"
   },
@@ -11145,7 +11145,7 @@
     "target": "路口",
     "reading": "lùkǒu",
     "base": ["junction", "crossroads"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town"],
     "wordType": "noun"
   },
@@ -11155,7 +11155,7 @@
     "target": "汽车站",
     "reading": "qìchēzhàn",
     "base": ["bus station", "coach station"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["travel", "town"],
     "wordType": "noun"
   },
@@ -11165,7 +11165,7 @@
     "target": "人行道",
     "reading": "rénxíngdào",
     "base": ["pavement", "sidewalk"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town"],
     "wordType": "noun"
   },
@@ -11175,7 +11175,7 @@
     "target": "停车场",
     "reading": "tíngchēchǎng",
     "base": ["car park", "parking lot"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town", "travel"],
     "wordType": "noun"
   },
@@ -11185,7 +11185,7 @@
     "target": "电影院",
     "reading": "diànyǐngyuàn",
     "base": ["cinema", "movie theatre"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town", "free-time"],
     "wordType": "noun"
   },
@@ -11195,7 +11195,7 @@
     "target": "游泳池",
     "reading": "yóuyǒngchí",
     "base": ["swimming pool"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town", "free-time"],
     "wordType": "noun"
   },
@@ -11205,7 +11205,7 @@
     "target": "动物园",
     "reading": "dòngwùyuán",
     "base": ["zoo"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town", "free-time"],
     "wordType": "noun"
   },
@@ -11215,7 +11215,7 @@
     "target": "博物馆",
     "reading": "bówùguǎn",
     "base": ["museum"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town"],
     "wordType": "noun"
   },
@@ -11225,7 +11225,7 @@
     "target": "花店",
     "reading": "huādiàn",
     "base": ["flower shop", "florist"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["town", "shopping"],
     "wordType": "noun"
   },
@@ -11235,7 +11235,7 @@
     "target": "面包店",
     "reading": "miànbāodiàn",
     "base": ["bakery"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["food", "town"],
     "wordType": "noun"
   },
@@ -11245,7 +11245,7 @@
     "target": "卧室",
     "reading": "wòshì",
     "base": ["bedroom"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
   },
@@ -11255,7 +11255,7 @@
     "target": "浴室",
     "reading": "yùshì",
     "base": ["bathroom (for bathing)", "shower room"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
   },
@@ -11275,7 +11275,7 @@
     "target": "门口",
     "reading": "ménkǒu",
     "base": ["doorway", "entrance (of a house)"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
   },
@@ -11295,7 +11295,7 @@
     "target": "枕头",
     "reading": "zhěntou",
     "base": ["pillow"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["home"],
     "wordType": "noun"
   },
@@ -11305,7 +11305,7 @@
     "target": "书包",
     "reading": "shūbāo",
     "base": ["school bag"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["work"],
     "wordType": "noun"
   },
@@ -11315,7 +11315,7 @@
     "target": "老人",
     "reading": "lǎorén",
     "base": ["old person", "elderly person"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["people"],
     "wordType": "noun"
   },
@@ -11325,7 +11325,7 @@
     "target": "房东",
     "reading": "fángdōng",
     "base": ["landlord", "landlady"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["people", "home"],
     "wordType": "noun"
   },
@@ -11335,7 +11335,7 @@
     "target": "室友",
     "reading": "shìyǒu",
     "base": ["roommate", "flatmate"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["people", "home"],
     "wordType": "noun"
   },
@@ -11345,7 +11345,7 @@
     "target": "包子",
     "reading": "bāozi",
     "base": ["steamed bun", "baozi"],
-    "tier": 1,
+    "tier": 3,
     "topics": ["food"],
     "wordType": "noun"
   }
