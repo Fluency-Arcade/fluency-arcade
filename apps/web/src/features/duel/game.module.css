@@ -562,9 +562,12 @@
   }
 }
 
-@container ready (height < 200px) {
-  .readyChips {
-    --s-fit: 0.7;
+/* The smallest phones only (#1288): wider screens keep 0.8 however short. */
+@media (width < 400px) {
+  @container ready (height < 200px) {
+    .readyChips {
+      --s-fit: 0.7;
+    }
   }
 }
 
