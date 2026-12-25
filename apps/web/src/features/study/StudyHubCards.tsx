@@ -3,14 +3,14 @@ import { getTranslations } from "next-intl/server";
 import { ArrowNav } from "../../components/ArrowNav";
 import { BookIcon } from "../../components/icons/BookIcon";
 import { HubCard } from "../hub/HubCard";
-import { CardStackIcon } from "./DeckIcons";
+import { CardStackIcon, LessonSquaresIcon } from "./DeckIcons";
 
 import n from "../../components/nav.module.css";
 import c from "../coach/coach.module.css";
 
 /**
- * The study hub's cards (#1220), in the hub's card style: STUDY, which
- * opens study mode's options board, and WORDBOOK. It reads no study data,
+ * The study hub's cards (#1220), in the hub's card style: LESSONS (word
+ * lessons, #1299), STUDY, which opens study mode's options board, and WORDBOOK. It reads no study data,
  * so its fallback is the same cards. Each
  * card is the size of the hub's, where the hub's sit: empty boxes hold the
  * room of the hub's coach strip and legal links. The
@@ -26,6 +26,12 @@ export async function StudyHubCards() {
         className={`${n.hub} ${n.hubPair}`}
         aria-label={t("study.hubLabel")}
       >
+        <HubCard
+          href="/study/lessons"
+          className={n.cardStudy}
+          name={t("lessons.title")}
+          icon={<LessonSquaresIcon className={n.cardIcon} />}
+        />
         <HubCard
           href="/study/session"
           className={n.cardStudy}
