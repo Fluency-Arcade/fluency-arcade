@@ -73,7 +73,10 @@ function OutcomeCard({
 /** Game over's strip over the result: the road standing still, Stik's scooter parked on it. */
 export function RoadStrip() {
   return (
-    <div className={`${r.scene} ${r.strip}`} aria-hidden="true">
+    <div
+      className={`${game.overStrip} ${r.scene} ${r.strip}`}
+      aria-hidden="true"
+    >
       <div className={r.stage}>
         <span className={r.art}>
           <span className={r.sea} />

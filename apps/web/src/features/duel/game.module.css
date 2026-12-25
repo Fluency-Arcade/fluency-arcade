@@ -1192,7 +1192,7 @@
   .arcadeScreen {
     --screen-gap: 0;
 
-    /* Game over's strip of the scene is this tall in every game (#1347). */
+    /* Game over's strip of the scene (`.overStrip`) is this tall in every game (#1347). */
     --over-strip: 128px;
 
     padding-block-start: 0;
@@ -1230,6 +1230,15 @@
     .edgeScreen .hud {
       padding-block: 2px;
     }
+  }
+}
+
+/* A phone held sideways has no room for game over's strip of the scene over
+   GAME OVER and START: it steps out in every arcade game, as Letter soup's
+   stall does on a short screen (#1347). */
+@media (width >= 600px) and (height < 500px) {
+  .arcadeScreen .overStrip {
+    display: none;
   }
 }
 
