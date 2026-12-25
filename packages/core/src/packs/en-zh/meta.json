@@ -1,0 +1,33 @@
+{
+  "id": "en-zh",
+  "targetName": "英语",
+  "base": {
+    "name": "中文",
+    "nativeName": "中文",
+    "code": "zh",
+    "dir": "ltr",
+    "script": "han",
+    "wordBreak": "normal"
+  },
+  "fonts": {
+    "system": [
+      "PingFang SC Semibold",
+      "PingFangSC-Semibold",
+      "Microsoft YaHei Bold",
+      "MicrosoftYaHei-Bold",
+      "Noto Sans SC Bold",
+      "NotoSansSC-Bold",
+      "Noto Sans CJK SC Bold",
+      "NotoSansCJKsc-Bold"
+    ]
+  },
+  "credits": [
+    {
+      "name": "FrequencyWords (English, OpenSubtitles 2018)",
+      "author": "Hermit Dave",
+      "url": "https://github.com/hermitdave/FrequencyWords",
+      "licence": "CC BY-SA 4.0",
+      "usage": "Word selection and tiers: words ranked by their most frequent form and split into thirds (tiers 1, 2 and 3). Chinese meanings, notes and sentences were written by hand."
+    }
+  ]
+}
