@@ -60,7 +60,9 @@ export function RedPenBoard({
   const shake = missesOf(state.rounds).length % 2 ? p.shake : p.shakeAgain;
 
   return (
-    <div className={`${p.chalkboard} ${missed ? shake : ""}`}>
+    <div
+      className={`${p.chalkboard} ${missed ? shake : ""} ${phase === "idle" ? p.clean : ""}`}
+    >
       <span className={p.pin} aria-hidden="true" />
       <div className={p.note}>
         {dealt && translation && (
