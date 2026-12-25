@@ -395,13 +395,14 @@ export const zh = {
       "typing-race": "快速打字，让斯蒂克跑在雪崩前面。",
       listening: "在节拍到达斯蒂克之前，回答布姆喊出的内容。",
       numbers: "告诉旅客他们问的时间、日期和票价。",
+      "letter-soup": "找出藏在汤里的单词。",
     },
     noVoice: "这台设备上没有{language}语音。",
     needsSound: "需要声音",
     best: "最高分",
     bestWpm: "最高词/分",
     play: "开始玩",
-    keys: "<k>1–4</k> 打开游戏 · <k>← →</k> 移动 · <k>ENTER</k> 打开。",
+    keys: "<k>1–5</k> 打开游戏 · <k>← →</k> 移动 · <k>ENTER</k> 打开。",
     keysApp: "每个游戏的设置在它的准备界面，就在“开始”旁边。",
   },
   readyChips: {
@@ -440,6 +441,38 @@ export const zh = {
     gotThrough: "漏过 · {n}",
     knockedOut: "已打倒 · {n}",
     sceneAria: "单词怪走向斯蒂克",
+  },
+  letterSoup: {
+    title: "字母汤",
+    name: "字母汤",
+    howTo: {
+      stepRead: "读线索，想出那个单词",
+      stepReadEasy: "读线索：单词和它的意思",
+      stepFirst: "在锅里按下单词的第一个字母",
+      stepLast: "再按它的最后一个字母：单词就找到了",
+      rule: "在火苗熄灭前找出所有单词，否则会打碎一颗心。选错不会有任何损失。",
+      ways: "单词横着读或竖着读。",
+      waysHard: "单词横着读、竖着读，或沿斜线向下读。",
+    },
+    bowl: "第 {n} 碗",
+    today: "今天",
+    todaysBowl: "今日一碗",
+    day: "第 {n} 天",
+    potAria: "字母锅，{side}×{side}",
+    cellAria:
+      "{letter}，第 {row} 行第 {column} 列{look, select, held {，已选中} found {，已找到} left {，未找到} other {}}",
+    timeAria: "剩余时间：{max} 个火苗中还剩 {n} 个",
+    cluesLabel: "线索",
+    clueFound: "已找到",
+    clueLeft: "未找到",
+    result: "得分 {score} · {bowls} 碗",
+    leftInPot: "留在锅里 · {n}",
+    found: "已找到 · {n}",
+    share: "分享",
+    copied: "已复制",
+    shareTitle: "{site} · 字母汤",
+    shareAbout: "{language} · {date} · {difficulty}",
+    shareSummary: "{bowls} 碗 · {words} 个单词 · 第 {day} 天",
   },
   daily: {
     tag: "每日",
@@ -1283,8 +1316,11 @@ export const zh = {
       listening:
         "听{language}单词和句子，在节拍到达斯蒂克之前回答你听到的内容。",
       numbers: "旅客用{language}询问时间、日期和其他数字：在他们的车票上回答。",
+      "letter-soup":
+        "读意思，想出{language}单词，再在一锅字母里找到它。每天都有新的一碗。",
     },
     ticketHeading: "旅客会问",
+    soupHeading: "要找的线索",
   },
   legal: {
     privacyTitle: "隐私政策",
@@ -1310,7 +1346,7 @@ export const zh = {
     homeDescription:
       "{game} 是免费的像素风{languages}单词练习。答错会打碎一颗心。",
     arcadeDescription:
-      "{wordbies}、{typingRace}、{listening}和{numbers}：四个练单词的街机游戏，共有 {difficulties} 个难度级别。",
+      "{wordbies}、{typingRace}、{listening}、{numbers}和{letterSoup}：五个练单词的街机游戏，共有 {difficulties} 个难度级别。",
     privacyDescription:
       "{game} 会保存你的哪些信息、为什么保存、谁在处理，以及如何删除你的账号和数据。",
     learnTitle: "用街机单词游戏学{language}词汇",
@@ -1323,6 +1359,7 @@ export const zh = {
       "typing-race": "一款{language}打字游戏",
       listening: "一款{language}听力游戏",
       numbers: "{language}数字练习",
+      "letter-soup": "一款{language}找单词游戏",
     },
     creditsDescription:
       "致谢，以及 {game} 所用单词表、软件库和字体的许可信息。",

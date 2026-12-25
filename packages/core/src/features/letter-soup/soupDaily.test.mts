@@ -242,6 +242,7 @@ describe("shareDay", () => {
     de: "24. DEZ.",
     ja: "12月24日",
     ko: "12월 24일",
+    zh: "12月24日",
   };
 
   for (const lang of INTERFACE_LANG_CODES) {
