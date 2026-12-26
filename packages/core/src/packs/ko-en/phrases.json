@@ -453,5 +453,124 @@
     "target": "생일 축하해요.",
     "base": ["Happy birthday."],
     "tier": 1
+  },
+  {
+    "id": "phrase.hello",
+    "kind": "phrase",
+    "target": "안녕하세요.",
+    "base": ["Hello."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.good-night",
+    "kind": "phrase",
+    "target": "안녕히 주무세요.",
+    "base": ["Good night."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.see-you-tomorrow",
+    "kind": "phrase",
+    "target": "내일 만나요.",
+    "base": ["See you tomorrow."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-have-a-reservation",
+    "kind": "phrase",
+    "target": "예약했어요.",
+    "base": ["I have a reservation."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-have-an-allergy",
+    "kind": "phrase",
+    "target": "알레르기가 있어요.",
+    "base": ["I have an allergy."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.wheres-the-exit",
+    "kind": "phrase",
+    "target": "출구가 어디예요?",
+    "base": ["Where's the exit?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.call-the-police",
+    "kind": "phrase",
+    "target": "경찰을 불러 주세요.",
+    "base": ["Please call the police."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.no-thank-you",
+    "kind": "phrase",
+    "target": "아니요, 괜찮아요.",
+    "base": ["No, thank you."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.you-re-welcome",
+    "kind": "phrase",
+    "target": "천만에요.",
+    "base": ["You're welcome."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.just-a-moment-please",
+    "kind": "phrase",
+    "target": "잠시만요.",
+    "base": ["Just a moment, please.", "One moment, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.one-ticket-please",
+    "kind": "phrase",
+    "target": "표 한 장 주세요.",
+    "base": ["One ticket, please."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.which-platform-is-it",
+    "kind": "phrase",
+    "target": "몇 번 승강장이에요?",
+    "base": ["Which platform is it?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-don-t-eat-meat",
+    "kind": "phrase",
+    "target": "저는 고기를 안 먹어요.",
+    "base": ["I don't eat meat."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.please-call-a-doctor",
+    "kind": "phrase",
+    "target": "의사를 불러 주세요.",
+    "base": ["Please call a doctor."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.enjoy-your-meal",
+    "kind": "phrase",
+    "target": "맛있게 드세요.",
+    "base": ["Enjoy your meal."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.long-time-no-see",
+    "kind": "phrase",
+    "target": "오랜만이에요.",
+    "base": ["Long time no see."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.congratulations",
+    "kind": "phrase",
+    "target": "축하해요.",
+    "base": ["Congratulations."],
+    "tier": 1
   }
 ]

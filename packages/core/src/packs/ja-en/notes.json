@@ -1262,5 +1262,65 @@
   {
     "itemId": "注文.order-at-restaurant",
     "note": "Say 注文をお願いします to call the waiter. 予約 is a reservation, not an order."
+  },
+  {
+    "itemId": "手紙.letter-mail",
+    "note": "手紙 is a letter you write and post. A postcard is はがき."
+  },
+  {
+    "itemId": "並べる.to-line-up",
+    "note": "並べる is to set things in a row: 本を並べる. 並ぶ is to queue up yourself."
+  },
+  {
+    "itemId": "開く.to-open-book-or-event",
+    "note": "開く (ひらく) opens a book or holds an event. A door opening by itself is あく."
+  },
+  {
+    "itemId": "予約.booking",
+    "note": "予約 is a booking for a table or a room. A promise or a meeting is 約束."
+  },
+  {
+    "itemId": "都合.convenience",
+    "note": "都合 is how a time suits you: 都合がいい is convenient, 都合が悪い is not."
+  },
+  {
+    "itemId": "経験.experience",
+    "note": "経験 is experience you have lived through: 経験がある. An experiment is 実験."
+  },
+  {
+    "itemId": "習慣.habit",
+    "note": "習慣 is a habit or a custom: 日本の習慣. A hobby is 趣味."
+  },
+  {
+    "itemId": "最近.recently",
+    "note": "最近 is lately, over the past weeks: 最近忙しい. Just now is さっき."
+  },
+  {
+    "itemId": "最初.first",
+    "note": "最初 is the first of a series: 最初に. The final one is 最後."
+  },
+  {
+    "itemId": "最後.last",
+    "note": "最後 is the very last, the end: 最後に is finally. Not 最近, which is lately."
+  },
+  {
+    "itemId": "娘.daughter",
+    "note": "娘 is your own daughter. For someone else's, say 娘さん or the politer お嬢さん."
+  },
+  {
+    "itemId": "息子.son",
+    "note": "息子 is your own son. For someone else's, use the politer 息子さん."
+  },
+  {
+    "itemId": "コップ.glass-for-drinking",
+    "note": "コップ is a glass or a cup with no handle. One with a handle is カップ."
+  },
+  {
+    "itemId": "飛ぶ.to-fly",
+    "note": "飛ぶ (とぶ) is to fly: 鳥が飛ぶ. 跳ぶ, also read とぶ, is to jump."
+  },
+  {
+    "itemId": "痛み.pain",
+    "note": "痛み is the noun, pain. The adjective is 痛い: 頭が痛い."
   }
 ]

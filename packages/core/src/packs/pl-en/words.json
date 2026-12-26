@@ -4935,7 +4935,7 @@
     "id": "zmiana.change",
     "kind": "word",
     "target": "zmiana",
-    "base": ["change", "shift"],
+    "base": ["change (alteration)", "shift"],
     "tier": 2,
     "wordType": "noun"
   },
@@ -9461,5 +9461,549 @@
     "tier": 2,
     "topics": ["food"],
     "wordType": "other"
+  },
+  {
+    "id": "kasa.checkout",
+    "kind": "word",
+    "target": "kasa",
+    "base": ["checkout", "till"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "reszta.change-money-back",
+    "kind": "word",
+    "target": "reszta",
+    "base": ["change (money back)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "promocja.special-offer",
+    "kind": "word",
+    "target": "promocja",
+    "base": ["special offer", "promotion (sale price)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "gardło.throat",
+    "kind": "word",
+    "target": "gardło",
+    "base": ["throat"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lekarstwo.medicine",
+    "kind": "word",
+    "target": "lekarstwo",
+    "base": ["medicine (a drug)", "medication"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bagaż.luggage",
+    "kind": "word",
+    "target": "bagaż",
+    "base": ["luggage", "baggage"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kolejka.queue",
+    "kind": "word",
+    "target": "kolejka",
+    "base": ["queue (of people)", "line (of people)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "koszyk.basket",
+    "kind": "word",
+    "target": "koszyk",
+    "base": ["shopping basket", "basket"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wyprzedaż.clearance-sale",
+    "kind": "word",
+    "target": "wyprzedaż",
+    "base": ["clearance sale", "sale (reduced prices)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "przymierzalnia.fitting-room",
+    "kind": "word",
+    "target": "przymierzalnia",
+    "base": ["fitting room", "changing room (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wiosna.spring",
+    "kind": "word",
+    "target": "wiosna",
+    "base": ["spring (season)"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jesień.autumn",
+    "kind": "word",
+    "target": "jesień",
+    "base": ["autumn (season)", "fall (season)"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zima.winter",
+    "kind": "word",
+    "target": "zima",
+    "base": ["winter"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "środa.wednesday",
+    "kind": "word",
+    "target": "środa",
+    "base": ["Wednesday"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "żółty.yellow",
+    "kind": "word",
+    "target": "żółty",
+    "base": ["yellow"],
+    "tier": 1,
+    "wordType": "adjective",
+    "targetAlt": ["żółta"]
+  },
+  {
+    "id": "krzesło.chair",
+    "kind": "word",
+    "target": "krzesło",
+    "base": ["chair"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ogród.garden",
+    "kind": "word",
+    "target": "ogród",
+    "base": ["garden"],
+    "tier": 2,
+    "topics": ["home", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "owoc.fruit",
+    "kind": "word",
+    "target": "owoc",
+    "base": ["fruit"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ryż.rice",
+    "kind": "word",
+    "target": "ryż",
+    "base": ["rice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "napój.drink",
+    "kind": "word",
+    "target": "napój",
+    "base": ["drink (beverage)", "beverage"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "klient.customer",
+    "kind": "word",
+    "target": "klient",
+    "base": ["customer", "client"],
+    "tier": 2,
+    "topics": ["shopping", "people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "egzamin.exam",
+    "kind": "word",
+    "target": "egzamin",
+    "base": ["exam", "examination"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "uniwersytet.university",
+    "kind": "word",
+    "target": "uniwersytet",
+    "base": ["university"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "biblioteka.library",
+    "kind": "word",
+    "target": "biblioteka",
+    "base": ["library"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "poczta.post-office",
+    "kind": "word",
+    "target": "poczta",
+    "base": ["post office", "mail (postal service)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "piekarnia.bakery",
+    "kind": "word",
+    "target": "piekarnia",
+    "base": ["bakery", "baker's shop"],
+    "tier": 2,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "skrzyżowanie.crossroads",
+    "kind": "word",
+    "target": "skrzyżowanie",
+    "base": ["crossroads", "junction"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "skarpetka.sock",
+    "kind": "word",
+    "target": "skarpetka",
+    "base": ["sock"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "brudny.dirty",
+    "kind": "word",
+    "target": "brudny",
+    "base": ["dirty"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["brudna"]
+  },
+  {
+    "id": "pyszny.delicious",
+    "kind": "word",
+    "target": "pyszny",
+    "base": ["delicious", "very tasty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective",
+    "targetAlt": ["pyszna"]
+  },
+  {
+    "id": "ciepły.warm",
+    "kind": "word",
+    "target": "ciepły",
+    "base": ["warm"],
+    "tier": 1,
+    "wordType": "adjective",
+    "targetAlt": ["ciepła"]
+  },
+  {
+    "id": "szeroki.wide",
+    "kind": "word",
+    "target": "szeroki",
+    "base": ["wide", "broad"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["szeroka"]
+  },
+  {
+    "id": "miękki.soft",
+    "kind": "word",
+    "target": "miękki",
+    "base": ["soft (not hard)", "soft"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["miękka"]
+  },
+  {
+    "id": "pchać.to-push",
+    "kind": "word",
+    "target": "pchać",
+    "base": ["to push"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "ciągnąć.to-pull",
+    "kind": "word",
+    "target": "ciągnąć",
+    "base": ["to pull"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "wynajmować.to-rent",
+    "kind": "word",
+    "target": "wynajmować",
+    "base": ["to rent (a flat or room)"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "verb"
+  },
+  {
+    "id": "zupa.soup",
+    "kind": "word",
+    "target": "zupa",
+    "base": ["soup"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ser.cheese",
+    "kind": "word",
+    "target": "ser",
+    "base": ["cheese"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "sok.juice",
+    "kind": "word",
+    "target": "sok",
+    "base": ["juice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "czekolada.chocolate",
+    "kind": "word",
+    "target": "czekolada",
+    "base": ["chocolate"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "filiżanka.cup",
+    "kind": "word",
+    "target": "filiżanka",
+    "base": ["cup"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "biurko.desk",
+    "kind": "word",
+    "target": "biurko",
+    "base": ["desk"],
+    "tier": 2,
+    "topics": ["work", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "sufit.ceiling",
+    "kind": "word",
+    "target": "sufit",
+    "base": ["ceiling"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ołówek.pencil",
+    "kind": "word",
+    "target": "ołówek",
+    "base": ["pencil"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "długopis.pen-ballpoint",
+    "kind": "word",
+    "target": "długopis",
+    "base": ["pen (ballpoint)"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zabawka.toy",
+    "kind": "word",
+    "target": "zabawka",
+    "base": ["toy"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "czapka.cap",
+    "kind": "word",
+    "target": "czapka",
+    "base": ["cap", "woolly hat"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jezioro.lake",
+    "kind": "word",
+    "target": "jezioro",
+    "base": ["lake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "metro.underground-train",
+    "kind": "word",
+    "target": "metro",
+    "base": ["metro", "underground", "subway"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "peron.platform-at-a-station",
+    "kind": "word",
+    "target": "peron",
+    "base": ["platform (at a station)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "chodnik.pavement",
+    "kind": "word",
+    "target": "chodnik",
+    "base": ["pavement", "sidewalk"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "basen.swimming-pool",
+    "kind": "word",
+    "target": "basen",
+    "base": ["swimming pool"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "księgarnia.bookshop",
+    "kind": "word",
+    "target": "księgarnia",
+    "base": ["bookshop"],
+    "tier": 2,
+    "topics": ["shopping", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "dzielnica.district",
+    "kind": "word",
+    "target": "dzielnica",
+    "base": ["district", "neighbourhood"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kelner.waiter",
+    "kind": "word",
+    "target": "kelner",
+    "base": ["waiter"],
+    "tier": 2,
+    "topics": ["food", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "pielęgniarka.nurse",
+    "kind": "word",
+    "target": "pielęgniarka",
+    "base": ["nurse"],
+    "tier": 2,
+    "topics": ["body", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wysiadać.to-get-off-a-bus-or-train",
+    "kind": "word",
+    "target": "wysiadać",
+    "base": ["to get off (a bus or train)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "skakać.to-jump",
+    "kind": "word",
+    "target": "skakać",
+    "base": ["to jump"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "spędzać.to-spend-time",
+    "kind": "word",
+    "target": "spędzać",
+    "base": ["to spend (time)"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "wydawać.to-spend-money",
+    "kind": "word",
+    "target": "wydawać",
+    "base": ["to spend (money)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "wąski.narrow",
+    "kind": "word",
+    "target": "wąski",
+    "targetAlt": ["wąska"],
+    "base": ["narrow"],
+    "tier": 2,
+    "wordType": "adjective"
   }
 ]

@@ -72,7 +72,9 @@
 .action {
   display: flex;
   flex-direction: column;
-  gap: calc(14px * var(--s));
+
+  /* START's focus corners reach 18px under it: clear of STUDY MISSED. */
+  gap: calc(22px * var(--s));
   align-items: stretch;
   margin-inline-start: auto;
 }

@@ -7,6 +7,8 @@ import type { CSSProperties } from "react";
 
 import { LeadMeter } from "./LeadMeter";
 
+import game from "@/features/duel/game.module.css";
+
 import a from "./avalanche.module.css";
 
 /** The mountain's three parallax layers: sky, hills and the slope Stik rides. */
@@ -122,7 +124,10 @@ export function AvalancheScene({
  */
 export function AvalancheStrip() {
   return (
-    <div className={`${a.scene} ${a.still} ${a.strip}`} aria-hidden="true">
+    <div
+      className={`${game.overStrip} ${a.scene} ${a.still} ${a.strip}`}
+      aria-hidden="true"
+    >
       <div className={a.art}>
         <Mountain />
         <Wave surge={false} />

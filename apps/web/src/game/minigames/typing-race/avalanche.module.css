@@ -558,6 +558,8 @@
 
   .strip {
     --stik-x: 60;
+
+    height: var(--over-strip);
   }
 
   .strip .wave {

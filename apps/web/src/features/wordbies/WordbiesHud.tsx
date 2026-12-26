@@ -8,10 +8,9 @@ import { padScore } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 
 import { HeartRow } from "../../components/ui/PixelHeart";
-import { ComboTag } from "../duel/Hud";
+import { ComboTag, StageLine } from "../duel/Hud";
 
 import styles from "../duel/game.module.css";
-import w from "./wordbies.module.css";
 
 /**
  * Top of the Wordbies board: your hearts (the next to break beating while a
@@ -45,12 +44,7 @@ export function WordbiesHud({ state }: { state: WordbiesState }) {
           />
         </div>
         <div className={styles.scoreBox} aria-live="polite">
-          <span className={`${styles.best} ${w.waveLine}`}>
-            <span className={w.waveNum}>{t("wordbies.wave", { n: wave })}</span>
-            {best != null && (
-              <span>{t("best", { score: padScore(best) })}</span>
-            )}
-          </span>
+          <StageLine name={t("wordbies.wave", { n: wave })} best={best} />
           <span className={styles.scoreRow}>
             <ComboTag combo={combo} />
             <span

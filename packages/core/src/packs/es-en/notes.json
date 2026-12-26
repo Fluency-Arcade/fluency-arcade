@@ -1129,5 +1129,45 @@
   {
     "itemId": "adelgazar.to-lose-weight",
     "note": "To lose weight: adelgazar cinco kilos. Not perder, which is to lose things."
+  },
+  {
+    "itemId": "último.last",
+    "note": "Último is the last of a series; the one before now is pasado: la semana pasada."
+  },
+  {
+    "itemId": "próximo.next",
+    "note": "Next in time or order: el próximo tren. Close by is usually cercano."
+  },
+  {
+    "itemId": "el-este.east",
+    "note": "El este is the east, a direction. Not este, 'this': este libro."
+  },
+  {
+    "itemId": "la-asignatura.school-subject",
+    "note": "A school subject: mi asignatura favorita. Not 'assignment'; that is la tarea."
+  },
+  {
+    "itemId": "la-afición.hobby",
+    "note": "Afición is a keen, lasting interest, and a team's fans. Pasatiempo is a casual pastime."
+  },
+  {
+    "itemId": "el-traje.suit-clothing",
+    "note": "Not a costume: a traje is a suit. A costume is el disfraz."
+  },
+  {
+    "itemId": "pronto.soon",
+    "note": "Pronto is soon, and also early: llegar pronto is to arrive early."
+  },
+  {
+    "itemId": "la-gorra.cap-with-a-peak",
+    "note": "A cap with a peak. A woolly hat is un gorro; a brimmed hat is un sombrero."
+  },
+  {
+    "itemId": "la-pelota.ball-small",
+    "note": "A small ball (tennis, baseball). A football or basketball is un balón."
+  },
+  {
+    "itemId": "ponerse.to-put-on-clothes",
+    "note": "Ponerse is putting clothes on: me pongo el abrigo. Llevar is to wear them."
   }
 ]

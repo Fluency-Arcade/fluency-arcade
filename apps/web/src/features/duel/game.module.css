@@ -250,10 +250,12 @@
   line-height: 1;
 }
 
+/* One line always: the HUD is as tall with a BEST as without (its skeleton). */
 .best {
   margin-block-end: calc(4px * var(--s));
   font-size: calc(12px * var(--s));
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .scoreRow {
@@ -1126,6 +1128,23 @@
     align-items: center;
   }
 
+  /* The narrowest phones: an arcade game's hearts and gaps are smaller, so
+     the longest line over the score (German and French, with a BEST) has
+     its room beside them (#1347). */
+  @media (width < 360px) {
+    .arcadeScreen .hud {
+      --heart-w: 26px;
+      --heart-h: 22px;
+
+      gap: 8px;
+      padding-inline: 10px;
+    }
+
+    .arcadeScreen .hudSide:has(+ .scoreBox) {
+      gap: 6px;
+    }
+  }
+
   .controlStrip {
     padding: 12px;
   }
@@ -1186,9 +1205,19 @@
    app's games do (#1168), with no margin, border or shadow around it; only
    the bar over it keeps its inset. */
 @media (width < 600px) {
-  .edgeScreen {
+  /* Every arcade game's board starts at one height on a phone, straight
+     under the bar at the top of the screen, as the edge-to-edge boards
+     do; the room goes to the scene (#1347). */
+  .arcadeScreen {
     --screen-gap: 0;
 
+    /* Game over's strip of the scene (`.overStrip`) is this tall in every game (#1347). */
+    --over-strip: 128px;
+
+    padding-block-start: 0;
+  }
+
+  .edgeScreen {
     padding: 0;
   }
 
@@ -1202,16 +1231,15 @@
   }
 
   /* START sits where it does in the other arcade games (round 65): the
-     ready layer's insets grow by the frame they still have, the screen's
-     padding and gap and the board's border. */
+     ready layer's insets grow by the frame they still have, the board's
+     border and, under it, the screen's padding. */
   .edgeScreen .readyLayer {
-    --ready-top: calc(100px + 38px * var(--s) + 4px);
+    --ready-top: calc(100px + 4px);
     --ready-bottom: calc(246px + 24px * var(--s) + 4px);
   }
 
   @media (width <= 520px) {
     .edgeScreen .readyLayer {
-      --ready-top: calc(100px + 24px);
       --ready-bottom: calc(246px + 14px);
     }
   }
@@ -1221,6 +1249,15 @@
     .edgeScreen .hud {
       padding-block: 2px;
     }
+  }
+}
+
+/* A phone held sideways has no room for game over's strip of the scene over
+   GAME OVER and START: it steps out in every arcade game, as Letter soup's
+   stall does on a short screen (#1347). */
+@media (width >= 600px) and (height < 500px) {
+  .arcadeScreen .overStrip {
+    display: none;
   }
 }
 

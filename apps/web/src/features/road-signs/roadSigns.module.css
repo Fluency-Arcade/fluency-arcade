@@ -17,7 +17,7 @@
 /* With the road on it, as tall as the scene at least: a short screen
    scrolls the page, never cuts the sign off. Game over scrolls inside the
    board, as in every game. */
-.screen > div:has(> .scene) {
+.screen > div:has(> .scene:not(.strip)) {
   min-height: auto;
 }
 
@@ -643,6 +643,25 @@
   padding: 0;
   margin: 0;
   list-style: none;
+}
+
+/* ---------- Game over's strip ---------- */
+
+/* The road standing still, at the height every game's strip has on a phone. */
+.strip {
+  flex: none;
+  height: var(--over-strip, 192px);
+  min-height: 0;
+}
+
+.strip .stage {
+  --art: 2px;
+}
+
+@media (width >= 600px) {
+  .strip .stage {
+    --art: 3px;
+  }
 }
 
 /* The road, the sea and the palms stand still; the sign appears in the

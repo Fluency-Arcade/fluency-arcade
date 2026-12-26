@@ -70,6 +70,28 @@ function OutcomeCard({
   );
 }
 
+/** Game over's strip over the result: the road standing still, Stik's scooter parked on it. */
+export function RoadStrip() {
+  return (
+    <div
+      className={`${game.overStrip} ${r.scene} ${r.strip}`}
+      aria-hidden="true"
+    >
+      <div className={r.stage}>
+        <span className={r.art}>
+          <span className={r.sea} />
+          <span className={r.sand} />
+          <span className={r.palms} />
+          <span className={r.road} />
+          <span className={r.dashes} />
+          <span className={r.kerb} />
+        </span>
+        <Rider ride="parked" fxKey={0} />
+      </div>
+    </div>
+  );
+}
+
 /**
  * The seaside road (#1318): sky and clouds, the sea, sand with palms, the
  * road and its kerb, Stik on his scooter a third of the way along, and the

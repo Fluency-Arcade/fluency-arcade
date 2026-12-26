@@ -2,6 +2,7 @@ import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { expect, type Page } from "@playwright/test";
 
+import { isTeal } from "./fixtures/colour";
 import {
   GAP,
   PHRASES,
@@ -128,6 +129,8 @@ test("WORDS and PHRASES each list their own kind, kept in the URL", async ({
   await phrases.click();
   await expect(page).toHaveURL("/wordbook?kind=phrases");
   await expect(phrases).toHaveAttribute("aria-current", "page");
+  // The picked kind is teal, as every picked switch is (#1347).
+  await expect.poll(() => isTeal(phrases)).toBe(true);
   await expectCount(page, "due", 1);
   await expectCount(page, "new", 1);
   await expect(group(page, "learning")).toBeHidden();

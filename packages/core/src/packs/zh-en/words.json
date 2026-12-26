@@ -11348,5 +11348,585 @@
     "tier": 3,
     "topics": ["food"],
     "wordType": "noun"
+  },
+  {
+    "id": "行李.luggage",
+    "kind": "word",
+    "target": "行李",
+    "reading": "xíngli",
+    "base": ["luggage", "baggage"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "机票.plane-ticket",
+    "kind": "word",
+    "target": "机票",
+    "reading": "jīpiào",
+    "base": ["plane ticket", "air ticket"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "换乘.to-change-lines",
+    "kind": "word",
+    "target": "换乘",
+    "reading": "huànchéng",
+    "base": ["to change (trains or lines)", "to transfer (trains or lines)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "嗓子.throat",
+    "kind": "word",
+    "target": "嗓子",
+    "reading": "sǎngzi",
+    "base": ["throat"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "登机牌.boarding-pass",
+    "kind": "word",
+    "target": "登机牌",
+    "reading": "dēngjīpái",
+    "base": ["boarding pass"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "站台.platform",
+    "kind": "word",
+    "target": "站台",
+    "reading": "zhàntái",
+    "base": ["platform (station)"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "售票处.ticket-office",
+    "kind": "word",
+    "target": "售票处",
+    "reading": "shòupiàochù",
+    "base": ["ticket office", "ticket counter"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "安检.security-check",
+    "kind": "word",
+    "target": "安检",
+    "reading": "ānjiǎn",
+    "base": ["security check", "security screening"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "星期一.monday",
+    "kind": "word",
+    "target": "星期一",
+    "reading": "xīngqīyī",
+    "base": ["Monday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期二.tuesday",
+    "kind": "word",
+    "target": "星期二",
+    "reading": "xīngqī'èr",
+    "base": ["Tuesday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期三.wednesday",
+    "kind": "word",
+    "target": "星期三",
+    "reading": "xīngqīsān",
+    "base": ["Wednesday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期四.thursday",
+    "kind": "word",
+    "target": "星期四",
+    "reading": "xīngqīsì",
+    "base": ["Thursday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期五.friday",
+    "kind": "word",
+    "target": "星期五",
+    "reading": "xīngqīwǔ",
+    "base": ["Friday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期六.saturday",
+    "kind": "word",
+    "target": "星期六",
+    "reading": "xīngqīliù",
+    "base": ["Saturday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期天.sunday",
+    "kind": "word",
+    "target": "星期天",
+    "reading": "xīngqītiān",
+    "base": ["Sunday"],
+    "tier": 3,
+    "wordType": "noun",
+    "targetAlt": ["星期日"]
+  },
+  {
+    "id": "这里.here",
+    "kind": "word",
+    "target": "这里",
+    "reading": "zhèlǐ",
+    "base": ["here"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "那里.there",
+    "kind": "word",
+    "target": "那里",
+    "reading": "nàlǐ",
+    "base": ["there"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "男孩.boy",
+    "kind": "word",
+    "target": "男孩",
+    "reading": "nánhái",
+    "base": ["boy"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "女孩.girl",
+    "kind": "word",
+    "target": "女孩",
+    "reading": "nǚhái",
+    "base": ["girl"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "男朋友.boyfriend",
+    "kind": "word",
+    "target": "男朋友",
+    "reading": "nánpéngyou",
+    "base": ["boyfriend"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "女朋友.girlfriend",
+    "kind": "word",
+    "target": "女朋友",
+    "reading": "nǚpéngyou",
+    "base": ["girlfriend"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "父母.parents",
+    "kind": "word",
+    "target": "父母",
+    "reading": "fùmǔ",
+    "base": ["parents"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "肩膀.shoulder",
+    "kind": "word",
+    "target": "肩膀",
+    "reading": "jiānbǎng",
+    "base": ["shoulder"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "脖子.neck",
+    "kind": "word",
+    "target": "脖子",
+    "reading": "bózi",
+    "base": ["neck"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "膝盖.knee",
+    "kind": "word",
+    "target": "膝盖",
+    "reading": "xīgài",
+    "base": ["knee"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "账单.bill",
+    "kind": "word",
+    "target": "账单",
+    "reading": "zhàngdān",
+    "base": ["bill (to pay)", "check (restaurant bill)"],
+    "tier": 3,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "勺子.spoon",
+    "kind": "word",
+    "target": "勺子",
+    "reading": "sháozi",
+    "base": ["spoon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "冰淇淋.ice-cream",
+    "kind": "word",
+    "target": "冰淇淋",
+    "reading": "bīngqílín",
+    "base": ["ice cream"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "垃圾.rubbish",
+    "kind": "word",
+    "target": "垃圾",
+    "reading": "lājī",
+    "base": ["rubbish", "trash", "garbage"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "婚礼.wedding",
+    "kind": "word",
+    "target": "婚礼",
+    "reading": "hūnlǐ",
+    "base": ["wedding", "wedding ceremony"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "秘密.secret",
+    "kind": "word",
+    "target": "秘密",
+    "reading": "mìmì",
+    "base": ["secret"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "重.heavy",
+    "kind": "word",
+    "target": "重",
+    "reading": "zhòng",
+    "base": ["heavy", "heavy (weighing a lot)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "有时候.sometimes",
+    "kind": "word",
+    "target": "有时候",
+    "reading": "yǒushíhou",
+    "base": ["sometimes"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "说.to-say",
+    "kind": "word",
+    "target": "说",
+    "reading": "shuō",
+    "base": ["to say"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "飞.to-fly",
+    "kind": "word",
+    "target": "飞",
+    "reading": "fēi",
+    "base": ["to fly"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "笔.pen",
+    "kind": "word",
+    "target": "笔",
+    "reading": "bǐ",
+    "base": ["pen"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "卡.card",
+    "kind": "word",
+    "target": "卡",
+    "reading": "kǎ",
+    "base": ["card"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "歌.song",
+    "kind": "word",
+    "target": "歌",
+    "reading": "gē",
+    "base": ["song"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "球.ball",
+    "kind": "word",
+    "target": "球",
+    "reading": "qiú",
+    "base": ["ball"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "钟.clock",
+    "kind": "word",
+    "target": "钟",
+    "reading": "zhōng",
+    "base": ["clock"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "叉子.fork",
+    "kind": "word",
+    "target": "叉子",
+    "reading": "chāzi",
+    "base": ["fork"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "毯子.blanket",
+    "kind": "word",
+    "target": "毯子",
+    "reading": "tǎnzi",
+    "base": ["blanket"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "抽屉.drawer",
+    "kind": "word",
+    "target": "抽屉",
+    "reading": "chōuti",
+    "base": ["drawer"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "玩具.toy",
+    "kind": "word",
+    "target": "玩具",
+    "reading": "wánjù",
+    "base": ["toy"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "领带.tie-clothing",
+    "kind": "word",
+    "target": "领带",
+    "reading": "lǐngdài",
+    "base": ["tie (clothing)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "奶酪.cheese",
+    "kind": "word",
+    "target": "奶酪",
+    "reading": "nǎilào",
+    "base": ["cheese"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "海滩.beach",
+    "kind": "word",
+    "target": "海滩",
+    "reading": "hǎitān",
+    "base": ["beach"],
+    "tier": 3,
+    "topics": ["nature", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "屋顶.roof",
+    "kind": "word",
+    "target": "屋顶",
+    "reading": "wūdǐng",
+    "base": ["roof"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "公交车站.bus-stop",
+    "kind": "word",
+    "target": "公交车站",
+    "reading": "gōngjiāochēzhàn",
+    "base": ["bus stop"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "广场.square-in-a-town",
+    "kind": "word",
+    "target": "广场",
+    "reading": "guǎngchǎng",
+    "base": ["square (in a town)"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "试衣间.fitting-room",
+    "kind": "word",
+    "target": "试衣间",
+    "reading": "shìyījiān",
+    "base": ["fitting room"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "小偷.thief",
+    "kind": "word",
+    "target": "小偷",
+    "reading": "xiǎotōu",
+    "base": ["thief"],
+    "tier": 3,
+    "topics": ["people", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "聚会.party-a-get-together",
+    "kind": "word",
+    "target": "聚会",
+    "reading": "jùhuì",
+    "base": ["party (a get-together)"],
+    "tier": 3,
+    "topics": ["free-time", "people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "跳.to-jump",
+    "kind": "word",
+    "target": "跳",
+    "reading": "tiào",
+    "base": ["to jump"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "偷.to-steal",
+    "kind": "word",
+    "target": "偷",
+    "reading": "tōu",
+    "base": ["to steal"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "排队.to-queue",
+    "kind": "word",
+    "target": "排队",
+    "reading": "páiduì",
+    "base": ["to queue"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "verb"
+  },
+  {
+    "id": "分享.to-share-with-others",
+    "kind": "word",
+    "target": "分享",
+    "reading": "fēnxiǎng",
+    "base": ["to share (with others)"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "打架.to-fight-physically",
+    "kind": "word",
+    "target": "打架",
+    "reading": "dǎjià",
+    "base": ["to fight (physically)"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "空.empty",
+    "kind": "word",
+    "target": "空",
+    "reading": "kōng",
+    "base": ["empty"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "完美.perfect",
+    "kind": "word",
+    "target": "完美",
+    "reading": "wánměi",
+    "base": ["perfect"],
+    "tier": 3,
+    "wordType": "adjective"
   }
 ]

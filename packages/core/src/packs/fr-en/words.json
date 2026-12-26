@@ -9790,5 +9790,573 @@
     "tier": 3,
     "topics": ["travel"],
     "wordType": "verb"
+  },
+  {
+    "id": "le-collègue.colleague",
+    "kind": "word",
+    "target": "le collègue",
+    "base": ["colleague", "coworker"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-salaire.salary",
+    "kind": "word",
+    "target": "le salaire",
+    "base": ["salary", "wage"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "embaucher.to-hire",
+    "kind": "word",
+    "target": "embaucher",
+    "base": ["to hire (an employee)", "to take on (an employee)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "démissionner.to-resign",
+    "kind": "word",
+    "target": "démissionner",
+    "base": ["to resign", "to quit (a job)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "l'entretien-d'embauche.job-interview",
+    "kind": "word",
+    "target": "l'entretien d'embauche",
+    "base": ["job interview"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-caisse.checkout",
+    "kind": "word",
+    "target": "la caisse",
+    "base": ["checkout", "till", "cash desk"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-soldes.the-sales",
+    "kind": "word",
+    "target": "les soldes",
+    "base": ["the sales (reduced prices)", "sales (reduced prices)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-vendeur.shop-assistant",
+    "kind": "word",
+    "target": "le vendeur",
+    "base": ["shop assistant (man)", "salesman"],
+    "tier": 2,
+    "topics": ["work", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-panier.basket",
+    "kind": "word",
+    "target": "le panier",
+    "base": ["basket", "shopping basket"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-file-d'attente.queue",
+    "kind": "word",
+    "target": "la file d'attente",
+    "base": ["queue (of people)", "line (of people)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cabine-d'essayage.fitting-room",
+    "kind": "word",
+    "target": "la cabine d'essayage",
+    "base": ["fitting room", "changing room (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'augmentation.pay-rise",
+    "kind": "word",
+    "target": "l'augmentation",
+    "base": ["pay rise", "raise (in pay)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "licencier.to-dismiss",
+    "kind": "word",
+    "target": "licencier",
+    "base": ["to dismiss (from a job)", "to lay off", "to make redundant"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "l'étiquette.price-tag",
+    "kind": "word",
+    "target": "l'étiquette",
+    "base": ["price tag", "label (on an item)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-chômage.unemployment",
+    "kind": "word",
+    "target": "le chômage",
+    "base": ["unemployment"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-banane.banana",
+    "kind": "word",
+    "target": "la banane",
+    "base": ["banana"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-bâtiment.building",
+    "kind": "word",
+    "target": "le bâtiment",
+    "base": ["building"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'appareil-photo.camera",
+    "kind": "word",
+    "target": "l'appareil photo",
+    "base": ["camera"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-canapé.sofa",
+    "kind": "word",
+    "target": "le canapé",
+    "base": ["sofa", "couch"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-campagne.countryside",
+    "kind": "word",
+    "target": "la campagne",
+    "base": ["countryside", "country (rural area)"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-forêt.forest",
+    "kind": "word",
+    "target": "la forêt",
+    "base": ["forest"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-parc.park",
+    "kind": "word",
+    "target": "le parc",
+    "base": ["park", "park (garden)"],
+    "tier": 1,
+    "topics": ["town", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-policier.police-officer",
+    "kind": "word",
+    "target": "le policier",
+    "base": ["police officer"],
+    "tier": 2,
+    "topics": ["people", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'étudiant.university-student",
+    "kind": "word",
+    "target": "l'étudiant",
+    "base": ["university student", "student (university)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'élève.school-pupil",
+    "kind": "word",
+    "target": "l'élève",
+    "base": ["school pupil", "pupil"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'examen.exam",
+    "kind": "word",
+    "target": "l'examen",
+    "base": ["exam", "examination"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "les-devoirs.homework",
+    "kind": "word",
+    "target": "les devoirs",
+    "base": ["homework"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "le-médicament.medicine",
+    "kind": "word",
+    "target": "le médicament",
+    "base": ["medicine (a drug)", "medication"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-résultat.result",
+    "kind": "word",
+    "target": "le résultat",
+    "base": ["result"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "le-sport.sport",
+    "kind": "word",
+    "target": "le sport",
+    "base": ["sport", "sports"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lent.slow",
+    "kind": "word",
+    "target": "lent",
+    "base": ["slow"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["lente"]
+  },
+  {
+    "id": "lourd.heavy",
+    "kind": "word",
+    "target": "lourd",
+    "base": ["heavy", "heavy (weighing a lot)"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["lourde"]
+  },
+  {
+    "id": "profond.deep",
+    "kind": "word",
+    "target": "profond",
+    "base": ["deep"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["profonde"]
+  },
+  {
+    "id": "célèbre.famous",
+    "kind": "word",
+    "target": "célèbre",
+    "base": ["famous"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "se-lever.to-get-up",
+    "kind": "word",
+    "target": "se lever",
+    "base": ["to get up", "to get out of bed"],
+    "tier": 1,
+    "wordType": "verb"
+  },
+  {
+    "id": "se-reposer.to-rest",
+    "kind": "word",
+    "target": "se reposer",
+    "base": ["to rest", "to take a rest"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "tout-de-suite.right-away",
+    "kind": "word",
+    "target": "tout de suite",
+    "base": ["right away", "immediately"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "bien.well",
+    "kind": "word",
+    "target": "bien",
+    "base": ["well", "fine"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "mais.but",
+    "kind": "word",
+    "target": "mais",
+    "base": ["but"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "où.where",
+    "kind": "word",
+    "target": "où",
+    "base": ["where"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "avec.with",
+    "kind": "word",
+    "target": "avec",
+    "base": ["with"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "quand.when-joining-two-parts-of-a-sentence",
+    "kind": "word",
+    "target": "quand",
+    "base": ["when (joining two parts of a sentence)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "parce-que.because",
+    "kind": "word",
+    "target": "parce que",
+    "base": ["because"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "bien-que.although",
+    "kind": "word",
+    "target": "bien que",
+    "base": ["although"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "soudain.suddenly",
+    "kind": "word",
+    "target": "soudain",
+    "base": ["suddenly"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "probablement.probably",
+    "kind": "word",
+    "target": "probablement",
+    "base": ["probably"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "confortable.comfortable",
+    "kind": "word",
+    "target": "confortable",
+    "base": ["comfortable"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "surpris.surprised",
+    "kind": "word",
+    "target": "surpris",
+    "targetAlt": ["surprise"],
+    "base": ["surprised"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "étroit.narrow",
+    "kind": "word",
+    "target": "étroit",
+    "targetAlt": ["étroite"],
+    "base": ["narrow"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "épais.thick",
+    "kind": "word",
+    "target": "épais",
+    "targetAlt": ["épaisse"],
+    "base": ["thick"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "mince.slim",
+    "kind": "word",
+    "target": "mince",
+    "base": ["slim", "thin"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "bon-marché.cheap-low-in-price",
+    "kind": "word",
+    "target": "bon marché",
+    "base": ["cheap (low in price)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "dessiner.to-draw-a-picture",
+    "kind": "word",
+    "target": "dessiner",
+    "base": ["to draw (a picture)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "s'amuser.to-have-fun",
+    "kind": "word",
+    "target": "s'amuser",
+    "base": ["to have fun", "to enjoy oneself"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "abandonner.to-give-up",
+    "kind": "word",
+    "target": "abandonner",
+    "base": ["to give up", "to abandon"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "tousser.to-cough",
+    "kind": "word",
+    "target": "tousser",
+    "base": ["to cough"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-tasse.cup",
+    "kind": "word",
+    "target": "la tasse",
+    "base": ["cup"],
+    "tier": 1,
+    "topics": ["food", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-crayon.pencil",
+    "kind": "word",
+    "target": "le crayon",
+    "base": ["pencil"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-piscine.swimming-pool",
+    "kind": "word",
+    "target": "la piscine",
+    "base": ["swimming pool"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-machine-à-laver.washing-machine",
+    "kind": "word",
+    "target": "la machine à laver",
+    "base": ["washing machine"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'arrêt-de-bus.bus-stop",
+    "kind": "word",
+    "target": "l'arrêt de bus",
+    "base": ["bus stop"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-costume.suit-clothing",
+    "kind": "word",
+    "target": "le costume",
+    "base": ["suit (clothing)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-blessure.injury",
+    "kind": "word",
+    "target": "la blessure",
+    "base": ["injury"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-lac.lake",
+    "kind": "word",
+    "target": "le lac",
+    "base": ["lake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-jus.juice",
+    "kind": "word",
+    "target": "le jus",
+    "base": ["juice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
   }
 ]

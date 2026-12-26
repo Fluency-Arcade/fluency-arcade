@@ -12732,5 +12732,558 @@
       "to doubt"
     ],
     "tier": 3
+  },
+  {
+    "id": "die-quittung.receipt",
+    "kind": "word",
+    "target": "die Quittung",
+    "base": ["receipt"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "umtauschen.to-exchange",
+    "kind": "word",
+    "target": "umtauschen",
+    "base": ["to exchange (a purchase)", "to swap (a purchase)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "anprobieren.to-try-on",
+    "kind": "word",
+    "target": "anprobieren",
+    "base": ["to try on (clothes)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "die-größe.size",
+    "kind": "word",
+    "target": "die Größe",
+    "base": ["size", "height"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-vorstellungsgespräch.job-interview",
+    "kind": "word",
+    "target": "das Vorstellungsgespräch",
+    "base": ["job interview"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-gehalt.salary",
+    "kind": "word",
+    "target": "das Gehalt",
+    "base": ["salary"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-überstunden.overtime",
+    "kind": "word",
+    "target": "die Überstunden",
+    "base": ["overtime"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-kreuzung.crossroads",
+    "kind": "word",
+    "target": "die Kreuzung",
+    "base": ["crossroads", "junction"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-rathaus.town-hall",
+    "kind": "word",
+    "target": "das Rathaus",
+    "base": ["town hall"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-bürgersteig.pavement",
+    "kind": "word",
+    "target": "der Bürgersteig",
+    "base": ["pavement", "sidewalk"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-umkleidekabine.fitting-room",
+    "kind": "word",
+    "target": "die Umkleidekabine",
+    "base": ["fitting room", "changing room (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-warteschlange.queue",
+    "kind": "word",
+    "target": "die Warteschlange",
+    "base": ["queue (of people)", "line (of people)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-schaufenster.shop-window",
+    "kind": "word",
+    "target": "das Schaufenster",
+    "base": ["shop window"],
+    "tier": 3,
+    "topics": ["shopping", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-einkaufskorb.shopping-basket",
+    "kind": "word",
+    "target": "der Einkaufskorb",
+    "base": ["shopping basket", "basket (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-gehaltserhöhung.pay-rise",
+    "kind": "word",
+    "target": "die Gehaltserhöhung",
+    "base": ["pay rise", "raise (in pay)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-papier.paper",
+    "kind": "word",
+    "target": "das Papier",
+    "base": ["paper", "sheet of paper"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-hausaufgabe.homework",
+    "kind": "word",
+    "target": "die Hausaufgaben",
+    "base": ["homework"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "die-gesundheit.health",
+    "kind": "word",
+    "target": "die Gesundheit",
+    "base": ["health"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-eingang.entrance",
+    "kind": "word",
+    "target": "der Eingang",
+    "base": ["entrance", "way in"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-ausgang.exit",
+    "kind": "word",
+    "target": "der Ausgang",
+    "base": ["exit", "way out"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-nachmittag.afternoon",
+    "kind": "word",
+    "target": "der Nachmittag",
+    "base": ["afternoon"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "das-gepäck.luggage",
+    "kind": "word",
+    "target": "das Gepäck",
+    "base": ["luggage", "baggage"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-bargeld.cash",
+    "kind": "word",
+    "target": "das Bargeld",
+    "base": ["cash", "cash (money)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-bibliothek.library",
+    "kind": "word",
+    "target": "die Bibliothek",
+    "base": ["library"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-fernseher.television-set",
+    "kind": "word",
+    "target": "der Fernseher",
+    "base": ["television set", "TV (the device)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-u-bahn.underground",
+    "kind": "word",
+    "target": "die U-Bahn",
+    "base": ["underground train", "underground", "subway", "metro"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-aufzug.lift",
+    "kind": "word",
+    "target": "der Aufzug",
+    "base": ["lift", "elevator"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-jahreszeit.season",
+    "kind": "word",
+    "target": "die Jahreszeit",
+    "base": ["season (of the year)", "season (spring, summer, autumn or winter)"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-socke.sock",
+    "kind": "word",
+    "target": "die Socke",
+    "base": ["sock"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-rabatt.discount",
+    "kind": "word",
+    "target": "der Rabatt",
+    "base": ["discount", "price reduction"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-entscheidung.decision",
+    "kind": "word",
+    "target": "die Entscheidung",
+    "base": ["decision"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "berühmt.famous",
+    "kind": "word",
+    "target": "berühmt",
+    "base": ["famous"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "langweilig.boring",
+    "kind": "word",
+    "target": "langweilig",
+    "base": ["boring"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "beschäftigt.busy",
+    "kind": "word",
+    "target": "beschäftigt",
+    "base": ["busy", "busy (occupied)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "einsam.lonely",
+    "kind": "word",
+    "target": "einsam",
+    "base": ["lonely", "lonely (alone and sad)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "reparieren.to-repair",
+    "kind": "word",
+    "target": "reparieren",
+    "base": ["to repair", "to fix (repair)"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "wegwerfen.to-throw-away",
+    "kind": "word",
+    "target": "wegwerfen",
+    "base": ["to throw away", "to throw out"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "drücken.to-push-button",
+    "kind": "word",
+    "target": "drücken",
+    "base": ["to push (a button or door)", "to press (a button)"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "der-Schreibtisch.desk",
+    "kind": "word",
+    "target": "der Schreibtisch",
+    "base": ["desk"],
+    "tier": 2,
+    "topics": ["work", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Bleistift.pencil",
+    "kind": "word",
+    "target": "der Bleistift",
+    "base": ["pencil"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Zeitschrift.magazine",
+    "kind": "word",
+    "target": "die Zeitschrift",
+    "base": ["magazine"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Waschmaschine.washing-machine",
+    "kind": "word",
+    "target": "die Waschmaschine",
+    "base": ["washing machine"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Dusche.shower-in-a-bathroom",
+    "kind": "word",
+    "target": "die Dusche",
+    "base": ["shower (in a bathroom)"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Schublade.drawer",
+    "kind": "word",
+    "target": "die Schublade",
+    "base": ["drawer"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Geldbörse.wallet",
+    "kind": "word",
+    "target": "die Geldbörse",
+    "base": ["wallet"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Krawatte.tie-clothing",
+    "kind": "word",
+    "target": "die Krawatte",
+    "base": ["tie (clothing)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Parkplatz.parking-space",
+    "kind": "word",
+    "target": "der Parkplatz",
+    "base": ["parking space", "car park"],
+    "tier": 2,
+    "topics": ["town", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Bahnsteig.platform-at-a-station",
+    "kind": "word",
+    "target": "der Bahnsteig",
+    "base": ["platform (at a station)"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Flug.flight",
+    "kind": "word",
+    "target": "der Flug",
+    "base": ["flight"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Abfahrt.departure",
+    "kind": "word",
+    "target": "die Abfahrt",
+    "base": ["departure"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Einladung.invitation",
+    "kind": "word",
+    "target": "die Einladung",
+    "base": ["invitation"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Krankenschwester.nurse",
+    "kind": "word",
+    "target": "die Krankenschwester",
+    "base": ["nurse"],
+    "tier": 2,
+    "topics": ["body", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Anwalt.lawyer",
+    "kind": "word",
+    "target": "der Anwalt",
+    "base": ["lawyer"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Temperatur.temperature",
+    "kind": "word",
+    "target": "die Temperatur",
+    "base": ["temperature"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-Vertrag.contract",
+    "kind": "word",
+    "target": "der Vertrag",
+    "base": ["contract"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-Verletzung.injury",
+    "kind": "word",
+    "target": "die Verletzung",
+    "base": ["injury"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "sich-setzen.to-sit-down",
+    "kind": "word",
+    "target": "sich setzen",
+    "base": ["to sit down"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "berühren.to-touch",
+    "kind": "word",
+    "target": "berühren",
+    "base": ["to touch"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "aufgeben.to-give-up",
+    "kind": "word",
+    "target": "aufgeben",
+    "base": ["to give up"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "liefern.to-deliver-goods",
+    "kind": "word",
+    "target": "liefern",
+    "base": ["to deliver (goods)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "reservieren.to-reserve",
+    "kind": "word",
+    "target": "reservieren",
+    "base": ["to reserve", "to book"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "perfekt.perfect",
+    "kind": "word",
+    "target": "perfekt",
+    "base": ["perfect"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "in-der-Nähe.nearby",
+    "kind": "word",
+    "target": "in der Nähe",
+    "base": ["nearby", "close by"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "other"
   }
 ]

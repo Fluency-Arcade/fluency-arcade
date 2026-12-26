@@ -22,6 +22,7 @@ import type { ArcadeResultProps } from "@/game/types";
 
 import { Platform, TravellerSprite } from "./Platform";
 
+import game from "@/features/duel/game.module.css";
 import o from "@/features/duel/gameOver.module.css";
 
 import styles from "./ticketOffice.module.css";
@@ -122,7 +123,10 @@ export function ClosedOffice({ state }: { state: DuelState }) {
   const { castSeed, rounds } = state;
 
   return (
-    <div className={`${styles.scene} ${styles.closed}`} aria-hidden="true">
+    <div
+      className={`${game.overStrip} ${styles.scene} ${styles.closed}`}
+      aria-hidden="true"
+    >
       <Platform
         shutter
         stik={<Stik pose="miss" />}

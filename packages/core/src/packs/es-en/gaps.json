@@ -2153,7 +2153,7 @@
     "sentence": "Este regalo es ___ ti.",
     "translation": "This gift is for you.",
     "answer": "para",
-    "options": ["para", "por", "en"]
+    "options": ["para", "hasta", "en"]
   },
   {
     "id": "gap.thanks-help",
@@ -2249,7 +2249,7 @@
     "sentence": "Salgo ___ la puerta.",
     "translation": "I go out through the door.",
     "answer": "por",
-    "options": ["por", "para", "en"]
+    "options": ["por", "con", "en"]
   },
   {
     "id": "gap.go-market-buy-bread",
@@ -4741,7 +4741,7 @@
     "sentence": "Salgo ___ el aeropuerto a las ocho.",
     "translation": "I leave for the airport at eight.",
     "answer": "para",
-    "options": ["para", "por", "en"],
+    "options": ["para", "con", "en"],
     "orders": ["A las ocho salgo para el aeropuerto."],
     "topics": ["travel"]
   },
@@ -4864,5 +4864,305 @@
     "answer": "cajero",
     "options": ["cajero", "tren", "parque"],
     "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.father-always-coffee",
+    "kind": "gap",
+    "tests": "siempre.always",
+    "sentence": "Mi padre ___ bebe café por la mañana.",
+    "translation": "My father always drinks coffee in the morning.",
+    "answer": "siempre",
+    "options": ["siempre", "porque", "sin"],
+    "topics": ["food", "people"]
+  },
+  {
+    "id": "gap.i-want-ice-cream-too",
+    "kind": "gap",
+    "tests": "también.also",
+    "sentence": "Yo ___ quiero un helado.",
+    "translation": "I want an ice cream too.",
+    "answer": "también",
+    "options": ["también", "porque", "sin"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.cinema-but-no-money",
+    "kind": "gap",
+    "tests": "pero.but",
+    "sentence": "Quiero ir al cine, ___ no tengo dinero.",
+    "translation": "I want to go to the cinema, but I have no money.",
+    "answer": "pero",
+    "options": ["pero", "muy", "sin"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.market-with-grandmother-yesterday",
+    "kind": "gap",
+    "tests": "ayer.yesterday",
+    "sentence": "___ fuimos al mercado con mi abuela.",
+    "translation": "Yesterday we went to the market with my grandmother.",
+    "answer": "Ayer",
+    "options": ["Ayer", "Muy", "Sin"],
+    "topics": ["shopping", "people"]
+  },
+  {
+    "id": "gap.bus-almost-full",
+    "kind": "gap",
+    "tests": "casi.almost",
+    "sentence": "El autobús está ___ lleno.",
+    "translation": "The bus is almost full.",
+    "answer": "casi",
+    "options": ["casi", "con", "ayer"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.maybe-doctor-tomorrow",
+    "kind": "gap",
+    "tests": "quizás.maybe",
+    "sentence": "___ voy al médico mañana.",
+    "translation": "Maybe I will go to the doctor tomorrow.",
+    "answer": "Quizás",
+    "options": ["Quizás", "Sin", "Con"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.head-hurts-since-morning",
+    "kind": "gap",
+    "tests": "la-cabeza.head",
+    "sentence": "Me duele la ___ desde esta mañana.",
+    "translation": "My head has hurt since this morning.",
+    "answer": "cabeza",
+    "options": ["cabeza", "maleta", "oficina"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.stomach-hurts-after-eating",
+    "kind": "gap",
+    "tests": "el-estómago.stomach",
+    "sentence": "Después de comer me duele el ___.",
+    "translation": "After eating, my stomach hurts.",
+    "answer": "estómago",
+    "options": ["estómago", "pasaporte", "jefe"],
+    "topics": ["body", "food"]
+  },
+  {
+    "id": "gap.boss-in-the-office",
+    "kind": "gap",
+    "tests": "el-jefe.boss",
+    "sentence": "Mi ___ trabaja en la oficina del tercer piso.",
+    "translation": "My boss works in the office on the third floor.",
+    "answer": "jefe",
+    "options": ["jefe", "pasaporte", "dolor"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.show-passport-at-border",
+    "kind": "gap",
+    "tests": "el-pasaporte.passport",
+    "sentence": "En el aeropuerto tengo que enseñar el ___.",
+    "translation": "At the airport I have to show my passport.",
+    "answer": "pasaporte",
+    "options": ["pasaporte", "estómago", "jefe"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.parents-work-in-city-centre-office",
+    "kind": "gap",
+    "tests": "los-padres.parents",
+    "sentence": "Mis ___ trabajan en una oficina del centro.",
+    "translation": "My parents work in an office in the city centre.",
+    "answer": "padres",
+    "options": ["padres", "zapatos", "dientes"],
+    "topics": ["work", "people"]
+  },
+  {
+    "id": "gap.bus-driver-is-very-kind",
+    "kind": "gap",
+    "tests": "el-conductor.driver",
+    "sentence": "El ___ del autobús es muy amable.",
+    "translation": "The bus driver is very kind.",
+    "answer": "conductor",
+    "options": ["conductor", "estómago", "pasaporte"],
+    "topics": ["work", "travel"]
+  },
+  {
+    "id": "gap.boss-answers-mobile-in-meetings",
+    "kind": "gap",
+    "tests": "el-móvil.mobile-phone",
+    "sentence": "Mi jefe siempre contesta el ___ en las reuniones.",
+    "translation": "My boss always answers his mobile phone in meetings.",
+    "answer": "móvil",
+    "options": ["móvil", "estómago", "pasaporte"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.doctor-gives-test-result-today",
+    "kind": "gap",
+    "tests": "el-resultado.result",
+    "sentence": "El médico me da hoy el ___ de la prueba.",
+    "translation": "The doctor gives me the result of the test today.",
+    "answer": "resultado",
+    "options": ["resultado", "estómago", "pasaporte"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.where-does-it-hurt-back",
+    "kind": "gap",
+    "tests": "dónde.where",
+    "sentence": "¿___ te duele? Me duele la espalda.",
+    "translation": "Where does it hurt? My back hurts.",
+    "answer": "Dónde",
+    "options": ["Dónde", "Quién", "Por"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.how-much-does-bus-driver-earn",
+    "kind": "gap",
+    "tests": "cuánto.how-much",
+    "sentence": "¿___ gana un conductor de autobús al mes?",
+    "translation": "How much does a bus driver earn a month?",
+    "answer": "Cuánto",
+    "options": ["Cuánto", "Dónde", "Quién"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.boss-and-i-work-together-on-project",
+    "kind": "gap",
+    "tests": "juntos.together",
+    "sentence": "Mi jefe y yo trabajamos ___ en el mismo proyecto.",
+    "translation": "My boss and I work together on the same project.",
+    "answer": "juntos",
+    "options": ["juntos", "azules", "calientes"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.after-work-everything-hurts",
+    "kind": "gap",
+    "tests": "todo.everything",
+    "sentence": "Después del trabajo me duele ___.",
+    "translation": "After work everything hurts.",
+    "answer": "todo",
+    "options": ["todo", "nadie", "ayer"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.legs-hurt-after-running",
+    "kind": "gap",
+    "tests": "la-pierna.leg",
+    "sentence": "Después de correr me duele la ___.",
+    "translation": "After running my leg hurts.",
+    "answer": "pierna",
+    "options": ["pierna", "oficina", "maleta"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.salary-paid-last-day-of-month",
+    "kind": "gap",
+    "tests": "el-sueldo.salary",
+    "sentence": "Me pagan el ___ el último día del mes.",
+    "translation": "They pay me my salary on the last day of the month.",
+    "answer": "sueldo",
+    "options": ["sueldo", "cuello", "hombro"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.my-computer-on-desk-office",
+    "kind": "gap",
+    "tests": "el-escritorio.desk",
+    "sentence": "Mi ordenador está sobre el ___ de la oficina.",
+    "translation": "My computer is on the desk in the office.",
+    "answer": "escritorio",
+    "options": ["escritorio", "río", "mar"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.read-magazine-while-wait-for-train-station",
+    "kind": "gap",
+    "tests": "la-revista.magazine",
+    "sentence": "Leo una ___ mientras espero el tren en la estación.",
+    "translation": "I read a magazine while I wait for the train at the station.",
+    "answer": "revista",
+    "options": ["revista", "cebolla", "ventana"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.today-s-temperature-twenty-degrees",
+    "kind": "gap",
+    "tests": "la-temperatura.temperature",
+    "sentence": "La ___ de hoy es de veinte grados.",
+    "translation": "Today's temperature is twenty degrees.",
+    "answer": "temperatura",
+    "options": ["temperatura", "cocina", "escuela"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.it-sunny-so-put-cap-on-my-head",
+    "kind": "gap",
+    "tests": "la-gorra.cap-with-a-peak",
+    "sentence": "Hace sol, así que me pongo la ___ en la cabeza.",
+    "translation": "It is sunny, so I put the cap on my head.",
+    "answer": "gorra",
+    "options": ["gorra", "botella", "puerta"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.it-cold-going-put-on-my-coat",
+    "kind": "gap",
+    "tests": "ponerse.to-put-on-clothes",
+    "sentence": "Hace frío, voy a ___ el abrigo.",
+    "translation": "It is cold, I am going to put on my coat.",
+    "topics": ["shopping"],
+    "answer": "ponerme",
+    "options": ["ponerme", "divertirme", "sentarme"]
+  },
+  {
+    "id": "gap.tomorrow-have-interview-need-new-suit",
+    "kind": "gap",
+    "tests": "el-traje.suit-clothing",
+    "sentence": "Mañana tengo una entrevista y necesito un ___ nuevo.",
+    "translation": "Tomorrow I have an interview and I need a new suit.",
+    "answer": "traje",
+    "options": ["traje", "hueso", "puente"],
+    "topics": ["work", "shopping"]
+  },
+  {
+    "id": "gap.train-leaves-soon-hurry-up",
+    "kind": "gap",
+    "tests": "pronto.soon",
+    "sentence": "El tren sale ___, date prisa.",
+    "translation": "The train leaves soon, hurry up.",
+    "answer": "pronto",
+    "options": ["pronto", "ayer", "nunca"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.call-me-when-you-get-airport",
+    "kind": "gap",
+    "tests": "cuando.when-joining-two-parts-of-a-sentence",
+    "sentence": "Llámame ___ llegues al aeropuerto.",
+    "translation": "Call me when you get to the airport.",
+    "answer": "cuando",
+    "options": ["cuando", "contra", "pronto"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.team-plays-against-barcelona-on-saturday",
+    "kind": "gap",
+    "tests": "contra.against",
+    "sentence": "El equipo juega ___ el Barcelona el sábado.",
+    "translation": "The team plays against Barcelona on Saturday.",
+    "answer": "contra",
+    "options": ["contra", "cuando", "pronto"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.my-brother-very-slim-he-hardly-eats-weighs-little",
+    "kind": "gap",
+    "tests": "delgado.slim",
+    "sentence": "Mi hermano es muy ___: casi no come y pesa poco.",
+    "translation": "My brother is very slim: he hardly eats and weighs little.",
+    "answer": "delgado",
+    "options": ["delgado", "estrecho", "vacío"],
+    "topics": ["body", "people"]
   }
 ]

@@ -344,18 +344,6 @@
   letter-spacing: calc(2px * var(--s));
 }
 
-/* ---------- The HUD ---------- */
-
-.waveLine {
-  display: flex;
-  gap: calc(14px * var(--s));
-}
-
-.waveNum {
-  font-weight: 700;
-  color: var(--ink);
-}
-
 /* HOW TO PLAY's EASY step: the right pick on its marked tile, room either side of its word. */
 .stepPick {
   padding-inline: calc(5px * var(--s));
@@ -640,7 +628,7 @@
   }
 
   .overStrip {
-    height: calc(60 * var(--art));
+    height: var(--over-strip);
   }
 
   .mob {

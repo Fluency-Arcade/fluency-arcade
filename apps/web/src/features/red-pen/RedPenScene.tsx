@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { Stik } from "../coach/Stik.tsx";
 
+import game from "../duel/game.module.css";
 import p from "./redPen.module.css";
 
 /**
@@ -41,6 +42,26 @@ export function RedPenScene({
       <span key={fxKey} className={p.teacher} aria-hidden="true">
         <Stik pose={pose} reactMs={reactMs} className={p.stik} />
         <span className={`${p.pen} ${pose === "right" ? p.penUp : ""}`} />
+      </span>
+    </div>
+  );
+}
+
+/** Game over's strip over the result: the classroom without its board, Stik wincing beside his pen. */
+export function RedPenStrip() {
+  return (
+    <div
+      className={`${game.overStrip} ${p.scene} ${p.strip}`}
+      aria-hidden="true"
+    >
+      <span className={p.art}>
+        <span className={p.clock} />
+        <span className={p.window} />
+        <span className={p.floor} />
+      </span>
+      <span className={p.teacher}>
+        <Stik pose="miss" className={p.stik} />
+        <span className={p.pen} />
       </span>
     </div>
   );

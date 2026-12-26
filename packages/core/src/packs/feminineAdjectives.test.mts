@@ -25,7 +25,7 @@ const ES: Record<string, string> = Object.fromEntries(
   cansado oscuro guapo sucio corto falso famoso vacío aburrido feo izquierdo lento cercano pesado barato sano amarillo
   abierto tímido seco caro curioso extranjero delicioso afortunado celoso agradecido generoso sabio hambriento segundo nervioso
   orgulloso contento profundo gordo cómodo ciego fresco desnudo romántico sincero atractivo positivo negativo soltero
-  moderno típico furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado`
+  moderno típico enfadado sorprendido delgado estrecho furioso valioso injusto incómodo mojado despistado distraído terco testarudo harto apretado ajustado`
     .split(/\s+/)
     .map((m) => [m, m.replace(/o$/, "a")]),
 );
@@ -40,6 +40,9 @@ const FR: Record<string, string> = {
   nouveau: "nouvelle",
   dernier: "dernière",
   perdu: "perdue",
+  surpris: "surprise",
+  étroit: "étroite",
+  épais: "épaisse",
   premier: "première",
   vieux: "vieille",
   beau: "belle",
@@ -129,7 +132,7 @@ const PL: Record<string, string> = Object.fromEntries(
   ciemny specjalny szybki zaskoczony ulubiony zazdrosny główny zamknięty bogaty żywy krótki niebieski uroczy
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
-  kwaśny smaczny`
+  wąski kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );
@@ -148,7 +151,18 @@ const packs = [
     matching: esMatching,
     feminine: ES,
     masculineEnding: /o$/,
-    notAdjectives: ["temprano"],
+    notAdjectives: [
+      "temprano",
+      "pero",
+      "todo",
+      "mucho",
+      "dentro",
+      "debajo",
+      "abajo",
+      "cuánto",
+      "cuando",
+      "pronto",
+    ],
   },
   {
     name: "fr-en",
