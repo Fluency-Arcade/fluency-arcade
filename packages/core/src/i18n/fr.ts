@@ -223,7 +223,7 @@ export const fr = {
     tileRow: "Mots à placer",
   },
   pressEnter: "OU APPUIE SUR ENTRÉE",
-  countdownGo: "C'EST PARTI !",
+  countdownGo: "GO !",
   go: "GO",
   you: "TOI",
   best: "MEILLEUR {score}",

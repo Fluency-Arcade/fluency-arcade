@@ -1308,6 +1308,61 @@ for (const size of [
   });
 }
 
+// GO is a word, as long as its language makes it (Polish START!): in Letter
+// soup, whose pot is narrower than the screen, and Road signs' scene.
+for (const lang of ["fr", "de", "pl"] as const) {
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 1280, height: 800 },
+  ]) {
+    test(`GO is whole inside the screen at ${String(size.width)}x${String(size.height)} in ${lang} (#1349)`, async ({
+      page,
+      context,
+    }) => {
+      const words = textIn(lang);
+
+      await context.addCookies([
+        {
+          name: PACK_COOKIE,
+          value: `en-${lang}`,
+          domain: "localhost",
+          path: "/",
+        },
+      ]);
+      await page.setViewportSize(size);
+      await page.clock.install();
+
+      for (const path of ["/arcade/letter-soup", "/arcade/road-signs"]) {
+        await page.goto(path);
+        const ready = page.getByRole("button", {
+          name: words("start"),
+          exact: true,
+        });
+
+        await expectHydrated(ready);
+        await page.clock.pauseAt(
+          await page.evaluate(() => Date.now() + 60_000),
+        );
+        await ready.click();
+
+        const go = page
+          .locator('[aria-live="assertive"]')
+          .getByText(words("countdownGo"), { exact: true });
+
+        await expect(async () => {
+          if (!(await go.isVisible())) {
+            await page.clock.fastForward(100);
+          }
+
+          await expect(go).toBeVisible({ timeout: 100 });
+        }).toPass({ intervals: [0], timeout: 20_000 });
+        await expect(go).toBeInViewport({ ratio: 1 });
+        await page.clock.resume();
+      }
+    });
+  }
+}
+
 test("Ticket office's REPLAY and SLOWER are icon buttons on one row, on a phone and on a desktop (#1347)", async ({
   page,
 }) => {
@@ -2843,6 +2898,7 @@ for (const phone of [
 // sideways gives them the width the pot leaves, never more.
 for (const size of [
   { width: 1280, height: 800 },
+  { width: 1366, height: 625 },
   { width: 844, height: 390 },
   { width: 667, height: 375 },
 ]) {

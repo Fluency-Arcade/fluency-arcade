@@ -16,7 +16,7 @@ export function ArcadeCountdown({ count }: { count: number }) {
       {/* Keyed so each number beats in. */}
       <span
         key={count}
-        className={`${styles.countGo} ${count > 0 ? styles.arcadeNumber : ""}`}
+        className={`${styles.countGo} ${count > 0 ? styles.arcadeNumber : styles.arcadeGo}`}
       >
         {count > 0 ? count : t("countdownGo")}
       </span>

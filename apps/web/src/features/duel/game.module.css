@@ -666,6 +666,15 @@
   text-align: center;
 }
 
+/* GO is a word (Polish START!): smaller than the numbers, in a box as tall
+   as theirs, so the longest language's fits the narrowest phone's scene. */
+.arcadeGo {
+  padding-inline: calc(20px * var(--s));
+  font-size: clamp(48px, 16vw, calc(84px * var(--s)));
+  line-height: clamp(calc(76px * var(--s)), 22vw, calc(140px * var(--s)));
+  white-space: nowrap;
+}
+
 @keyframes countBeat {
   from {
     transform: scale(1.5);
@@ -1384,6 +1393,11 @@
   .countGo {
     padding: calc(6px * var(--s)) calc(20px * var(--s));
     font-size: calc(56px * var(--s));
+  }
+
+  .arcadeGo {
+    font-size: calc(44px * var(--s));
+    line-height: calc(56px * var(--s));
   }
 
   .ready .startButton {
