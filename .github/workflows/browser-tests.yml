@@ -2,15 +2,12 @@
 # `--shard`, one check per shard. Each job starts its own throwaway
 # Postgres behind Neon's local HTTP proxy, migrates it and throws it away with the job: nothing
 # here talks to Neon's cloud. No retries: a flaky test is fixed or removed (docs/standards/testing.md §9).
-# A push to main runs no tests: it only saves the browsers' cache, as a run restores caches only from
-# its own ref and the default branch's (#1260).
+# The browsers come from the cache browser-cache.yml saves on main.
 name: Browser tests
 
 on:
   pull_request:
   merge_group:
-  push:
-    branches: [main]
 
 concurrency:
   group: browser-tests-${{ github.event.pull_request.number || github.ref }}
@@ -20,41 +17,8 @@ permissions:
   contents: read
 
 jobs:
-  browser-cache:
-    name: Browser cache (${{ matrix.browser }})
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, webkit]
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: ./.github/actions/setup
-
-      - name: Playwright version
-        id: playwright
-        run: echo "version=$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      # Same path and key as the tests below. On a miss the action saves the cache when the job ends.
-      - name: Cache the browser
-        id: browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ matrix.browser }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-          lookup-only: true
-
-      - name: Install the browser
-        if: steps.browsers.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm --filter @fluency-arcade/web exec playwright install ${{ matrix.browser }}
-
   browser-tests:
     name: Browser tests (${{ matrix.label }}, ${{ matrix.shard }} of ${{ matrix.total }})
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:

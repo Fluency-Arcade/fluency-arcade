@@ -1,0 +1,42 @@
+# Saves the browsers the E2E tests use (browser-tests.yml) to main's cache, as a run restores caches only
+# from its own ref and the default branch's (#1260). Its setup step saves main's pnpm cache the same way.
+name: Browser cache
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  browser-cache:
+    name: Browser cache (${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/setup
+
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      # Same path and key as browser-tests.yml. On a miss the action saves the cache when the job ends.
+      - name: Cache the browser
+        id: browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ matrix.browser }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+          lookup-only: true
+
+      - name: Install the browser
+        if: steps.browsers.outputs.cache-hit != 'true'
+        timeout-minutes: 10
+        run: pnpm --filter @fluency-arcade/web exec playwright install ${{ matrix.browser }}
