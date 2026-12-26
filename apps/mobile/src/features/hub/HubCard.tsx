@@ -18,7 +18,9 @@ const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
  * `onPress` the card opens nothing; `still` is a frame still loading, kept
  * from screen readers. The icon sits at the left of a slot as wide as the
  * widest hub icon, so every card's name starts at the same x (the web's
- * `.cardIcon`, #1117).
+ * `.cardIcon`, #1117). The name stays on one line, smaller when the row is
+ * too narrow for it (S'ENTRAÎNER broke after its ninth letter on a 320dp
+ * phone, #1344); the row gives it its width, so the fit is measured right.
  */
 export function HubCard({
   icon,
@@ -51,7 +53,13 @@ export function HubCard({
   const parts = (
     <>
       <View style={styles.icon}>{icon}</View>
-      <Text style={[styles.name, { color: ink }]}>{name}</Text>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={[styles.name, { color: ink }]}
+      >
+        {name}
+      </Text>
       <PixelArt rows={CHEVRON_ROWS} px={4} color={ink} />
       {badge && (
         <Text

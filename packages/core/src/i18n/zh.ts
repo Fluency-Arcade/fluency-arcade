@@ -822,6 +822,7 @@ export const zh = {
     pageTitle: "学习",
     hubLabel: "学习菜单",
     title: "学习",
+    practise: "练习",
     sessionTitle: "学习 · {set}",
     flashcards: "闪卡",
     wordbook: "单词本",

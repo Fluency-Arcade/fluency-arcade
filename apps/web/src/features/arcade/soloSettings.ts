@@ -12,7 +12,8 @@ import {
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
 
-import { storedSetting } from "../../lib/storedSetting";
+// Relative imports, so `node --test` can load it (soloSettings.test.mts).
+import { storedSetting } from "../../lib/storedSetting.ts";
 
 /**
  * The shared difficulty and direction, kept in this browser (ADR 0011). A
@@ -83,18 +84,11 @@ export function useGameDifficulty(game: ArcadeGame | null) {
 }
 
 /**
- * The level check's result (#1247): the shared difficulty, which study and
- * practice use. An arcade game still on the shared one keeps the one it
- * plays now, so the check changes no arcade game's difficulty.
+ * The level check's result: the shared difficulty, which study and practice
+ * use. An arcade game whose difficulty the player never changed has none of
+ * its own, so it starts on the level found; a game they set keeps its own
+ * (#1344).
  */
 export function setLevelDifficulty(d: Difficulty) {
-  const played = difficultySetting.read();
-
-  for (const own of Object.values(OWN_DIFFICULTY)) {
-    if (own.read() === "unset") {
-      own.set(played);
-    }
-  }
-
   difficultySetting.set(d);
 }

@@ -30,7 +30,7 @@ function screens(t: Translator) {
   return {
     arcade: { name: t("nav.arcade"), strip: n.areaArcade },
     studyHub: { name: t("study.title"), strip: n.areaStudy },
-    study: { name: t("study.title"), strip: n.areaStudy },
+    study: { name: t("study.practise"), strip: n.areaStudy },
     lessons: { name: t("lessons.title"), strip: n.areaStudy },
     story: { name: t("story.title"), strip: n.areaStory },
     wordbook: { name: t("wordbook.title"), strip: n.areaStudy },

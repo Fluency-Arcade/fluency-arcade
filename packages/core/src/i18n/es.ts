@@ -835,6 +835,7 @@ export const es = {
     pageTitle: "Estudio",
     hubLabel: "Menú de estudio",
     title: "ESTUDIO",
+    practise: "PRACTICAR",
     sessionTitle: "ESTUDIO · {set}",
     flashcards: "Tarjetas",
     wordbook: "CUADERNO",
