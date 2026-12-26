@@ -6940,5 +6940,115 @@
     "answer": "Gepäck",
     "options": ["Gepäck", "Wetter", "Rathaus"],
     "topics": ["travel"]
+  },
+  {
+    "id": "gap.my-computer-on-desk-office",
+    "kind": "gap",
+    "tests": "der-Schreibtisch.desk",
+    "sentence": "Mein Computer steht auf dem ___ im Büro.",
+    "translation": "My computer is on the desk in the office.",
+    "answer": "Schreibtisch",
+    "options": ["Schreibtisch", "Fluss", "Berg"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.dirty-laundry-goes-into-washing-machine",
+    "kind": "gap",
+    "tests": "die-Waschmaschine.washing-machine",
+    "sentence": "Die schmutzige Wäsche kommt in die ___.",
+    "translation": "The dirty laundry goes into the washing machine.",
+    "answer": "Waschmaschine",
+    "options": ["Waschmaschine", "Kirche", "Brücke"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.suit-he-wears-red-tie",
+    "kind": "gap",
+    "tests": "die-Krawatte.tie-clothing",
+    "sentence": "Zum Anzug trägt er eine rote ___.",
+    "translation": "With the suit he wears a red tie.",
+    "answer": "Krawatte",
+    "options": ["Krawatte", "Zeitung", "Suppe"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.cannot-find-parking-space-front-of-supermarket",
+    "kind": "gap",
+    "tests": "der-Parkplatz.parking-space",
+    "sentence": "Ich finde keinen ___ vor dem Supermarkt.",
+    "translation": "I cannot find a parking space in front of the supermarket.",
+    "answer": "Parkplatz",
+    "options": ["Parkplatz", "Regen", "Fluss"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.train-about-leave-from-platform",
+    "kind": "gap",
+    "tests": "der-Bahnsteig.platform-at-a-station",
+    "sentence": "Der Zug fährt gleich von diesem ___ ab.",
+    "translation": "The train is about to leave from this platform.",
+    "answer": "Bahnsteig",
+    "options": ["Bahnsteig", "Hund", "Teller"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.please-sign-contract-here",
+    "kind": "gap",
+    "tests": "der-Vertrag.contract",
+    "sentence": "Bitte unterschreiben Sie hier den ___.",
+    "translation": "Please sign the contract here.",
+    "answer": "Vertrag",
+    "options": ["Vertrag", "Wind", "Kuchen"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.would-like-reserve-table-for-evening",
+    "kind": "gap",
+    "tests": "reservieren.to-reserve",
+    "sentence": "Ich möchte einen Tisch für heute Abend ___.",
+    "translation": "I would like to reserve a table for this evening.",
+    "answer": "reservieren",
+    "options": ["reservieren", "schlafen", "regnen"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.weather-today-perfect-for-walk",
+    "kind": "gap",
+    "tests": "perfekt.perfect",
+    "sentence": "Das Wetter ist heute ___ für einen Spaziergang.",
+    "translation": "The weather today is perfect for a walk.",
+    "answer": "perfekt",
+    "options": ["perfekt", "gestern", "nie"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.we-need-lawyer-check-contract",
+    "kind": "gap",
+    "tests": "der-Anwalt.lawyer",
+    "sentence": "Wir brauchen einen ___, um den Vertrag zu prüfen.",
+    "translation": "We need a lawyer to check the contract.",
+    "answer": "Anwalt",
+    "options": ["Anwalt", "Löffel", "Mond"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.supermarket-delivers-shopping-home",
+    "kind": "gap",
+    "tests": "liefern.to-deliver-goods",
+    "sentence": "Der Supermarkt ___ die Einkäufe nach Hause.",
+    "translation": "The supermarket delivers the shopping home.",
+    "answer": "liefert",
+    "options": ["liefert", "blüht", "schneit"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.after-fall-he-has-injury-his-leg",
+    "kind": "gap",
+    "tests": "die-Verletzung.injury",
+    "sentence": "Nach dem Sturz hat er eine ___ am Bein.",
+    "translation": "After the fall he has an injury to his leg.",
+    "answer": "Verletzung",
+    "options": ["Verletzung", "Wolke", "Gabel"],
+    "topics": ["body"]
   }
 ]

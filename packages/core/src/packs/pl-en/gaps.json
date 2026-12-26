@@ -5303,5 +5303,155 @@
     "answer": "krzesło",
     "options": ["krzesło", "słońce", "morze"],
     "topics": ["home"]
+  },
+  {
+    "id": "gap.for-lunch-ate-delicious-soup",
+    "kind": "gap",
+    "tests": "zupa.soup",
+    "sentence": "Na obiad zjadłem pyszną ___.",
+    "translation": "For lunch I ate a delicious soup.",
+    "answer": "zupę",
+    "options": ["zupę", "książkę", "szafę"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.for-supper-will-have-bread-cheese",
+    "kind": "gap",
+    "tests": "ser.cheese",
+    "sentence": "Na kolację zjem chleb z ___.",
+    "translation": "For supper I will have bread with cheese.",
+    "answer": "serem",
+    "options": ["serem", "oknem", "samochodem"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.my-computer-on-desk-office",
+    "kind": "gap",
+    "tests": "biurko.desk",
+    "sentence": "Mój komputer stoi na ___ w biurze.",
+    "translation": "My computer is on the desk in the office.",
+    "answer": "biurku",
+    "options": ["biurku", "rzece", "morzu"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.winter-wear-warm-cap-on-my-head",
+    "kind": "gap",
+    "tests": "czapka.cap",
+    "sentence": "Zimą na głowie noszę ciepłą ___.",
+    "translation": "In winter I wear a warm cap on my head.",
+    "answer": "czapkę",
+    "options": ["czapkę", "kurtkę", "sukienkę"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.summer-we-swim-lake",
+    "kind": "gap",
+    "tests": "jezioro.lake",
+    "sentence": "W lecie pływamy w ___.",
+    "translation": "In summer we swim in the lake.",
+    "answer": "jeziorze",
+    "options": ["jeziorze", "kuchni", "piekarni"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.going-pool-because-like-swimming",
+    "kind": "gap",
+    "tests": "basen.swimming-pool",
+    "sentence": "Idę na ___, bo lubię pływać.",
+    "translation": "I am going to the pool because I like swimming.",
+    "answer": "basen",
+    "options": ["basen", "dworzec", "koncert"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.train-kraków-leaves-from-platform-three",
+    "kind": "gap",
+    "tests": "peron.platform-at-a-station",
+    "sentence": "Pociąg do Krakowa odjeżdża z trzeciego ___.",
+    "translation": "The train to Kraków leaves from platform three.",
+    "answer": "peronu",
+    "options": ["peronu", "stołu", "lasu"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.go-work-by-metro",
+    "kind": "gap",
+    "tests": "metro.underground-train",
+    "sentence": "Do pracy jadę ___.",
+    "translation": "I go to work by metro.",
+    "answer": "metrem",
+    "options": ["metrem", "kotem", "domem"],
+    "topics": ["travel", "work"]
+  },
+  {
+    "id": "gap.children-playing-on-pavement-front-of-house",
+    "kind": "gap",
+    "tests": "chodnik.pavement",
+    "sentence": "Dzieci bawią się na ___ przed domem.",
+    "translation": "The children are playing on the pavement in front of the house.",
+    "answer": "chodniku",
+    "options": ["chodniku", "herbacie", "pogodzie"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.will-buy-new-book-bookshop",
+    "kind": "gap",
+    "tests": "księgarnia.bookshop",
+    "sentence": "Nową książkę kupię w ___.",
+    "translation": "I will buy the new book in the bookshop.",
+    "answer": "księgarni",
+    "options": ["księgarni", "piekarni", "aptece"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.asked-waiter-for-bill",
+    "kind": "gap",
+    "tests": "kelner.waiter",
+    "sentence": "Poprosiłem ___ o rachunek.",
+    "translation": "I asked the waiter for the bill.",
+    "answer": "kelnera",
+    "options": ["kelnera", "zupę", "jezioro"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.hospital-kind-nurse-takes-my-temperature",
+    "kind": "gap",
+    "tests": "pielęgniarka.nurse",
+    "sentence": "W szpitalu mierzy mi temperaturę miła ___.",
+    "translation": "In the hospital a kind nurse takes my temperature.",
+    "answer": "pielęgniarka",
+    "options": ["pielęgniarka", "lampa", "trawa"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.we-going-on-but-get-off-next-stop",
+    "kind": "gap",
+    "tests": "wysiadać.to-get-off-a-bus-or-train",
+    "sentence": "Jedziemy dalej, ale ja ___ na następnym przystanku.",
+    "translation": "We are going on, but I get off at the next stop.",
+    "answer": "wysiadam",
+    "options": ["wysiadam", "piszę", "gotuję"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.like-shopping-but-do-not-want-spend-too-much-money",
+    "kind": "gap",
+    "tests": "wydawać.to-spend-money",
+    "sentence": "Lubię zakupy, ale nie chcę ___ zbyt dużo pieniędzy.",
+    "translation": "I like shopping, but I do not want to spend too much money.",
+    "answer": "wydawać",
+    "options": ["wydawać", "spać", "pływać"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.street-very-narrow-car-will-not-fit",
+    "kind": "gap",
+    "tests": "wąski.narrow",
+    "sentence": "Ta ulica jest bardzo ___, samochód się nie zmieści.",
+    "translation": "This street is very narrow, the car will not fit.",
+    "answer": "wąska",
+    "options": ["wąska", "głodna", "późna"],
+    "topics": ["town"]
   }
 ]

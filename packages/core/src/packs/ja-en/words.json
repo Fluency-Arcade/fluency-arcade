@@ -10978,5 +10978,242 @@
     "base": ["to pull", "to draw (pull)"],
     "tier": 2,
     "wordType": "verb"
+  },
+  {
+    "id": "箱.box",
+    "kind": "word",
+    "target": "箱",
+    "reading": "はこ",
+    "base": ["box"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "瓶.bottle",
+    "kind": "word",
+    "target": "瓶",
+    "reading": "びん",
+    "base": ["bottle"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "コップ.glass-for-drinking",
+    "kind": "word",
+    "target": "コップ",
+    "base": ["glass (for drinking)", "cup"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "フォーク.fork",
+    "kind": "word",
+    "target": "フォーク",
+    "base": ["fork"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ソファ.sofa",
+    "kind": "word",
+    "target": "ソファ",
+    "base": ["sofa"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "洗濯機.washing-machine",
+    "kind": "word",
+    "target": "洗濯機",
+    "reading": "せんたくき",
+    "base": ["washing machine"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スープ.soup",
+    "kind": "word",
+    "target": "スープ",
+    "base": ["soup"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "チーズ.cheese",
+    "kind": "word",
+    "target": "チーズ",
+    "base": ["cheese"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ボール.ball",
+    "kind": "word",
+    "target": "ボール",
+    "base": ["ball"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スーツケース.suitcase",
+    "kind": "word",
+    "target": "スーツケース",
+    "base": ["suitcase"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "プール.swimming-pool",
+    "kind": "word",
+    "target": "プール",
+    "base": ["swimming pool"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "バス停.bus-stop",
+    "kind": "word",
+    "target": "バス停",
+    "reading": "バスてい",
+    "base": ["bus stop"],
+    "tier": 1,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "市役所.city-hall",
+    "kind": "word",
+    "target": "市役所",
+    "reading": "しやくしょ",
+    "base": ["city hall"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "広場.square-in-a-town",
+    "kind": "word",
+    "target": "広場",
+    "reading": "ひろば",
+    "base": ["square (in a town)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "弁護士.lawyer",
+    "kind": "word",
+    "target": "弁護士",
+    "reading": "べんごし",
+    "base": ["lawyer"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "患者.patient-of-a-doctor",
+    "kind": "word",
+    "target": "患者",
+    "reading": "かんじゃ",
+    "base": ["patient (of a doctor)"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "会話.conversation",
+    "kind": "word",
+    "target": "会話",
+    "reading": "かいわ",
+    "base": ["conversation"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "味.taste",
+    "kind": "word",
+    "target": "味",
+    "reading": "あじ",
+    "base": ["taste", "flavour"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "痛み.pain",
+    "kind": "word",
+    "target": "痛み",
+    "reading": "いたみ",
+    "base": ["pain"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "匂い.smell",
+    "kind": "word",
+    "target": "匂い",
+    "reading": "におい",
+    "base": ["smell"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "違い.difference",
+    "kind": "word",
+    "target": "違い",
+    "reading": "ちがい",
+    "base": ["difference"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "飛ぶ.to-fly",
+    "kind": "word",
+    "target": "飛ぶ",
+    "reading": "とぶ",
+    "base": ["to fly"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "捕まえる.to-catch-a-person-or-animal",
+    "kind": "word",
+    "target": "捕まえる",
+    "reading": "つかまえる",
+    "base": ["to catch (a person or animal)"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "結婚する.to-marry",
+    "kind": "word",
+    "target": "結婚する",
+    "reading": "けっこんする",
+    "base": ["to marry", "to get married"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "verb"
+  },
+  {
+    "id": "持ってくる.to-bring-a-thing",
+    "kind": "word",
+    "target": "持ってくる",
+    "reading": "もってくる",
+    "base": ["to bring (a thing)"],
+    "tier": 2,
+    "wordType": "verb"
   }
 ]
