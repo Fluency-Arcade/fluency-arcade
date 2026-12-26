@@ -13,24 +13,32 @@ import { boardStyles } from "./boardStyles";
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { ProgressCharts } from "./ProgressCharts";
 
+/** Weeks to lay the skeleton's unseen lines out with, as long as an account's usual ones. */
+const STILL_WEEKS: WordbookBoards["weeks"] = [10, 12, 14, 16, 18, 28].map(
+  (solid) => ({ solid, right: solid / 50 }),
+);
+
 /**
  * PROGRESS (board Wb52Progress, narrow): one count per label in the list's
  * order, two to a row, each scrolling to its group (one with no items has
  * none), over the SOLID ITEMS and RIGHT ANSWERS charts. In the
  * account's first week, a line takes the charts' place. ALL PROGRESS
- * under them opens the Progress page.
+ * under them opens the Progress page. While the Wordbook loads (`loaded`
+ * null) it is its own skeleton: the names in place and flat blocks over the
+ * numbers' and charts' own lines, so nothing jumps when they arrive.
  */
 export function ProgressBoard({
-  counts,
-  weeks,
-  onJump,
+  loaded,
 }: {
-  /** The list's label counts. */
-  counts: Record<Label, number>;
-  weeks: WordbookBoards["weeks"];
-  onJump: (label: Label) => void;
+  loaded: {
+    /** The list's label counts. */
+    counts: Record<Label, number>;
+    weeks: WordbookBoards["weeks"];
+    onJump: (label: Label) => void;
+  } | null;
 }) {
   const t = useTranslations();
+  const weeks = loaded?.weeks ?? STILL_WEEKS;
   const firstWeek = weeks.length <= 1;
 
   return (
@@ -39,7 +47,7 @@ export function ProgressBoard({
         <Text accessibilityRole="header" style={boardStyles.title}>
           {t("wordbook.progress.title")}
         </Text>
-        <Text style={boardStyles.since}>
+        <Text style={[boardStyles.since, !loaded && styles.unseen]}>
           {firstWeek
             ? t("wordbook.progress.firstWeek")
             : t("wordbook.progress.weeks", { n: weeks.length })}
@@ -48,6 +56,7 @@ export function ProgressBoard({
       <View style={styles.counts}>
         {LABELS.map((label) => {
           const name = t(`wordbook.labels.${label}`);
+          const count = loaded?.counts[label];
           const style = [styles.count, { backgroundColor: LABEL_COLOR[label] }];
           const inner = (
             <>
@@ -55,20 +64,24 @@ export function ProgressBoard({
                 <LabelMeter label={label} size={6} />
                 <Text style={styles.countLabel}>{name}</Text>
               </View>
-              <Text style={styles.countN}>{counts[label]}</Text>
+              <View style={!loaded && styles.countBlock}>
+                <Text style={[styles.countN, !loaded && styles.unseen]}>
+                  {count ?? "00"}
+                </Text>
+              </View>
             </>
           );
 
           // A label with no items has no group to jump to.
-          return counts[label] > 0 ? (
+          return loaded && count ? (
             <Pressable
               key={label}
               accessibilityRole="button"
               accessibilityLabel={t("wordbook.progress.countAria", {
-                n: counts[label],
+                n: count,
                 label: name.toLowerCase(),
               })}
-              onPress={() => onJump(label)}
+              onPress={() => loaded.onJump(label)}
               style={({ pressed }) => [style, pressed && styles.pressed]}
             >
               {inner}
@@ -85,9 +98,9 @@ export function ProgressBoard({
           {t("wordbook.progress.firstWeekBody")}
         </Text>
       ) : (
-        <ProgressCharts weeks={weeks} />
+        <ProgressCharts weeks={weeks} still={!loaded} />
       )}
-      <AllProgress />
+      <AllProgress still={!loaded} />
     </View>
   );
 }
@@ -128,5 +141,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: colors.ink,
   },
+  countBlock: {
+    alignSelf: "flex-start",
+    backgroundColor: colors.skeletonInk,
+  },
+  unseen: { opacity: 0 },
   muted: { color: colors.softInk },
 });

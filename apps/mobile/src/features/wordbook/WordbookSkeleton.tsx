@@ -1,16 +1,13 @@
-import { LABELS } from "@fluency-arcade/core/features/wordbook/itemLabel";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { colors } from "@/theme/theme";
 
-import { AllProgress } from "./AllProgress";
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
 import { KindSwitch } from "./KindSwitch";
-import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { Panel } from "./Panel";
-import { chartStyles } from "./ProgressCharts";
+import { ProgressBoard } from "./ProgressBoard";
 
 /** Each skeleton row's word block widths, so the column doesn't read as one bar. */
 const WIDTHS = [96, 72, 120, 84, 64] as const;
@@ -48,25 +45,7 @@ export function WordbookSkeleton() {
         style={styles.skeleton}
       >
         <FocusSkeleton />
-        <View style={boardStyles.board}>
-          <Text style={boardStyles.title}>{t("wordbook.progress.title")}</Text>
-          <View style={styles.counts}>
-            {LABELS.map((label) => (
-              <View
-                key={label}
-                style={[styles.count, { backgroundColor: LABEL_COLOR[label] }]}
-              >
-                <LabelMeter label={label} size={6} />
-                <View style={styles.countN} />
-              </View>
-            ))}
-          </View>
-          <View style={chartStyles.charts}>
-            <View style={[styles.block, chartStyles.chart, styles.chart]} />
-            <View style={[styles.block, chartStyles.chart, styles.chart]} />
-          </View>
-          <AllProgress still />
-        </View>
+        <ProgressBoard loaded={null} />
         <Panel>
           <KindSwitch />
           <View style={styles.tools}>
@@ -174,19 +153,6 @@ const styles = StyleSheet.create({
   weakSolid: { width: 100, height: 12 },
   // PLAY's size, as PRACTISE's block stands for PRACTISE.
   play: { width: 96, height: 44 },
-  counts: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  count: {
-    width: "48.5%",
-    flexGrow: 1,
-    gap: 6,
-    height: 61,
-    paddingHorizontal: 8,
-    paddingTop: 8,
-    borderWidth: 3,
-    borderColor: colors.ink,
-  },
-  countN: { width: 44, height: 22, backgroundColor: colors.skeletonInk },
-  chart: { height: 96 },
   tools: { flexDirection: "row", gap: 8, padding: 12, paddingBottom: 0 },
   search: { flex: 1, height: 44 },
   filter: { width: 120, height: 44 },
