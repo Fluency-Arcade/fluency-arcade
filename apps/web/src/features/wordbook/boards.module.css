@@ -238,8 +238,8 @@
   letter-spacing: 1px;
 }
 
-/* The room of a line a row doesn't have: only a desktop holds it. */
-.missedRoom {
+/* The room of a line a row or a chart doesn't have: only a desktop holds it. */
+.heldRoom {
   display: none;
   visibility: hidden;
 }
@@ -600,7 +600,7 @@
     margin-inline-start: 4px;
   }
 
-  .missedRoom {
+  .heldRoom {
     display: block;
   }
 

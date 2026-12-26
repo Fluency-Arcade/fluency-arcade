@@ -80,7 +80,7 @@ function TroubleRow({
         ) : (
           // Its room on a desktop, so every row is as tall as the skeleton's.
           <span
-            className={`${b.troubleMissed} ${b.missedRoom}`}
+            className={`${b.troubleMissed} ${b.heldRoom}`}
             aria-hidden="true"
           >
             {t("wordbook.focus.troubleMissed", { n: missedLast })}

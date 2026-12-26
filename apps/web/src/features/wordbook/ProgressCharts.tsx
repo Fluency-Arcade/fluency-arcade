@@ -56,7 +56,12 @@ function Caption({
     <figcaption className={b.figcaption}>
       <span className={b.caption}>{name}</span>
       <span className={b.value}>{value}</span>
-      {change !== null && (
+      {change === null ? (
+        // Its room on a desktop, so the chart is as tall as the skeleton's.
+        <span className={`${b.change} ${b.heldRoom}`} aria-hidden="true">
+          {t("wordbook.progress.change", { n: 0 })}
+        </span>
+      ) : (
         <span className={change < 0 ? b.changeDown : b.change}>
           {t("wordbook.progress.change", { n: change })}
         </span>
