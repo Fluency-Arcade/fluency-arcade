@@ -407,6 +407,26 @@ describe("a sentence written without spaces counts word by word (#1375)", () => 
     assert.equal(raceRounds(finished)[0].right, false);
   });
 
+  it("scores a word deleted and retyped wrong as wrong, though the lead it won stays", () => {
+    const state = run(
+      started([JA]),
+      type("これ", 2000),
+      type("これは", 3000),
+      type("これ", 3500),
+      type("これわ何ですか。 ", 4000),
+    );
+
+    assert.deepEqual(raceScore(state, 61_000), {
+      right: 3,
+      finished: 4,
+      wpm: 3,
+      accuracy: 75,
+    });
+    // は won its word of lead at 3000, and the finish ends on the mistake.
+    assert.deepEqual(counted(state)[1], [true, 3000]);
+    assert.deepEqual(counted(state).at(-1), [false, 4000]);
+  });
+
   it("counts the last word wrong with letters missing or typed past it", () => {
     for (const typed of ["これは何です ", "これは何ですか。。 "]) {
       const state = run(started([JA]), type(typed, 2000));
