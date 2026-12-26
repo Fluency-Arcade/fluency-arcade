@@ -12,7 +12,7 @@ import { colors, fonts } from "@/theme/theme";
 import { boardStyles } from "./boardStyles";
 import { focusStyles } from "./focusStyles";
 
-/** The most the device's font size grows a row's text: as much as the five fixed-height rows hold. */
+/** The most the device's font size grows a row's text: enough to read without a row growing far past its five-row room. */
 const ROW_TEXT_MAX_SCALE = 1.2;
 
 /**
@@ -83,13 +83,11 @@ function TroubleRow({
       <View style={focusStyles.troubleWord}>
         <LangText
           t={langText(target, item.target)}
-          numberOfLines={1}
           maxFontSizeMultiplier={ROW_TEXT_MAX_SCALE}
           style={styles.target}
         />
         <LangText
           t={langText(base, mainMeaning(item))}
-          numberOfLines={1}
           maxFontSizeMultiplier={ROW_TEXT_MAX_SCALE}
           style={styles.meaning}
         />
@@ -123,8 +121,8 @@ const styles = StyleSheet.create({
   },
   target: { fontSize: 18, lineHeight: 22, color: colors.ink },
   meaning: { fontSize: 14, lineHeight: 17, color: colors.muted },
-  // Leaves the word its room: a long "missed" line takes a second line (Polish on a 320dp phone).
-  stat: { alignItems: "flex-end", gap: 2, maxWidth: "64%" },
+  // Leaves the word its room on a 320dp phone: a long "missed" line takes a second line, and so does a long word.
+  stat: { alignItems: "flex-end", gap: 2, maxWidth: "56%" },
   right: {
     fontFamily: fonts.pixelBold,
     fontSize: 13,
