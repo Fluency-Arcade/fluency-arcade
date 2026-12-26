@@ -477,10 +477,8 @@ export const en = {
     /** The headphones mark's name for screen readers, on a spoken game's card and ready screen (#1036). */
     needsSound: "Needs sound",
     best: "BEST",
-    bestWpm: "BEST WPM",
     /** Avalanche run's best on its ARCADE tile, where the number stands where the other tiles have theirs: the unit alone. */
     bestUnit: "WPM",
-    play: "PLAY",
     /** Under the cards on a desktop. */
     keys: "<k>1–7</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
   },
@@ -1021,9 +1019,11 @@ export const en = {
   /** The study hub at `/study` (#1220), and study mode at `/study/session` (#764, round 58 option A · Deck shelf): the study sets as decks, then flashcard sessions. */
   study: {
     pageTitle: "Study",
-    /** The study hub's cards, STUDY and WORDBOOK (#1220). */
+    /** The study hub's cards, PRACTISE and WORDBOOK (#1220). */
     hubLabel: "Study menu",
     title: "STUDY",
+    /** The study hub's card that opens study mode's options board, and the board's title (#1344): the menu is STUDY, so its card is not. */
+    practise: "PRACTISE",
     /** A session's title strip: STUDY and the study set. */
     sessionTitle: "STUDY · {set}",
     /** The Wordbook's game filter and BY GAME rows name flashcard answers so. */

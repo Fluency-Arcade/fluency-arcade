@@ -93,12 +93,9 @@ test("a card reads its game's difficulty alone: Wordbies' answer language is on 
     en.difficulty.names.hard,
   );
   await expect(card(page, en.wordbies.title)).not.toContainText("ENGLISH");
-  // Its line is read out, and PLAY is gone.
+  // Its line is read out.
   await expect(card(page, en.wordbies.title)).toContainText(
     en.arcadePage.lines.wordbies,
-  );
-  await expect(page.getByText(en.arcadePage.play, { exact: true })).toHaveCount(
-    0,
   );
 });
 

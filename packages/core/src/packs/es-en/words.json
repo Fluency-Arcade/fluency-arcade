@@ -10201,5 +10201,362 @@
     "base": ["right away", "straight away"],
     "tier": 2,
     "wordType": "other"
+  },
+  {
+    "id": "juntos.together",
+    "kind": "word",
+    "target": "juntos",
+    "targetAlt": ["juntas"],
+    "base": ["together"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "detrás.behind",
+    "kind": "word",
+    "target": "detrás",
+    "base": ["behind"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "debajo.underneath",
+    "kind": "word",
+    "target": "debajo",
+    "base": ["underneath", "under"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "dentro.inside",
+    "kind": "word",
+    "target": "dentro",
+    "base": ["inside"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "fuera.outside",
+    "kind": "word",
+    "target": "fuera",
+    "base": ["outside"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "arriba.upstairs",
+    "kind": "word",
+    "target": "arriba",
+    "base": ["up (above)", "upstairs"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "abajo.downstairs",
+    "kind": "word",
+    "target": "abajo",
+    "base": ["down (below)", "downstairs"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "todo.everything",
+    "kind": "word",
+    "target": "todo",
+    "base": ["everything"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "mucho.a-lot",
+    "kind": "word",
+    "target": "mucho",
+    "base": ["a lot", "much"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "especialmente.especially",
+    "kind": "word",
+    "target": "especialmente",
+    "base": ["especially"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "por-fin.at-last",
+    "kind": "word",
+    "target": "por fin",
+    "base": ["at last", "finally (at last)"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "dónde.where",
+    "kind": "word",
+    "target": "dónde",
+    "base": ["where"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "por-qué.why",
+    "kind": "word",
+    "target": "por qué",
+    "base": ["why"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "cuánto.how-much",
+    "kind": "word",
+    "target": "cuánto",
+    "base": ["how much"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "los-padres.parents",
+    "kind": "word",
+    "target": "los padres",
+    "base": ["parents"],
+    "tier": 1,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-invitado.guest",
+    "kind": "word",
+    "target": "el invitado",
+    "base": ["guest", "invited person"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-conductor.driver",
+    "kind": "word",
+    "target": "el conductor",
+    "base": ["driver", "driver (of a vehicle)"],
+    "tier": 2,
+    "topics": ["travel", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-bebida.drink",
+    "kind": "word",
+    "target": "la bebida",
+    "base": ["drink (beverage)", "beverage"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-móvil.mobile-phone",
+    "kind": "word",
+    "target": "el móvil",
+    "base": ["mobile phone", "cell phone"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-resultado.result",
+    "kind": "word",
+    "target": "el resultado",
+    "base": ["result"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "enfadado.angry",
+    "kind": "word",
+    "target": "enfadado",
+    "targetAlt": ["enfadada"],
+    "base": ["angry", "annoyed"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "sorprendido.surprised",
+    "kind": "word",
+    "target": "sorprendido",
+    "targetAlt": ["sorprendida"],
+    "base": ["surprised"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "delgado.slim",
+    "kind": "word",
+    "target": "delgado",
+    "targetAlt": ["delgada"],
+    "base": ["slim", "thin (of a person)"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "estrecho.narrow",
+    "kind": "word",
+    "target": "estrecho",
+    "targetAlt": ["estrecha"],
+    "base": ["narrow"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "cuando.when-joining-two-parts-of-a-sentence",
+    "kind": "word",
+    "target": "cuando",
+    "base": ["when (joining two parts of a sentence)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "contra.against",
+    "kind": "word",
+    "target": "contra",
+    "base": ["against"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "pronto.soon",
+    "kind": "word",
+    "target": "pronto",
+    "base": ["soon"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "probablemente.probably",
+    "kind": "word",
+    "target": "probablemente",
+    "base": ["probably"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "ponerse.to-put-on-clothes",
+    "kind": "word",
+    "target": "ponerse",
+    "base": ["to put on (clothes)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "divertirse.to-have-fun",
+    "kind": "word",
+    "target": "divertirse",
+    "base": ["to have fun", "to enjoy oneself"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "dibujar.to-draw-a-picture",
+    "kind": "word",
+    "target": "dibujar",
+    "base": ["to draw (a picture)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "añadir.to-add",
+    "kind": "word",
+    "target": "añadir",
+    "base": ["to add"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "rechazar.to-reject",
+    "kind": "word",
+    "target": "rechazar",
+    "base": ["to reject", "to turn down"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "el-escritorio.desk",
+    "kind": "word",
+    "target": "el escritorio",
+    "base": ["desk"],
+    "tier": 2,
+    "topics": ["work", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-revista.magazine",
+    "kind": "word",
+    "target": "la revista",
+    "base": ["magazine"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-pelota.ball-small",
+    "kind": "word",
+    "target": "la pelota",
+    "base": ["ball (small)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-traje.suit-clothing",
+    "kind": "word",
+    "target": "el traje",
+    "base": ["suit (clothing)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-gorra.cap-with-a-peak",
+    "kind": "word",
+    "target": "la gorra",
+    "base": ["cap (with a peak)"],
+    "tier": 2,
+    "topics": ["shopping", "body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-temperatura.temperature",
+    "kind": "word",
+    "target": "la temperatura",
+    "base": ["temperature"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-afición.hobby",
+    "kind": "word",
+    "target": "la afición",
+    "base": ["hobby", "keen interest"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-asignatura.school-subject",
+    "kind": "word",
+    "target": "la asignatura",
+    "base": ["school subject"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-este.east",
+    "kind": "word",
+    "target": "el este",
+    "base": ["east"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
   }
 ]

@@ -4584,5 +4584,225 @@
     "answer": "client",
     "options": ["client", "nuage", "orage"],
     "topics": ["shopping"]
+  },
+  {
+    "id": "gap.took-medicine-for-headache",
+    "kind": "gap",
+    "tests": "le-médicament.medicine",
+    "sentence": "J'ai pris un ___ contre le mal de tête.",
+    "translation": "I took some medicine for my headache.",
+    "answer": "médicament",
+    "options": ["médicament", "nuage", "orage"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.doctor-explains-blood-test-result",
+    "kind": "gap",
+    "tests": "le-résultat.result",
+    "sentence": "Le médecin m'explique le ___ de ma prise de sang.",
+    "translation": "The doctor explains the result of my blood test to me.",
+    "answer": "résultat",
+    "options": ["résultat", "nuage", "orage"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.police-officer-stops-cars-outside-building",
+    "kind": "gap",
+    "tests": "le-policier.police-officer",
+    "sentence": "Le ___ arrête les voitures devant le bâtiment.",
+    "translation": "The police officer stops the cars in front of the building.",
+    "answer": "policier",
+    "options": ["policier", "nuage", "orage"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.i-get-up-at-seven-for-work",
+    "kind": "gap",
+    "tests": "se-lever.to-get-up",
+    "sentence": "Je me ___ à sept heures pour aller au travail.",
+    "translation": "I get up at seven to go to work.",
+    "answer": "lève",
+    "options": ["lève", "pleut", "neige"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.back-hurts-i-rest-on-sofa",
+    "kind": "gap",
+    "tests": "se-reposer.to-rest",
+    "sentence": "Quand j'ai mal au dos, je me ___ sur le canapé.",
+    "translation": "When my back hurts, I rest on the sofa.",
+    "answer": "repose",
+    "options": ["repose", "pleut", "neige"],
+    "topics": ["body", "home"]
+  },
+  {
+    "id": "gap.bag-too-heavy-back-hurts",
+    "kind": "gap",
+    "tests": "lourd.heavy",
+    "sentence": "Mon dos me fait mal : ce sac est trop ___.",
+    "translation": "My back hurts: this bag is too heavy.",
+    "answer": "lourd",
+    "options": ["lourd", "sourd", "nuageux"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.works-in-big-building-in-town",
+    "kind": "gap",
+    "tests": "le-bâtiment.building",
+    "sentence": "Il travaille dans ce grand ___ au centre-ville.",
+    "translation": "He works in this big building in the town centre.",
+    "answer": "bâtiment",
+    "options": ["bâtiment", "nuage", "orage"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.student-works-in-library",
+    "kind": "gap",
+    "tests": "l'étudiant.university-student",
+    "sentence": "Cet ___ travaille à la bibliothèque.",
+    "translation": "This student works at the library.",
+    "answer": "étudiant",
+    "options": ["étudiant", "orage", "arbre"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.where-is-my-desk-second-floor",
+    "kind": "gap",
+    "tests": "où.where",
+    "sentence": "___ est mon bureau ? Il est au deuxième étage.",
+    "translation": "Where is my desk? It is on the second floor.",
+    "answer": "Où",
+    "options": ["Où", "Qui", "Quand"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.want-coffee-but-no-time",
+    "kind": "gap",
+    "tests": "mais.but",
+    "sentence": "Je veux un café, ___ je n'ai pas le temps.",
+    "translation": "I want a coffee, but I don't have time.",
+    "answer": "mais",
+    "options": ["mais", "où", "avec"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.have-coffee-milk",
+    "kind": "gap",
+    "tests": "avec.with",
+    "sentence": "Je prends un café ___ du lait.",
+    "translation": "I have a coffee with milk.",
+    "answer": "avec",
+    "options": ["avec", "chez", "sur"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.walking-because-bus-late",
+    "kind": "gap",
+    "tests": "parce-que.because",
+    "sentence": "Je marche ___ le bus est en retard.",
+    "translation": "I am walking because the bus is late.",
+    "answer": "parce que",
+    "options": ["parce que", "en face de", "à côté de"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.going-work-although-tired",
+    "kind": "gap",
+    "tests": "bien-que.although",
+    "sentence": "Je vais au travail ___ je sois fatigué.",
+    "translation": "I am going to work although I am tired.",
+    "answer": "bien que",
+    "options": ["bien que", "à cause de", "en face de"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.shop-probably-closed-on-sundays",
+    "kind": "gap",
+    "tests": "probablement.probably",
+    "sentence": "Le magasin est ___ fermé le dimanche.",
+    "translation": "The shop is probably closed on Sundays.",
+    "answer": "probablement",
+    "options": ["probablement", "hier", "pendant"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.book-very-thin-it-only-has-twenty-pages",
+    "kind": "gap",
+    "tests": "mince.slim",
+    "sentence": "Ce livre est très ___, il n'a que vingt pages.",
+    "translation": "This book is very thin, it only has twenty pages.",
+    "answer": "mince",
+    "options": ["mince", "bruyant", "pressé"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.these-shoes-cheap-they-cost-ten-euros",
+    "kind": "gap",
+    "tests": "bon-marché.cheap-low-in-price",
+    "sentence": "Ces chaussures sont ___, elles coûtent dix euros.",
+    "translation": "These shoes are cheap, they cost ten euros.",
+    "answer": "bon marché",
+    "options": ["bon marché", "très fatiguées", "trop carrées"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.street-too-narrow-car-cannot-get-through",
+    "kind": "gap",
+    "tests": "étroit.narrow",
+    "sentence": "La rue est trop ___, la voiture ne passe pas.",
+    "translation": "The street is too narrow, the car cannot get through.",
+    "answer": "étroite",
+    "options": ["étroite", "chaude", "vide"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.put-my-dirty-clothes-washing-machine",
+    "kind": "gap",
+    "tests": "la-machine-à-laver.washing-machine",
+    "sentence": "Je mets mes vêtements sales dans la ___.",
+    "translation": "I put my dirty clothes in the washing machine.",
+    "answer": "machine à laver",
+    "options": ["machine à laver", "station de métro", "boîte aux lettres"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.have-sore-throat-cough-lot",
+    "kind": "gap",
+    "tests": "tousser.to-cough",
+    "sentence": "J'ai mal à la gorge et je ___ beaucoup.",
+    "translation": "I have a sore throat and I cough a lot.",
+    "answer": "tousse",
+    "options": ["tousse", "vole", "brille"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.for-wedding-he-wearing-black-suit",
+    "kind": "gap",
+    "tests": "le-costume.suit-clothing",
+    "sentence": "Pour le mariage, il porte un ___ noir.",
+    "translation": "For the wedding, he is wearing a black suit.",
+    "answer": "costume",
+    "options": ["costume", "verre", "stylo"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.waiting-for-you-bus-stop-near-station",
+    "kind": "gap",
+    "tests": "l'arrêt-de-bus.bus-stop",
+    "sentence": "Je t'attends à l'___, près de la gare.",
+    "translation": "I am waiting for you at the bus stop, near the station.",
+    "answer": "arrêt de bus",
+    "options": ["arrêt de bus", "œuf dur", "orange pressée"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.my-daughter-likes-draw-animals-pencil",
+    "kind": "gap",
+    "tests": "dessiner.to-draw-a-picture",
+    "sentence": "Ma fille aime ___ des animaux avec un crayon.",
+    "translation": "My daughter likes to draw animals with a pencil.",
+    "answer": "dessiner",
+    "options": ["dessiner", "nager", "fermer"],
+    "topics": ["free-time"]
   }
 ]

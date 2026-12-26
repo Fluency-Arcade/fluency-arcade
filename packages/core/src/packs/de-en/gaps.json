@@ -6840,5 +6840,215 @@
     "answer": "Angebot",
     "options": ["Angebot", "Wetter", "Rathaus"],
     "topics": ["shopping"]
+  },
+  {
+    "id": "gap.today-ten-percent-discount-on-jackets",
+    "kind": "gap",
+    "tests": "der-rabatt.discount",
+    "sentence": "Heute gibt es zehn Prozent ___ auf alle Jacken.",
+    "translation": "Today there is ten percent off all jackets.",
+    "answer": "Rabatt",
+    "options": ["Rabatt", "Ampel", "Kreuzung"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.no-cash-with-me-pay-by-card",
+    "kind": "gap",
+    "tests": "das-bargeld.cash",
+    "sentence": "Ich habe kein ___ dabei, aber ich kann mit Karte zahlen.",
+    "translation": "I have no cash on me, but I can pay by card.",
+    "answer": "Bargeld",
+    "options": ["Bargeld", "Wetter", "Rathaus"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.need-more-paper-for-the-printer",
+    "kind": "gap",
+    "tests": "das-papier.paper",
+    "sentence": "Ich brauche mehr ___ für den Drucker.",
+    "translation": "I need more paper for the printer.",
+    "answer": "Papier",
+    "options": ["Papier", "Wetter", "Rathaus"],
+    "topics": ["shopping", "work"]
+  },
+  {
+    "id": "gap.lift-in-department-store-broken",
+    "kind": "gap",
+    "tests": "der-aufzug.lift",
+    "sentence": "Der ___ im Kaufhaus ist kaputt, wir nehmen die Treppe.",
+    "translation": "The lift in the department store is broken, so we take the stairs.",
+    "answer": "Aufzug",
+    "options": ["Aufzug", "Regen", "Hunger"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.entrance-of-supermarket-next-to-bank",
+    "kind": "gap",
+    "tests": "der-eingang.entrance",
+    "sentence": "Der ___ des Supermarkts ist neben der Bank.",
+    "translation": "The entrance of the supermarket is next to the bank.",
+    "answer": "Eingang",
+    "options": ["Eingang", "Regen", "Frühling"],
+    "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.i-take-the-underground-to-work",
+    "kind": "gap",
+    "tests": "die-u-bahn.underground",
+    "sentence": "Ich fahre mit der ___ zur Arbeit.",
+    "translation": "I take the underground to work.",
+    "answer": "U-Bahn",
+    "options": ["U-Bahn", "Ampel", "Kreuzung"],
+    "topics": ["town", "work"]
+  },
+  {
+    "id": "gap.i-borrow-a-book-at-the-library",
+    "kind": "gap",
+    "tests": "die-bibliothek.library",
+    "sentence": "Ich leihe mir ein Buch in der ___ aus.",
+    "translation": "I borrow a book from the library.",
+    "answer": "Bibliothek",
+    "options": ["Bibliothek", "Ampel", "Kreuzung"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.can-you-repair-my-watch-here",
+    "kind": "gap",
+    "tests": "reparieren.to-repair",
+    "sentence": "Können Sie meine Uhr hier ___?",
+    "translation": "Can you repair my watch here?",
+    "answer": "reparieren",
+    "options": ["reparieren", "frühstücken", "schlafen"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.this-cafe-in-old-town-is-very-famous",
+    "kind": "gap",
+    "tests": "berühmt.famous",
+    "sentence": "Dieses Café in der Altstadt ist sehr ___.",
+    "translation": "This café in the old town is very famous.",
+    "answer": "berühmt",
+    "options": ["berühmt", "gestern", "ohne"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.my-luggage-has-not-arrived-yet",
+    "kind": "gap",
+    "tests": "das-gepäck.luggage",
+    "sentence": "Mein ___ ist leider noch nicht angekommen.",
+    "translation": "My luggage unfortunately has not arrived yet.",
+    "answer": "Gepäck",
+    "options": ["Gepäck", "Wetter", "Rathaus"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.my-computer-on-desk-office",
+    "kind": "gap",
+    "tests": "der-Schreibtisch.desk",
+    "sentence": "Mein Computer steht auf dem ___ im Büro.",
+    "translation": "My computer is on the desk in the office.",
+    "answer": "Schreibtisch",
+    "options": ["Schreibtisch", "Fluss", "Berg"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.dirty-laundry-goes-into-washing-machine",
+    "kind": "gap",
+    "tests": "die-Waschmaschine.washing-machine",
+    "sentence": "Die schmutzige Wäsche kommt in die ___.",
+    "translation": "The dirty laundry goes into the washing machine.",
+    "answer": "Waschmaschine",
+    "options": ["Waschmaschine", "Kirche", "Brücke"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.suit-he-wears-red-tie",
+    "kind": "gap",
+    "tests": "die-Krawatte.tie-clothing",
+    "sentence": "Zum Anzug trägt er eine rote ___.",
+    "translation": "With the suit he wears a red tie.",
+    "answer": "Krawatte",
+    "options": ["Krawatte", "Zeitung", "Suppe"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.cannot-find-parking-space-front-of-supermarket",
+    "kind": "gap",
+    "tests": "der-Parkplatz.parking-space",
+    "sentence": "Ich finde keinen ___ vor dem Supermarkt.",
+    "translation": "I cannot find a parking space in front of the supermarket.",
+    "answer": "Parkplatz",
+    "options": ["Parkplatz", "Regen", "Fluss"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.train-about-leave-from-platform",
+    "kind": "gap",
+    "tests": "der-Bahnsteig.platform-at-a-station",
+    "sentence": "Der Zug fährt gleich von diesem ___ ab.",
+    "translation": "The train is about to leave from this platform.",
+    "answer": "Bahnsteig",
+    "options": ["Bahnsteig", "Hund", "Teller"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.please-sign-contract-here",
+    "kind": "gap",
+    "tests": "der-Vertrag.contract",
+    "sentence": "Bitte unterschreiben Sie hier den ___.",
+    "translation": "Please sign the contract here.",
+    "answer": "Vertrag",
+    "options": ["Vertrag", "Wind", "Kuchen"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.would-like-reserve-table-for-evening",
+    "kind": "gap",
+    "tests": "reservieren.to-reserve",
+    "sentence": "Ich möchte einen Tisch für heute Abend ___.",
+    "translation": "I would like to reserve a table for this evening.",
+    "answer": "reservieren",
+    "options": ["reservieren", "schlafen", "regnen"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.weather-today-perfect-for-walk",
+    "kind": "gap",
+    "tests": "perfekt.perfect",
+    "sentence": "Das Wetter ist heute ___ für einen Spaziergang.",
+    "translation": "The weather today is perfect for a walk.",
+    "answer": "perfekt",
+    "options": ["perfekt", "gestern", "nie"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.we-need-lawyer-check-contract",
+    "kind": "gap",
+    "tests": "der-Anwalt.lawyer",
+    "sentence": "Wir brauchen einen ___, um den Vertrag zu prüfen.",
+    "translation": "We need a lawyer to check the contract.",
+    "answer": "Anwalt",
+    "options": ["Anwalt", "Löffel", "Mond"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.supermarket-delivers-shopping-home",
+    "kind": "gap",
+    "tests": "liefern.to-deliver-goods",
+    "sentence": "Der Supermarkt ___ die Einkäufe nach Hause.",
+    "translation": "The supermarket delivers the shopping home.",
+    "answer": "liefert",
+    "options": ["liefert", "blüht", "schneit"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.after-fall-he-has-injury-his-leg",
+    "kind": "gap",
+    "tests": "die-Verletzung.injury",
+    "sentence": "Nach dem Sturz hat er eine ___ am Bein.",
+    "translation": "After the fall he has an injury to his leg.",
+    "answer": "Verletzung",
+    "options": ["Verletzung", "Wolke", "Gabel"],
+    "topics": ["body"]
   }
 ]

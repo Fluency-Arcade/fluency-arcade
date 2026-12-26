@@ -17,7 +17,7 @@ export function StoryGuestNotice({ scenes }: { scenes: number }) {
     <section className={s.notice}>
       <LockIcon className={s.glyph} />
       <p className={s.noticeText}>{t("story.guestNotice", { n: scenes })}</p>
-      <Button variant="primary" className={s.noticeButton} onClick={openSignIn}>
+      <Button variant="primary" size="menu" onClick={openSignIn}>
         {t("story.signIn")}
       </Button>
     </section>

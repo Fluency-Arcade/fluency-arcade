@@ -99,6 +99,20 @@
     opacity: 0.6;
   }
 
+  /*
+   * The menu size of a yellow button: START, SIGN IN, CONTINUE and the error
+   * page's way back. The other size is the big one a screen sets itself: START
+   * on a game's ready screen and PLAY on a Learn page.
+   */
+  .menuSize {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 calc(20px * var(--s));
+    font-size: calc(16px * var(--s));
+  }
+
   /* ---------- Text input ---------- */
 
   .textInput {

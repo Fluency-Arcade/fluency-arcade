@@ -1268,5 +1268,45 @@
   {
     "itemId": "s-il-vous-plaît.please",
     "note": "S'il vous plaît is polite or plural; to a friend say s'il te plaît."
+  },
+  {
+    "itemId": "rentrer.to-go-home",
+    "note": "Rentrer is to go back home or inside. To go back to a place: retourner."
+  },
+  {
+    "itemId": "revenir.to-come-back",
+    "note": "Revenir is to come back to where the speaker is: Reviens vite !"
+  },
+  {
+    "itemId": "retourner.to-go-back",
+    "note": "Retourner is to go back to a place you have been: retourner en Italie."
+  },
+  {
+    "itemId": "laisser.to-let",
+    "note": "Laisser is to let, or to leave behind: laisser un mot. Leaving a place is quitter."
+  },
+  {
+    "itemId": "crier.to-shout",
+    "note": "Crier is to shout or scream. Crying with tears is pleurer."
+  },
+  {
+    "itemId": "dernier.last",
+    "note": "Dernier is last: le dernier train. Last year is l'année dernière, after the noun."
+  },
+  {
+    "itemId": "écouter.to-listen",
+    "note": "Écouter takes no 'to': écouter la radio. Entendre is to hear."
+  },
+  {
+    "itemId": "le-costume.suit-clothing",
+    "note": "Le costume is a suit. Fancy dress is un déguisement."
+  },
+  {
+    "itemId": "le-crayon.pencil",
+    "note": "Not a crayon: un crayon is a pencil. A wax crayon is un crayon de cire."
+  },
+  {
+    "itemId": "parce-que.because",
+    "note": "Parce que gives a reason, followed by a verb. Because of a noun: à cause de."
   }
 ]

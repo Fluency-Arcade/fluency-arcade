@@ -68,7 +68,7 @@ export function CardStackIcon({ className }: { className?: string }) {
 
 /**
  * The study hub's LESSONS card (#1299): a word card, its face in the accent
- * colour as the STUDY card's is, over five lesson squares, three done and
+ * colour as the PRACTISE card's is, over five lesson squares, three done and
  * two faint. Drawn on a grid twice as fine as the other cards' 7 × 6: every
  * part is one of their pixels thick, and only the gaps between the squares
  * are half of one, so five fit the box.

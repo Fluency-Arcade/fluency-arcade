@@ -5154,5 +5154,304 @@
     "answer": "bilet",
     "options": ["bilet", "dach", "deszcz"],
     "topics": ["travel", "shopping"]
+  },
+  {
+    "id": "gap.warm-socks-and-shoes-on-my-feet",
+    "kind": "gap",
+    "tests": "skarpetka.sock",
+    "sentence": "Na nogach mam ciepłe ___ i buty.",
+    "translation": "I have warm socks and shoes on my feet.",
+    "answer": "skarpetki",
+    "options": ["skarpetki", "jabłka", "rzeki"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.customer-asks-seller-about-price",
+    "kind": "gap",
+    "tests": "klient.customer",
+    "sentence": "Ten ___ pyta sprzedawcę o cenę.",
+    "translation": "This customer asks the seller about the price.",
+    "answer": "klient",
+    "options": ["klient", "stół", "ser"],
+    "topics": ["shopping", "people"]
+  },
+  {
+    "id": "gap.i-buy-bread-at-the-bakery",
+    "kind": "gap",
+    "tests": "piekarnia.bakery",
+    "sentence": "Chleb kupuję w ___.",
+    "translation": "I buy bread at the bakery.",
+    "answer": "piekarni",
+    "options": ["piekarni", "chmurze", "szyi"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.i-go-to-post-office-to-send-parcel",
+    "kind": "gap",
+    "tests": "poczta.post-office",
+    "sentence": "Idę na ___, żeby wysłać paczkę.",
+    "translation": "I am going to the post office to send a parcel.",
+    "answer": "pocztę",
+    "options": ["pocztę", "głowę", "szyję"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.i-borrow-books-at-the-library",
+    "kind": "gap",
+    "tests": "biblioteka.library",
+    "sentence": "Książki wypożyczam w ___.",
+    "translation": "I borrow books at the library.",
+    "answer": "bibliotece",
+    "options": ["bibliotece", "chmurze", "szyi"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.tomorrow-important-maths-exam",
+    "kind": "gap",
+    "tests": "egzamin.exam",
+    "sentence": "Jutro mam ważny ___ z matematyki.",
+    "translation": "Tomorrow I have an important maths exam.",
+    "answer": "egzamin",
+    "options": ["egzamin", "deszcz", "kolor"]
+  },
+  {
+    "id": "gap.please-a-cold-drink-with-ice",
+    "kind": "gap",
+    "tests": "napój.drink",
+    "sentence": "Poproszę zimny ___ z lodem.",
+    "translation": "I would like a cold drink with ice, please.",
+    "answer": "napój",
+    "options": ["napój", "pociąg", "parasol"],
+    "topics": ["food", "shopping"]
+  },
+  {
+    "id": "gap.buy-warm-jacket-for-winter",
+    "kind": "gap",
+    "tests": "ciepły.warm",
+    "sentence": "Na zimę kupuję ___ kurtkę.",
+    "translation": "For winter I am buying a warm jacket.",
+    "answer": "ciepłą",
+    "options": ["ciepłą", "pyszną", "kwaśną"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.my-shoes-are-very-dirty-after-rain",
+    "kind": "gap",
+    "tests": "brudny.dirty",
+    "sentence": "Moje buty są bardzo ___ po deszczu.",
+    "translation": "My shoes are very dirty after the rain.",
+    "answer": "brudne",
+    "options": ["brudne", "pyszne", "kwaśne"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.this-soup-is-really-delicious",
+    "kind": "gap",
+    "tests": "pyszny.delicious",
+    "sentence": "Ta zupa jest naprawdę ___.",
+    "translation": "This soup is really delicious.",
+    "answer": "pyszna",
+    "options": ["pyszna", "wysoka", "szeroka"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.door-must-be-pushed-not-pulled",
+    "kind": "gap",
+    "tests": "pchać.to-push",
+    "sentence": "Te drzwi trzeba ___, nie ciągnąć.",
+    "translation": "You have to push this door, not pull it.",
+    "answer": "pchać",
+    "options": ["pchać", "jeść", "spać"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.on-wednesday-i-go-to-doctor",
+    "kind": "gap",
+    "tests": "środa.wednesday",
+    "sentence": "W ___ idę do lekarza.",
+    "translation": "On Wednesday I am going to the doctor.",
+    "answer": "środę",
+    "options": ["środę", "głowę", "szyję"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.leg-hurts-after-running",
+    "kind": "gap",
+    "tests": "noga.leg",
+    "sentence": "Po bieganiu boli mnie ___.",
+    "translation": "My leg hurts after running.",
+    "answer": "noga",
+    "options": ["noga", "okno", "słońce"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.buy-medicine-for-sore-throat-at-pharmacy",
+    "kind": "gap",
+    "tests": "lekarstwo.medicine",
+    "sentence": "W aptece kupuję ___ na ból gardła.",
+    "translation": "At the pharmacy I buy medicine for a sore throat.",
+    "answer": "lekarstwo",
+    "options": ["lekarstwo", "okno", "słońce"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.only-one-chair-by-the-table",
+    "kind": "gap",
+    "tests": "krzesło.chair",
+    "sentence": "Przy stole stoi tylko jedno ___.",
+    "translation": "There is only one chair at the table.",
+    "answer": "krzesło",
+    "options": ["krzesło", "słońce", "morze"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.for-lunch-ate-delicious-soup",
+    "kind": "gap",
+    "tests": "zupa.soup",
+    "sentence": "Na obiad zjadłem pyszną ___.",
+    "translation": "For lunch I ate a delicious soup.",
+    "answer": "zupę",
+    "options": ["zupę", "książkę", "szafę"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.for-supper-will-have-bread-cheese",
+    "kind": "gap",
+    "tests": "ser.cheese",
+    "sentence": "Na kolację zjem chleb z ___.",
+    "translation": "For supper I will have bread with cheese.",
+    "answer": "serem",
+    "options": ["serem", "oknem", "samochodem"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.my-computer-on-desk-office",
+    "kind": "gap",
+    "tests": "biurko.desk",
+    "sentence": "Mój komputer stoi na ___ w biurze.",
+    "translation": "My computer is on the desk in the office.",
+    "answer": "biurku",
+    "options": ["biurku", "rzece", "morzu"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.winter-wear-warm-cap-on-my-head",
+    "kind": "gap",
+    "tests": "czapka.cap",
+    "sentence": "Zimą na głowie noszę ciepłą ___.",
+    "translation": "In winter I wear a warm cap on my head.",
+    "answer": "czapkę",
+    "options": ["czapkę", "kurtkę", "sukienkę"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.summer-we-swim-lake",
+    "kind": "gap",
+    "tests": "jezioro.lake",
+    "sentence": "W lecie pływamy w ___.",
+    "translation": "In summer we swim in the lake.",
+    "answer": "jeziorze",
+    "options": ["jeziorze", "kuchni", "piekarni"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.going-pool-because-like-swimming",
+    "kind": "gap",
+    "tests": "basen.swimming-pool",
+    "sentence": "Idę na ___, bo lubię pływać.",
+    "translation": "I am going to the pool because I like swimming.",
+    "answer": "basen",
+    "options": ["basen", "dworzec", "koncert"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.train-kraków-leaves-from-platform-three",
+    "kind": "gap",
+    "tests": "peron.platform-at-a-station",
+    "sentence": "Pociąg do Krakowa odjeżdża z trzeciego ___.",
+    "translation": "The train to Kraków leaves from platform three.",
+    "answer": "peronu",
+    "options": ["peronu", "stołu", "lasu"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.go-work-by-metro",
+    "kind": "gap",
+    "tests": "metro.underground-train",
+    "sentence": "Do pracy jadę ___.",
+    "translation": "I go to work by metro.",
+    "answer": "metrem",
+    "options": ["metrem", "kotem", "domem"],
+    "topics": ["travel", "work"]
+  },
+  {
+    "id": "gap.children-playing-on-pavement-front-of-house",
+    "kind": "gap",
+    "tests": "chodnik.pavement",
+    "sentence": "Dzieci bawią się na ___ przed domem.",
+    "translation": "The children are playing on the pavement in front of the house.",
+    "answer": "chodniku",
+    "options": ["chodniku", "herbacie", "pogodzie"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.will-buy-new-book-bookshop",
+    "kind": "gap",
+    "tests": "księgarnia.bookshop",
+    "sentence": "Nową książkę kupię w ___.",
+    "translation": "I will buy the new book in the bookshop.",
+    "answer": "księgarni",
+    "options": ["księgarni", "piekarni", "aptece"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.asked-waiter-for-bill",
+    "kind": "gap",
+    "tests": "kelner.waiter",
+    "sentence": "Poprosiłem ___ o rachunek.",
+    "translation": "I asked the waiter for the bill.",
+    "answer": "kelnera",
+    "options": ["kelnera", "zupę", "jezioro"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.hospital-kind-nurse-takes-my-temperature",
+    "kind": "gap",
+    "tests": "pielęgniarka.nurse",
+    "sentence": "W szpitalu mierzy mi temperaturę miła ___.",
+    "translation": "In the hospital a kind nurse takes my temperature.",
+    "answer": "pielęgniarka",
+    "options": ["pielęgniarka", "lampa", "trawa"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.we-going-on-but-get-off-next-stop",
+    "kind": "gap",
+    "tests": "wysiadać.to-get-off-a-bus-or-train",
+    "sentence": "Jedziemy dalej, ale ja ___ na następnym przystanku.",
+    "translation": "We are going on, but I get off at the next stop.",
+    "answer": "wysiadam",
+    "options": ["wysiadam", "piszę", "gotuję"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.like-shopping-but-do-not-want-spend-too-much-money",
+    "kind": "gap",
+    "tests": "wydawać.to-spend-money",
+    "sentence": "Lubię zakupy, ale nie chcę ___ zbyt dużo pieniędzy.",
+    "translation": "I like shopping, but I do not want to spend too much money.",
+    "answer": "wydawać",
+    "options": ["wydawać", "spać", "pływać"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.street-very-narrow-car-will-not-fit",
+    "kind": "gap",
+    "tests": "wąski.narrow",
+    "sentence": "Ta ulica jest bardzo ___, samochód się nie zmieści.",
+    "translation": "This street is very narrow, the car will not fit.",
+    "answer": "wąska",
+    "options": ["wąska", "głodna", "późna"],
+    "topics": ["town"]
   }
 ]

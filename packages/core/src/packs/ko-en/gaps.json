@@ -6384,5 +6384,223 @@
     "answer": "더워요",
     "options": ["더워요", "매워요", "달아요"],
     "topics": ["nature"]
+  },
+  {
+    "id": "gap.cold-so-i-cough",
+    "kind": "gap",
+    "tests": "기침.cough",
+    "sentence": "감기에 걸려서 ___이 나요.",
+    "translation": "I have a cough because I caught a cold.",
+    "answer": "기침",
+    "options": ["기침", "지갑", "책상"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.neck-hurts-bought-new-pillow",
+    "kind": "gap",
+    "tests": "베개.pillow",
+    "sentence": "목이 아파서 새 ___를 샀어요.",
+    "translation": "My neck hurts, so I bought a new pillow.",
+    "answer": "베개",
+    "options": ["베개", "하루", "바다"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.rainy-so-use-umbrella",
+    "kind": "gap",
+    "tests": "우산.umbrella",
+    "sentence": "비가 와서 ___을 써요.",
+    "translation": "It is raining, so I use an umbrella.",
+    "answer": "우산",
+    "options": ["우산", "신발", "밥"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.wear-white-shirt-every-day",
+    "kind": "gap",
+    "tests": "셔츠.shirt",
+    "sentence": "저는 매일 흰 ___를 입어요.",
+    "translation": "I wear a white shirt every day.",
+    "answer": "셔츠",
+    "options": ["셔츠", "바다", "하루"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.put-ice-in-drink",
+    "kind": "gap",
+    "tests": "얼음.ice",
+    "sentence": "음료수에 ___을 넣어요.",
+    "translation": "I put ice in my drink.",
+    "answer": "얼음",
+    "options": ["얼음", "신발", "책상"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.grandfather-exercises-so-healthy",
+    "kind": "gap",
+    "tests": "건강하다.healthy",
+    "sentence": "할아버지는 매일 운동해서 아주 ___.",
+    "translation": "My grandfather exercises every day, so he is very healthy.",
+    "answer": "건강해요",
+    "options": ["건강해요", "마셔요", "입어요"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.cold-so-need-medicine",
+    "kind": "gap",
+    "tests": "필요하다.need",
+    "sentence": "감기에 걸려서 약이 ___.",
+    "translation": "I caught a cold, so I need medicine.",
+    "answer": "필요해요",
+    "options": ["필요해요", "마셔요", "입어요"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.this-road-dangerous-at-night",
+    "kind": "gap",
+    "tests": "위험하다.dangerous",
+    "sentence": "밤에 이 길은 ___.",
+    "translation": "This road is dangerous at night.",
+    "answer": "위험해요",
+    "options": ["위험해요", "마셔요", "읽어요"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.walk-in-forest-at-weekend",
+    "kind": "gap",
+    "tests": "숲.forest",
+    "sentence": "주말에 가족과 ___에 가요.",
+    "translation": "At the weekend I go to the forest with my family.",
+    "answer": "숲",
+    "options": ["숲", "우유", "안경"],
+    "topics": ["nature", "people"]
+  },
+  {
+    "id": "gap.buy-cold-medicine-at-pharmacy",
+    "kind": "gap",
+    "tests": "약국.pharmacy",
+    "sentence": "감기약은 ___에서 사요.",
+    "translation": "I buy cold medicine at the pharmacy.",
+    "answer": "약국",
+    "options": ["약국", "하늘", "구름"],
+    "topics": ["town", "body"]
+  },
+  {
+    "id": "gap.asked-lawyer-about-contract",
+    "kind": "gap",
+    "tests": "변호사.lawyer",
+    "sentence": "계약에 대해 ___에게 물어봤어요.",
+    "translation": "I asked a lawyer about the contract.",
+    "answer": "변호사",
+    "options": ["변호사", "우유", "구름"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.key-drawer",
+    "kind": "gap",
+    "tests": "서랍.drawer",
+    "sentence": "열쇠는 ___에 있어요.",
+    "translation": "The key is in the drawer.",
+    "answer": "서랍",
+    "options": ["서랍", "우유", "하늘"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.every-morning-walk-beside-lake",
+    "kind": "gap",
+    "tests": "호수.lake",
+    "sentence": "저는 아침마다 ___ 옆을 걸어요.",
+    "translation": "Every morning I walk beside the lake.",
+    "answer": "호수",
+    "options": ["호수", "약속", "생각"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.child-had-fever-so-we-went-hospital",
+    "kind": "gap",
+    "tests": "열.fever",
+    "sentence": "아이가 ___이 나서 병원에 갔어요.",
+    "translation": "The child had a fever, so we went to the hospital.",
+    "answer": "열",
+    "options": ["열", "손", "밤"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.it-was-cold-so-put-on-coat",
+    "kind": "gap",
+    "tests": "코트.coat",
+    "sentence": "날씨가 추워서 ___를 입었어요.",
+    "translation": "It was cold, so I put on a coat.",
+    "answer": "코트",
+    "options": ["코트", "우유", "버스"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.nice-smell-coming-from-kitchen",
+    "kind": "gap",
+    "tests": "냄새.smell",
+    "sentence": "부엌에서 좋은 ___가 나요.",
+    "translation": "A nice smell is coming from the kitchen.",
+    "answer": "냄새",
+    "options": ["냄새", "우유", "의자"],
+    "topics": ["home", "food"]
+  },
+  {
+    "id": "gap.why-do-you-study-korean-because-like-korean-dramas",
+    "kind": "gap",
+    "tests": "왜.why",
+    "sentence": "___ 한국어를 공부해요? 한국 드라마가 좋아서요.",
+    "translation": "Why do you study Korean? Because I like Korean dramas.",
+    "answer": "왜",
+    "options": ["왜", "얼마", "몇"]
+  },
+  {
+    "id": "gap.train-will-arrive-soon-please-wait-little",
+    "kind": "gap",
+    "tests": "곧.soon",
+    "sentence": "기차가 ___ 도착해요. 조금만 기다리세요.",
+    "translation": "The train will arrive soon. Please wait a little.",
+    "answer": "곧",
+    "options": ["곧", "어제", "아까"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.road-slippery-so-walk-slowly",
+    "kind": "gap",
+    "tests": "천천히.slowly",
+    "sentence": "길이 미끄러우니까 ___ 걸으세요.",
+    "translation": "The road is slippery, so walk slowly.",
+    "answer": "천천히",
+    "options": ["천천히", "어제", "제일"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.bus-was-late-so-could-not-make-appointment",
+    "kind": "gap",
+    "tests": "늦다.to-be-late",
+    "sentence": "버스가 ___ 약속에 못 갔어요.",
+    "translation": "The bus was late, so I could not make the appointment.",
+    "answer": "늦어서",
+    "options": ["늦어서", "먹어서", "커서"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.even-if-it-very-hard-do-not-give-up",
+    "kind": "gap",
+    "tests": "포기하다.to-give-up",
+    "sentence": "너무 어려워도 ___ 마세요.",
+    "translation": "Even if it is very hard, do not give up.",
+    "answer": "포기하지",
+    "options": ["포기하지", "포기해서", "포기하고"]
+  },
+  {
+    "id": "gap.chair-comfortable-so-my-back-does-not-hurt-even-after-sitting-for-long-time",
+    "kind": "gap",
+    "tests": "편하다.comfortable",
+    "sentence": "이 의자는 ___ 오래 앉아도 허리가 안 아파요.",
+    "translation": "This chair is comfortable, so my back does not hurt even after sitting for a long time.",
+    "answer": "편해서",
+    "options": ["편해서", "무서워서", "느려서"],
+    "topics": ["body", "home"]
   }
 ]

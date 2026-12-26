@@ -177,6 +177,7 @@ export function LanguageStep({
         </TileRoom>
         <Button
           variant="primary"
+          size="menu"
           className={n.continue}
           aria-disabled={entering || value == null}
           onClick={go}

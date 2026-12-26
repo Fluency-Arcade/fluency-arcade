@@ -34,7 +34,7 @@ export function ErrorMessage({ title, body }: { title: string; body: string }) {
         <ErrorStik />
         <h1 className={e.messageTitle}>{title}</h1>
         <p className={e.messageBody}>{body}</p>
-        <Link href="/" className={buttonClass(styles.goldButton, "primary")}>
+        <Link href="/" className={buttonClass(undefined, "primary", "menu")}>
           {t("backToMenu")}
         </Link>
       </div>

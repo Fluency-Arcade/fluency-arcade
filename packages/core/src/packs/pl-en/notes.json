@@ -1122,5 +1122,45 @@
   {
     "itemId": "smacznego.enjoy-your-meal",
     "note": "Said before or during a meal, like “bon appétit”."
+  },
+  {
+    "itemId": "dywan.carpet",
+    "note": "Dywan is a carpet or rug on the floor. Not a divan: a sofa is kanapa."
+  },
+  {
+    "itemId": "kraj.country",
+    "note": "Kraj is a country as a nation. The countryside, away from towns, is wieś."
+  },
+  {
+    "itemId": "lekarstwo.medicine",
+    "note": "Lekarstwo is the medicine you take. The doctor who gives it is lekarz."
+  },
+  {
+    "itemId": "gorący.hot",
+    "note": "Gorący is hot: gorąca kawa. Pleasantly warm is ciepły: ciepła zupa."
+  },
+  {
+    "itemId": "ciepły.warm",
+    "note": "Ciepły is pleasantly warm: ciepła woda. Hot, like coffee, is gorący."
+  },
+  {
+    "itemId": "zimny.cold",
+    "note": "Zimny is cold, as in zimna woda. Cool or fresh air is chłodne powietrze."
+  },
+  {
+    "itemId": "spędzać.to-spend-time",
+    "note": "Spędzać is to spend time: spędzać wakacje. Spending money is wydawać."
+  },
+  {
+    "itemId": "wydawać.to-spend-money",
+    "note": "Wydawać is to spend money. With się it means to seem: wydawać się."
+  },
+  {
+    "itemId": "wysiadać.to-get-off-a-bus-or-train",
+    "note": "Wysiadać is to get off a bus, train or car. Getting on is wsiadać."
+  },
+  {
+    "itemId": "czapka.cap",
+    "note": "Czapka is a cap or a woolly hat. A hat with a brim is kapelusz."
   }
 ]

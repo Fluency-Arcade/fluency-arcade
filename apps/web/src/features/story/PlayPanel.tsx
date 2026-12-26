@@ -36,7 +36,7 @@ export function PlayPanel({ sceneId }: { sceneId: string }) {
       </div>
       <Link
         href={`/story/${sceneId}/play/${difficulty}`}
-        className={buttonClass(s.startButton, "primary")}
+        className={buttonClass(s.startButton, "primary", "menu")}
       >
         {t("story.start")}
       </Link>

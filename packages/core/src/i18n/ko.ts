@@ -407,9 +407,7 @@ export const ko = {
     noVoice: "이 기기에 {language} 음성이 없어요.",
     needsSound: "소리 필요",
     best: "최고",
-    bestWpm: "최고 WPM",
     bestUnit: "WPM",
-    play: "플레이",
     keys: "<k>1–7</k> 게임 열기 · <k>← → ↑ ↓</k> 이동 · <k>ENTER</k> 열기.",
   },
   readyChips: {
@@ -839,6 +837,7 @@ export const ko = {
     pageTitle: "공부",
     hubLabel: "공부 메뉴",
     title: "공부",
+    practise: "연습",
     sessionTitle: "공부 · {set}",
     flashcards: "플래시카드",
     wordbook: "단어장",

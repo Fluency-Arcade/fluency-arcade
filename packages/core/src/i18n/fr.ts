@@ -413,9 +413,7 @@ export const fr = {
     noVoice: "Pas de voix en {language} sur cet appareil.",
     needsSound: "Il faut du son",
     best: "MEILLEUR",
-    bestWpm: "MEILLEUR MPM",
     bestUnit: "MPM",
-    play: "JOUER",
     keys: "<k>1–7</k> ouvrent un jeu · <k>← → ↑ ↓</k> déplacer · <k>ENTRÉE</k> l'ouvre.",
   },
   readyChips: {
@@ -856,6 +854,7 @@ export const fr = {
     pageTitle: "Étude",
     hubLabel: "Menu d'étude",
     title: "ÉTUDE",
+    practise: "S'ENTRAÎNER",
     sessionTitle: "ÉTUDE · {set}",
     flashcards: "Cartes mémoire",
     wordbook: "CARNET",

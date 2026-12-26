@@ -406,9 +406,7 @@ export const ja = {
     noVoice: "この端末には{language}の音声がありません。",
     needsSound: "音が必要です",
     best: "ベスト",
-    bestWpm: "ベストWPM",
     bestUnit: "WPM",
-    play: "プレイ",
     keys: "<k>1–7</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
   },
   readyChips: {
@@ -841,6 +839,7 @@ export const ja = {
     pageTitle: "学習",
     hubLabel: "学習メニュー",
     title: "学習",
+    practise: "練習",
     sessionTitle: "学習・{set}",
     flashcards: "フラッシュカード",
     wordbook: "単語帳",

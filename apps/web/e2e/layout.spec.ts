@@ -13,6 +13,7 @@ import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
 import { es } from "@fluency-arcade/core/i18n/es";
+import type { InterfaceLang } from "@fluency-arcade/core/i18n/interfaceLangs";
 import {
   askableGaps,
   listPacks,
@@ -82,6 +83,13 @@ const scrollsSideways = (page: Page) =>
 /** Stik's strip on the hub, with a guest's tip: the new guest's, or `line`. */
 const hubCoach = (page: Page, line: string = en.coach.firstWords) =>
   page.getByRole("status").filter({ hasText: line }).locator("..");
+
+/** One lesson of the course done in this browser, from the next page load: Stik then asks a guest to sign in (#1343). */
+const seedLesson = (page: Page, pack: string = PACK) =>
+  page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, value),
+    [lessonsDoneKey(pack), JSON.stringify({ food: [1] })],
+  );
 
 /** Starts a Ticket office duel from its ready screen, the answer input ready. */
 async function startNumbers(page: Page) {
@@ -1537,10 +1545,7 @@ test("Stik sends a guest with no lesson done to LESSONS (#1343)", async ({
 test("after a guest's first lesson, Stik's SIGN IN on the hub's strip opens sign-in", async ({
   page,
 }) => {
-  await page.addInitScript(
-    ([key, value]) => localStorage.setItem(key, value),
-    [lessonsDoneKey(PACK), JSON.stringify({ food: [1] })],
-  );
+  await seedLesson(page);
   await page.goto("/");
   const coach = hubCoach(page, en.coach.guest);
 
@@ -2444,6 +2449,326 @@ test("the script lesson's letter tiles share one row on a phone, with no sideway
   expect(new Set(tops).size).toBe(1);
   expect(await scrollsSideways(page)).toBe(false);
 });
+
+/** START buttons are never full-width (#1345): at most this share of a phone's width. */
+const COMPACT_SHARE = 0.6;
+
+test("a lesson's START is compact and centred on a phone", async ({ page }) => {
+  await page.goto("/study/lessons/food?n=1");
+
+  const start = page.getByRole("button", {
+    name: en.lessons.start,
+    exact: true,
+  });
+
+  await expect(start).toBeVisible();
+
+  const found = await start.boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+
+  expect(found?.width).toBeLessThan(width * COMPACT_SHARE);
+  expect(
+    Math.abs((found?.x ?? 0) + (found?.width ?? 0) / 2 - width / 2),
+  ).toBeLessThan(4);
+});
+
+test("a scene's START is compact, at the row's end, on a phone", async ({
+  page,
+}) => {
+  await page.goto("/story/cafe");
+
+  const start = page.getByRole("link", { name: en.story.start });
+  const levels = page.getByRole("radiogroup");
+
+  await expect(start).toBeVisible();
+
+  const found = await start.boundingBox();
+  const row = await levels.boundingBox();
+  const width = page.viewportSize()?.width ?? 0;
+
+  expect(found?.width).toBeLessThan(width * COMPACT_SHARE);
+  expect((found?.x ?? 0) + (found?.width ?? 0)).toBeGreaterThan(
+    (row?.x ?? 0) + (row?.width ?? 0) - 12,
+  );
+});
+
+test("a story row keeps its line and word counts on one line on a phone", async ({
+  page,
+}) => {
+  await page.goto("/story");
+
+  const counts = page.getByRole("main").getByText(/\d+ lines · \d+ words/);
+
+  await expect(counts.first()).toBeVisible();
+
+  // A second line would make it at least twice its text size tall (WebKit
+  // gives no line height in px to divide by).
+  const lines = await counts.evaluateAll((all) =>
+    all.map((el) =>
+      el.getBoundingClientRect().height <
+      2 * Number.parseFloat(getComputedStyle(el).fontSize)
+        ? 1
+        : 2,
+    ),
+  );
+
+  expect(lines.length).toBeGreaterThan(1);
+  expect(new Set(lines)).toEqual(new Set([1]));
+  expect(await scrollsSideways(page)).toBe(false);
+});
+
+/** A course for each interface language (the course's base language, ADR 0037). */
+const INTERFACE_COURSES: [InterfaceLang, string][] = [
+  ["en", "ko-en"],
+  ["de", "en-de"],
+  ["es", "en-es"],
+  ["fr", "en-fr"],
+  ["pl", "en-pl"],
+  ["ja", "en-ja"],
+  ["ko", "en-ko"],
+  ["zh", "en-zh"],
+];
+
+// Stik's strip on the hub holds its room in the static shell, so a guest's
+// cards don't move when the tip comes, with no lesson done (LESSONS) or one
+// (SIGN IN, #1343), and its button stays inside it on the smallest phone (#1345).
+for (const [lang, pack] of INTERFACE_COURSES) {
+  test(`the hub's strip for a guest in ${lang} is as tall in its shell as loaded, its button inside it, at 320, 360 and 390`, async ({
+    page,
+    context,
+    browser,
+    baseURL,
+  }) => {
+    const text = textIn(lang);
+    const cookie = {
+      name: PACK_COOKIE,
+      value: pack,
+      domain: "localhost",
+      path: "/",
+    };
+    // With JavaScript off the streamed hub never replaces the static shell.
+    const still = await browser.newContext({
+      baseURL,
+      javaScriptEnabled: false,
+    });
+    const shell = await still.newPage();
+
+    await context.addCookies([cookie]);
+    await still.addCookies([cookie]);
+    await shell.goto("/");
+    await shell.evaluate(() => document.fonts.ready);
+
+    for (const line of ["coach.firstWords", "coach.guest"] as const) {
+      if (line === "coach.guest") {
+        await seedLesson(page, pack);
+      }
+
+      await page.goto("/");
+
+      const strip = hubCoach(page, text(line));
+      const button =
+        line === "coach.guest"
+          ? strip.getByRole("button", { name: text("coach.signIn") })
+          : strip.getByRole("link", { name: text("lessons.title") });
+
+      await expect(button).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+
+      const classes = (await strip.getAttribute("class")) ?? "";
+      const held = shell
+        .locator(`.${classes.trim().split(/\s+/).join(".")}`)
+        .first();
+
+      for (const width of [320, 360, 390]) {
+        const at = `${line} at ${String(width)}`;
+
+        await page.setViewportSize({ width, height: 844 });
+        await shell.setViewportSize({ width, height: 844 });
+
+        const loaded = await box(strip);
+        const pressed = await box(button);
+        const inset = await strip.evaluate((el) => {
+          const style = getComputedStyle(el);
+
+          return (
+            Number.parseFloat(style.paddingRight) +
+            Number.parseFloat(style.borderRightWidth)
+          );
+        });
+
+        expect(pressed.height, at).toBe(48);
+        expect(pressed.x, at).toBeGreaterThanOrEqual(loaded.x);
+        expect(pressed.x + pressed.width, at).toBeLessThanOrEqual(
+          loaded.x + loaded.width - inset + 0.5,
+        );
+        expect(
+          Math.abs((await box(held)).height - loaded.height),
+          at,
+        ).toBeLessThanOrEqual(1);
+      }
+    }
+
+    await still.close();
+  });
+}
+
+/** What makes two buttons look one size: height, text size, side padding and shadow. */
+const buttonSize = (at: Locator) =>
+  at.evaluate((el) => {
+    const style = getComputedStyle(el);
+
+    return {
+      height: el.getBoundingClientRect().height,
+      fontSize: style.fontSize,
+      padding: style.paddingLeft,
+      shadow: style.boxShadow,
+    };
+  });
+
+test("the yellow menu buttons share one size on a phone, the not-found page's with its black shadow", async ({
+  page,
+}) => {
+  const sizes = [];
+
+  for (const [path, role, name] of [
+    ["/study/lessons/food?n=1", "button", en.lessons.start],
+    ["/story/cafe", "link", en.story.start],
+    ["/story", "button", en.story.signIn],
+    ["/", "link", en.lessons.title],
+    ["/language", "button", en.nav.continue],
+    ["/no-such-page", "link", en.backToMenu],
+    // Last: Stik's SIGN IN comes once a lesson is done.
+    ["/", "button", en.coach.signIn],
+  ] as const) {
+    if (name === en.coach.signIn && path === "/") {
+      await seedLesson(page);
+    }
+
+    await page.goto(path);
+
+    const button = page
+      .getByRole("main")
+      .getByRole(role, { name, exact: true });
+
+    await expect(button).toBeVisible();
+    sizes.push(await buttonSize(button));
+  }
+
+  expect(sizes[0]).toEqual({
+    height: 48,
+    fontSize: "16px",
+    padding: "20px",
+    shadow: "rgb(0, 0, 0) 4px 4px 0px 0px",
+  });
+
+  for (const size of sizes) {
+    expect(size).toEqual(sizes[0]);
+  }
+});
+
+test("PLAY on a Learn page is centred with room at its sides on a phone, at the top and at the foot", async ({
+  page,
+}) => {
+  const width = page.viewportSize()?.width ?? 0;
+
+  await page.goto(learnPath(learnCourses()[0]));
+
+  const plays = page.getByRole("button", { name: en.learn.play });
+
+  await expect(plays).toHaveCount(2);
+
+  for (const play of await plays.all()) {
+    const found = await box(play);
+
+    expect(Math.abs(found.x + found.width / 2 - width / 2)).toBeLessThan(4);
+    expect(found.width).toBeLessThan(width - 32);
+    // The arrow and the word sit inside the padding.
+    expect(await play.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    );
+  }
+});
+
+test("the small links on a phone take a tap 20px above and below their text", async ({
+  page,
+}) => {
+  const course = learnCourses()[0];
+
+  for (const [path, label] of [
+    ["/", en.legal.linksLabel],
+    [learnPath(course), textIn(learnLang(course))("learn.otherLanguages")],
+  ]) {
+    await page.goto(path);
+
+    const links = page
+      .getByRole("navigation", { name: label })
+      .getByRole("link");
+
+    await expect(links.first()).toBeVisible();
+    await links.first().scrollIntoViewIfNeeded();
+
+    // What is under a finger 20px above and below each link's middle.
+    const missed = await links.evaluateAll((all) =>
+      all.flatMap((link) => {
+        const { x, y, width, height } = link.getBoundingClientRect();
+
+        return [-20, 20]
+          .filter(
+            (dy) =>
+              document
+                .elementFromPoint(x + width / 2, y + height / 2 + dy)
+                ?.closest("a") !== link,
+          )
+          .map((dy) => `${link.textContent} ${String(dy)}`);
+      }),
+    );
+
+    expect(missed, path).toEqual([]);
+  }
+});
+
+signedIn(
+  "signed in on a phone, DAILY's START QUIZ is compact and the account page's LINK looks like CHANGE: 44px high, no shadow",
+  async ({ page }) => {
+    await page.goto("/daily");
+
+    const quiz = page.getByRole("link", { name: en.daily.learn.startQuiz });
+
+    await expect(quiz).toBeVisible();
+    expect((await box(quiz)).width).toBeLessThan(
+      (page.viewportSize()?.width ?? 0) * COMPACT_SHARE,
+    );
+
+    await page.goto("/account");
+
+    const change = page.getByRole("button", {
+      name: en.account.username.changeAria,
+    });
+    const link = page.getByRole("button", {
+      name: t("account.linkAria", { provider: en.account.providers.google }),
+      exact: true,
+    });
+
+    await expect(change).toBeVisible();
+    await expect(link).toBeVisible();
+
+    const look = (at: Locator) =>
+      at.evaluate((el) => {
+        const style = getComputedStyle(el);
+
+        return {
+          height: el.getBoundingClientRect().height,
+          fontSize: style.fontSize,
+          border: style.border,
+          background: style.backgroundColor,
+          shadow: style.boxShadow,
+        };
+      });
+
+    expect(await look(link)).toEqual(await look(change));
+    expect(await look(link)).toMatchObject({ height: 44, shadow: "none" });
+  },
+);
 
 type Box = { x: number; y: number; width: number; height: number };
 

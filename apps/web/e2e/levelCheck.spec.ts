@@ -1,5 +1,6 @@
 import { LEVEL_CHECK, SETTING_KEYS } from "@fluency-arcade/core/config/game";
 import { racePool } from "@fluency-arcade/core/game/minigames/typing-race/raceText";
+import type { Difficulty } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import madeUp from "@fluency-arcade/core/packs/ko-en/madeUp.json";
@@ -12,7 +13,7 @@ import {
 } from "@playwright/test";
 
 import { LEVEL_CHECK_COOKIE } from "../src/features/level-check/levelCheckCookie";
-import { chip, chipName, howToChip } from "./fixtures/chips";
+import { chip, chipName, howToChip, setChip } from "./fixtures/chips";
 import { fastForwardTo, openGameFromHub } from "./fixtures/duel";
 import { expectHydrated } from "./fixtures/hydration";
 import { accountChip, test } from "./fixtures/signedIn";
@@ -97,17 +98,17 @@ const expectDifficulty = (page: Page, name: string) =>
   );
 
 /**
- * The level check's result (#1247): the shared difficulty, which study
- * uses, and the word level, both kept in this browser, while Avalanche run
- * keeps the difficulty it played at, NORMAL on a first visit.
+ * The level check's result: the shared difficulty, which study uses, and
+ * the word level (#1247), both kept in this browser. Avalanche run, whose
+ * difficulty was never changed, starts on the level found (#1344).
  */
 async function expectLevelSet(
   page: Page,
-  difficulty: string,
+  difficulty: Difficulty,
   wordLevel: string,
 ) {
   await openDifficulty(page);
-  await expectDifficulty(page, en.difficulty.names.normal);
+  await expectDifficulty(page, en.difficulty.names[difficulty]);
   expect(
     await page.evaluate(
       (keys) => keys.map((key) => localStorage.getItem(key)),
@@ -427,6 +428,28 @@ test("FIND MY LEVEL retakes the check from a game's HOW TO PLAY, with BACK in pl
   await expectLevelSet(page, "easy", "1");
 });
 
+test("A game whose difficulty the player changed keeps it after the check (#1344)", async ({
+  page,
+}) => {
+  await openDifficulty(page);
+  await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+  await (await findMyLevel(page)).click();
+  await expect(page).toHaveURL("/level");
+  await readsScript(page);
+  await brandNew(page);
+  await expect(page).toHaveURL("/arcade");
+
+  // Avalanche run stays on HARD; the shared difficulty is the level's.
+  await openDifficulty(page);
+  await expectDifficulty(page, en.difficulty.names.hard);
+  expect(
+    await page.evaluate(
+      (key) => localStorage.getItem(key),
+      SETTING_KEYS.difficulty,
+    ),
+  ).toBe("easy");
+});
+
 test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets the game's next difficulty", async ({
   page,
   context,
@@ -461,7 +484,7 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   // enough rounds.
   const endsSentence = (word: string) => /[.?!]$/u.test(word);
   const mostEnds = Math.max(
-    ...racePool(await loadPack("ko-en"), { difficulty: "hard" }).map(
+    ...racePool(await loadPack("ko-en"), { difficulty: "easy" }).map(
       (piece) => piece.words.filter(endsSentence).length,
     ),
   );
@@ -484,12 +507,12 @@ test("A Typing race all right after the check asks TOO EASY?, and MOVE UP sets t
   await expect(page.getByText(en.levelNudge.upTitle)).toBeVisible();
   await page
     .getByRole("button", {
-      name: t("levelNudge.moveUp", { to: en.difficulty.names.hard }),
+      name: t("levelNudge.moveUp", { to: en.difficulty.names.normal }),
     })
     .click();
   await expect(page.getByText(en.levelNudge.upTitle)).toHaveCount(0);
 
-  // The check left Typing race at NORMAL, its first difficulty.
+  // The check started Typing race on EASY, the level found (#1344).
   await openDifficulty(page);
-  await expectDifficulty(page, en.difficulty.names.hard);
+  await expectDifficulty(page, en.difficulty.names.normal);
 });
