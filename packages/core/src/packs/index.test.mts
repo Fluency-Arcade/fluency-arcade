@@ -5,6 +5,8 @@
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it } from "node:test";
 
 import {
@@ -16,6 +18,7 @@ import {
   listPacks,
   loadedPack,
   loadPack,
+  loadWordNotes,
   onPackLoaded,
   packItems,
 } from "./index.ts";
@@ -46,6 +49,28 @@ describe("loadPack", () => {
 
   it("throws for an unknown pack", () => {
     assert.throws(() => loadPack("xx-yy"), /Unknown language pack/);
+  });
+});
+
+describe("loadWordNotes", () => {
+  it("gives a pack's notes by item id", async () => {
+    const notes = await loadWordNotes("ko-en");
+    const ids = new Set((await loadPack("ko-en")).words.map((w) => w.id));
+
+    assert.ok([...notes.keys()].some((id) => ids.has(id)));
+    assert.ok([...notes.values()].every((note) => note.length > 0));
+  });
+
+  it("has the notes of every pack with a notes.json", async () => {
+    for (const { id } of listPacks()) {
+      const hasFile = existsSync(join(import.meta.dirname, id, "notes.json"));
+
+      assert.equal((await loadWordNotes(id)).size > 0, hasFile, id);
+    }
+  });
+
+  it("throws for an unknown pack", async () => {
+    await assert.rejects(loadWordNotes("xx-yy"), /Unknown language pack/);
   });
 });
 

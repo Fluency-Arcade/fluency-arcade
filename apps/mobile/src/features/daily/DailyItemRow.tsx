@@ -5,12 +5,11 @@ import {
   targetText,
 } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { Pressable, StyleSheet, View } from "react-native";
-import { useTranslations } from "use-intl";
+import { StyleSheet, View } from "react-native";
 
 import { LangText } from "@/components/LangText";
-import { Speaker } from "@/features/sound/Speaker";
-import { BORDER, colors } from "@/theme/theme";
+import { SayButton } from "@/features/sound/SayButton";
+import { colors } from "@/theme/theme";
 
 /**
  * One of today's items on the learn screen (board Dl60APhone): its speaker
@@ -33,29 +32,11 @@ export function DailyItemRow({
   /** The panel's last row: no rule under it. */
   last: boolean;
 }) {
-  const t = useTranslations();
   const { target, base } = pack.meta;
 
   return (
     <View style={[styles.row, saying && styles.rowSaying, last && styles.last]}>
-      {onSay && (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("daily.learn.sayAria", { text: item.target })}
-          accessibilityState={{ selected: saying }}
-          onPress={onSay}
-          style={({ pressed }) => [
-            styles.speaker,
-            (saying || pressed) && styles.speakerLit,
-          ]}
-        >
-          <Speaker
-            on
-            color={colors.ink}
-            waveColor={saying ? colors.ink : colors.accent}
-          />
-        </Pressable>
-      )}
+      {onSay && <SayButton text={item.target} saying={saying} onSay={onSay} />}
       <View style={styles.words}>
         <LangText t={targetText(target, item)} style={styles.target} />
         <LangText
@@ -81,16 +62,6 @@ const styles = StyleSheet.create({
   last: { borderBottomWidth: 0 },
   // HEARING ONE: the row being said, its speaker lit.
   rowSaying: { backgroundColor: colors.accentPale },
-  speaker: {
-    alignItems: "center",
-    justifyContent: "center",
-    width: 44,
-    height: 44,
-    backgroundColor: colors.board,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-  },
-  speakerLit: { backgroundColor: colors.accent },
   words: { flex: 1, gap: 2, minWidth: 0 },
   target: { fontSize: 21, lineHeight: 26, color: colors.ink },
   meaning: { fontSize: 15, lineHeight: 19, color: colors.muted },

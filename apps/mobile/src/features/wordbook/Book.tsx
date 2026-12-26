@@ -23,7 +23,7 @@ import { use } from "react";
 import { FocusBoard } from "./FocusBoard";
 import { kindBook } from "./kindBook";
 import { ListPanel } from "./ListPanel";
-import { Empty, LoadFailed } from "./Messages";
+import { EmptyBook, LoadFailed } from "./Messages";
 import { Panel } from "./Panel";
 import { ProgressBoard } from "./ProgressBoard";
 import type { GroupJump } from "./useGroupJump";
@@ -77,7 +77,7 @@ export function Book({
       <>
         <Boards pack={pack} data={data} matches={null} onJump={jump.jump} />
         <Panel>
-          <Empty />
+          <EmptyBook />
         </Panel>
       </>
     );

@@ -1,3 +1,4 @@
+import { withLessonDone } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import type { StudyExercise } from "@fluency-arcade/core/features/study/studyExercises";
 import type { Difficulty, Direction } from "@fluency-arcade/core/game/types";
@@ -7,6 +8,7 @@ import { createContext, type ReactNode, use, useState } from "react";
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
 
 import {
+  saveLessonsDone,
   saveOwnDifficulty,
   saveSetting,
   saveStudyTopic,
@@ -33,6 +35,8 @@ interface Settings extends StoredSettings {
   setStudyBoth: (both: "one" | "both") => void;
   /** Sets the study screen's TOPIC in a pack (#1245). */
   setStudyTopic: (packId: string, topic: Topic | "all") => void;
+  /** Counts a pack's topic's word lesson `n` (from 1) as done (#1342). */
+  finishLesson: (packId: string, topic: Topic, n: number) => void;
   setSoundOn: (on: boolean) => void;
   setStoryDifficulty: (difficulty: StoryDifficulty) => void;
   /**
@@ -110,6 +114,19 @@ export function SettingsProvider({ stored, children }: ProviderProps) {
             },
           }));
           void saveStudyTopic(packId, topic);
+        },
+        finishLesson: (packId, topic, n) => {
+          const done = withLessonDone(
+            settings.lessonsDone[packId] ?? {},
+            topic,
+            n,
+          );
+
+          setSettings((s) => ({
+            ...s,
+            lessonsDone: { ...s.lessonsDone, [packId]: done },
+          }));
+          void saveLessonsDone(packId, done);
         },
         setSoundOn: (on) => set("sound", on ? "on" : "off"),
         setStoryDifficulty: (difficulty) => set("storyDifficulty", difficulty),

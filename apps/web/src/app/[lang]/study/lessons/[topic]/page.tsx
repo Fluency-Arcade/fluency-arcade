@@ -1,3 +1,4 @@
+import { loadWordNotes } from "@fluency-arcade/core/packs/index";
 import { type Topic, TOPICS } from "@fluency-arcade/core/packs/topics";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -11,7 +12,6 @@ import { LessonSkeleton } from "@/features/lessons/LessonSkeleton";
 import { OpenNextLesson } from "@/features/lessons/OpenNextLesson";
 import { loadTopicLessons } from "@/features/lessons/server/data/lessons";
 import { TOPICS_PATH } from "@/features/lessons/topicsPath";
-import { readWordNotes } from "@/server/data/notes";
 import { loadScreen } from "@/server/data/screen";
 
 type Props = PageProps<"/[lang]/study/lessons/[topic]">;
@@ -69,7 +69,7 @@ async function LessonOf({ params, searchParams }: Props) {
     redirect(TOPICS_PATH);
   }
 
-  const notes = await readWordNotes(packId);
+  const notes = await loadWordNotes(packId);
 
   return (
     <CourseScreen screen={screen}>

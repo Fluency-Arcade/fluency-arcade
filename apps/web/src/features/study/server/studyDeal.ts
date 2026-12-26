@@ -36,11 +36,11 @@ import {
   isPackId,
   loadPack,
   loadScenes,
+  loadWordNotes,
 } from "@fluency-arcade/core/packs/index";
 import { TOPICS } from "@fluency-arcade/core/packs/topics";
 import { z } from "zod";
 
-import { readWordNotes } from "../../../server/data/notes";
 import { readAnsweredIds } from "./data/answered";
 import { readAnswerRows } from "./data/due";
 import { readFocusDeck } from "./data/focusDeck";
@@ -195,7 +195,7 @@ export async function readStudyDeal(
   const { packId, set, direction, size } = parsed.data;
   const [rows, notes] = await Promise.all([
     readAnswerRows(userId, packId),
-    readWordNotes(packId),
+    loadWordNotes(packId),
   ]);
   const due = dueCards(rows, new Date());
   const ids = await setIds(userId, parsed.data, rows, due);

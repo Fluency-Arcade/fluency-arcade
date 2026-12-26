@@ -6,6 +6,7 @@ import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { HubCard } from "@/features/hub/HubCard";
+import { LessonsIcon } from "@/features/lessons/LessonsIcon";
 import { BookArt } from "@/features/wordbook/BookArt";
 import { colors } from "@/theme/theme";
 
@@ -29,7 +30,7 @@ const FACE_ROWS = [
 
 /**
  * The study hub (#1220), as on the web: under STUDY's top bar, a card for
- * study mode's options board and one for the Wordbook, in the hub's card
+ * word lessons (#1342), one for study mode's options board and one for the Wordbook, in the hub's card
  * style. It reads no study data, so it shows at once.
  */
 export function StudyHub() {
@@ -43,6 +44,12 @@ export function StudyHub() {
         accessibilityLabel={t("study.hubLabel")}
         contentContainerStyle={styles.cards}
       >
+        <HubCard
+          icon={<LessonsIcon />}
+          name={t("lessons.title")}
+          edge={colors.player}
+          onPress={() => router.push("/study/lessons")}
+        />
         <HubCard
           icon={
             <View>

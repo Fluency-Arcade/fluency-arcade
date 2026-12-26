@@ -1016,7 +1016,6 @@ export const zh = {
         matching: "配对",
       },
       practise: "练习",
-      nothing: "暂时没有要练习的。多玩几局，值得练习的内容每天都会显示在这里。",
       nothingLessons:
         "暂时没有要练习的。学几个单词，值得练习的每天都会显示在这里。",
       dueTitle: "今天到期",
