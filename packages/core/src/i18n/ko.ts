@@ -1034,8 +1034,6 @@ export const ko = {
         matching: "짝 맞추기",
       },
       practise: "연습",
-      nothing:
-        "아직 연습할 게 없어요. 게임을 몇 번 하면 연습할 만한 것이 매일 여기에 나와요.",
       nothingLessons:
         "아직 연습할 게 없어요. 단어를 몇 개 배우면 연습할 만한 것이 매일 여기에 나와요.",
       dueTitle: "오늘 복습",
