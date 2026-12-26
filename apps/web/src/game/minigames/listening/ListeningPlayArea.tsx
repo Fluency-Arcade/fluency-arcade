@@ -1,8 +1,9 @@
 "use client";
 
 import type { DuelState } from "@fluency-arcade/core/game/duel";
-import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent } from "react";
+
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
 import type { PlayAreaProps } from "../../types";
 import { DanceAnswer } from "./DanceAnswer";
@@ -142,16 +143,9 @@ function DanceRound({
 
 /** Over the floor before the first round: 3 · 2 · 1 · GO! (START is the duel's ready layer, over the board.) */
 function DanceOverlay({ state }: { state: DuelState }) {
-  const t = useTranslations();
-
   return (
     <div className={d.overlay} role="status" aria-live="assertive">
-      <span
-        key={state.count}
-        className={state.count > 0 ? g.countNumber : g.countGo}
-      >
-        {state.count > 0 ? state.count : t("countdownGo")}
-      </span>
+      <ArcadeCountdown count={state.count} />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import type {
   SledPose,
 } from "@fluency-arcade/core/game/minigames/typing-race/avalanche";
 import { useTranslations } from "next-intl";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { LeadMeter } from "./LeadMeter";
 
@@ -58,6 +58,7 @@ export function AvalancheScene({
   streak,
   puff,
   still,
+  children,
 }: {
   chase: Avalanche;
   pose: SledPose;
@@ -69,6 +70,8 @@ export function AvalancheScene({
   streak: number;
   puff: boolean;
   still: boolean;
+  /** What counts down over the scene before GO. */
+  children?: ReactNode;
 }) {
   const t = useTranslations();
 
@@ -114,6 +117,7 @@ export function AvalancheScene({
         )}
         {popped && <span className={a.pop}>{t("race.caughtPop")}</span>}
       </div>
+      {children}
     </div>
   );
 }

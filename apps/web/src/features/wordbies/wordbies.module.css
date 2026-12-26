@@ -499,12 +499,6 @@
   }
 }
 
-/* 3 · 2 · 1 over the night scene: light text with the night's pixel shadow, as the +1 has. */
-.countLight {
-  color: var(--board);
-  text-shadow: calc(6px * var(--s)) calc(6px * var(--s)) 0 var(--night);
-}
-
 /* ---------- Game over ---------- */
 
 .overStrip {
