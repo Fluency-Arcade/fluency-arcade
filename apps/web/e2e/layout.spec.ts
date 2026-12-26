@@ -2517,6 +2517,69 @@ test("a story row keeps its line and word counts on one line on a phone", async 
   expect(await scrollsSideways(page)).toBe(false);
 });
 
+for (const path of ["/arcade", "/study", "/study/lessons", "/story"]) {
+  test(`${path}'s title sits in the top bar beside BACK on a phone (round 77)`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+
+    const title = page.getByRole("heading", { level: 1 });
+    const back = page.getByRole("link", { name: en.nav.backAria, exact: true });
+
+    await expect(title).toBeVisible();
+
+    const strip = await title.boundingBox();
+    const button = await back.boundingBox();
+
+    // One row: the title starts beside BACK and is no taller than it.
+    expect(Math.abs((strip?.y ?? 0) - (button?.y ?? 0))).toBeLessThan(4);
+    expect(strip?.x).toBeGreaterThan((button?.x ?? 0) + (button?.width ?? 0));
+    expect(strip?.width).toBeLessThan((page.viewportSize()?.width ?? 0) / 2);
+    expect(await scrollsSideways(page)).toBe(false);
+  });
+}
+
+test("the STUDY menu's cards start right under the top bar on a phone (round 77)", async ({
+  page,
+}) => {
+  await page.goto("/study");
+
+  const back = await page
+    .getByRole("link", { name: en.nav.backAria, exact: true })
+    .boundingBox();
+  const first = await page
+    .getByRole("navigation", { name: en.study.hubLabel })
+    .getByRole("link")
+    .first()
+    .boundingBox();
+
+  expect((first?.y ?? 0) - ((back?.y ?? 0) + (back?.height ?? 0))).toBeLessThan(
+    32,
+  );
+});
+
+test("a guest's story list has one SIGN IN, and a locked scene shows only its lock (round 77)", async ({
+  page,
+}) => {
+  await page.goto("/story");
+
+  const main = page.getByRole("main");
+  const locked = main.getByRole("button", {
+    name: new RegExp(en.story.lockedAria),
+  });
+
+  await expect(locked.first()).toBeVisible();
+  await expect(locked.first()).not.toContainText(en.story.signIn);
+  await expect(
+    main.getByRole("button", { name: en.story.signIn, exact: true }),
+  ).toHaveCount(1);
+
+  // The lock still opens sign-in.
+  await expectHydrated(locked.first());
+  await locked.first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
 /** A course for each interface language (the course's base language, ADR 0037). */
 const INTERFACE_COURSES: [InterfaceLang, string][] = [
   ["en", "ko-en"],
