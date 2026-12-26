@@ -1,9 +1,9 @@
 /**
  * Unit tests for what Avalanche run's scene shows at a moment: the chase,
  * Stik's pose, STEEPER!, CAUGHT!, the lead meter, the snow close, the +1,
- * the streak chip and GO's puff. A guest's run at NORMAL: the wave gains 25
- * words a minute, so with nothing typed it catches Stik's 6-word lead 14.4 s
- * after GO.
+ * the streak chip and GO's puff. A guest's run at NORMAL: the wave gains 15
+ * words a minute, a fifth more from 20 s, so with nothing typed it catches
+ * Stik's 6-word lead 23.3 s after GO.
  *
  *   pnpm test
  */
@@ -66,18 +66,18 @@ describe("avalancheView", () => {
   });
 
   it("shows the snow close at two pips or fewer", () => {
-    // 10 s gains 4.2 words of 6: under two left.
-    const v = view(playing(), 10_000);
+    // 16.5 s gains 4.1 words of 6: under two left.
+    const v = view(playing(), 16_500);
 
     assert.equal(v.pips, 2);
     assert.equal(v.danger, true);
-    assert.equal(view(playing(), 8_000).danger, false);
+    assert.equal(view(playing(), 15_000).danger, false);
   });
 
   it("pops CAUGHT! once the wave reaches Stik, who tumbles", () => {
-    const v = view(playing(), 14_500);
+    const v = view(playing(), 23_400);
 
-    assert.equal(Math.round(v.chase.caughtAt ?? 0), 14_400);
+    assert.equal(Math.round(v.chase.caughtAt ?? 0), 23_333);
     assert.equal(v.popped, true);
     assert.equal(v.pose, "tumble");
     assert.equal(v.danger, false);
@@ -109,10 +109,10 @@ describe("avalancheView", () => {
   });
 
   it("stands at the run's stop at game over, with nothing moving over it", () => {
-    const over = playing([], { phase: "gameOver", stoppedAt: 14_400 });
+    const over = playing([], { phase: "gameOver", stoppedAt: 23_334 });
     const v = view(over, 60_000);
 
-    assert.equal(Math.round(v.chase.caughtAt ?? 0), 14_400);
+    assert.equal(Math.round(v.chase.caughtAt ?? 0), 23_333);
     assert.equal(v.pose, "ride");
     assert.equal(v.popped, false);
   });

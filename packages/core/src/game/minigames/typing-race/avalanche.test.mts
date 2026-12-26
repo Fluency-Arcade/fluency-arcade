@@ -140,20 +140,20 @@ describe("avalanchePace", () => {
         avalanchePace(null, "normal"),
         avalanchePace(0, "hard"),
       ],
-      [15, 25, 35],
+      [12, 15, 22],
     );
   });
 });
 
 describe("runChase", () => {
   it("chases at NORMAL's share of the account's best when the run started, or the set pace", () => {
-    // A best of 40 on NORMAL races 34 WPM: 6 words caught 10.6 s after GO; at the normal set pace of 25 WPM, 14.4 s.
+    // A best of 40 on NORMAL races 34 WPM: 6 words caught 10.6 s after GO; at the normal set pace of 15 WPM, 23.3 s, a fifth faster from 20 s.
     const caughtAt = (bestAtStart: number | null) =>
       Math.round(
-        runChase({ ...run(), bestAtStart }, "normal", 20_000).caughtAt ?? 0,
+        runChase({ ...run(), bestAtStart }, "normal", 30_000).caughtAt ?? 0,
       );
 
-    assert.deepEqual([caughtAt(40), caughtAt(null)], [11_588, 15_400]);
+    assert.deepEqual([caughtAt(40), caughtAt(null)], [11_588, 24_333]);
   });
 });
 
