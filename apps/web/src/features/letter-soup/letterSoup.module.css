@@ -877,6 +877,20 @@
   }
 }
 
+/* A tablet held upright: the least room for the pot and for the slip is
+   HARD's (seven letters a side, six rows) at every difficulty, so the slip
+   gives way before the pot does, and neither the page's loading nor the
+   difficulty chip moves them. */
+@media (width >= 600px) and (orientation: portrait) {
+  .table {
+    --pot-min: calc(
+      7 * var(--cell-min) + 8 * var(--tile-gap) + 2 *
+        (var(--pot-line) + var(--pot-rim) + var(--pot-edge))
+    );
+    --slip-min: min(var(--slip-h), 6 * var(--row-min));
+  }
+}
+
 /* A desktop and a tablet held sideways: the pot on the left, its clues in
    one column on its right. */
 @media (width >= 600px) and (orientation: landscape) {
@@ -1008,6 +1022,17 @@
    and a small laptop sideways. */
 @media (width < 600px) and (height < 760px), (height < 650px) {
   .scene {
+    display: none;
+  }
+
+  .rimSlot {
+    display: flex;
+  }
+}
+
+/* A short tablet held upright (600x800) has no room for it either; its game over keeps the strip. */
+@media (width >= 600px) and (height < 840px) and (orientation: portrait) {
+  .scene:not(.sceneOver) {
     display: none;
   }
 

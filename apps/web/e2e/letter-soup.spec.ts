@@ -333,17 +333,25 @@ const clueLayout = (page: Page) =>
           return { top: px(top - box.top), height };
         }),
         meanings: [...list.children].map((row) => {
-          const text = row.querySelector("[lang] > span");
-          const at = text?.getBoundingClientRect();
+          const meaning = row.querySelector("[lang]");
+          const text = meaning?.querySelector("span");
 
-          return (
-            text &&
-            at && [
-              px(at.left - box.left),
-              px(at.top - box.top),
-              getComputedStyle(text).fontSize,
-            ]
-          );
+          if (!meaning || !text) {
+            return null;
+          }
+
+          const at = meaning.getBoundingClientRect();
+
+          // An element without a box would be "in place" wherever it went.
+          if (at.width === 0) {
+            throw new Error("A meaning has no box to measure.");
+          }
+
+          return [
+            px(at.left - box.left),
+            px(at.top - box.top),
+            getComputedStyle(text).fontSize,
+          ];
         }),
       };
     });
