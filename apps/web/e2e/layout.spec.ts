@@ -1262,9 +1262,14 @@ for (const size of [
     await page.setViewportSize(size);
     await page.clock.install();
 
+    // The keyboard tip was read before: its dialog loads on a timer, which the paused clock would hold.
+    await page.addInitScript(() => {
+      localStorage.setItem("keyboardTip.ko", "1");
+    });
+
     const boxes: string[] = [];
 
-    for (const { path, tip } of ARCADE_PAGES) {
+    for (const { path } of ARCADE_PAGES) {
       await page.goto(path);
       const ready = page.getByRole("button", { name: en.start });
 
@@ -1272,11 +1277,6 @@ for (const size of [
       // From here the clock only moves when the test moves it, so each number waits to be read.
       await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
       await ready.click();
-
-      // The tip comes once: the first game with one shows it for all.
-      if (tip && path === "/arcade/wordbies") {
-        await page.getByRole("button", { name: en.keyboardTip.done }).click();
-      }
 
       // The number is announced from the game's live region.
       const live = page.locator('[aria-live="assertive"]');

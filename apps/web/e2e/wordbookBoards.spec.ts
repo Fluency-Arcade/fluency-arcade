@@ -123,10 +123,9 @@ test("trouble words list the items the account keeps missing, over all time", as
   await expect(rows).toContainText(t("wordbook.focus.troubleMissed", { n: 3 }));
 });
 
-test("WEAKEST TOPIC is the played topic with the lowest SOLID share, beside the gold PRACTISE on a desktop, and its quiet STUDY opens study mode on it", async ({
+test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY opens study mode on it", async ({
   page,
   signedIn,
-  isMobile,
 }) => {
   const pack = await loadPack(PACK);
   // Two offered topics, each with a word tagged with it alone.
@@ -172,27 +171,6 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, beside the 
   });
 
   await expectHydrated(study);
-
-  // PRACTISE is the page's one gold button (#1349).
-  const practise = focus(page).getByRole("link", { name: /^Practise \d+ due/ });
-
-  expect(await isGold(practise)).toBe(true);
-  expect(await isGold(study)).toBe(false);
-
-  // On a desktop PROGRESS is on the left, FOCUS TODAY's parts sit beside PRACTISE, and the list starts on the first screen.
-  if (!isMobile) {
-    const [counts, main, side, search] = await Promise.all(
-      [progress(page), practise, study, page.getByRole("searchbox")].map((at) =>
-        at.boundingBox(),
-      ),
-    );
-
-    expect((counts?.x ?? 0) + (counts?.width ?? 0)).toBeLessThan(main?.x ?? 0);
-    expect((main?.x ?? 0) + (main?.width ?? 0)).toBeLessThan(side?.x ?? 0);
-    await expect(page.getByRole("searchbox")).toBeInViewport({ ratio: 1 });
-    expect(search?.y).toBeGreaterThan(side?.y ?? 0);
-  }
-
   await study.click();
   // The topic is saved as TOPIC, and the param leaves the address.
   await expect(page).toHaveURL(/\/study\/session$/);
@@ -400,9 +378,10 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
   ).toBeVisible();
 });
 
-test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each open their own deck", async ({
+test("with study mode opened before, MIXED UP's quiet STUDY and the gold PRACTISE N DUE, side by side on a desktop, each open their own deck", async ({
   page,
   signedIn,
+  isMobile,
 }) => {
   const [a, b, ...rest] = WORDS.slice(0, PRACTICE_MIN_MISSED);
   const deck = option(page, en.study.board.deck);
@@ -437,6 +416,27 @@ test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each op
     .getByRole("link");
 
   await expectHydrated(study);
+
+  // PRACTISE is the page's one gold button (#1349).
+  const practise = duePractise(page, PRACTICE_MIN_MISSED);
+
+  expect(await isGold(practise)).toBe(true);
+  expect(await isGold(study)).toBe(false);
+
+  // On a desktop PROGRESS is on the left, FOCUS TODAY's parts sit beside PRACTISE, and the list starts on the first screen.
+  if (!isMobile) {
+    const [counts, main, side, search] = await Promise.all(
+      [progress(page), practise, study, page.getByRole("searchbox")].map((at) =>
+        at.boundingBox(),
+      ),
+    );
+
+    expect((counts?.x ?? 0) + (counts?.width ?? 0)).toBeLessThan(main?.x ?? 0);
+    expect((main?.x ?? 0) + (main?.width ?? 0)).toBeLessThan(side?.x ?? 0);
+    await expect(page.getByRole("searchbox")).toBeInViewport({ ratio: 1 });
+    expect(search?.y).toBeGreaterThan(side?.y ?? 0);
+  }
+
   await study.click();
   await expect(page).toHaveURL(/\/study\/session\?deck=mixed$/);
   await expectHydrated(startStudy(page, 2));
