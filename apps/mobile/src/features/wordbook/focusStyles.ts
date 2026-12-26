@@ -66,12 +66,13 @@ export const focusStyles = StyleSheet.create({
     letterSpacing: 1,
     color: colors.muted,
   },
-  // The board's smaller gold action (PLAY): 44 high, ink shadow.
+  // The board's smaller actions (STUDY, PLAY): 44 high, white with an ink edge and shadow as ALL PROGRESS is, so PRACTISE is the one gold button (round 77).
   action: {
     alignSelf: "flex-start",
     height: 44,
     paddingHorizontal: 22,
     paddingVertical: 0,
+    backgroundColor: colors.board,
     boxShadow: pixelShadow(4, colors.ink),
   },
   actionLabel: { fontSize: 16 },
