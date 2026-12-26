@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     color: colors.ink,
   },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  // STUDY N's size, so both fit side by side on a phone in every interface language.
+  // STUDY N's size, so both fit side by side on a 411dp phone in every interface language.
   actionLabel: { fontSize: 18 },
   /** BACK, outlined in ink on the board beside STUDY MORE. */
   outlined: { backgroundColor: colors.white, borderColor: colors.ink },
