@@ -8,7 +8,7 @@ import { SoundButton } from "@/features/sound/SoundButton";
 import { goBack } from "@/lib/goBack";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-/** The most the device's font size grows a title in the bar: the longest beside the sound button (LEKTIONEN) still fits a 320dp phone. */
+/** The most the device's font size grows a title in the bar: up to 1.5 times text the longest beside the sound button (LEKTIONEN) keeps one line on a 320dp phone; at twice, its letter spacing, which isn't capped, breaks it onto a second. */
 const BAR_TITLE_MAX_SCALE = 1.2;
 
 /**
@@ -103,7 +103,8 @@ const styles = StyleSheet.create({
     // In line with the title strip's right edge, clear of its shadow.
     marginRight: 8,
   },
-  back: { minWidth: 44, paddingHorizontal: 12 },
+  // One width at every font size, so large text leaves the title its room.
+  back: { width: 44, paddingHorizontal: 0 },
   side: {
     flexDirection: "row",
     alignItems: "center",
