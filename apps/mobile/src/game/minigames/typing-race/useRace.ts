@@ -6,7 +6,7 @@ import {
   runLength,
 } from "@fluency-arcade/core/game/minigames/typing-race/race";
 import { runsLow } from "@fluency-arcade/core/game/minigames/typing-race/raceInput";
-import { raceRounds } from "@fluency-arcade/core/game/minigames/typing-race/raceRounds";
+import { raceSave } from "@fluency-arcade/core/game/minigames/typing-race/raceSave";
 import {
   dealAhead,
   type RaceDraw,
@@ -57,10 +57,11 @@ export function useRace(
     dispatch({ type: "loadBest", best });
   }, [best]);
 
+  const { keepsHistory, offerBest } = raceSave(state);
   const { leave } = useSaveGame(
     {
       startedAt,
-      played: raceRounds(state).length > 0,
+      played: keepsHistory || offerBest,
       over: phase === "gameOver",
     },
     (queryClient, endedAt) => saveRace(queryClient, packId, state, endedAt),

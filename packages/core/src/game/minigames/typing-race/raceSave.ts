@@ -9,19 +9,27 @@ import { raceRounds } from "./raceRounds.ts";
  * of them before the run is sent, so its totals never include this run.
  * `offerBest` is whether a finished run's WPM is sent as a possible best: a
  * new best, or any WPM while the account's best is unknown (the server keeps
- * the higher). A run left before time's up is only sent.
+ * the higher). `keepsHistory` is whether it is sent to word history at all:
+ * only with a whole word or sentence finished, so a run caught in its first
+ * sentence offers its best alone (#1383). A run left before the snow catches
+ * Stik is only sent.
  */
 export function raceSave(state: RaceState): {
   readFirst: string[];
   offerBest: boolean;
+  keepsHistory: boolean;
 } {
+  const rounds = raceRounds(state);
+  const keepsHistory = rounds.length > 0;
+
   if (state.phase !== "gameOver") {
-    return { readFirst: [], offerBest: false };
+    return { readFirst: [], offerBest: false, keepsHistory };
   }
 
   return {
-    readFirst: missedIds(raceRounds(state)),
+    readFirst: missedIds(rounds),
     offerBest:
       raceScore(state).wpm > 0 && (state.newBest || state.best == null),
+    keepsHistory,
   };
 }
