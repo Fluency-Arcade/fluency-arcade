@@ -39,7 +39,7 @@ export function StudyHub() {
 
   return (
     <Screen>
-      <AreaHeader title={t("study.title")} strip={colors.player} />
+      <AreaHeader title={t("study.title")} strip={colors.player} inBar />
       <ScrollView
         accessibilityLabel={t("study.hubLabel")}
         contentContainerStyle={styles.cards}
@@ -75,7 +75,6 @@ export function StudyHub() {
 }
 
 const styles = StyleSheet.create({
-  // Clear of the title strip's shadow, as the ARCADE list.
-  cards: { gap: 22, paddingTop: 26, paddingRight: 8, paddingBottom: 16 },
+  cards: { gap: 22, paddingTop: 22, paddingRight: 8, paddingBottom: 16 },
   face: { position: "absolute", top: 0, left: 0 },
 });

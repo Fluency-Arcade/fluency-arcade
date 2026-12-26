@@ -2,17 +2,16 @@ import type { ShownBreakdown } from "@fluency-arcade/core/features/progress-page
 import type { ProgressWindow } from "@fluency-arcade/core/features/progress-page/progressSeries";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { LoadFailed } from "@/features/wordbook/Messages";
 import { Panel } from "@/features/wordbook/Panel";
 import { progressQuery } from "@/features/wordbook/wordbookQueries";
 import { wordbookStyles } from "@/features/wordbook/wordbookStyles";
-import { goBack } from "@/lib/goBack";
+import { colors } from "@/theme/theme";
 
 import { BreakdownTable } from "./BreakdownTable";
 import { progressStyles as p } from "./progressStyles";
@@ -83,7 +82,7 @@ function Charts({
 
 /**
  * The Progress page (#606, round 73 option B's phone boards, #1093): BACK
- * to the Wordbook and the title strip over the window's figures and
+ * to the Wordbook and the title in the top bar, over the window's figures and
  * BREAKDOWN (#1055), in one scroll; each reads on its own, so a new breakdown keeps
  * the charts.
  */
@@ -97,24 +96,18 @@ export function ProgressPage({
   by: ShownBreakdown;
 }) {
   const t = useTranslations();
-  const router = useRouter();
 
   return (
     <Screen>
       <ScrollView>
         <View style={wordbookStyles.page}>
-          <View style={wordbookStyles.bar}>
-            <PixelButton
-              variant="quiet"
-              label="<"
-              accessibilityLabel={t("nav.backAria")}
-              onPress={() => goBack(router, "/wordbook")}
-              style={wordbookStyles.back}
-            />
-          </View>
-          <Text accessibilityRole="header" style={wordbookStyles.title}>
-            {t("progressPage.title")}
-          </Text>
+          <AreaHeader
+            title={t("progressPage.title")}
+            strip={colors.player}
+            inBar
+            back="/wordbook"
+            sound={false}
+          />
           <View style={styles.parts}>
             <Charts packId={packId} window={window} by={by} />
             <BreakdownTable packId={packId} window={window} by={by} />

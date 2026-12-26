@@ -43,7 +43,7 @@ export function ArcadeList({ packId }: { packId: string }) {
 
   return (
     <Screen>
-      <AreaHeader title={t("nav.arcade")} strip={colors.accent} />
+      <AreaHeader title={t("nav.arcade")} strip={colors.accent} inBar />
       <ScrollView
         accessibilityLabel={t("arcadePage.listLabel")}
         style={styles.scroll}
@@ -130,7 +130,7 @@ function Card({
 }
 
 const styles = StyleSheet.create({
-  // Clear of the title strip's shadow, and as much wider than the tiles as they overhang.
+  // Clear of the title's shadow, and as much wider than the tiles as they overhang.
   scroll: { marginTop: 12, marginHorizontal: -OVERHANG },
   // A last row that isn't full is centred.
   tiles: {

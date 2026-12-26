@@ -73,6 +73,7 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
       <AreaHeader
         title={t("lessons.title")}
         strip={colors.player}
+        inBar
         back="/study"
       />
       <ScrollView

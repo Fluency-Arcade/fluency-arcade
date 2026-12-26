@@ -8,31 +8,40 @@ import { SoundButton } from "@/features/sound/SoundButton";
 import { goBack } from "@/lib/goBack";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+/** The most the device's font size grows a title in the bar: the longest beside the sound button (LEKTIONEN) still fits a 320dp phone. */
+const BAR_TITLE_MAX_SCALE = 1.2;
+
 /**
  * An area's top: BACK and the sound button, then the area's title on a strip
  * in its colour (`strip`), with its shadow (`shadow`, black by default), on
- * its own row. BACK goes to the screen the player came from, or to `back`
+ * its own row; `inBar`, for a short title, puts it beside BACK instead
+ * (round 77, the web's `.areaTitleInline`). BACK goes to the screen the player came from, or to `back`
  * (the hub by default) when the app opened straight onto this one, unless
  * `onBack` says otherwise (a flashcard session's BACK, to the shelf, read
  * out as `backLabel`). `status` sits beside the sound button (the
- * session's card count).
+ * session's card count). The Wordbook's screens have no sound button
+ * (`sound`).
  */
 export function AreaHeader({
   title,
   strip,
   shadow = colors.shadow,
+  inBar = false,
   back = "/",
   onBack,
   backLabel,
   status,
+  sound = true,
 }: {
   title: string;
   strip: string;
   shadow?: string;
+  inBar?: boolean;
   back?: Href;
   onBack?: () => void;
   backLabel?: string;
   status?: ReactNode;
+  sound?: boolean;
 }) {
   const t = useTranslations();
   const router = useRouter();
@@ -47,24 +56,42 @@ export function AreaHeader({
           onPress={onBack ?? (() => goBack(router, back))}
           style={styles.back}
         />
+        {inBar && (
+          <View
+            style={[
+              styles.barTitle,
+              { backgroundColor: strip, boxShadow: pixelShadow(5, shadow) },
+            ]}
+          >
+            <Text
+              accessibilityRole="header"
+              maxFontSizeMultiplier={BAR_TITLE_MAX_SCALE}
+              style={styles.barTitleText}
+            >
+              {title}
+            </Text>
+          </View>
+        )}
         <View style={styles.side}>
           {status}
-          <SoundButton />
+          {sound && <SoundButton />}
         </View>
       </View>
-      <Text
-        accessibilityRole="header"
-        style={[
-          styles.title,
-          {
-            backgroundColor: strip,
-            borderColor: strip,
-            boxShadow: pixelShadow(6, shadow),
-          },
-        ]}
-      >
-        {title}
-      </Text>
+      {!inBar && (
+        <Text
+          accessibilityRole="header"
+          style={[
+            styles.title,
+            {
+              backgroundColor: strip,
+              borderColor: strip,
+              boxShadow: pixelShadow(6, shadow),
+            },
+          ]}
+        >
+          {title}
+        </Text>
+      )}
     </>
   );
 }
@@ -72,12 +99,29 @@ export function AreaHeader({
 const styles = StyleSheet.create({
   bar: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    gap: 10,
     // In line with the title strip's right edge, clear of its shadow.
     marginRight: 8,
   },
   back: { minWidth: 44, paddingHorizontal: 12 },
-  side: { flexDirection: "row", alignItems: "center", gap: 14 },
+  side: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    marginLeft: "auto",
+  },
+  barTitle: {
+    flexShrink: 1,
+    justifyContent: "center",
+    minHeight: 44,
+    paddingHorizontal: 14,
+  },
+  barTitleText: {
+    fontFamily: fonts.pixelBold,
+    fontSize: 16,
+    letterSpacing: 3,
+    color: colors.ink,
+  },
   title: {
     marginTop: 14,
     // Room for the strip's shadow.

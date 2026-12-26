@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-/** The Wordbook's screens' frame (the Wordbook and its Progress page): BACK in its bar over the area's title strip. */
+/** The Wordbook's screens' frame (the Wordbook, its Progress page and a word's stats), and a word's stats' BACK in its bar over the title strip. */
 export const wordbookStyles = StyleSheet.create({
   page: { gap: 16, paddingBottom: 8 },
   bar: { flexDirection: "row", marginRight: 8 },
