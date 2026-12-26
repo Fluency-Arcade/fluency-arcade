@@ -7,7 +7,7 @@ import { withoutClarifier } from "@fluency-arcade/core/lib/matching";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
-import { chip } from "./fixtures/chips";
+import { chip, setChip } from "./fixtures/chips";
 import { band, fastForwardTo, gameOver, hearts } from "./fixtures/duel";
 import { PACK, test } from "./fixtures/guest";
 import { expectHydrated } from "./fixtures/hydration";
@@ -285,3 +285,22 @@ test("EASY deals a smaller pot and shows each word beside its clue", async ({
     await expect(clues(page).nth(i)).toContainText(word);
   }
 });
+
+// Safari made the letters taller than the pot, which cut off its last row (#1372).
+for (const difficulty of ["easy", "normal", "hard"] as const) {
+  test(`the pot's last row of letters shows whole at ${en.difficulty.names[difficulty]}`, async ({
+    page,
+  }) => {
+    const { side } = LETTER_SOUP.pots[difficulty];
+    const cells = letters(page, side);
+
+    await openSoup(page);
+    await setChip(page, en.difficulty.label, en.difficulty.names[difficulty]);
+    await page.getByRole("button", { name: en.start }).click();
+    await fastForwardTo(page, cells.first());
+    await expect(cells).toHaveCount(side * side);
+
+    // The part of a letter that the pot cuts off counts as out of view.
+    await expect(cells.last()).toBeInViewport({ ratio: 1 });
+  });
+}

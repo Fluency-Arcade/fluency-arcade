@@ -442,7 +442,7 @@
   display: grid;
   grid-template-columns: repeat(var(--side), 1fr);
   gap: var(--tile-gap);
-  height: 100%;
+  aspect-ratio: 1;
 }
 
 /* A cream noodle tile, its letter in the words font, in lower case. The
