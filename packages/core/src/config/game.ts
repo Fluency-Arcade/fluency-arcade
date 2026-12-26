@@ -83,18 +83,18 @@ export type DanceFuse = keyof typeof DANCE_FUSE;
 
 /**
  * Ticket office's round time by ANSWER BY (#867), at NORMAL: typing the
- * digits takes longer than picking from four.
+ * digits takes longer than picking from four, which only EASY does.
  */
 const NUMBERS_FUSE = {
   "numbers-type": { soloStartMs: 16_000, floorMs: 8_000 },
-  "numbers-pick": { soloStartMs: 12_000, floorMs: 6_000 },
+  "numbers-pick": { soloStartMs: 8_000, floorMs: 3_000 },
 } as const satisfies Record<string, FuseTimes>;
 
 export type NumbersFuse = keyof typeof NUMBERS_FUSE;
 
 /** Red pen's round time (#1308), at NORMAL: reading a sentence and its meaning, then judging it. HARD's fix runs on the same clock. */
 const RED_PEN_FUSE = {
-  "red-pen": { soloStartMs: 14_000, floorMs: 7_000 },
+  "red-pen": { soloStartMs: 18_000, floorMs: 10_000 },
 } as const satisfies Record<string, FuseTimes>;
 
 /** A fuse in the tables: a minigame's own, one of Dance-off's answers, one of Ticket office's or Red pen's. */
@@ -183,13 +183,13 @@ export const WORDBIES = {
   wavesPerSet: 3,
   waveStep: 2,
   /** A Wordbie's walk across the scene to Stik: wave 1's, the step each wave takes off, and the floor. */
-  walkMs: 14_000,
+  walkMs: 18_000,
   walkStepMs: 1_000,
-  walkFloorMs: 6_000,
+  walkFloorMs: 8_000,
   /** Time between two Wordbies setting off: wave 1's, the step each wave takes off, and the floor. */
-  spawnGapMs: 2_800,
+  spawnGapMs: 4_000,
   spawnStepMs: 200,
-  spawnFloorMs: 1_200,
+  spawnFloorMs: 1_600,
   /** With PICK (#839), walk and gap times are this share of TYPE's: picking is quicker (#858). */
   pickShare: 0.75,
   /** Wordbies on screen at once; the next waits for one to go. */
@@ -258,7 +258,7 @@ export const AVALANCHE = {
   /** Each checkpoint passed adds this share of the starting pace. */
   paceRise: 0.2,
   /** The pace for a guest or a first run, by difficulty, in WPM. */
-  setPace: { easy: 15, normal: 25, hard: 35 },
+  setPace: { easy: 12, normal: 15, hard: 22 },
   /** With a best, the pace is this share of it, by difficulty (#858). */
   bestShare: { easy: 0.7, normal: 0.85, hard: 1 },
   /** Stik throws his arms up this long after a word typed right, and stumbles this long after a wrong one. */
