@@ -41,7 +41,7 @@ export function TroubleWords({ trouble }: { trouble: TroubleWord[] }) {
   );
 }
 
-/** One trouble word: its target word over its main meaning, and its right answers. */
+/** One trouble word: its target word, its main meaning and its right answers; on a desktop the figures sit under both. */
 function TroubleRow({
   word: { itemId, right, total, missedLast },
 }: {
@@ -63,7 +63,7 @@ function TroubleRow({
         <LangSpan
           t={langText(target, item.target)}
           className={b.troubleTarget}
-        />
+        />{" "}
         <LangSpan
           t={langText(base, mainMeaning(item))}
           className={b.troubleMeaning}
@@ -73,8 +73,16 @@ function TroubleRow({
         <span className={b.troubleRight}>
           {t("wordbook.focus.troubleRight", { right, total })}
         </span>
-        {missedLast >= WORDBOOK.troubleMissedLast && (
+        {missedLast >= WORDBOOK.troubleMissedLast ? (
           <span className={b.troubleMissed}>
+            {t("wordbook.focus.troubleMissed", { n: missedLast })}
+          </span>
+        ) : (
+          // Its room on a desktop, so every row is as tall as the skeleton's.
+          <span
+            className={`${b.troubleMissed} ${b.heldRoom}`}
+            aria-hidden="true"
+          >
             {t("wordbook.focus.troubleMissed", { n: missedLast })}
           </span>
         )}

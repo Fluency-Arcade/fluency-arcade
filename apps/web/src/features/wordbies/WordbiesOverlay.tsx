@@ -2,7 +2,8 @@ import { type WordbiesState } from "@fluency-arcade/core/features/wordbies/wordb
 import { waveSize } from "@fluency-arcade/core/features/wordbies/wordbiesWaves";
 import { useTranslations } from "next-intl";
 
-import styles from "../duel/game.module.css";
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
+
 import w from "./wordbies.module.css";
 
 /** Over the scene: 3 · 2 · 1 · GO! (START is the ready layer, over the board), and the WAVE band as each wave after the first sets off (`Wd53ADeskWave`). */
@@ -17,16 +18,7 @@ export function WordbiesOverlay({ state }: { state: WordbiesState }) {
 
   return (
     <div className={w.overlay} role="status" aria-live="assertive">
-      {phase === "countdown" && (
-        <span
-          key={count}
-          className={
-            count > 0 ? `${styles.countNumber} ${w.countLight}` : styles.countGo
-          }
-        >
-          {count > 0 ? count : t("countdownGo")}
-        </span>
-      )}
+      {phase === "countdown" && <ArcadeCountdown count={count} />}
       {bandUntil !== null && (
         <span className={w.band}>
           <span className={w.bandTitle}>{t("wordbies.wave", { n: wave })}</span>

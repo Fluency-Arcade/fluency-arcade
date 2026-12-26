@@ -12,6 +12,7 @@ import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
 import { chip, chipName } from "./fixtures/chips";
+import { isGold } from "./fixtures/colour";
 import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -377,9 +378,10 @@ test("MIXED UP shows the pair mixed up most, and STUDY opens study mode on every
   ).toBeVisible();
 });
 
-test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each open their own deck", async ({
+test("with study mode opened before, MIXED UP's quiet STUDY and the gold PRACTISE N DUE, side by side on a desktop, each open their own deck", async ({
   page,
   signedIn,
+  isMobile,
 }) => {
   const [a, b, ...rest] = WORDS.slice(0, PRACTICE_MIN_MISSED);
   const deck = option(page, en.study.board.deck);
@@ -414,6 +416,27 @@ test("with study mode opened before, MIXED UP's STUDY and PRACTISE N DUE each op
     .getByRole("link");
 
   await expectHydrated(study);
+
+  // PRACTISE is the page's one gold button (#1349).
+  const practise = duePractise(page, PRACTICE_MIN_MISSED);
+
+  expect(await isGold(practise)).toBe(true);
+  expect(await isGold(study)).toBe(false);
+
+  // On a desktop PROGRESS is on the left, FOCUS TODAY's parts sit beside PRACTISE, and the list starts on the first screen.
+  if (!isMobile) {
+    const [counts, main, side, search] = await Promise.all(
+      [progress(page), practise, study, page.getByRole("searchbox")].map((at) =>
+        at.boundingBox(),
+      ),
+    );
+
+    expect((counts?.x ?? 0) + (counts?.width ?? 0)).toBeLessThan(main?.x ?? 0);
+    expect((main?.x ?? 0) + (main?.width ?? 0)).toBeLessThan(side?.x ?? 0);
+    await expect(page.getByRole("searchbox")).toBeInViewport({ ratio: 1 });
+    expect(search?.y).toBeGreaterThan(side?.y ?? 0);
+  }
+
   await study.click();
   await expect(page).toHaveURL(/\/study\/session\?deck=mixed$/);
   await expectHydrated(startStudy(page, 2));
@@ -517,6 +540,55 @@ test("study mode's ?type=gap-guard, with cards due, opens on a deck GAP GUARD pl
   await expect(option(page, en.study.board.deck)).not.toContainText(
     en.study.sets.due,
   );
+});
+
+test("on the narrowest desktop a trouble word shows whole, with its figures inside its row (#1349)", async ({
+  page,
+  signedIn,
+}) => {
+  // The words with the longest meanings, missed enough for two-digit figures.
+  const long = [...WORDS]
+    .sort((a, b) => b.base[0].length - a.base[0].length)
+    .slice(0, 5);
+
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await seedHistory(
+    signedIn.id,
+    Array.from({ length: 12 }, (_, i) => ({
+      daysAgo: i + 1,
+      rounds: long.map((w) => wrong(w)),
+    })),
+  );
+  await openWordbook(page);
+
+  const rows = focus(page)
+    .getByRole("group", { name: en.wordbook.focus.troubleTitle })
+    .getByRole("listitem");
+
+  await expect(rows).toHaveCount(long.length);
+
+  // Nothing in a row is cut with dots or runs out of it.
+  const spills = await rows.evaluateAll((items) =>
+    items.flatMap((row) => {
+      const box = row.getBoundingClientRect();
+
+      return [...row.querySelectorAll("span")]
+        .filter((part) => {
+          const at = part.getBoundingClientRect();
+
+          return (
+            at.bottom > box.bottom + 1 ||
+            at.top < box.top - 1 ||
+            at.right > box.right + 1 ||
+            part.scrollWidth > part.clientWidth + 1
+          );
+        })
+        .filter((part) => getComputedStyle(part).display !== "inline")
+        .map((part) => part.textContent);
+    }),
+  );
+
+  expect(spills).toEqual([]);
 });
 
 test("PROGRESS's counts jump to their groups, over its weekly charts", async ({

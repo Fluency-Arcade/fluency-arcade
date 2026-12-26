@@ -243,6 +243,21 @@
   font-size: 14px;
 }
 
+/* Under a picture STUDY is an outline button, as BACK is, so the pictures
+   are what is looked at (round 77); the pop-up's stays gold. */
+.studyRow .study {
+  --focus-shadow: 0px;
+
+  color: var(--board);
+  background: transparent;
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+.studyRow .study:hover {
+  border-color: var(--accent);
+}
+
 .studyBlock {
   width: 76px;
   height: 44px;

@@ -239,10 +239,9 @@ h1.topicStrip {
   padding-block: calc(4px * var(--s));
 }
 
-/* The speaker is gold, at the row's end. */
+/* The speaker sits at the row's end, white as DAILY's, so START is the screen's one yellow button (round 77). */
 .main .speaker {
   flex: none;
-  background: var(--accent);
 }
 
 .main .word {

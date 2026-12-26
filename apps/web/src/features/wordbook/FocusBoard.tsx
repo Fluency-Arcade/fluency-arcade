@@ -21,7 +21,9 @@ import w from "./wordbook.module.css";
  * wide PRACTISE N DUE over the DUE items, then the trouble words and the
  * weakest topic (#1033), the way that trips the player up (#592), and
  * the words mixed up and slow (#1212), each left out when there is none. A new
- * account, with nothing answered: a line and LESSONS (#1325).
+ * account, with nothing answered: a line and LESSONS (#1325). On a desktop
+ * PRACTISE and the trouble words are one column and the smaller parts a
+ * second (round 77), each part keeping its side when another is missing.
  */
 export function FocusBoard({
   today,
@@ -34,6 +36,10 @@ export function FocusBoard({
 }) {
   const t = useTranslations();
   const id = useId();
+  // The smaller parts have a column of their own on a desktop, when there is one.
+  const smaller =
+    today != null &&
+    Boolean(today.weakTopic || today.weakWay || today.mixedUp || today.slow);
 
   return (
     <section aria-labelledby={id} className={`${b.board} ${b.focus}`}>
@@ -44,20 +50,26 @@ export function FocusBoard({
       </div>
       {today ? (
         <>
-          <DuePractice due={due} answerMs={today.answerMs} />
-          <TroubleWords trouble={today.trouble} />
-          {today.weakTopic && <WeakestTopic weak={today.weakTopic} />}
-          {today.weakWay && <TripsYouUp weak={today.weakWay} />}
-          {today.mixedUp && <MixedUp pair={today.mixedUp} />}
-          {today.slow && <RightButSlow slow={today.slow} />}
+          <div className={b.focusMain}>
+            <DuePractice due={due} answerMs={today.answerMs} />
+            <TroubleWords trouble={today.trouble} />
+          </div>
+          {smaller && (
+            <div className={b.focusSide}>
+              {today.weakTopic && <WeakestTopic weak={today.weakTopic} />}
+              {today.weakWay && <TripsYouUp weak={today.weakWay} />}
+              {today.mixedUp && <MixedUp pair={today.mixedUp} />}
+              {today.slow && <RightButSlow slow={today.slow} />}
+            </div>
+          )}
         </>
       ) : (
-        <>
+        <div className={b.focusMain}>
           <p className={b.text}>{t("wordbook.focus.nothingLessons")}</p>
           <Link href="/study/lessons" className={`${w.gold} ${b.action}`}>
             {t("lessons.title")}
           </Link>
-        </>
+        </div>
       )}
     </section>
   );

@@ -10,6 +10,7 @@ import {
 import { useTranslations } from "next-intl";
 
 import { Stik } from "@/features/coach/Stik.tsx";
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
 import type { PlayAreaProps } from "../../types";
 import { Hatch } from "./Hatch";
@@ -160,13 +161,7 @@ function SceneBands({ state }: { state: DuelState }) {
 
   return (
     <div className={g.countdownLive} role="status" aria-live="assertive">
-      {phase === "countdown" && (
-        <span className={styles.overlay}>
-          <span key={count} className={g.countGo}>
-            {count > 0 ? count : t("countdownGo")}
-          </span>
-        </span>
-      )}
+      {phase === "countdown" && <ArcadeCountdown count={count} />}
       {rush && (
         <span className={styles.rush}>
           <b>{t("numbers.rushHour")}</b>

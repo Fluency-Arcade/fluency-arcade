@@ -1,4 +1,11 @@
+import { de } from "@fluency-arcade/core/i18n/de";
 import { en } from "@fluency-arcade/core/i18n/en";
+import { es } from "@fluency-arcade/core/i18n/es";
+import { fr } from "@fluency-arcade/core/i18n/fr";
+import { ja } from "@fluency-arcade/core/i18n/ja";
+import { ko } from "@fluency-arcade/core/i18n/ko";
+import { pl } from "@fluency-arcade/core/i18n/pl";
+import { zh } from "@fluency-arcade/core/i18n/zh";
 import { expect, type Page } from "@playwright/test";
 
 import { test } from "./fixtures/guest";
@@ -101,6 +108,155 @@ for (const deck of ["deck=due", "missed=word.dog&from=daily", "scene=cafe"]) {
   }) => {
     await page.goto(`/study?${deck}`);
     await expect(page).toHaveURL(`/study/session?${deck}`);
+  });
+}
+
+test("on a desktop a study hub card has a 150px picture and a 34px name (round 77)", async ({
+  page,
+}) => {
+  test.skip(
+    (page.viewportSize()?.width ?? 0) < 1200,
+    "a phone or tablet stacks the cards in rows, with their own sizes",
+  );
+
+  await page.goto("/study");
+
+  const lessons = page
+    .getByRole("navigation", { name: en.study.hubLabel })
+    .getByRole("link", { name: en.lessons.title });
+
+  await expectHydrated(lessons);
+
+  expect((await lessons.locator("svg").first().boundingBox())?.width).toBe(150);
+  await expect(lessons.getByText(en.lessons.title)).toHaveCSS(
+    "font-size",
+    "34px",
+  );
+});
+
+/** A course for each interface language (the course's base language, ADR 0037). */
+const INTERFACES = [
+  ["es-en", en],
+  ["en-de", de],
+  ["en-es", es],
+  ["en-fr", fr],
+  ["en-pl", pl],
+  ["en-ja", ja],
+  ["en-ko", ko],
+  ["en-zh", zh],
+] as const;
+
+/**
+ * 1280 wide, a short laptop window (1366 by 768 less a taskbar and the
+ * browser's bars), two big screens, and the narrowest screen that sets the
+ * four cards side by side.
+ */
+const FOUR_CARD_SCREENS = [
+  { width: 1280, height: 800 },
+  { width: 1366, height: 608 },
+  { width: 1920, height: 1080 },
+  { width: 2560, height: 1400 },
+  { width: 600, height: 500 },
+];
+
+for (const [pack, messages] of INTERFACES) {
+  test.describe(`in the ${pack} course's interface language`, () => {
+    test.use({ guestPack: pack });
+
+    test("every hub and study hub card's name fits inside its card, under its picture (round 77)", async ({
+      page,
+    }) => {
+      test.skip(
+        (page.viewportSize()?.width ?? 0) < 1200,
+        "a phone or tablet stacks the cards in rows, with their own sizes",
+      );
+
+      for (const screen of FOUR_CARD_SCREENS) {
+        await page.setViewportSize(screen);
+
+        for (const [path, label] of [
+          ["/", messages.nav.areasLabel],
+          ["/study", messages.study.hubLabel],
+        ]) {
+          await page.goto(path);
+
+          const cards = page
+            .getByRole("navigation", { name: label })
+            .getByRole("link");
+
+          await expectHydrated(cards.last());
+
+          // Each piece of text in a card against the room between the
+          // card's padding, less the letter spacing after its last letter.
+          const over = await cards.evaluateAll((links) =>
+            links.flatMap((link) => {
+              const style = getComputedStyle(link);
+              const room =
+                link.clientWidth -
+                parseFloat(style.paddingLeft) -
+                parseFloat(style.paddingRight);
+              const walker = document.createTreeWalker(
+                link,
+                NodeFilter.SHOW_TEXT,
+              );
+              const wide: string[] = [];
+
+              for (
+                let node = walker.nextNode();
+                node;
+                node = walker.nextNode()
+              ) {
+                const parent = node.parentElement;
+                const range = document.createRange();
+
+                range.selectNodeContents(node);
+
+                const width =
+                  range.getBoundingClientRect().width -
+                  (parent
+                    ? parseFloat(getComputedStyle(parent).letterSpacing) || 0
+                    : 0);
+
+                if (width > room) {
+                  wide.push(`${node.textContent ?? ""} ${String(width)}`);
+                }
+              }
+
+              return wide;
+            }),
+          );
+
+          expect(over, `${path} at ${String(screen.width)}`).toEqual([]);
+
+          // The picture ends above the name, in a short window too (DAILY's
+          // flame is the tallest).
+          const gaps = await cards.evaluateAll((links) =>
+            links.map((link) => {
+              const picture = link.querySelector("svg");
+              const texts = document.createTreeWalker(
+                link,
+                NodeFilter.SHOW_TEXT,
+              );
+              const name = document.createRange();
+
+              name.selectNodeContents(texts.nextNode() ?? link);
+
+              return (
+                name.getBoundingClientRect().top -
+                (picture?.getBoundingClientRect().bottom ?? 0)
+              );
+            }),
+          );
+
+          for (const gap of gaps) {
+            expect(
+              gap,
+              `${path} at ${String(screen.width)}x${String(screen.height)}`,
+            ).toBeGreaterThanOrEqual(6);
+          }
+        }
+      }
+    });
   });
 }
 

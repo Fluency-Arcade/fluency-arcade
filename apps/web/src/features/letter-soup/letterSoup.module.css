@@ -796,16 +796,21 @@
 @media (width >= 600px) and (orientation: landscape) {
   .screen {
     --clues-h: calc(6 * var(--clue-h) + 5 * var(--clue-gap));
-    --clues-w: calc(380px * var(--s));
+    --clues-w: calc(420px * var(--s));
     --table-min: calc(
       max(var(--pot-min) + var(--pot-top), var(--clues-h)) + 2 * var(--pad)
     );
   }
 
+  /* One row, as tall as the pot or six clues, whichever is taller: the clues
+     start level with the pot's top and share its height (round 77). On a
+     phone held sideways the clues take what the smallest pot leaves. */
   .tableIn {
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: auto minmax(0, var(--clues-w));
     gap: calc(24px * var(--s));
-    justify-content: center;
+    place-content: safe center;
+    align-items: stretch;
     padding-inline: var(--pad);
 
     --pot-w: clamp(
@@ -815,10 +820,36 @@
     );
   }
 
+  /* Six places always, never shorter than six clues. */
   .clues {
+    grid-template-rows: repeat(6, minmax(0, 1fr));
     grid-template-columns: 1fr;
-    width: var(--clues-w);
+    width: auto;
+    height: auto;
+    min-height: var(--clues-h);
     padding: 0;
+  }
+}
+
+/* A small phone held sideways (667x375): beside the smallest pot a clue is
+   narrow, so its meaning takes a third line rather than being cut. */
+@media (600px <= width < 800px) and (orientation: landscape) {
+  .screen {
+    --meaning: 13px;
+    --meaning-line: 15px;
+    --clue-pad: 2px;
+  }
+
+  .clue .meaning {
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* On anything but a phone held sideways the clues' meanings are bigger (round 77): six clues of two lines take no more height than the smallest pot. */
+@media (width >= 800px) and (orientation: landscape) and (height >= 500px) {
+  .screen {
+    --meaning: calc(19px * var(--s));
+    --meaning-line: calc(22px * var(--s));
   }
 }
 
