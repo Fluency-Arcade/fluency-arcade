@@ -133,7 +133,7 @@ export function SessionFrame({ children }: { children: ReactNode }) {
   return <View style={styles.panel}>{children}</View>;
 }
 
-/** START, gold and 60 high, with the play mark; disabled while a deal is out or the deck is empty. */
+/** START, gold, compact and centred, 60 high, with the play mark; disabled while a deal is out or the deck is empty. */
 export function StartButton({
   label,
   off,
@@ -200,6 +200,12 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: colors.ink,
   },
-  start: { minHeight: START_HEIGHT, gap: 10 },
+  // Not full-width: as wide as its label needs, at least the arcade START's width.
+  start: {
+    alignSelf: "center",
+    minWidth: 180,
+    minHeight: START_HEIGHT,
+    gap: 10,
+  },
   startLabel: { fontSize: 18, letterSpacing: 2 },
 });
