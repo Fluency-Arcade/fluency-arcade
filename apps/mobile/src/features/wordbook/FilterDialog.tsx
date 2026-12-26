@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -87,6 +88,7 @@ export function FilterDialog({
                 }}
                 style={styles.clear}
                 labelStyle={styles.clearLabel}
+                hitSlop={SLOP_44}
               />
             )}
           </ScrollView>
@@ -132,6 +134,6 @@ const styles = StyleSheet.create({
   },
   closeMark: { fontFamily: fonts.pixelBold, fontSize: 28, color: colors.ink },
   body: { gap: 18, padding: 16 },
-  clear: { alignSelf: "flex-start", minHeight: 32, borderColor: colors.ink },
+  clear: { alignSelf: "flex-start", borderColor: colors.ink },
   clearLabel: { fontSize: 13, letterSpacing: 2, color: colors.ink },
 });

@@ -145,9 +145,7 @@ function Boards({
         due={today && dueNow(today.due, bookForecast(book, matches), matches)}
       />
       <ProgressBoard
-        counts={book.counts}
-        weeks={boards.weeks}
-        onJump={onJump}
+        loaded={{ counts: book.counts, weeks: boards.weeks, onJump }}
       />
     </>
   );

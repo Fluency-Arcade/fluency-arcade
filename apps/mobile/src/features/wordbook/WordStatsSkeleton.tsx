@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import { colors } from "@/theme/theme";
 
 import { LabelTag } from "./LabelTag";
+import { LANE_NAMES } from "./LaneChart";
 import { StatsKey } from "./StatsKey";
 import {
   headStyles as h,
@@ -141,7 +142,12 @@ const styles = StyleSheet.create({
   chips: { height: 56 },
   chipsBlock: { height: 40 },
   // The charts' lanes, inside the room kept round them (`LaneChart`).
-  big: { height: 200, paddingTop: 8, paddingRight: 30, paddingBottom: 6 },
+  big: {
+    height: 200,
+    paddingTop: 8,
+    paddingRight: LANE_NAMES,
+    paddingBottom: 6,
+  },
   mini: { height: 72, paddingTop: 8, paddingBottom: 20 },
   nameLine: { width: "80%", height: 1.2 * 17 },
   countLine: { width: "50%", height: 1.2 * 14 },

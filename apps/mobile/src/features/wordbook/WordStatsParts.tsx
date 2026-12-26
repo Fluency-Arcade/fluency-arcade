@@ -10,6 +10,8 @@ import { StyleSheet, Text, View } from "react-native";
 import { LangText } from "@/components/LangText";
 import { colors, fonts } from "@/theme/theme";
 
+import { LANE_NAMES } from "./LaneChart";
+
 /** Targets this long or longer are set a size smaller, to fit their two lines: the web's `LONG_TARGET`. */
 const LONG_TARGET = 28;
 
@@ -143,19 +145,19 @@ export const statsStyles = StyleSheet.create({
   },
   typicalLabel: {
     fontFamily: fonts.pixel,
-    fontSize: 11,
-    letterSpacing: 2,
+    fontSize: 12,
+    letterSpacing: 1,
     color: colors.muted,
   },
   axis: {
     flexDirection: "row",
     justifyContent: "space-between",
     marginTop: -6,
-    marginRight: 30,
+    marginRight: LANE_NAMES,
   },
   axisText: {
     fontFamily: fonts.pixel,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 14,
     letterSpacing: 1,
     color: colors.muted,

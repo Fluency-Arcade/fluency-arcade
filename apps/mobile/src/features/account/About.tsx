@@ -8,6 +8,7 @@ import { useTranslations } from "use-intl";
 import { PixelArt } from "@/components/ui/PixelArt";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -65,6 +66,7 @@ function AboutDialog({ onClose }: { onClose: () => void }) {
             label={t("account.about.close")}
             onPress={onClose}
             style={accountStyles.outlined}
+            hitSlop={SLOP_44}
             labelStyle={accountStyles.outlinedLabel}
           />
         </View>
