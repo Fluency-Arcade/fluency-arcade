@@ -1,5 +1,5 @@
 import { coursesFor } from "@fluency-arcade/core/packs/index";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useState } from "react";
 import {
   ScrollView,
@@ -17,6 +17,7 @@ import { PlayerLangButton } from "@/features/account/PlayerLang";
 import { useSettings } from "@/features/settings/SettingsProvider";
 import { InterfaceText } from "@/i18n/InterfaceText";
 import { goBack } from "@/lib/goBack";
+import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
 
 import { LogoRise } from "./LogoRise";
@@ -29,8 +30,9 @@ const GAP = 12;
 const SIDES = 32;
 
 /**
- * The language step: the first screen until a language is chosen, and the
- * only place to choose another one (from the hub, with `< BACK`). One flag
+ * The language step: the first screen until a language is chosen, before
+ * sign-in (#1341), and the only place to choose another one (from sign-in
+ * or the hub, with `< BACK`). One flag
  * tile per course for the player language, in its words whatever the
  * chosen course's language (ADR 0037); one course is one tile, centred.
  * A signed-in player changes that language here with I SPEAK, in the
@@ -52,7 +54,7 @@ export function LanguageStep({ withBack = false }: { withBack?: boolean }) {
 /**
  * The step's screen: the chosen course picked at first if it is one of
  * `courses`, else the first; CONTINUE remembers the picked pack on the
- * device and opens the hub.
+ * device and opens the hub, or sign-in for a signed-out player.
  */
 function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
   const t = useTranslations();
@@ -72,13 +74,24 @@ function Step({ withBack, courses }: { withBack: boolean; courses: string[] }) {
     (width - SIDES - LIFT - GAP * (COLUMNS - 1)) / COLUMNS,
   );
 
+  // One push a press: a double tap would open sign-in twice.
+  const opening = useInFlight<true>();
+
+  // Back from sign-in, CONTINUE opens it again.
+  useFocusEffect(opening.stop);
+
   const go = () => {
     if (value == null) {
       return;
     }
 
     choosePack(value);
-    router.dismissTo("/");
+
+    if (signedIn) {
+      router.dismissTo("/");
+    } else if (opening.start(true)) {
+      router.push("/sign-in");
+    }
   };
 
   return (
