@@ -209,3 +209,7 @@ function breakdownProblems(
 /** The scene's line a story round's prompt id names (`<scene>.<number in the scene, from 1>`), counted from 0. */
 export const lineOfPrompt = (promptId: string): number =>
   Number(promptId.slice(promptId.lastIndexOf(".") + 1)) - 1;
+
+/** The number a story round's line has for the player, in play and in TO REVIEW: its place among the YOU lines, from 1. */
+export const youLineNumber = (scene: Scene, promptId: string): number =>
+  youLines(scene).indexOf(scene.lines[lineOfPrompt(promptId)]) + 1;

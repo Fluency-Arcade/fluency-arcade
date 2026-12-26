@@ -1,5 +1,6 @@
 import {
   lineOfPrompt,
+  youLineNumber,
   youLines,
 } from "@fluency-arcade/core/features/story/scenes";
 import { langText } from "@fluency-arcade/core/game/types";
@@ -25,9 +26,7 @@ export function StoryLineContext({
 }) {
   const t = useTranslations();
   const at = lineOfPrompt(promptId);
-  const line = scene.lines[at];
   const before = scene.lines.at(at - 1);
-  const yours = youLines(scene);
 
   return (
     <div className={l.context}>
@@ -43,8 +42,8 @@ export function StoryLineContext({
         <span className={`${l.chip} ${l.you}`}>{t("story.speakers.you")}</span>
         <span className={l.label}>
           {t("story.lineOf", {
-            n: yours.indexOf(line) + 1,
-            total: yours.length,
+            n: youLineNumber(scene, promptId),
+            total: youLines(scene).length,
           })}
         </span>
       </span>

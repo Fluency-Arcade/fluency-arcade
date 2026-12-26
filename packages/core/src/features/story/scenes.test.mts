@@ -16,6 +16,7 @@ import {
   sceneProblems,
   sceneWordIds,
   sceneWords,
+  youLineNumber,
   youLines,
 } from "./scenes.ts";
 
@@ -280,6 +281,28 @@ describe("lineOfPrompt", () => {
     assert.equal(lineOfPrompt("cafe.1"), 0);
     assert.equal(lineOfPrompt("cafe.12"), 11);
     assert.equal(lineOfPrompt("at.the.cafe.3"), 2);
+  });
+});
+
+describe("youLineNumber", () => {
+  const [staff, you] = CAFE.lines;
+
+  it("counts only the YOU lines when STAFF and YOU alternate", () => {
+    const scene = { ...CAFE, lines: [staff, you, staff, { ...you }] };
+
+    assert.equal(youLineNumber(scene, "cafe.2"), 1);
+    assert.equal(youLineNumber(scene, "cafe.4"), 2);
+  });
+
+  it("counts each of a speaker's two lines in a row", () => {
+    const scene = {
+      ...CAFE,
+      lines: [staff, staff, you, { ...you }, staff, { ...you }],
+    };
+
+    assert.equal(youLineNumber(scene, "cafe.3"), 1);
+    assert.equal(youLineNumber(scene, "cafe.4"), 2);
+    assert.equal(youLineNumber(scene, "cafe.6"), 3);
   });
 });
 

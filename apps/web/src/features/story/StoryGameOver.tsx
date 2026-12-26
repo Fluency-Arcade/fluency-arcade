@@ -1,6 +1,9 @@
 "use client";
 
-import { lineOfPrompt } from "@fluency-arcade/core/features/story/scenes";
+import {
+  lineOfPrompt,
+  youLineNumber,
+} from "@fluency-arcade/core/features/story/scenes";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { progressSquares } from "@fluency-arcade/core/game/progressSquares";
@@ -175,13 +178,14 @@ function StoryReview({
       </h3>
       <ol className={o.rows}>
         {misses.map((miss) => {
-          const at = lineOfPrompt(miss.round.promptId);
-          const line = scene.lines[at];
+          const line = scene.lines[lineOfPrompt(miss.round.promptId)];
 
           return (
             <li key={miss.round.promptId} className={o.row}>
               <span className={`${o.label} ${o.lineNumber}`}>
-                {t("story.over.line", { n: at + 1 })}
+                {t("story.over.line", {
+                  n: youLineNumber(scene, miss.round.promptId),
+                })}
               </span>
               <span className={o.said}>
                 <LangSpan

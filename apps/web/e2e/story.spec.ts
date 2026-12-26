@@ -67,6 +67,10 @@ test("A guest plays the first scene at Easy: a line right, a line wrong, then SC
 
   await expect(review.getByRole("listitem")).toHaveCount(1);
   await expect(review).toContainText(lines[1].target);
+  // Its number is the one shown in play: `build` waited for LINE 2 OF 4.
+  await expect(
+    review.getByText(t("story.over.line", { n: 2 }), { exact: true }),
+  ).toBeVisible();
   // A guest has no NEXT SCENE, so PLAY AGAIN has the focus.
   await expect(
     page.getByRole("link", { name: en.story.over.nextScene }),
