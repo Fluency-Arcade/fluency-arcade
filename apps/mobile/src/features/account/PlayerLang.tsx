@@ -18,6 +18,7 @@ import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDialog } from "@/components/ui/PixelDialog";
 import { ToggleRow } from "@/components/ui/ToggleRow";
 import { usePlayerLang } from "@/features/language/usePlayerLang";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { unlessBusy } from "@/lib/unlessBusy";
 import { useInFlight } from "@/lib/useInFlight";
 import { colors, fonts } from "@/theme/theme";
@@ -135,6 +136,7 @@ function PlayerLangDialog({
             disabled={saving != null}
             onPress={onClose}
             style={accountStyles.outlined}
+            hitSlop={SLOP_44}
             labelStyle={accountStyles.outlinedLabel}
           />
           <PixelButton

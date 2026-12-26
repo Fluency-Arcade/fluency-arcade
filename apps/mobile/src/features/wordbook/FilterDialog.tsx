@@ -15,6 +15,7 @@ import {
 import { useLocale, useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { useReduceMotion } from "@/lib/useReduceMotion";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
@@ -87,6 +88,7 @@ export function FilterDialog({
                 }}
                 style={styles.clear}
                 labelStyle={styles.clearLabel}
+                hitSlop={SLOP_44}
               />
             )}
           </ScrollView>

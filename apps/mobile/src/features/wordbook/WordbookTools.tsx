@@ -11,6 +11,7 @@ import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { FilterDialog } from "./FilterDialog";
@@ -91,6 +92,7 @@ export function WordbookTools({
         accessibilityLabel={
           on > 0 ? t("wordbook.filterOn", { n: on }) : undefined
         }
+        hitSlop={SLOP_44}
         onPress={() => {
           playSound("click");
           setOpen(true);
@@ -115,7 +117,14 @@ export function WordbookTools({
 }
 
 const styles = StyleSheet.create({
-  tools: { flexDirection: "row", gap: 8, padding: 12, paddingBottom: 0 },
+  // Under the controls, only the room FILTER's touch area needs (Android ignores a text input's hitSlop).
+  tools: {
+    flexDirection: "row",
+    gap: 8,
+    padding: 12,
+    paddingBottom: SLOP_44,
+    marginBottom: -SLOP_44,
+  },
   search: { flex: 1 },
   // The whole box is the input, its mark and border included, so a tap anywhere on it types.
   searchInput: {

@@ -1,6 +1,10 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
+
+/** Up and down only: the next tab is beside it. */
+const ROW_SLOP = { top: SLOP_44, bottom: SLOP_44 };
 
 /**
  * The Progress page's switches (round 73, option B's phone board): one tab
@@ -36,6 +40,8 @@ export function Tabs<T extends string>({
             key={o.value}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
+            // On a card the next line of tabs is too near for more room.
+            hitSlop={onCard ? undefined : ROW_SLOP}
             onPress={() => onSelect(o.value)}
             style={[
               styles.option,

@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 
+import { SLOP_44_ROOM } from "@/lib/tapSlop";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 /**
@@ -38,5 +39,6 @@ export const accountStyles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "flex-end",
     gap: 12,
+    ...SLOP_44_ROOM,
   },
 });
