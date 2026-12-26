@@ -24,6 +24,27 @@
   height: calc(15px * var(--s));
 }
 
+/* A guest's: muted, flat, and the padlock in the book's box so the label stays put. */
+.locked {
+  --btn-shadow: none;
+
+  color: var(--muted);
+  background: var(--track);
+  border-color: var(--track-edge);
+}
+
+.lock {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: calc(17.5px * var(--s));
+}
+
+.padlock {
+  width: calc(12.5px * var(--s));
+  height: calc(15px * var(--s));
+}
+
 @media (width < 600px) {
   .studyMissed {
     padding-inline: 12px;

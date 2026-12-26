@@ -103,6 +103,22 @@ describe("the level check's steps", () => {
       [1, 2, 3, null, null],
     );
   });
+
+  it("counts TOPICS YOU KNOW? as the last step where it follows (#1339)", () => {
+    const steps = ["where", "band", "quick", "result", "topics"] as const;
+
+    // The result keeps the quick check's number: DONE comes after the topics.
+    assert.equal(stepCount(false, true), 4);
+    assert.deepEqual(
+      steps.map((s) => stepNumber(s, false, true)),
+      [1, 2, 3, 3, 4],
+    );
+    assert.equal(stepCount(true, true), 5);
+    assert.deepEqual(
+      (["script", ...steps] as const).map((s) => stepNumber(s, true, true)),
+      [1, 2, 3, 4, 4, 5],
+    );
+  });
 });
 
 describe("bandScore", () => {
