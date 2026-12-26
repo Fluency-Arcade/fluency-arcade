@@ -1,152 +1,158 @@
+import { isSpoken } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import { useSettings } from "@/features/settings/SettingsProvider";
 import type { AppArcadeGame } from "@/game/minigames/mobileMinigames";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { bestPlate } from "./arcadeCards";
+import { cardText, tileLabel } from "./arcadeCards";
 import { GameArt } from "./GameArt";
+import { TileBest } from "./TileBest";
+import {
+  NAME,
+  nameSize,
+  TILE,
+  TILE_TEXT_MAX_SCALE,
+  type TileSizes,
+} from "./tileSizes";
 
-/** PLAY's 3 × 5 chevron. */
-const CHEVRON_ROWS = ["100", "010", "001", "010", "100"] as const;
+/** The web's `HeadphonesIcon` as rows: `1` is a pixel. */
+const HEADPHONES_ROWS = [
+  "000011110000",
+  "001100001100",
+  "010000000010",
+  "100000000001",
+  "100000000001",
+  "100000000001",
+  "111000000111",
+  "111000000111",
+  "111000000111",
+  "111000000111",
+] as const;
 
 /**
- * One game's card on the ARCADE list (round 64 option B, `Ar64BPhone`): its
- * picture, name and line, an account's BEST, and PLAY. `note` dims it, says
- * why under the line, and it opens nothing (no voice for Listening).
+ * One game's tile on the ARCADE list (#1331, round 76, A): its whole
+ * picture, its name, then the difficulty its ready screen has and an
+ * account's BEST, with a spoken game's headphones as a badge on its corner.
+ * `note` (no voice for the language) dims it and is read out with its line.
+ * Without `onPress` it opens nothing.
  */
 export function ArcadeCard({
   game,
-  name,
-  line,
   best,
   note,
+  sizes,
   onPress,
 }: {
   game: AppArcadeGame;
-  name: string;
-  line: string;
-  /** Undefined until it loads, and for a guest: no plate. */
-  best: number | undefined;
+  /** Undefined until it loads, or if it can't be read. */
+  best?: number;
   note: string | null;
-  onPress: () => void;
+  sizes: TileSizes;
+  onPress?: () => void;
 }) {
   const t = useTranslations();
-  const plate = bestPlate(game, best);
+  const difficulty = useSettings().difficultyFor(game);
+  const [name] = cardText(t, game);
   const off = note != null;
-  const body = (
-    <>
-      <GameArt game={game} />
-      <Text style={styles.name}>{name.toUpperCase()}</Text>
-      <Text style={styles.line}>{line}</Text>
-      {off && <Text style={styles.note}>{note}</Text>}
-      <View style={styles.foot}>
-        <View style={styles.best}>
-          {plate && (
-            <>
-              <Text style={styles.bestNum}>{plate.score}</Text>
-              <Text style={styles.bestLabel}>
-                {t(plate.wpm ? "arcadePage.bestWpm" : "arcadePage.best")}
-              </Text>
-            </>
-          )}
-        </View>
-        {!off && (
-          <View style={styles.play}>
-            <Text style={styles.playText}>{t("arcadePage.play")}</Text>
-            <PixelArt rows={CHEVRON_ROWS} px={4} color={colors.accent} />
-          </View>
-        )}
-      </View>
-    </>
-  );
-
-  if (off) {
-    return (
-      <View
-        accessible
-        accessibilityLabel={`${name}. ${line} ${note}`}
-        accessibilityState={{ disabled: true }}
-        style={[styles.card, styles.off]}
-      >
-        {body}
-      </View>
-    );
-  }
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${name}. ${line}`}
+      accessibilityLabel={tileLabel(t, game, { difficulty, best, note })}
+      disabled={onPress === undefined}
       onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.card,
+        { width: sizes.tile },
+        off && styles.off,
+        pressed && styles.pressed,
+      ]}
     >
-      {body}
+      <GameArt game={game} sizes={sizes} />
+      <Text
+        maxFontSizeMultiplier={TILE_TEXT_MAX_SCALE}
+        style={[styles.name, { fontSize: nameSize(name, sizes) }]}
+      >
+        {name.toUpperCase()}
+      </Text>
+      <View style={[styles.foot, sizes.stacked && styles.footStacked]}>
+        <Text
+          maxFontSizeMultiplier={TILE_TEXT_MAX_SCALE}
+          style={styles.difficulty}
+        >
+          {t(`difficulty.names.${difficulty}`)}
+        </Text>
+        <TileBest
+          game={game}
+          best={off ? undefined : best}
+          inline={sizes.bestInline}
+        />
+      </View>
+      {isSpoken(game) && (
+        <View style={styles.spoken}>
+          <PixelArt rows={HEADPHONES_ROWS} px={2} color={colors.line} />
+        </View>
+      )}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    gap: 8,
-    padding: 14,
+    gap: 6,
+    padding: TILE.padding,
     backgroundColor: colors.tile,
-    borderWidth: BORDER,
-    borderColor: colors.muted,
-    boxShadow: pixelShadow(6),
+    borderWidth: TILE.border,
+    borderColor: colors.tileEdge,
+    boxShadow: pixelShadow(4, colors.tileShadow),
   },
   // No voice: dimmed, in place.
-  off: { opacity: 0.5 },
-  // Pressed in: the card moves onto its shadow.
+  off: { opacity: 0.55 },
+  // Pressed in: the tile moves onto its shadow.
   pressed: {
     borderColor: colors.accent,
     transform: [{ translateX: 2 }, { translateY: 2 }],
   },
+  // Takes a taller row's spare height, so the row's difficulties are level.
   name: {
-    marginTop: 4,
+    flexGrow: 1,
     fontFamily: fonts.pixelBold,
-    fontSize: 20,
-    letterSpacing: 3,
+    letterSpacing: NAME.track,
     color: colors.board,
-  },
-  line: {
-    fontFamily: fonts.words,
-    fontSize: 15,
-    lineHeight: 21,
-    color: colors.line,
-  },
-  note: {
-    fontFamily: fonts.words,
-    fontSize: 15,
-    lineHeight: 21,
-    color: colors.accent,
   },
   foot: {
     flexDirection: "row",
     alignItems: "flex-end",
     justifyContent: "space-between",
-    minHeight: 36,
+    gap: 10,
   },
-  best: { gap: 3 },
-  bestNum: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 20,
-    lineHeight: 20,
-    color: colors.board,
+  footStacked: {
+    flexDirection: "column",
+    alignItems: "stretch",
+    gap: 6,
   },
-  bestLabel: {
+  difficulty: {
+    alignSelf: "flex-start",
+    paddingVertical: 3,
+    paddingHorizontal: 6,
     fontFamily: fonts.pixel,
-    fontSize: 10,
-    lineHeight: 10,
-    letterSpacing: 2,
+    fontSize: 11,
+    letterSpacing: 1,
     color: colors.line,
+    borderWidth: 2,
+    borderColor: colors.tileEdge,
   },
-  play: { flexDirection: "row", alignItems: "center", gap: 10 },
-  playText: {
-    fontFamily: fonts.pixelBold,
-    fontSize: 18,
-    letterSpacing: 2,
-    color: colors.accent,
+  spoken: {
+    position: "absolute",
+    top: -7 - TILE.border,
+    right: -7 - TILE.border,
+    paddingVertical: 3,
+    paddingHorizontal: 4,
+    backgroundColor: colors.night,
+    borderWidth: 2,
+    borderColor: colors.tileEdge,
   },
 });

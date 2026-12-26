@@ -477,10 +477,8 @@ export const en = {
     /** The headphones mark's name for screen readers, on a spoken game's card and ready screen (#1036). */
     needsSound: "Needs sound",
     best: "BEST",
-    bestWpm: "BEST WPM",
     /** Avalanche run's best on its ARCADE tile, where the number stands where the other tiles have theirs: the unit alone. */
     bestUnit: "WPM",
-    play: "PLAY",
     /** Under the cards on a desktop. */
     keys: "<k>1–7</k> open a game · <k>← → ↑ ↓</k> move · <k>ENTER</k> opens it.",
   },
