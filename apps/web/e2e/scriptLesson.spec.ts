@@ -120,10 +120,8 @@ test("LEARN HANGUL: MEET says each letter, the drill marks a wrong pick and says
   ).toBeVisible();
 });
 
-test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HANGUL DONE, AGAIN and PLAY", async ({
-  page,
-}) => {
-  await page.goto("/read");
+/** Plays LEARN HANGUL's eight groups by keyboard, every round right, up to HANGUL DONE. */
+async function playHangul(page: Page) {
   await expectHydrated(
     page.getByRole("button", { name: en.script.practise, exact: true }),
   );
@@ -143,6 +141,13 @@ test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HA
   await expect(
     page.getByRole("heading", { name: en.script.hangul.done }),
   ).toBeVisible();
+}
+
+test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HANGUL DONE, AGAIN and PLAY", async ({
+  page,
+}) => {
+  await page.goto("/read");
+  await playHangul(page);
   await expect(
     page.getByRole("list", {
       name: t("script.chart", { done: 40, total: 40 }),
@@ -163,6 +168,48 @@ test("LEARN HANGUL by keyboard alone: Enter on PRACTISE, keys 1 to 4, through HA
       name: t("script.letter", { letter: "ㅏ", sound: "a" }),
     }),
   ).toBeVisible();
+});
+
+test("opened from LESSONS, BACK, SKIP and Escape go back there, and the last button reads LESSONS (#1343)", async ({
+  page,
+}) => {
+  const TOPICS = "/study/lessons";
+
+  await page.goto(TOPICS);
+
+  const tile = page.getByRole("link", { name: en.script.hangul.title });
+
+  await expectHydrated(tile);
+  await tile.click();
+  await expect(page).toHaveURL("/read?from=lessons");
+  await expect(
+    page.getByRole("link", { name: en.script.skip, exact: true }),
+  ).toHaveAttribute("href", TOPICS);
+
+  const back = page.getByRole("link", { name: en.nav.backAria });
+
+  await expectHydrated(back);
+  await back.click();
+  await expect(page).toHaveURL(TOPICS);
+
+  await page.goto("/read?from=lessons");
+  await expectHydrated(
+    page.getByRole("button", { name: en.script.practise, exact: true }),
+  );
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(TOPICS);
+
+  await page.goto("/read?from=lessons");
+  await playHangul(page);
+
+  // No PLAY: the last button goes back to the topics screen, by its name.
+  await expect(page.getByRole("link", { name: en.script.play })).toHaveCount(0);
+
+  const last = page.getByRole("link", { name: en.lessons.title, exact: true });
+
+  await expect(last).toBeFocused();
+  await last.click();
+  await expect(page).toHaveURL(TOPICS);
 });
 
 test("a number key pressed the moment the next round shows picks in it", async ({

@@ -14,6 +14,7 @@ import { Suspense } from "react";
 
 import { shownPackId } from "@/features/language/packCookie";
 import { readChosenPack } from "@/features/language/server/chosenPack";
+import { scriptLeave } from "@/features/script-lesson/scriptLeave";
 import { ScriptLesson } from "@/features/script-lesson/ScriptLesson";
 import { ScriptLessonSkeleton } from "@/features/script-lesson/ScriptLessonSkeleton";
 
@@ -24,12 +25,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The script lesson (#995), opened by NOT YET on the level check. The shell
+ * The script lesson (#995), opened by NOT YET on the level check and by the
+ * topics screen's first tile (#1343). The shell
  * is static, BACK and SKIP only (the pack decides the rest, #1044); the
  * lesson streams in once the chosen pack is read, and a pack
  * with no lesson goes to `/`. A lesson with tones also reads the pack's
- * words, for the syllables its tone drill plays (#1045). `?from=retake` (a FIND MY LEVEL retake) sends
- * BACK, SKIP and PLAY to the ARCADE page, else they go to `/`.
+ * words, for the syllables its tone drill plays (#1045). `?from=` says where
+ * BACK, SKIP and the last button go (`scriptLeave`).
  */
 export default function ReadPage({ searchParams }: PageProps<"/[lang]/read">) {
   return (
@@ -67,7 +69,7 @@ async function Lesson({
       letters={letters}
       tones={tones.tones}
       syllables={syllables}
-      leave={from === "retake" ? "/arcade" : "/"}
+      leave={scriptLeave(from)}
     />
   );
 }

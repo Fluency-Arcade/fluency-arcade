@@ -84,7 +84,11 @@ test("PHRASES with no items in a Wordbook of words keeps its own line, with no L
   await seedHistory(signedIn.id, [{ daysAgo: 1, rounds: [right(WORDS[0])] }]);
   await openWordbook(page, "/wordbook?kind=phrases");
 
-  await expect(page.getByText(en.wordbook.emptyBody)).toBeVisible();
+  // In the page's main: while the Wordbook streams in, the line can be in
+  // the page twice for a moment, the copy not yet moved into place.
+  await expect(
+    page.getByRole("main").getByText(en.wordbook.emptyBody),
+  ).toBeVisible();
   await expect(page.getByText(en.wordbook.emptyBodyLessons)).toHaveCount(0);
   await expect(page.getByRole("link", { name: en.lessons.title })).toHaveCount(
     0,

@@ -8,6 +8,7 @@ import {
   ARCADE_GAMES,
   gameSettingKey,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { lessonsDoneKey } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { redPenGaps } from "@fluency-arcade/core/features/red-pen/redPenRounds";
 import { offeredGrammar } from "@fluency-arcade/core/game/minigames/shared/grammarGaps";
 import { en, type InterfaceText } from "@fluency-arcade/core/i18n/en";
@@ -79,9 +80,9 @@ const scrollsSideways = (page: Page) =>
       document.documentElement.clientWidth,
   );
 
-/** Stik's strip on the hub, with a guest's tip. */
-const hubCoach = (page: Page) =>
-  page.getByRole("status").filter({ hasText: en.coach.guest }).locator("..");
+/** Stik's strip on the hub, with a guest's tip: the new guest's, or `line`. */
+const hubCoach = (page: Page, line: string = en.coach.firstWords) =>
+  page.getByRole("status").filter({ hasText: line }).locator("..");
 
 /** Starts a Ticket office duel from its ready screen, the answer input ready. */
 async function startNumbers(page: Page) {
@@ -1258,10 +1259,29 @@ test("the hub shows Stik's strip and ARCADE on the first screen", async ({
   await expect(arcade).toBeInViewport({ ratio: 1 });
 });
 
-test("Stik's SIGN IN on the hub's strip opens sign-in", async ({ page }) => {
+test("Stik sends a guest with no lesson done to LESSONS (#1343)", async ({
+  page,
+}) => {
   await page.goto("/");
   const coach = hubCoach(page);
 
+  await expect(coach.getByText(en.coach.guest)).toHaveCount(0);
+  // The button takes taps once the tip has finished typing.
+  await coach.getByRole("link", { name: en.lessons.title }).tap();
+  await expect(page).toHaveURL("/study/lessons");
+});
+
+test("after a guest's first lesson, Stik's SIGN IN on the hub's strip opens sign-in", async ({
+  page,
+}) => {
+  await page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, value),
+    [lessonsDoneKey(PACK), JSON.stringify({ food: [1] })],
+  );
+  await page.goto("/");
+  const coach = hubCoach(page, en.coach.guest);
+
+  await expect(coach.getByRole("link")).toHaveCount(0);
   // The button takes taps once the tip has finished typing.
   await coach.getByRole("button", { name: en.coach.signIn }).tap();
   await expect(
