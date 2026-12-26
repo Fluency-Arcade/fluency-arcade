@@ -12,6 +12,7 @@ import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
 import { chip, chipName } from "./fixtures/chips";
+import { isGold } from "./fixtures/colour";
 import { PACK } from "./fixtures/guest";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -118,9 +119,10 @@ test("trouble words list the items the account keeps missing, over all time", as
   await expect(rows).toContainText(t("wordbook.focus.troubleMissed", { n: 3 }));
 });
 
-test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY opens study mode on it", async ({
+test("WEAKEST TOPIC is the played topic with the lowest SOLID share, beside the gold PRACTISE on a desktop, and its quiet STUDY opens study mode on it", async ({
   page,
   signedIn,
+  isMobile,
 }) => {
   const pack = await loadPack(PACK);
   // Two offered topics, each with a word tagged with it alone.
@@ -166,6 +168,27 @@ test("WEAKEST TOPIC is the played topic with the lowest SOLID share, and STUDY o
   });
 
   await expectHydrated(study);
+
+  // PRACTISE is the page's one gold button (#1349).
+  const practise = focus(page).getByRole("link", { name: /^Practise \d+ due/ });
+
+  expect(await isGold(practise)).toBe(true);
+  expect(await isGold(study)).toBe(false);
+
+  // On a desktop PROGRESS is on the left, FOCUS TODAY's parts sit beside PRACTISE, and the list starts on the first screen.
+  if (!isMobile) {
+    const [counts, main, side, search] = await Promise.all(
+      [progress(page), practise, study, page.getByRole("searchbox")].map((at) =>
+        at.boundingBox(),
+      ),
+    );
+
+    expect((counts?.x ?? 0) + (counts?.width ?? 0)).toBeLessThan(main?.x ?? 0);
+    expect((main?.x ?? 0) + (main?.width ?? 0)).toBeLessThan(side?.x ?? 0);
+    await expect(page.getByRole("searchbox")).toBeInViewport({ ratio: 1 });
+    expect(search?.y).toBeGreaterThan(side?.y ?? 0);
+  }
+
   await study.click();
   // The topic is saved as TOPIC, and the param leaves the address.
   await expect(page).toHaveURL(/\/study\/session$/);

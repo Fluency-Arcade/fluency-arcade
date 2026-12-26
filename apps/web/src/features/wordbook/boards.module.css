@@ -588,6 +588,13 @@
   }
 }
 
+/* The narrowest desktop: a chart's figure wraps under its name, so PROGRESS keeps its height when it loads. */
+@media (1200px <= width < 1300px) {
+  .chartBlock {
+    height: calc(96px * var(--s));
+  }
+}
+
 /* ---------- Phone ---------- */
 
 /* Below 420px the longest way name (ENGLISH TO JAPANESE) and figure line wrap: the row, the skeleton's too, holds two lines of each. */
