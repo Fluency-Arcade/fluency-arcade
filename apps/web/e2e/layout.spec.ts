@@ -3434,60 +3434,75 @@ for (const pack of [PACK, "fr-en"]) {
 }
 
 /**
- * Every card's name broken inside a word that would fit on one line
- * across the card's inside (#1322), as "AVALANCH/E RUN". A word wider than
- * the whole card (BUCHSTABENSUPPE below 1440) may still be hyphenated.
+ * Every word of these parts broken between its letters though it would fit on
+ * one line of its box, as "AVALANCH/E RUN". The box is the part's nearest
+ * `boxes` match. A word wider than its whole box may still be broken.
  */
-const brokenNames = (cards: Locator) =>
-  cards.evaluateAll((links) =>
-    links.flatMap((card) => {
-      const name = card.querySelector("[class*='name' i]");
-      const text = name?.firstChild;
+const brokenWords = (parts: Locator, boxes: string) =>
+  parts.evaluateAll(
+    (all, boxSelector) =>
+      all.flatMap((part) => {
+        const box = part.closest(boxSelector);
 
-      if (name == null || !(text instanceof Text)) {
-        return [];
-      }
-
-      const style = getComputedStyle(card);
-      const inside =
-        card.clientWidth -
-        parseFloat(style.paddingLeft) -
-        parseFloat(style.paddingRight);
-      const probe = document.createElement("span");
-
-      // The name's own type on one line, to measure one word.
-      probe.style.cssText = "position: absolute; white-space: nowrap";
-      name.append(probe);
-
-      const range = document.createRange();
-      const top = (i: number) => {
-        range.setStart(text, i);
-        range.setEnd(text, i + 1);
-
-        return Math.round(range.getBoundingClientRect().top);
-      };
-      const value = text.data;
-      const breaks: string[] = [];
-
-      for (let i = 1; i < value.length; i++) {
-        if (/\S\S/.test(value.slice(i - 1, i + 1)) && top(i) !== top(i - 1)) {
-          const start = value.lastIndexOf(" ", i) + 1;
-          const end =
-            value.indexOf(" ", i) < 0 ? value.length : value.indexOf(" ", i);
-
-          probe.textContent = value.slice(start, end);
-
-          if (probe.getBoundingClientRect().width <= inside) {
-            breaks.push(`${value.slice(start, i)}/${value.slice(i, end)}`);
-          }
+        if (box == null) {
+          throw new Error(`No ${boxSelector} around ${part.outerHTML}`);
         }
-      }
 
-      probe.remove();
+        const style = getComputedStyle(box);
+        const inside =
+          box.clientWidth -
+          parseFloat(style.paddingLeft) -
+          parseFloat(style.paddingRight);
+        const texts = [...part.childNodes].filter((n) => n instanceof Text);
+        const probe = document.createElement("span");
 
-      return breaks;
-    }),
+        // The part's own type on one line, to measure one word.
+        probe.style.cssText = "position: absolute; white-space: nowrap";
+        part.append(probe);
+
+        const breaks = texts.flatMap((text) => {
+          const range = document.createRange();
+          const top = (i: number) => {
+            range.setStart(text, i);
+            range.setEnd(text, i + 1);
+
+            return Math.round(range.getBoundingClientRect().top);
+          };
+          const value = text.data;
+          const found: string[] = [];
+
+          for (let i = 1; i < value.length; i++) {
+            if (
+              /\S\S/.test(value.slice(i - 1, i + 1)) &&
+              top(i) !== top(i - 1)
+            ) {
+              const start = value.lastIndexOf(" ", i) + 1;
+              const end =
+                value.indexOf(" ", i) < 0
+                  ? value.length
+                  : value.indexOf(" ", i);
+
+              probe.textContent = value.slice(start, end);
+
+              if (probe.getBoundingClientRect().width <= inside) {
+                found.push(`${value.slice(start, i)}/${value.slice(i, end)}`);
+              }
+            }
+          }
+
+          return found;
+        });
+
+        probe.remove();
+
+        return breaks;
+      }),
+    boxes,
   );
+
+/** Every card link's name broken inside a word that fits the card (#1322). */
+const brokenNames = (cards: Locator) =>
+  brokenWords(cards.locator("[class*='name' i]"), "a");
 
 // Four cards across put each name in a narrow column beside its picture, so
 // names broke inside a word (#1322). German has the longest names.
@@ -3563,6 +3578,104 @@ for (const meta of learnCourses().filter((c) =>
       expect(boxes[0]?.width, at).toBeGreaterThanOrEqual(180);
       expect(await brokenNames(cards), at).toEqual([]);
       expect(await scrollsSideways(page)).toBe(false);
+    }
+  });
+}
+
+/** How the Learn page's GAMES and words by difficulty are laid out (#1365). */
+const learnCardLayout = (page: Page) =>
+  page.evaluate(() => {
+    const boxesOf = (selector: string) =>
+      [...document.querySelectorAll(selector)].map((el) =>
+        el.getBoundingClientRect(),
+      );
+    /** How many boxes each row holds, top to bottom. */
+    const perRow = (boxes: DOMRect[]) => {
+      const tops = boxes.map((b) => Math.round(b.top));
+
+      return [...new Set(tops)].map(
+        (top) => tops.filter((t) => t === top).length,
+      );
+    };
+    const games = boxesOf("[aria-labelledby='learn-games'] li");
+    const rows = perRow(games);
+    const lastRow = games.slice(-(rows.at(-1) ?? 0));
+    const left = Math.min(...games.map((b) => b.left));
+    const right = Math.max(...games.map((b) => b.right));
+    const lines = [
+      ...document.querySelectorAll("[aria-labelledby='learn-words'] li"),
+    ].map((line) => {
+      const [word, meaning] = [...line.children].map((el) =>
+        el.getBoundingClientRect(),
+      );
+      const end =
+        line.getBoundingClientRect().right -
+        parseFloat(getComputedStyle(line).paddingRight);
+
+      return {
+        text: line.textContent,
+        atEnd: Math.abs(end - meaning.right) <= 1,
+        // A meaning taller than its word has wrapped: only below the word, never beside it.
+        whole: meaning.top >= word.bottom - 1 || meaning.height <= word.height,
+      };
+    });
+
+    return {
+      games: rows,
+      // The last row's room before it less the room after it.
+      offCentre: Math.round(
+        Math.abs(
+          (lastRow[0]?.left ?? NaN) -
+            left -
+            (right - (lastRow.at(-1)?.right ?? NaN)),
+        ),
+      ),
+      pairs: perRow(boxesOf("[aria-labelledby='learn-games'] [class*='tile']")),
+      difficulties: perRow(
+        boxesOf("[aria-labelledby='learn-words'] div:has(> ul)"),
+      ),
+      meaningsOffEnd: lines.filter((l) => !l.atEnd).map((l) => l.text),
+      meaningsSplit: lines.filter((l) => !l.whole).map((l) => l.text),
+    };
+  });
+
+// GAMES put five cards in one row and the words by difficulty three narrow
+// ones, so their words broke between letters on a tablet (#1365).
+for (const meta of learnCourses().filter((c) =>
+  [PACK, "en-de"].includes(c.id),
+)) {
+  test(`the Learn page's GAMES and word cards in ${meta.target.name} for ${meta.base.name} speakers wrap for a tablet at 820x1180 and 1024x768, keep one row at 1280x800, and break only between words`, async ({
+    page,
+  }) => {
+    // Each card holds its sample's own boxes: a tile, an option, a word's line.
+    const parts = page.locator(
+      "[aria-labelledby='learn-games'] li span, [aria-labelledby='learn-words'] li span",
+    );
+    const boxes = "[class*='choice'], [class*='tile'], li > span:has(span), li";
+
+    for (const { games, difficulties, ...size } of [
+      { width: 820, height: 1180, games: [3, 2], difficulties: [1, 1, 1] },
+      { width: 1024, height: 768, games: [3, 2], difficulties: [3] },
+      { width: 1280, height: 800, games: [5], difficulties: [3] },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto(learnPath(meta));
+      await expect(parts.first()).toBeVisible();
+
+      const at = `at ${String(size.width)}px`;
+
+      const layout = await learnCardLayout(page);
+
+      expect(layout.offCentre, at).toBeLessThanOrEqual(1);
+      expect(layout, at).toMatchObject({
+        games,
+        pairs: [2, 2, 2],
+        difficulties,
+        meaningsOffEnd: [],
+        meaningsSplit: [],
+      });
+      expect(await brokenWords(parts, boxes), at).toEqual([]);
+      expect(await scrollsSideways(page), at).toBe(false);
     }
   });
 }

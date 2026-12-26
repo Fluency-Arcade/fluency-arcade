@@ -172,6 +172,21 @@
   list-style: none;
 }
 
+/* Five in a row leaves a tablet's cards too narrow for their words (#1365). */
+@media (700px < width <= 1100px) {
+  .games {
+    --across: 3;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+.games > li {
+  flex: 0 0 calc((100% - (var(--across) - 1) * 24px * var(--k)) / var(--across));
+}
+
 /* The ARCADE list (#1337): too many games for one row, so they wrap four
    across (three on a tablet), each card one width, a short last row centred. */
 .wrapGames {
@@ -180,10 +195,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-}
-
-.wrapGames > li {
-  flex: 0 0 calc((100% - (var(--across) - 1) * 24px * var(--k)) / var(--across));
 }
 
 .game {
@@ -211,6 +222,13 @@
   letter-spacing: 2px;
   hyphens: auto;
   overflow-wrap: anywhere;
+}
+
+/* GAMES' names fit whole words; Safari would still hyphenate one (BUILD-ING). */
+@media (width > 700px) {
+  .games:not(.wrapGames) .gameName {
+    hyphens: manual;
+  }
 }
 
 .gameLine {
@@ -294,12 +312,14 @@
 }
 
 .sampleTiles {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* keep-all: a Chinese meaning's (时刻) moves whole to a tile's next line. */
 .tile,
 .tilePicked {
   padding: 6px 2px;
+  word-break: keep-all;
   overflow-wrap: anywhere;
   border: 3px solid var(--line);
 }
@@ -400,9 +420,11 @@
   list-style: none;
 }
 
+/* A meaning that doesn't fit beside its word drops whole to the next line. */
 .tierWord {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 0 8px;
   align-items: baseline;
   justify-content: space-between;
   padding: calc(8px * var(--k)) calc(12px * var(--k));
@@ -415,6 +437,7 @@
 
 .tierMeaning {
   min-width: 0;
+  margin-inline-start: auto;
   font-size: calc(16px * var(--k));
   color: var(--line);
   text-align: end;
@@ -514,6 +537,10 @@
 @media (width <= 1000px) {
   .wrapGames {
     --across: 3;
+  }
+
+  .tiers {
+    grid-template-columns: none;
   }
 }
 
@@ -707,7 +734,6 @@
   }
 
   .tiers {
-    grid-template-columns: none;
     gap: 14px;
   }
 
@@ -735,6 +761,7 @@
   }
 
   .tierWord {
+    flex-wrap: nowrap;
     padding: 6px 10px;
   }
 
