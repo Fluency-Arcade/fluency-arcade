@@ -224,6 +224,13 @@
   overflow-wrap: anywhere;
 }
 
+/* GAMES' names fit whole words; Safari would still hyphenate one (BUILD-ING). */
+@media (width > 700px) {
+  .games:not(.wrapGames) .gameName {
+    hyphens: manual;
+  }
+}
+
 .gameLine {
   font-family: var(--font-words);
   font-size: calc(15px * var(--k));
