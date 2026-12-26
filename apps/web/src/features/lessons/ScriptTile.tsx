@@ -1,13 +1,12 @@
 import { SCRIPT_LESSON } from "@fluency-arcade/core/config/game";
 import type { AskedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
+import { FROM_LESSONS } from "@fluency-arcade/core/features/script/scriptLesson";
 import type {
   LanguageInfo,
   ScriptLetter,
 } from "@fluency-arcade/core/packs/types";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-
-import { FROM_LESSONS } from "../script-lesson/scriptLeave";
 
 import c from "./lessons.module.css";
 

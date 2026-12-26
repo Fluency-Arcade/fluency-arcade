@@ -19,7 +19,8 @@ const DONE = { step: "done" } as const;
 
 /**
  * HANGUL DONE (the web's `DoneStep`): the whole chart in teal and its
- * letter count, then AGAIN (the first step) or PLAY (leaves as BACK does).
+ * letter count, then AGAIN (the first step) or PLAY, LESSONS when the topics screen opened it
+ * (leaves as BACK does).
  * A lesson of characters, with no chart (#1045), has its count (tones
  * first, CHINESE DONE, #1053) under the heading, over a row of its first
  * characters.
@@ -29,6 +30,7 @@ export function DoneStep({
   letters,
   tones,
   language,
+  fromLessons,
   onAgain,
   onLeave,
 }: {
@@ -36,6 +38,8 @@ export function DoneStep({
   letters: readonly ScriptLetter[];
   tones: number;
   language: LanguageInfo;
+  /** LESSONS opened it (#1342): the last button goes back there, and says so. */
+  fromLessons: boolean;
   onAgain: () => void;
   onLeave: () => void;
 }) {
@@ -94,7 +98,7 @@ export function DoneStep({
           style={styles.again}
         />
         <PixelButton
-          label={t("script.play")}
+          label={t(fromLessons ? "lessons.title" : "script.play")}
           onPress={onLeave}
           style={lessonStyles.practise}
           labelStyle={lessonStyles.practiseLabel}

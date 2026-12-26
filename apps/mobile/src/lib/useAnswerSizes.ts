@@ -1,11 +1,7 @@
-import { Platform } from "react-native";
-
 import { ANSWER_SIZES } from "@/theme/theme";
 
+import { slopRoomOf, tapSlop } from "./tapSlop";
 import { useTablet } from "./useTablet";
-
-/** An Android tap target's least size; an iPhone's is 44pt. */
-const ANDROID_TAP = 48;
 
 /**
  * The answer controls' sizes on this screen: a phone's, or a tablet's from
@@ -15,12 +11,11 @@ const ANDROID_TAP = 48;
  */
 export function useAnswerSizes() {
   const sizes = useTablet() ? ANSWER_SIZES.tablet : ANSWER_SIZES.phone;
-  const slop = Platform.OS === "android" ? (ANDROID_TAP - sizes.tap) / 2 : 0;
+  const slop = tapSlop(sizes.tap);
 
   return {
     ...sizes,
     slop,
-    // As big as before, with the slop's room inside its edges.
-    slopRoom: { margin: -slop, padding: slop },
+    slopRoom: slopRoomOf(slop),
   };
 }

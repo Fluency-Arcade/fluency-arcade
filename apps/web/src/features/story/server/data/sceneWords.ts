@@ -2,10 +2,8 @@ import {
   type SceneWord,
   sceneWords,
 } from "@fluency-arcade/core/features/story/scenes";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
-
-import { readWordNotes } from "../../../../server/data/notes";
 
 import "server-only";
 
@@ -16,7 +14,7 @@ export async function loadSceneWords(
 ): Promise<SceneWord[]> {
   const [pack, notes] = await Promise.all([
     loadPack(packId),
-    readWordNotes(packId),
+    loadWordNotes(packId),
   ]);
 
   return sceneWords(

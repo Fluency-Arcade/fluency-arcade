@@ -12,6 +12,7 @@ import { useTranslations } from "use-intl";
 import { LangText } from "@/components/LangText";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
+import { DrillPick } from "./DrillPick";
 import { lessonStyles } from "./lessonStyles";
 import { RoundSquares } from "./RoundSquares";
 import { SpeakerMark } from "./SpeakerMark";
@@ -83,17 +84,10 @@ export function DrillStep({
           const mark = markOf(option);
 
           return (
-            <Pressable
+            <DrillPick
               key={`${String(state.round)}:${option}`}
-              accessibilityRole="button"
-              accessibilityState={{ disabled: pick != null }}
-              disabled={pick != null}
+              mark={mark}
               onPress={() => onAnswer(option)}
-              style={({ pressed }) => [
-                styles.pick,
-                mark && styles[mark],
-                pressed && styles.pressed,
-              ]}
             >
               <Text
                 style={[
@@ -104,7 +98,7 @@ export function DrillStep({
               >
                 {option}
               </Text>
-            </Pressable>
+            </DrillPick>
           );
         })}
       </View>
@@ -180,22 +174,6 @@ const styles = StyleSheet.create({
     gap: 12,
     marginRight: 8,
   },
-  pick: {
-    flexGrow: 1,
-    flexBasis: "40%",
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 64,
-    paddingHorizontal: 8,
-    backgroundColor: colors.white,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-    boxShadow: pixelShadow(4, colors.ink),
-  },
-  right: { backgroundColor: colors.playerPale, borderColor: colors.playerInk },
-  wrong: { backgroundColor: colors.wrongPale, borderColor: colors.wrongInk },
-  dim: { opacity: 0.45 },
-  pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
   pickText: {
     fontFamily: fonts.pixelBold,
     fontSize: 20,

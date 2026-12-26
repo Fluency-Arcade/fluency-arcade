@@ -1032,8 +1032,6 @@ export const de = {
       title: "FOKUS HEUTE",
       kinds: { gap: "Lückensätze", matching: "Paare finden" },
       practise: "ÜBEN",
-      nothing:
-        "Noch nichts zu üben. Spiele ein paar Spiele, dann erscheinen hier jeden Tag die Dinge, die sich zu üben lohnen.",
       nothingLessons:
         "Noch nichts zu üben. Lerne ein paar Wörter, dann erscheinen hier jeden Tag die, die sich zu üben lohnen.",
       dueTitle: "HEUTE FÄLLIG",

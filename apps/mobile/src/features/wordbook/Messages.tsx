@@ -36,12 +36,24 @@ export function Message({
   );
 }
 
-/** No words yet, under FOCUS TODAY, whose PLAY opens the ARCADE list. */
+/** A kind with no items yet (PHRASES in a Wordbook of words), which lessons may never fill. */
 export function Empty() {
   const t = useTranslations();
 
   return (
     <Message title={t("wordbook.emptyTitle")} text={t("wordbook.emptyBody")} />
+  );
+}
+
+/** A Wordbook with nothing in it, under FOCUS TODAY, whose LESSONS opens word lessons (#1342). */
+export function EmptyBook() {
+  const t = useTranslations();
+
+  return (
+    <Message
+      title={t("wordbook.emptyTitle")}
+      text={t("wordbook.emptyBodyLessons")}
+    />
   );
 }
 

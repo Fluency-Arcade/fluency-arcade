@@ -1,6 +1,7 @@
 import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
+import { FROM_LESSONS } from "@fluency-arcade/core/features/script/scriptLesson";
 import { getPackShell } from "@fluency-arcade/core/packs/index";
-import { Redirect, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { Suspense } from "react";
 
 import { Screen } from "@/components/Screen";
@@ -12,12 +13,15 @@ import { useInFlight } from "@/lib/useInFlight";
 
 /**
  * The script lesson (#1046), opened by NOT YET on the level check, on the
- * first screen (the hub is under it) or a retake (the ARCADE list is). BACK,
+ * first screen (the hub is under it) or a retake (the ARCADE list is), or by
+ * the topics screen's first tile (`?from=lessons`, #1342). BACK,
  * SKIP and PLAY go back there once, as the swipe back does. A pack with no
  * lesson goes to the first screen.
  */
 export default function ReadPage() {
   const router = useRouter();
+  const { from } = useLocalSearchParams<{ from?: string }>();
+  const fromLessons = from === FROM_LESSONS;
   // Once per press: a double tap's second SKIP would go back a screen further.
   const leaving = useInFlight<"leave">();
   const { packId } = useSettings();
@@ -33,9 +37,10 @@ export default function ReadPage() {
       <ScriptLesson
         pack={pack}
         script={script}
+        fromLessons={fromLessons}
         onLeave={() => {
           if (leaving.start("leave")) {
-            goBack(router, "/");
+            goBack(router, fromLessons ? "/study/lessons" : "/");
           }
         }}
       />

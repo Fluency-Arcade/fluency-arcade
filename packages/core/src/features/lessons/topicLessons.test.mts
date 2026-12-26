@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { WORD_LESSON } from "../../config/game.ts";
+import { TOPIC_MIN_WORDS, WORD_LESSON } from "../../config/game.ts";
 import { sameAnswer } from "../../game/minigames/shared/sameAnswer.ts";
 import {
   offeredTopics,
@@ -19,6 +19,8 @@ import type { LanguagePack, WordItem } from "../../packs/types.ts";
 import {
   lessonMeanings,
   lessonProblems,
+  offeredLessons,
+  topicCounts,
   topicLessons,
 } from "./topicLessons.ts";
 
@@ -242,4 +244,42 @@ describe("every pack", () => {
       }
     });
   }
+});
+
+describe("topicCounts and offeredLessons", () => {
+  const ids = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`);
+  // FOOD AND DRINK at the least words a topic is offered with, HOME one short; the first word is in both.
+  const pack = packOf([
+    ...ids(TOPIC_MIN_WORDS).map((id, i) =>
+      word(id, { topics: i === 0 ? ["food", "home"] : ["food"] }),
+    ),
+    ...ids(TOPIC_MIN_WORDS - 2).map((id) =>
+      word(`home-${id}`, { topics: ["home"] }),
+    ),
+  ]);
+
+  it("counts the lessons of each topic the pack offers, and no other's", () => {
+    assert.deepEqual(topicCounts(pack), [
+      { topic: "food", lessons: topicLessons(pack, "food").length },
+    ]);
+  });
+
+  it("gives no lessons for a topic the pack doesn't offer", () => {
+    assert.deepEqual(offeredLessons(pack, "food"), topicLessons(pack, "food"));
+    assert.ok(topicLessons(pack, "home").length > 0);
+    assert.deepEqual(offeredLessons(pack, "home"), []);
+  });
+
+  it("counts all ten topics in every pack", async () => {
+    for (const { id } of listPacks()) {
+      const counts = topicCounts(await loadPack(id));
+
+      assert.deepEqual(
+        counts.map((c) => c.topic),
+        TOPICS,
+        id,
+      );
+      assert.ok(counts.every((c) => c.lessons > 0));
+    }
+  });
 });
