@@ -60,9 +60,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: fonts.pixel,
-    fontSize: 9,
-    lineHeight: 9,
-    letterSpacing: 1,
+    fontSize: 12,
+    lineHeight: 12,
     color: colors.line,
   },
 });

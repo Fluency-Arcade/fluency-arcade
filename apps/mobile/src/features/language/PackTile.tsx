@@ -78,8 +78,8 @@ const styles = StyleSheet.create({
   },
   name: {
     fontFamily: fonts.pixel,
-    fontSize: 10,
-    letterSpacing: 1.6,
+    fontSize: 12,
+    letterSpacing: 1,
     color: colors.board,
   },
   inkText: { color: colors.ink },

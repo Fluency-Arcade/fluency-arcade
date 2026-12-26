@@ -16,9 +16,9 @@ export const focusStyles = StyleSheet.create({
   part: { gap: 6 },
   // PRACTISE and its shadow, while it loads.
   dueBlock: { height: 80, backgroundColor: colors.track },
-  // Five rows tall whatever it holds.
+  // Five rows tall whatever it holds, taller only for rows whose figures wrap.
   troubleBox: {
-    height: 5 * TROUBLE_ROW + 14,
+    minHeight: 5 * TROUBLE_ROW + 14,
     backgroundColor: colors.white,
     borderWidth: 3,
     borderColor: colors.ink,
@@ -27,7 +27,7 @@ export const focusStyles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    height: TROUBLE_ROW,
+    minHeight: TROUBLE_ROW,
     paddingHorizontal: 12,
     borderBottomWidth: 2,
     borderColor: colors.track,

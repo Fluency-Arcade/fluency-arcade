@@ -10,6 +10,7 @@ import { focusStyles } from "./focusStyles";
 import { KindSwitch } from "./KindSwitch";
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
 import { Panel } from "./Panel";
+import { chartStyles } from "./ProgressCharts";
 
 /** Each skeleton row's word block widths, so the column doesn't read as one bar. */
 const WIDTHS = [96, 72, 120, 84, 64] as const;
@@ -60,7 +61,10 @@ export function WordbookSkeleton() {
               </View>
             ))}
           </View>
-          <View style={[styles.block, styles.charts]} />
+          <View style={chartStyles.charts}>
+            <View style={[styles.block, chartStyles.chart, styles.chart]} />
+            <View style={[styles.block, chartStyles.chart, styles.chart]} />
+          </View>
           <AllProgress still />
         </View>
         <Panel>
@@ -182,10 +186,10 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
   },
   countN: { width: 44, height: 22, backgroundColor: colors.skeletonInk },
-  charts: { height: 96 },
+  chart: { height: 96 },
   tools: { flexDirection: "row", gap: 8, padding: 12, paddingBottom: 0 },
-  search: { flex: 1, height: 40 },
-  filter: { width: 120, height: 40 },
+  search: { flex: 1, height: 44 },
+  filter: { width: 120, height: 44 },
   rows: { marginTop: 12, borderTopWidth: 3, borderColor: colors.ink },
   row: {
     flexDirection: "row",

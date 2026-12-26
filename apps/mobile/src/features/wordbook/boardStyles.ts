@@ -21,11 +21,13 @@ export const boardStyles = StyleSheet.create({
     color: colors.ink,
   },
   since: {
+    flexShrink: 1,
     marginLeft: "auto",
     fontFamily: fonts.pixel,
     fontSize: 13,
     letterSpacing: 1,
     color: colors.muted,
+    textAlign: "right",
   },
   caption: {
     fontFamily: fonts.pixel,

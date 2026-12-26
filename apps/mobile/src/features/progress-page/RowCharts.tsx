@@ -185,9 +185,9 @@ const styles = StyleSheet.create({
   },
   name: {
     fontFamily: fonts.pixelBold,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 14,
-    letterSpacing: 2,
+    letterSpacing: 1,
     color: colors.ink,
   },
   ends: {
@@ -198,9 +198,9 @@ const styles = StyleSheet.create({
   },
   endText: {
     fontFamily: fonts.pixel,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: 14,
-    letterSpacing: 2,
+    letterSpacing: 1,
     color: colors.muted,
   },
   plot: { height: PLOT_H, justifyContent: "flex-end" },

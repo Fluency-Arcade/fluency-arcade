@@ -28,7 +28,7 @@ function Chart({
   const t = useTranslations();
 
   return (
-    <View style={styles.chart}>
+    <View style={chartStyles.chart}>
       <View style={styles.caption}>
         <Text style={boardStyles.caption}>{name}</Text>
         <Text style={styles.value}>{value}</Text>
@@ -59,14 +59,17 @@ function Chart({
         <Text style={styles.axisText}>
           {t("wordbook.progress.weeksAgo", { n: heights.length - 1 })}
         </Text>
-        <Text style={styles.axisText}>{t("wordbook.progress.thisWeek")}</Text>
+        <Text style={[styles.axisText, styles.axisNow]}>
+          {t("wordbook.progress.thisWeek")}
+        </Text>
       </View>
     </View>
   );
 }
 
 /**
- * PROGRESS's two weekly charts (two weeks or more), side by side: SOLID
+ * PROGRESS's two weekly charts (two weeks or more), side by side, or one
+ * under the other on a phone too narrow for the labels under them: SOLID
  * ITEMS at each week's end and the share of RIGHT ANSWERS in it, as the
  * web's. A week with no answers has no right share: its bar is empty and it
  * has no change.
@@ -84,7 +87,7 @@ export function ProgressCharts({ weeks }: { weeks: ProgressWeek[] }) {
   const pointsNow = points.at(last);
 
   return (
-    <View style={styles.charts}>
+    <View style={chartStyles.charts}>
       <Chart
         name={t("wordbook.progress.solid")}
         value={String(solid[last])}
@@ -115,9 +118,20 @@ export function ProgressCharts({ weeks }: { weeks: ProgressWeek[] }) {
   );
 }
 
+/** The two charts' places, which the Wordbook's skeleton keeps too. */
+export const chartStyles = StyleSheet.create({
+  // From the bottom, so the bars are level where one caption takes more lines.
+  charts: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "flex-end",
+    gap: 14,
+  },
+  // Side by side where the longest axis labels (French) fit under each on two lines.
+  chart: { flexBasis: "40%", flexGrow: 1, gap: 6, minWidth: 136 },
+});
+
 const styles = StyleSheet.create({
-  charts: { flexDirection: "row", gap: 14 },
-  chart: { flex: 1, gap: 6, minWidth: 0 },
   caption: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -143,11 +157,17 @@ const styles = StyleSheet.create({
   },
   bar: { flex: 1, backgroundColor: colors.line },
   barNow: { backgroundColor: colors.player },
-  axis: { flexDirection: "row", justifyContent: "space-between" },
+  axis: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    columnGap: 8,
+  },
   axisText: {
+    flexShrink: 1,
     fontFamily: fonts.pixel,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 1,
     color: colors.muted,
   },
+  axisNow: { textAlign: "right" },
 });

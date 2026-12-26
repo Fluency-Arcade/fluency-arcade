@@ -15,7 +15,7 @@ const SIDES = 32;
 const BESIDE_ROOM = 140;
 
 /** Under this much room the longest best doesn't fit on one line with its label in every interface language. */
-const BEST_ROOM = 110;
+const BEST_ROOM = 116;
 
 /** The most a tile's text grows with the phone's own text size: more, and the longest difficulty breaks in a 320-point phone's tile. */
 export const TILE_TEXT_MAX_SCALE = 1.3;

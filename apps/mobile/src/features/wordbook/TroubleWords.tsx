@@ -123,17 +123,21 @@ const styles = StyleSheet.create({
   },
   target: { fontSize: 18, lineHeight: 22, color: colors.ink },
   meaning: { fontSize: 14, lineHeight: 17, color: colors.muted },
-  stat: { alignItems: "flex-end", gap: 2 },
+  // Leaves the word its room: a long "missed" line takes a second line (Polish on a 320dp phone).
+  stat: { alignItems: "flex-end", gap: 2, maxWidth: "64%" },
   right: {
     fontFamily: fonts.pixelBold,
     fontSize: 13,
     letterSpacing: 1,
     color: colors.ink,
+    textAlign: "right",
   },
   missed: {
     fontFamily: fonts.pixel,
-    fontSize: 11,
-    letterSpacing: 1,
+    fontSize: 12,
+    lineHeight: 14,
+    letterSpacing: 0.5,
     color: colors.muted,
+    textAlign: "right",
   },
 });

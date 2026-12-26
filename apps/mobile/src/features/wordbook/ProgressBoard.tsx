@@ -107,10 +107,18 @@ const styles = StyleSheet.create({
   },
   // Pressed in, as a button.
   pressed: { transform: [{ translateX: 2 }, { translateY: 2 }] },
-  countName: { flexDirection: "row", alignItems: "center", gap: 6 },
+  // On a narrow phone a long name goes under its meter.
+  countName: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: 6,
+    rowGap: 4,
+  },
   countLabel: {
+    flexShrink: 1,
     fontFamily: fonts.pixel,
-    fontSize: 11,
+    fontSize: 12,
     letterSpacing: 1,
     color: colors.ink,
   },

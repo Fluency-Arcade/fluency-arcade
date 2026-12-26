@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   core: { width: 5, height: 5, backgroundColor: colors.board },
   letter: {
     fontFamily: fonts.pixelBold,
-    fontSize: 11,
+    fontSize: 12,
     color: colors.ink,
   },
   laterInk: { color: LATER.ink },
