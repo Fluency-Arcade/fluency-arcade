@@ -5154,5 +5154,154 @@
     "answer": "bilet",
     "options": ["bilet", "dach", "deszcz"],
     "topics": ["travel", "shopping"]
+  },
+  {
+    "id": "gap.warm-socks-and-shoes-on-my-feet",
+    "kind": "gap",
+    "tests": "skarpetka.sock",
+    "sentence": "Na nogach mam ciepłe ___ i buty.",
+    "translation": "I have warm socks and shoes on my feet.",
+    "answer": "skarpetki",
+    "options": ["skarpetki", "jabłka", "rzeki"],
+    "topics": ["shopping", "body"]
+  },
+  {
+    "id": "gap.customer-asks-seller-about-price",
+    "kind": "gap",
+    "tests": "klient.customer",
+    "sentence": "Ten ___ pyta sprzedawcę o cenę.",
+    "translation": "This customer asks the seller about the price.",
+    "answer": "klient",
+    "options": ["klient", "stół", "ser"],
+    "topics": ["shopping", "people"]
+  },
+  {
+    "id": "gap.i-buy-bread-at-the-bakery",
+    "kind": "gap",
+    "tests": "piekarnia.bakery",
+    "sentence": "Chleb kupuję w ___.",
+    "translation": "I buy bread at the bakery.",
+    "answer": "piekarni",
+    "options": ["piekarni", "chmurze", "szyi"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.i-go-to-post-office-to-send-parcel",
+    "kind": "gap",
+    "tests": "poczta.post-office",
+    "sentence": "Idę na ___, żeby wysłać paczkę.",
+    "translation": "I am going to the post office to send a parcel.",
+    "answer": "pocztę",
+    "options": ["pocztę", "głowę", "szyję"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.i-borrow-books-at-the-library",
+    "kind": "gap",
+    "tests": "biblioteka.library",
+    "sentence": "Książki wypożyczam w ___.",
+    "translation": "I borrow books at the library.",
+    "answer": "bibliotece",
+    "options": ["bibliotece", "chmurze", "szyi"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.tomorrow-important-maths-exam",
+    "kind": "gap",
+    "tests": "egzamin.exam",
+    "sentence": "Jutro mam ważny ___ z matematyki.",
+    "translation": "Tomorrow I have an important maths exam.",
+    "answer": "egzamin",
+    "options": ["egzamin", "deszcz", "kolor"]
+  },
+  {
+    "id": "gap.please-a-cold-drink-with-ice",
+    "kind": "gap",
+    "tests": "napój.drink",
+    "sentence": "Poproszę zimny ___ z lodem.",
+    "translation": "I would like a cold drink with ice, please.",
+    "answer": "napój",
+    "options": ["napój", "pociąg", "parasol"],
+    "topics": ["food", "shopping"]
+  },
+  {
+    "id": "gap.buy-warm-jacket-for-winter",
+    "kind": "gap",
+    "tests": "ciepły.warm",
+    "sentence": "Na zimę kupuję ___ kurtkę.",
+    "translation": "For winter I am buying a warm jacket.",
+    "answer": "ciepłą",
+    "options": ["ciepłą", "pyszną", "kwaśną"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.my-shoes-are-very-dirty-after-rain",
+    "kind": "gap",
+    "tests": "brudny.dirty",
+    "sentence": "Moje buty są bardzo ___ po deszczu.",
+    "translation": "My shoes are very dirty after the rain.",
+    "answer": "brudne",
+    "options": ["brudne", "pyszne", "kwaśne"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.this-soup-is-really-delicious",
+    "kind": "gap",
+    "tests": "pyszny.delicious",
+    "sentence": "Ta zupa jest naprawdę ___.",
+    "translation": "This soup is really delicious.",
+    "answer": "pyszna",
+    "options": ["pyszna", "wysoka", "szeroka"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.door-must-be-pushed-not-pulled",
+    "kind": "gap",
+    "tests": "pchać.to-push",
+    "sentence": "Te drzwi trzeba ___, nie ciągnąć.",
+    "translation": "You have to push this door, not pull it.",
+    "answer": "pchać",
+    "options": ["pchać", "jeść", "spać"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.on-wednesday-i-go-to-doctor",
+    "kind": "gap",
+    "tests": "środa.wednesday",
+    "sentence": "W ___ idę do lekarza.",
+    "translation": "On Wednesday I am going to the doctor.",
+    "answer": "środę",
+    "options": ["środę", "głowę", "szyję"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.leg-hurts-after-running",
+    "kind": "gap",
+    "tests": "noga.leg",
+    "sentence": "Po bieganiu boli mnie ___.",
+    "translation": "My leg hurts after running.",
+    "answer": "noga",
+    "options": ["noga", "okno", "słońce"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.buy-medicine-for-sore-throat-at-pharmacy",
+    "kind": "gap",
+    "tests": "lekarstwo.medicine",
+    "sentence": "W aptece kupuję ___ na ból gardła.",
+    "translation": "At the pharmacy I buy medicine for a sore throat.",
+    "answer": "lekarstwo",
+    "options": ["lekarstwo", "okno", "słońce"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.only-one-chair-by-the-table",
+    "kind": "gap",
+    "tests": "krzesło.chair",
+    "sentence": "Przy stole stoi tylko jedno ___.",
+    "translation": "There is only one chair at the table.",
+    "answer": "krzesło",
+    "options": ["krzesło", "słońce", "morze"],
+    "topics": ["home"]
   }
 ]

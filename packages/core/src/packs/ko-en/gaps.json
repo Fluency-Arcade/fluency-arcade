@@ -6384,5 +6384,105 @@
     "answer": "더워요",
     "options": ["더워요", "매워요", "달아요"],
     "topics": ["nature"]
+  },
+  {
+    "id": "gap.cold-so-i-cough",
+    "kind": "gap",
+    "tests": "기침.cough",
+    "sentence": "감기에 걸려서 ___이 나요.",
+    "translation": "I have a cough because I caught a cold.",
+    "answer": "기침",
+    "options": ["기침", "지갑", "책상"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.neck-hurts-bought-new-pillow",
+    "kind": "gap",
+    "tests": "베개.pillow",
+    "sentence": "목이 아파서 새 ___를 샀어요.",
+    "translation": "My neck hurts, so I bought a new pillow.",
+    "answer": "베개",
+    "options": ["베개", "하루", "바다"],
+    "topics": ["body", "shopping"]
+  },
+  {
+    "id": "gap.rainy-so-use-umbrella",
+    "kind": "gap",
+    "tests": "우산.umbrella",
+    "sentence": "비가 와서 ___을 써요.",
+    "translation": "It is raining, so I use an umbrella.",
+    "answer": "우산",
+    "options": ["우산", "신발", "밥"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.wear-white-shirt-every-day",
+    "kind": "gap",
+    "tests": "셔츠.shirt",
+    "sentence": "저는 매일 흰 ___를 입어요.",
+    "translation": "I wear a white shirt every day.",
+    "answer": "셔츠",
+    "options": ["셔츠", "바다", "하루"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.put-ice-in-drink",
+    "kind": "gap",
+    "tests": "얼음.ice",
+    "sentence": "음료수에 ___을 넣어요.",
+    "translation": "I put ice in my drink.",
+    "answer": "얼음",
+    "options": ["얼음", "신발", "책상"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.grandfather-exercises-so-healthy",
+    "kind": "gap",
+    "tests": "건강하다.healthy",
+    "sentence": "할아버지는 매일 운동해서 아주 ___.",
+    "translation": "My grandfather exercises every day, so he is very healthy.",
+    "answer": "건강해요",
+    "options": ["건강해요", "마셔요", "입어요"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.cold-so-need-medicine",
+    "kind": "gap",
+    "tests": "필요하다.need",
+    "sentence": "감기에 걸려서 약이 ___.",
+    "translation": "I caught a cold, so I need medicine.",
+    "answer": "필요해요",
+    "options": ["필요해요", "마셔요", "입어요"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.this-road-dangerous-at-night",
+    "kind": "gap",
+    "tests": "위험하다.dangerous",
+    "sentence": "밤에 이 길은 ___.",
+    "translation": "This road is dangerous at night.",
+    "answer": "위험해요",
+    "options": ["위험해요", "마셔요", "읽어요"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.walk-in-forest-at-weekend",
+    "kind": "gap",
+    "tests": "숲.forest",
+    "sentence": "주말에 가족과 ___에 가요.",
+    "translation": "At the weekend I go to the forest with my family.",
+    "answer": "숲",
+    "options": ["숲", "우유", "안경"],
+    "topics": ["nature", "people"]
+  },
+  {
+    "id": "gap.buy-cold-medicine-at-pharmacy",
+    "kind": "gap",
+    "tests": "약국.pharmacy",
+    "sentence": "감기약은 ___에서 사요.",
+    "translation": "I buy cold medicine at the pharmacy.",
+    "answer": "약국",
+    "options": ["약국", "하늘", "구름"],
+    "topics": ["town", "body"]
   }
 ]

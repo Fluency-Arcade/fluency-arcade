@@ -6840,5 +6840,105 @@
     "answer": "Angebot",
     "options": ["Angebot", "Wetter", "Rathaus"],
     "topics": ["shopping"]
+  },
+  {
+    "id": "gap.today-ten-percent-discount-on-jackets",
+    "kind": "gap",
+    "tests": "der-rabatt.discount",
+    "sentence": "Heute gibt es zehn Prozent ___ auf alle Jacken.",
+    "translation": "Today there is ten percent off all jackets.",
+    "answer": "Rabatt",
+    "options": ["Rabatt", "Ampel", "Kreuzung"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.no-cash-with-me-pay-by-card",
+    "kind": "gap",
+    "tests": "das-bargeld.cash",
+    "sentence": "Ich habe kein ___ dabei, aber ich kann mit Karte zahlen.",
+    "translation": "I have no cash on me, but I can pay by card.",
+    "answer": "Bargeld",
+    "options": ["Bargeld", "Wetter", "Rathaus"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.need-more-paper-for-the-printer",
+    "kind": "gap",
+    "tests": "das-papier.paper",
+    "sentence": "Ich brauche mehr ___ für den Drucker.",
+    "translation": "I need more paper for the printer.",
+    "answer": "Papier",
+    "options": ["Papier", "Wetter", "Rathaus"],
+    "topics": ["shopping", "work"]
+  },
+  {
+    "id": "gap.lift-in-department-store-broken",
+    "kind": "gap",
+    "tests": "der-aufzug.lift",
+    "sentence": "Der ___ im Kaufhaus ist kaputt, wir nehmen die Treppe.",
+    "translation": "The lift in the department store is broken, so we take the stairs.",
+    "answer": "Aufzug",
+    "options": ["Aufzug", "Regen", "Hunger"],
+    "topics": ["shopping", "town"]
+  },
+  {
+    "id": "gap.entrance-of-supermarket-next-to-bank",
+    "kind": "gap",
+    "tests": "der-eingang.entrance",
+    "sentence": "Der ___ des Supermarkts ist neben der Bank.",
+    "translation": "The entrance of the supermarket is next to the bank.",
+    "answer": "Eingang",
+    "options": ["Eingang", "Regen", "Frühling"],
+    "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.i-take-the-underground-to-work",
+    "kind": "gap",
+    "tests": "die-u-bahn.underground",
+    "sentence": "Ich fahre mit der ___ zur Arbeit.",
+    "translation": "I take the underground to work.",
+    "answer": "U-Bahn",
+    "options": ["U-Bahn", "Ampel", "Kreuzung"],
+    "topics": ["town", "work"]
+  },
+  {
+    "id": "gap.i-borrow-a-book-at-the-library",
+    "kind": "gap",
+    "tests": "die-bibliothek.library",
+    "sentence": "Ich leihe mir ein Buch in der ___ aus.",
+    "translation": "I borrow a book from the library.",
+    "answer": "Bibliothek",
+    "options": ["Bibliothek", "Ampel", "Kreuzung"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.can-you-repair-my-watch-here",
+    "kind": "gap",
+    "tests": "reparieren.to-repair",
+    "sentence": "Können Sie meine Uhr hier ___?",
+    "translation": "Can you repair my watch here?",
+    "answer": "reparieren",
+    "options": ["reparieren", "frühstücken", "schlafen"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.this-cafe-in-old-town-is-very-famous",
+    "kind": "gap",
+    "tests": "berühmt.famous",
+    "sentence": "Dieses Café in der Altstadt ist sehr ___.",
+    "translation": "This café in the old town is very famous.",
+    "answer": "berühmt",
+    "options": ["berühmt", "gestern", "ohne"],
+    "topics": ["town"]
+  },
+  {
+    "id": "gap.my-luggage-has-not-arrived-yet",
+    "kind": "gap",
+    "tests": "das-gepäck.luggage",
+    "sentence": "Mein ___ ist leider noch nicht angekommen.",
+    "translation": "My luggage unfortunately has not arrived yet.",
+    "answer": "Gepäck",
+    "options": ["Gepäck", "Wetter", "Rathaus"],
+    "topics": ["travel"]
   }
 ]

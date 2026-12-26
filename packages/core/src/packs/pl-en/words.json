@@ -9551,5 +9551,236 @@
     "tier": 3,
     "topics": ["shopping"],
     "wordType": "noun"
+  },
+  {
+    "id": "wiosna.spring",
+    "kind": "word",
+    "target": "wiosna",
+    "base": ["spring (season)"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "jesień.autumn",
+    "kind": "word",
+    "target": "jesień",
+    "base": ["autumn (season)", "fall (season)"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "zima.winter",
+    "kind": "word",
+    "target": "zima",
+    "base": ["winter"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "środa.wednesday",
+    "kind": "word",
+    "target": "środa",
+    "base": ["Wednesday"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "żółty.yellow",
+    "kind": "word",
+    "target": "żółty",
+    "base": ["yellow"],
+    "tier": 1,
+    "wordType": "adjective",
+    "targetAlt": ["żółta"]
+  },
+  {
+    "id": "krzesło.chair",
+    "kind": "word",
+    "target": "krzesło",
+    "base": ["chair"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ogród.garden",
+    "kind": "word",
+    "target": "ogród",
+    "base": ["garden"],
+    "tier": 2,
+    "topics": ["home", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "owoc.fruit",
+    "kind": "word",
+    "target": "owoc",
+    "base": ["fruit"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ryż.rice",
+    "kind": "word",
+    "target": "ryż",
+    "base": ["rice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "napój.drink",
+    "kind": "word",
+    "target": "napój",
+    "base": ["drink (beverage)", "beverage"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "klient.customer",
+    "kind": "word",
+    "target": "klient",
+    "base": ["customer", "client"],
+    "tier": 2,
+    "topics": ["shopping", "people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "egzamin.exam",
+    "kind": "word",
+    "target": "egzamin",
+    "base": ["exam", "examination"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "uniwersytet.university",
+    "kind": "word",
+    "target": "uniwersytet",
+    "base": ["university"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "biblioteka.library",
+    "kind": "word",
+    "target": "biblioteka",
+    "base": ["library"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "poczta.post-office",
+    "kind": "word",
+    "target": "poczta",
+    "base": ["post office", "mail (postal service)"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "piekarnia.bakery",
+    "kind": "word",
+    "target": "piekarnia",
+    "base": ["bakery", "baker's shop"],
+    "tier": 2,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "skrzyżowanie.crossroads",
+    "kind": "word",
+    "target": "skrzyżowanie",
+    "base": ["crossroads", "junction"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "skarpetka.sock",
+    "kind": "word",
+    "target": "skarpetka",
+    "base": ["sock"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "brudny.dirty",
+    "kind": "word",
+    "target": "brudny",
+    "base": ["dirty"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["brudna"]
+  },
+  {
+    "id": "pyszny.delicious",
+    "kind": "word",
+    "target": "pyszny",
+    "base": ["delicious", "very tasty"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "adjective",
+    "targetAlt": ["pyszna"]
+  },
+  {
+    "id": "ciepły.warm",
+    "kind": "word",
+    "target": "ciepły",
+    "base": ["warm"],
+    "tier": 1,
+    "wordType": "adjective",
+    "targetAlt": ["ciepła"]
+  },
+  {
+    "id": "szeroki.wide",
+    "kind": "word",
+    "target": "szeroki",
+    "base": ["wide", "broad"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["szeroka"]
+  },
+  {
+    "id": "miękki.soft",
+    "kind": "word",
+    "target": "miękki",
+    "base": ["soft (not hard)", "soft"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["miękka"]
+  },
+  {
+    "id": "pchać.to-push",
+    "kind": "word",
+    "target": "pchać",
+    "base": ["to push"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "ciągnąć.to-pull",
+    "kind": "word",
+    "target": "ciągnąć",
+    "base": ["to pull"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "wynajmować.to-rent",
+    "kind": "word",
+    "target": "wynajmować",
+    "base": ["to rent (a flat or room)"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "verb"
   }
 ]

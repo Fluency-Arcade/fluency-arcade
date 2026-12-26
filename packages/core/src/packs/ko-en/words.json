@@ -13463,5 +13463,230 @@
     "base": ["alone", "by oneself"],
     "tier": 1,
     "wordType": "other"
+  },
+  {
+    "id": "필요하다.need",
+    "kind": "word",
+    "target": "필요하다",
+    "base": ["to need", "to be needed"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "결정하다.decide",
+    "kind": "word",
+    "target": "결정하다",
+    "base": ["to decide"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "설명하다.explain",
+    "kind": "word",
+    "target": "설명하다",
+    "base": ["to explain"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "기억하다.remember",
+    "kind": "word",
+    "target": "기억하다",
+    "base": ["to remember"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "초대하다.invite",
+    "kind": "word",
+    "target": "초대하다",
+    "base": ["to invite"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "준비하다.prepare",
+    "kind": "word",
+    "target": "준비하다",
+    "base": ["to prepare", "to get ready"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "가져오다.bring",
+    "kind": "word",
+    "target": "가져오다",
+    "base": ["to bring", "to fetch"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "건강하다.healthy",
+    "kind": "word",
+    "target": "건강하다",
+    "base": ["healthy", "in good health"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "위험하다.dangerous",
+    "kind": "word",
+    "target": "위험하다",
+    "base": ["dangerous"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "안전하다.safe",
+    "kind": "word",
+    "target": "안전하다",
+    "base": ["safe", "safe (free from danger)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "부드럽다.soft",
+    "kind": "word",
+    "target": "부드럽다",
+    "base": ["soft (smooth to the touch)", "soft"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "이미.already",
+    "kind": "word",
+    "target": "이미",
+    "base": ["already"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "거의.almost",
+    "kind": "word",
+    "target": "거의",
+    "base": ["almost", "nearly"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "가끔.sometimes",
+    "kind": "word",
+    "target": "가끔",
+    "base": ["sometimes", "occasionally"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "갑자기.suddenly",
+    "kind": "word",
+    "target": "갑자기",
+    "base": ["suddenly"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "아마.probably",
+    "kind": "word",
+    "target": "아마",
+    "base": ["probably", "maybe"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "나중에.later",
+    "kind": "word",
+    "target": "나중에",
+    "base": ["later", "afterwards"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "하지만.but",
+    "kind": "word",
+    "target": "하지만",
+    "base": ["but"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "그래서.so",
+    "kind": "word",
+    "target": "그래서",
+    "base": ["so (therefore)", "therefore"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "우산.umbrella",
+    "kind": "word",
+    "target": "우산",
+    "base": ["umbrella"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "셔츠.shirt",
+    "kind": "word",
+    "target": "셔츠",
+    "base": ["shirt"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "베개.pillow",
+    "kind": "word",
+    "target": "베개",
+    "base": ["pillow"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "숲.forest",
+    "kind": "word",
+    "target": "숲",
+    "base": ["forest", "woods"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "접시.plate",
+    "kind": "word",
+    "target": "접시",
+    "base": ["plate", "dish (plate)"],
+    "tier": 2,
+    "topics": ["food", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "이모.aunt",
+    "kind": "word",
+    "target": "이모",
+    "base": ["aunt (mother's sister)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "기침.cough",
+    "kind": "word",
+    "target": "기침",
+    "base": ["cough"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "얼음.ice",
+    "kind": "word",
+    "target": "얼음",
+    "base": ["ice", "ice cube"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
   }
 ]

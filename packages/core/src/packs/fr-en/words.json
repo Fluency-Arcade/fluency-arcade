@@ -9925,5 +9925,220 @@
     "tier": 3,
     "topics": ["work"],
     "wordType": "noun"
+  },
+  {
+    "id": "la-banane.banana",
+    "kind": "word",
+    "target": "la banane",
+    "base": ["banana"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-bâtiment.building",
+    "kind": "word",
+    "target": "le bâtiment",
+    "base": ["building"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'appareil-photo.camera",
+    "kind": "word",
+    "target": "l'appareil photo",
+    "base": ["camera"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-canapé.sofa",
+    "kind": "word",
+    "target": "le canapé",
+    "base": ["sofa", "couch"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-campagne.countryside",
+    "kind": "word",
+    "target": "la campagne",
+    "base": ["countryside", "country (rural area)"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-forêt.forest",
+    "kind": "word",
+    "target": "la forêt",
+    "base": ["forest"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-parc.park",
+    "kind": "word",
+    "target": "le parc",
+    "base": ["park", "park (garden)"],
+    "tier": 1,
+    "topics": ["town", "nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-policier.police-officer",
+    "kind": "word",
+    "target": "le policier",
+    "base": ["police officer"],
+    "tier": 2,
+    "topics": ["people", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'étudiant.university-student",
+    "kind": "word",
+    "target": "l'étudiant",
+    "base": ["university student", "student (university)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'élève.school-pupil",
+    "kind": "word",
+    "target": "l'élève",
+    "base": ["school pupil", "pupil"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'examen.exam",
+    "kind": "word",
+    "target": "l'examen",
+    "base": ["exam", "examination"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "les-devoirs.homework",
+    "kind": "word",
+    "target": "les devoirs",
+    "base": ["homework"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "le-médicament.medicine",
+    "kind": "word",
+    "target": "le médicament",
+    "base": ["medicine (a drug)", "medication"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-résultat.result",
+    "kind": "word",
+    "target": "le résultat",
+    "base": ["result"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "le-sport.sport",
+    "kind": "word",
+    "target": "le sport",
+    "base": ["sport", "sports"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lent.slow",
+    "kind": "word",
+    "target": "lent",
+    "base": ["slow"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["lente"]
+  },
+  {
+    "id": "lourd.heavy",
+    "kind": "word",
+    "target": "lourd",
+    "base": ["heavy", "heavy (weighing a lot)"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["lourde"]
+  },
+  {
+    "id": "profond.deep",
+    "kind": "word",
+    "target": "profond",
+    "base": ["deep"],
+    "tier": 2,
+    "wordType": "adjective",
+    "targetAlt": ["profonde"]
+  },
+  {
+    "id": "célèbre.famous",
+    "kind": "word",
+    "target": "célèbre",
+    "base": ["famous"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "se-lever.to-get-up",
+    "kind": "word",
+    "target": "se lever",
+    "base": ["to get up", "to get out of bed"],
+    "tier": 1,
+    "wordType": "verb"
+  },
+  {
+    "id": "se-reposer.to-rest",
+    "kind": "word",
+    "target": "se reposer",
+    "base": ["to rest", "to take a rest"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "tout-de-suite.right-away",
+    "kind": "word",
+    "target": "tout de suite",
+    "base": ["right away", "immediately"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "bien.well",
+    "kind": "word",
+    "target": "bien",
+    "base": ["well", "fine"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "mais.but",
+    "kind": "word",
+    "target": "mais",
+    "base": ["but"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "où.where",
+    "kind": "word",
+    "target": "où",
+    "base": ["where"],
+    "tier": 1,
+    "wordType": "other"
   }
 ]
