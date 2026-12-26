@@ -542,6 +542,55 @@ test("study mode's ?type=gap-guard, with cards due, opens on a deck GAP GUARD pl
   );
 });
 
+test("on the narrowest desktop a trouble word shows whole, with its figures inside its row (#1349)", async ({
+  page,
+  signedIn,
+}) => {
+  // The words with the longest meanings, missed enough for two-digit figures.
+  const long = [...WORDS]
+    .sort((a, b) => b.base[0].length - a.base[0].length)
+    .slice(0, 5);
+
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await seedHistory(
+    signedIn.id,
+    Array.from({ length: 12 }, (_, i) => ({
+      daysAgo: i + 1,
+      rounds: long.map((w) => wrong(w)),
+    })),
+  );
+  await openWordbook(page);
+
+  const rows = focus(page)
+    .getByRole("group", { name: en.wordbook.focus.troubleTitle })
+    .getByRole("listitem");
+
+  await expect(rows).toHaveCount(long.length);
+
+  // Nothing in a row is cut with dots or runs out of it.
+  const spills = await rows.evaluateAll((items) =>
+    items.flatMap((row) => {
+      const box = row.getBoundingClientRect();
+
+      return [...row.querySelectorAll("span")]
+        .filter((part) => {
+          const at = part.getBoundingClientRect();
+
+          return (
+            at.bottom > box.bottom + 1 ||
+            at.top < box.top - 1 ||
+            at.right > box.right + 1 ||
+            part.scrollWidth > part.clientWidth + 1
+          );
+        })
+        .filter((part) => getComputedStyle(part).display !== "inline")
+        .map((part) => part.textContent);
+    }),
+  );
+
+  expect(spills).toEqual([]);
+});
+
 test("PROGRESS's counts jump to their groups, over its weekly charts", async ({
   page,
   signedIn,

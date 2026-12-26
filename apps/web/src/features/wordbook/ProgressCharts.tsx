@@ -1,3 +1,4 @@
+import { WORDBOOK } from "@fluency-arcade/core/config/game";
 import {
   countHeights,
   shareHeights,
@@ -61,6 +62,36 @@ function Caption({
         </span>
       )}
     </figcaption>
+  );
+}
+
+/** Text that only holds its room: its width and its lines, never seen. */
+const UNSEEN = `${b.block} ${b.unseen}`;
+
+/** The charts while they load: their own lines with flat blocks for the figures, so they are as tall as the loaded ones. */
+export function ProgressChartsSkeleton() {
+  const t = useTranslations();
+  const weeks = WORDBOOK.chartWeeks - 1;
+
+  return (
+    <div className={b.charts}>
+      {(["solid", "right"] as const).map((chart) => (
+        <div key={chart} className={b.chart}>
+          <span className={b.figcaption}>
+            <span className={b.caption}>{t(`wordbook.progress.${chart}`)}</span>
+            <span className={`${b.value} ${UNSEEN}`}>00</span>
+            <span className={`${b.change} ${UNSEEN}`}>
+              {t("wordbook.progress.change", { n: 0 })}
+            </span>
+          </span>
+          <span className={`${b.bars} ${b.block}`} />
+          <span className={`${b.axis} ${b.unseen}`}>
+            <span>{t("wordbook.progress.weeksAgo", { n: weeks })}</span>
+            <span>{t("wordbook.progress.thisWeek")}</span>
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 

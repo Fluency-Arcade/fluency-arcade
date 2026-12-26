@@ -5,6 +5,7 @@ import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { Bar } from "../../components/Skeleton";
 import { DueBlock } from "./DuePractice";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
+import { ProgressChartsSkeleton } from "./ProgressCharts";
 
 import b from "./boards.module.css";
 import w from "./wordbook.module.css";
@@ -144,19 +145,7 @@ export async function BoardsSkeleton() {
             </span>
           ))}
         </div>
-        <div className={b.charts}>
-          {(["solid", "right"] as const).map((chart) => (
-            <div key={chart} className={b.chart}>
-              <span className={b.figcaption}>
-                <span className={b.caption}>
-                  {t(`wordbook.progress.${chart}`)}
-                </span>
-                <span className={`${b.block} ${b.valueBlock}`} />
-              </span>
-              <span className={`${b.block} ${b.chartBlock}`} />
-            </div>
-          ))}
-        </div>
+        <ProgressChartsSkeleton />
         <span className={b.allProgress}>
           {t("wordbook.progress.allProgress")}
           <ChevronIcon className={b.allProgressIcon} />

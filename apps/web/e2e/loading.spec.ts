@@ -32,6 +32,7 @@ import { expectHydrated } from "./fixtures/hydration";
 import { test as signedIn } from "./fixtures/signedIn";
 import { option, studyBoard } from "./fixtures/study";
 import { t, textIn } from "./fixtures/text";
+import { openWordbook } from "./fixtures/wordbook";
 
 /**
  * Loading states (docs/standards/loading-states.md section 3, #458): each page's skeleton
@@ -329,6 +330,44 @@ for (const { pack, voice, script } of [
       },
     );
   });
+}
+
+// The narrowest desktop's widths, where a chart's figures might wrap, and a big one (#1349).
+for (const size of [
+  { width: 1280, height: 800 },
+  { width: 1300, height: 800 },
+  { width: 1920, height: 1080 },
+]) {
+  signedIn(
+    `Wordbook at ${String(size.width)}: PROGRESS and its charts keep their height`,
+    async ({ page, browser, signedIn: player }) => {
+      await page.setViewportSize(size);
+      await seedHistory(player.id, [
+        ...[30, 20, 10].map((daysAgo) => ({
+          daysAgo,
+          rounds: WORDS.slice(0, 12).map((w) => right(w)),
+        })),
+        { daysAgo: 1, rounds: WORDS.slice(0, 12).map((w) => wrong(w)) },
+      ]);
+      await openWordbook(page);
+
+      const progress = page.getByRole("region", {
+        name: en.wordbook.progress.title,
+      });
+      const sides = ["x", "y", "width", "height"] as const;
+
+      await expectNoShift(
+        page,
+        browser,
+        "/wordbook",
+        [
+          { at: progress, sides },
+          { at: progress.getByRole("figure").first(), sides },
+        ],
+        { status: false },
+      );
+    },
+  );
 }
 
 signedIn(

@@ -471,13 +471,9 @@
   height: calc(12px * var(--s));
 }
 
-.valueBlock {
-  width: 96px;
-  height: 24px;
-}
-
-.chartBlock {
-  height: calc(74px * var(--s));
+/* A figure's or label's own text, holding its room until the real one comes. */
+.unseen {
+  color: transparent;
 }
 
 /* PRACTISE and its shadow. */
@@ -558,14 +554,62 @@
     padding: 0 12px;
   }
 
-  /* A long line of a trouble word's figures wraps, so the word keeps near half its row. */
-  .troubleStat {
-    max-width: 55%;
-    text-align: end;
+  /* A trouble word reads as MIXED UP does: its meaning after it, wrapping
+     when long and never cut, and its figures on their own line under both.
+     The box grows with its rows. */
+  .troubleBox {
+    height: auto;
+    min-height: calc(5 * 46px * var(--s) + 14px);
   }
 
+  .troubleRow {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    justify-content: center;
+    height: auto;
+    min-height: calc(46px * var(--s));
+    padding-block: 4px;
+  }
+
+  .troubleWord {
+    display: block;
+    flex: none;
+    width: 100%;
+    line-height: 1.2;
+  }
+
+  .troubleTarget,
+  .troubleMeaning {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .troubleStat {
+    flex-flow: row wrap;
+    gap: 0 10px;
+    align-items: baseline;
+  }
+
+  .troubleMeaning {
+    margin-inline-start: 4px;
+  }
+
+  /* Close set, so both figures share a line in most languages. */
+  .troubleRight,
   .troubleMissed {
     line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  /* The skeleton's word and meaning, side by side as the loaded row's. */
+  .wordBlock,
+  .meaningBlock {
+    display: inline-block;
+    max-width: 45%;
+    margin-block: 0;
+    margin-inline-end: 6px;
   }
 
   /* More of the row for a name beside its button. */
@@ -582,16 +626,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* A chart's name, figure and change each keep a line, so its height never
+     depends on the numbers. */
+  .figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   /* The charts are narrower here: the labels under them keep to one line. */
   .axis {
     letter-spacing: 0;
-  }
-}
-
-/* The narrowest desktop: a chart's figure wraps under its name, so PROGRESS keeps its height when it loads. */
-@media (1200px <= width < 1300px) {
-  .chartBlock {
-    height: calc(96px * var(--s));
   }
 }
 
@@ -658,10 +702,6 @@
 
   .bars {
     height: 40px;
-  }
-
-  .chartBlock {
-    height: 58px;
   }
 }
 
