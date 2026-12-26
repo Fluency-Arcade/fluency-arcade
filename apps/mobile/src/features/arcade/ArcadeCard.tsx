@@ -47,7 +47,7 @@ export function ArcadeCard({
   onPress,
 }: {
   game: AppArcadeGame;
-  /** Undefined until it loads, and for a guest. */
+  /** Undefined until it loads, or if it can't be read. */
   best?: number;
   note: string | null;
   sizes: TileSizes;

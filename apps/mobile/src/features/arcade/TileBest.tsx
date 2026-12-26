@@ -9,8 +9,8 @@ import { TILE_TEXT_MAX_SCALE } from "./tileSizes";
 
 /**
  * An ARCADE tile's BEST: its number over its label at the right, or on one
- * line with it (`inline`). Unseen until the best loads, for a guest and
- * on a dimmed tile, so its room is kept and nothing moves (#1331).
+ * line with it (`inline`). Unseen until the best loads, if it can't be read
+ * and on a dimmed tile, so its room is kept and nothing moves (#1331).
  */
 export function TileBest({
   game,

@@ -81,7 +81,7 @@ describe("tileLabel", () => {
     );
   });
 
-  it("says no best before it loads, or for a guest", () => {
+  it("says no best until it loads, or if it cannot be read", () => {
     assert.equal(
       tileLabel(t, "wordbies", {
         difficulty: "easy",
