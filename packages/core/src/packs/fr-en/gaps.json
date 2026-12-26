@@ -4584,5 +4584,105 @@
     "answer": "client",
     "options": ["client", "nuage", "orage"],
     "topics": ["shopping"]
+  },
+  {
+    "id": "gap.took-medicine-for-headache",
+    "kind": "gap",
+    "tests": "le-médicament.medicine",
+    "sentence": "J'ai pris un ___ contre le mal de tête.",
+    "translation": "I took some medicine for my headache.",
+    "answer": "médicament",
+    "options": ["médicament", "nuage", "orage"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.doctor-explains-blood-test-result",
+    "kind": "gap",
+    "tests": "le-résultat.result",
+    "sentence": "Le médecin m'explique le ___ de ma prise de sang.",
+    "translation": "The doctor explains the result of my blood test to me.",
+    "answer": "résultat",
+    "options": ["résultat", "nuage", "orage"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.police-officer-stops-cars-outside-building",
+    "kind": "gap",
+    "tests": "le-policier.police-officer",
+    "sentence": "Le ___ arrête les voitures devant le bâtiment.",
+    "translation": "The police officer stops the cars in front of the building.",
+    "answer": "policier",
+    "options": ["policier", "nuage", "orage"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.i-get-up-at-seven-for-work",
+    "kind": "gap",
+    "tests": "se-lever.to-get-up",
+    "sentence": "Je me ___ à sept heures pour aller au travail.",
+    "translation": "I get up at seven to go to work.",
+    "answer": "lève",
+    "options": ["lève", "pleut", "neige"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.back-hurts-i-rest-on-sofa",
+    "kind": "gap",
+    "tests": "se-reposer.to-rest",
+    "sentence": "Quand j'ai mal au dos, je me ___ sur le canapé.",
+    "translation": "When my back hurts, I rest on the sofa.",
+    "answer": "repose",
+    "options": ["repose", "pleut", "neige"],
+    "topics": ["body", "home"]
+  },
+  {
+    "id": "gap.bag-too-heavy-back-hurts",
+    "kind": "gap",
+    "tests": "lourd.heavy",
+    "sentence": "Mon dos me fait mal : ce sac est trop ___.",
+    "translation": "My back hurts: this bag is too heavy.",
+    "answer": "lourd",
+    "options": ["lourd", "sourd", "nuageux"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.works-in-big-building-in-town",
+    "kind": "gap",
+    "tests": "le-bâtiment.building",
+    "sentence": "Il travaille dans ce grand ___ au centre-ville.",
+    "translation": "He works in this big building in the town centre.",
+    "answer": "bâtiment",
+    "options": ["bâtiment", "nuage", "orage"],
+    "topics": ["work", "town"]
+  },
+  {
+    "id": "gap.student-works-in-library",
+    "kind": "gap",
+    "tests": "l'étudiant.university-student",
+    "sentence": "Cet ___ travaille à la bibliothèque.",
+    "translation": "This student works at the library.",
+    "answer": "étudiant",
+    "options": ["étudiant", "orage", "arbre"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.where-is-my-desk-second-floor",
+    "kind": "gap",
+    "tests": "où.where",
+    "sentence": "___ est mon bureau ? Il est au deuxième étage.",
+    "translation": "Where is my desk? It is on the second floor.",
+    "answer": "Où",
+    "options": ["Où", "Qui", "Quand"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.want-coffee-but-no-time",
+    "kind": "gap",
+    "tests": "mais.but",
+    "sentence": "Je veux un café, ___ je n'ai pas le temps.",
+    "translation": "I want a coffee, but I don't have time.",
+    "answer": "mais",
+    "options": ["mais", "où", "avec"],
+    "topics": ["work"]
   }
 ]

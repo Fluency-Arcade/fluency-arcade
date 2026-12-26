@@ -10754,5 +10754,229 @@
     "tier": 3,
     "topics": ["travel", "town"],
     "wordType": "noun"
+  },
+  {
+    "id": "シャツ.shirt",
+    "kind": "word",
+    "target": "シャツ",
+    "base": ["shirt"],
+    "tier": 1,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ズボン.trousers",
+    "kind": "word",
+    "target": "ズボン",
+    "base": ["trousers", "pants"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "コート.coat",
+    "kind": "word",
+    "target": "コート",
+    "base": ["coat", "overcoat"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ナイフ.knife",
+    "kind": "word",
+    "target": "ナイフ",
+    "base": ["knife"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スプーン.spoon",
+    "kind": "word",
+    "target": "スプーン",
+    "base": ["spoon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ビール.beer",
+    "kind": "word",
+    "target": "ビール",
+    "base": ["beer"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ケーキ.cake",
+    "kind": "word",
+    "target": "ケーキ",
+    "base": ["cake"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "アイスクリーム.ice-cream",
+    "kind": "word",
+    "target": "アイスクリーム",
+    "base": ["ice cream"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "鶏肉.chicken-meat",
+    "kind": "word",
+    "target": "鶏肉",
+    "reading": "とりにく",
+    "base": ["chicken (the meat)", "chicken meat"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "パン屋.bakery",
+    "kind": "word",
+    "target": "パン屋",
+    "reading": "パンや",
+    "base": ["bakery", "bread shop"],
+    "tier": 2,
+    "topics": ["town", "food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "市場.market",
+    "kind": "word",
+    "target": "市場",
+    "reading": "いちば",
+    "base": ["market (a place to buy food)", "marketplace"],
+    "tier": 2,
+    "topics": ["town", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "映画館.cinema",
+    "kind": "word",
+    "target": "映画館",
+    "reading": "えいがかん",
+    "base": ["cinema", "movie theater"],
+    "tier": 2,
+    "topics": ["town", "free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "カメラ.camera",
+    "kind": "word",
+    "target": "カメラ",
+    "base": ["camera"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "パソコン.computer",
+    "kind": "word",
+    "target": "パソコン",
+    "base": ["computer", "personal computer"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "スマホ.smartphone",
+    "kind": "word",
+    "target": "スマホ",
+    "base": ["smartphone", "mobile phone"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "アパート.flat",
+    "kind": "word",
+    "target": "アパート",
+    "base": ["flat", "apartment"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "寝室.bedroom",
+    "kind": "word",
+    "target": "寝室",
+    "reading": "しんしつ",
+    "base": ["bedroom"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "枕.pillow",
+    "kind": "word",
+    "target": "枕",
+    "reading": "まくら",
+    "base": ["pillow"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "膝.knee",
+    "kind": "word",
+    "target": "膝",
+    "reading": "ひざ",
+    "base": ["knee"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "船.ship",
+    "kind": "word",
+    "target": "船",
+    "reading": "ふね",
+    "base": ["ship", "boat"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "結婚式.wedding",
+    "kind": "word",
+    "target": "結婚式",
+    "reading": "けっこんしき",
+    "base": ["wedding", "wedding ceremony"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "秘密.secret",
+    "kind": "word",
+    "target": "秘密",
+    "reading": "ひみつ",
+    "base": ["secret"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "準備する.to-prepare",
+    "kind": "word",
+    "target": "準備する",
+    "reading": "じゅんびする",
+    "base": ["to prepare", "to get ready"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "引く.to-pull",
+    "kind": "word",
+    "target": "引く",
+    "reading": "ひく",
+    "base": ["to pull", "to draw (pull)"],
+    "tier": 2,
+    "wordType": "verb"
   }
 ]

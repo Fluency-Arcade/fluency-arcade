@@ -11428,5 +11428,261 @@
     "tier": 3,
     "topics": ["travel"],
     "wordType": "noun"
+  },
+  {
+    "id": "星期一.monday",
+    "kind": "word",
+    "target": "星期一",
+    "reading": "xīngqīyī",
+    "base": ["Monday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期二.tuesday",
+    "kind": "word",
+    "target": "星期二",
+    "reading": "xīngqī'èr",
+    "base": ["Tuesday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期三.wednesday",
+    "kind": "word",
+    "target": "星期三",
+    "reading": "xīngqīsān",
+    "base": ["Wednesday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期四.thursday",
+    "kind": "word",
+    "target": "星期四",
+    "reading": "xīngqīsì",
+    "base": ["Thursday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期五.friday",
+    "kind": "word",
+    "target": "星期五",
+    "reading": "xīngqīwǔ",
+    "base": ["Friday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期六.saturday",
+    "kind": "word",
+    "target": "星期六",
+    "reading": "xīngqīliù",
+    "base": ["Saturday"],
+    "tier": 3,
+    "wordType": "noun"
+  },
+  {
+    "id": "星期天.sunday",
+    "kind": "word",
+    "target": "星期天",
+    "reading": "xīngqītiān",
+    "base": ["Sunday"],
+    "tier": 3,
+    "wordType": "noun",
+    "targetAlt": ["星期日"]
+  },
+  {
+    "id": "这里.here",
+    "kind": "word",
+    "target": "这里",
+    "reading": "zhèlǐ",
+    "base": ["here"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "那里.there",
+    "kind": "word",
+    "target": "那里",
+    "reading": "nàlǐ",
+    "base": ["there"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "男孩.boy",
+    "kind": "word",
+    "target": "男孩",
+    "reading": "nánhái",
+    "base": ["boy"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "女孩.girl",
+    "kind": "word",
+    "target": "女孩",
+    "reading": "nǚhái",
+    "base": ["girl"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "男朋友.boyfriend",
+    "kind": "word",
+    "target": "男朋友",
+    "reading": "nánpéngyou",
+    "base": ["boyfriend"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "女朋友.girlfriend",
+    "kind": "word",
+    "target": "女朋友",
+    "reading": "nǚpéngyou",
+    "base": ["girlfriend"],
+    "tier": 3,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "父母.parents",
+    "kind": "word",
+    "target": "父母",
+    "reading": "fùmǔ",
+    "base": ["parents"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "肩膀.shoulder",
+    "kind": "word",
+    "target": "肩膀",
+    "reading": "jiānbǎng",
+    "base": ["shoulder"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "脖子.neck",
+    "kind": "word",
+    "target": "脖子",
+    "reading": "bózi",
+    "base": ["neck"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "膝盖.knee",
+    "kind": "word",
+    "target": "膝盖",
+    "reading": "xīgài",
+    "base": ["knee"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "账单.bill",
+    "kind": "word",
+    "target": "账单",
+    "reading": "zhàngdān",
+    "base": ["bill (to pay)", "check (restaurant bill)"],
+    "tier": 3,
+    "topics": ["food", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "勺子.spoon",
+    "kind": "word",
+    "target": "勺子",
+    "reading": "sháozi",
+    "base": ["spoon"],
+    "tier": 2,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "冰淇淋.ice-cream",
+    "kind": "word",
+    "target": "冰淇淋",
+    "reading": "bīngqílín",
+    "base": ["ice cream"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "垃圾.rubbish",
+    "kind": "word",
+    "target": "垃圾",
+    "reading": "lājī",
+    "base": ["rubbish", "trash", "garbage"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "婚礼.wedding",
+    "kind": "word",
+    "target": "婚礼",
+    "reading": "hūnlǐ",
+    "base": ["wedding", "wedding ceremony"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "秘密.secret",
+    "kind": "word",
+    "target": "秘密",
+    "reading": "mìmì",
+    "base": ["secret"],
+    "tier": 2,
+    "wordType": "noun"
+  },
+  {
+    "id": "重.heavy",
+    "kind": "word",
+    "target": "重",
+    "reading": "zhòng",
+    "base": ["heavy", "heavy (weighing a lot)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "有时候.sometimes",
+    "kind": "word",
+    "target": "有时候",
+    "reading": "yǒushíhou",
+    "base": ["sometimes"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "说.to-say",
+    "kind": "word",
+    "target": "说",
+    "reading": "shuō",
+    "base": ["to say"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "飞.to-fly",
+    "kind": "word",
+    "target": "飞",
+    "reading": "fēi",
+    "base": ["to fly"],
+    "tier": 2,
+    "wordType": "verb"
   }
 ]

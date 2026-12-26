@@ -4964,5 +4964,105 @@
     "answer": "pasaporte",
     "options": ["pasaporte", "estómago", "jefe"],
     "topics": ["travel"]
+  },
+  {
+    "id": "gap.parents-work-in-city-centre-office",
+    "kind": "gap",
+    "tests": "los-padres.parents",
+    "sentence": "Mis ___ trabajan en una oficina del centro.",
+    "translation": "My parents work in an office in the city centre.",
+    "answer": "padres",
+    "options": ["padres", "zapatos", "dientes"],
+    "topics": ["work", "people"]
+  },
+  {
+    "id": "gap.bus-driver-is-very-kind",
+    "kind": "gap",
+    "tests": "el-conductor.driver",
+    "sentence": "El ___ del autobús es muy amable.",
+    "translation": "The bus driver is very kind.",
+    "answer": "conductor",
+    "options": ["conductor", "estómago", "pasaporte"],
+    "topics": ["work", "travel"]
+  },
+  {
+    "id": "gap.boss-answers-mobile-in-meetings",
+    "kind": "gap",
+    "tests": "el-móvil.mobile-phone",
+    "sentence": "Mi jefe siempre contesta el ___ en las reuniones.",
+    "translation": "My boss always answers his mobile phone in meetings.",
+    "answer": "móvil",
+    "options": ["móvil", "estómago", "pasaporte"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.doctor-gives-test-result-today",
+    "kind": "gap",
+    "tests": "el-resultado.result",
+    "sentence": "El médico me da hoy el ___ de la prueba.",
+    "translation": "The doctor gives me the result of the test today.",
+    "answer": "resultado",
+    "options": ["resultado", "estómago", "pasaporte"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.where-does-it-hurt-back",
+    "kind": "gap",
+    "tests": "dónde.where",
+    "sentence": "¿___ te duele? Me duele la espalda.",
+    "translation": "Where does it hurt? My back hurts.",
+    "answer": "Dónde",
+    "options": ["Dónde", "Quién", "Por"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.how-much-does-bus-driver-earn",
+    "kind": "gap",
+    "tests": "cuánto.how-much",
+    "sentence": "¿___ gana un conductor de autobús al mes?",
+    "translation": "How much does a bus driver earn a month?",
+    "answer": "Cuánto",
+    "options": ["Cuánto", "Dónde", "Quién"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.boss-and-i-work-together-on-project",
+    "kind": "gap",
+    "tests": "juntos.together",
+    "sentence": "Mi jefe y yo trabajamos ___ en el mismo proyecto.",
+    "translation": "My boss and I work together on the same project.",
+    "answer": "juntos",
+    "options": ["juntos", "azules", "calientes"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.after-work-everything-hurts",
+    "kind": "gap",
+    "tests": "todo.everything",
+    "sentence": "Después del trabajo me duele ___.",
+    "translation": "After work everything hurts.",
+    "answer": "todo",
+    "options": ["todo", "nadie", "ayer"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.legs-hurt-after-running",
+    "kind": "gap",
+    "tests": "la-pierna.leg",
+    "sentence": "Después de correr me duele la ___.",
+    "translation": "After running my leg hurts.",
+    "answer": "pierna",
+    "options": ["pierna", "oficina", "maleta"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.salary-paid-last-day-of-month",
+    "kind": "gap",
+    "tests": "el-sueldo.salary",
+    "sentence": "Me pagan el ___ el último día del mes.",
+    "translation": "They pay me my salary on the last day of the month.",
+    "answer": "sueldo",
+    "options": ["sueldo", "cuello", "hombro"],
+    "topics": ["work"]
   }
 ]

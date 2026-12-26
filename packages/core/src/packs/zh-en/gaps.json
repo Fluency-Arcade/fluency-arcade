@@ -5041,5 +5041,170 @@
     "options": ["机票", "药", "牙"],
     "topics": ["travel", "shopping"],
     "tiles": ["我", "在", "网上", "买", "了", "两张", "机票。"]
+  },
+  {
+    "id": "gap.knee-hurts-after-running",
+    "kind": "gap",
+    "tests": "膝盖.knee",
+    "sentence": "跑步以后，我的___很疼。",
+    "translation": "My knee hurts after running.",
+    "answer": "膝盖",
+    "options": ["膝盖", "雨", "桥"],
+    "topics": ["body"],
+    "tiles": ["跑步", "以后，", "我", "的", "膝盖", "很", "疼。"]
+  },
+  {
+    "id": "gap.sit-long-shoulder-hurts",
+    "kind": "gap",
+    "tests": "肩膀.shoulder",
+    "sentence": "我每天坐很久，所以___很疼。",
+    "translation": "I sit for a long time every day, so my shoulder hurts.",
+    "answer": "肩膀",
+    "options": ["肩膀", "雨", "桥"],
+    "topics": ["body", "work"],
+    "tiles": ["我", "每天", "坐", "很久，", "所以", "肩膀", "很", "疼。"]
+  },
+  {
+    "id": "gap.look-at-phone-long-neck-hurts",
+    "kind": "gap",
+    "tests": "脖子.neck",
+    "sentence": "长时间看手机，我的___会疼。",
+    "translation": "If I look at my phone for a long time, my neck hurts.",
+    "answer": "脖子",
+    "options": ["脖子", "雨", "桥"],
+    "topics": ["body"],
+    "tiles": ["长时间", "看", "手机，", "我", "的", "脖子", "会", "疼。"]
+  },
+  {
+    "id": "gap.go-to-doctor-on-wednesday",
+    "kind": "gap",
+    "tests": "星期三.wednesday",
+    "sentence": "我___去医院看医生。",
+    "translation": "I go to the hospital to see a doctor on Wednesday.",
+    "answer": "星期三",
+    "options": ["星期三", "雨", "桥"],
+    "topics": ["body"],
+    "tiles": ["我", "星期三", "去", "医院", "看", "医生。"]
+  },
+  {
+    "id": "gap.not-working-on-sunday",
+    "kind": "gap",
+    "tests": "星期天.sunday",
+    "sentence": "我们___不上班，在家休息。",
+    "translation": "We don't work on Sunday; we rest at home.",
+    "answer": "星期天",
+    "options": ["星期天", "雨", "桥"],
+    "topics": ["work"],
+    "tiles": ["我们", "星期天", "不", "上班，", "在", "家", "休息。"]
+  },
+  {
+    "id": "gap.parents-live-in-small-city",
+    "kind": "gap",
+    "tests": "父母.parents",
+    "sentence": "我的___住在小城市。",
+    "translation": "My parents live in a small city.",
+    "answer": "父母",
+    "options": ["父母", "雨", "桥"],
+    "topics": ["people", "town"],
+    "tiles": ["我", "的", "父母", "住", "在", "小", "城市。"]
+  },
+  {
+    "id": "gap.after-meal-ask-for-the-bill",
+    "kind": "gap",
+    "tests": "账单.bill",
+    "sentence": "吃完饭，我请服务员拿___。",
+    "translation": "After the meal, I ask the waiter to bring the bill.",
+    "answer": "账单",
+    "options": ["账单", "雨", "桥"],
+    "topics": ["food", "shopping"],
+    "tiles": ["吃", "完", "饭，", "我", "请", "服务员", "拿", "账单。"]
+  },
+  {
+    "id": "gap.eat-soup-with-spoon",
+    "kind": "gap",
+    "tests": "勺子.spoon",
+    "sentence": "喝汤要用___。",
+    "translation": "You use a spoon to eat soup.",
+    "answer": "勺子",
+    "options": ["勺子", "雨", "桥"],
+    "topics": ["food"],
+    "tiles": ["喝", "汤", "要", "用", "勺子。"]
+  },
+  {
+    "id": "gap.summer-i-like-ice-cream",
+    "kind": "gap",
+    "tests": "冰淇淋.ice-cream",
+    "sentence": "夏天我喜欢吃___。",
+    "translation": "In summer I like to eat ice cream.",
+    "answer": "冰淇淋",
+    "options": ["冰淇淋", "雨", "桥"],
+    "topics": ["food"],
+    "tiles": ["夏天", "我", "喜欢", "吃", "冰淇淋。"]
+  },
+  {
+    "id": "gap.please-put-rubbish-in-the-bin",
+    "kind": "gap",
+    "tests": "垃圾.rubbish",
+    "sentence": "请把___扔到桶里。",
+    "translation": "Please throw the rubbish in the bin.",
+    "answer": "垃圾",
+    "options": ["垃圾", "桥", "雨"],
+    "topics": ["town"],
+    "tiles": ["请", "把", "垃圾", "扔", "到", "桶", "里。"]
+  },
+  {
+    "id": "gap.friend-has-wedding-next-month",
+    "kind": "gap",
+    "tests": "婚礼.wedding",
+    "sentence": "下个月我朋友有一场___。",
+    "translation": "Next month a friend of mine has a wedding.",
+    "answer": "婚礼",
+    "options": ["婚礼", "药", "牙"],
+    "topics": ["people"],
+    "tiles": ["下个月", "我", "朋友", "有", "一场", "婚礼。"]
+  },
+  {
+    "id": "gap.please-wait-for-me-here",
+    "kind": "gap",
+    "tests": "这里.here",
+    "sentence": "请在___等我。",
+    "translation": "Please wait for me here.",
+    "answer": "这里",
+    "options": ["这里", "药", "雨"],
+    "topics": ["town"],
+    "tiles": ["请", "在", "这里", "等", "我。"]
+  },
+  {
+    "id": "gap.box-too-heavy-cannot-carry",
+    "kind": "gap",
+    "tests": "重.heavy",
+    "sentence": "这个箱子太___了，我拿不动。",
+    "translation": "This box is too heavy; I can't carry it.",
+    "answer": "重",
+    "options": ["重", "雨", "桥"],
+    "topics": ["travel"],
+    "tiles": ["这个", "箱子", "太", "重", "了，", "我", "拿", "不", "动。"]
+  },
+  {
+    "id": "gap.sometimes-take-bus-to-work",
+    "kind": "gap",
+    "tests": "有时候.sometimes",
+    "sentence": "我___坐公共汽车去上班。",
+    "translation": "Sometimes I take the bus to work.",
+    "answer": "有时候",
+    "options": ["有时候", "雨", "桥"],
+    "topics": ["work"],
+    "tiles": ["我", "有时候", "坐", "公共汽车", "去", "上班。"]
+  },
+  {
+    "id": "gap.flight-to-beijing-two-hours",
+    "kind": "gap",
+    "tests": "飞.to-fly",
+    "sentence": "我们明天坐飞机去北京，要___两个小时。",
+    "translation": "We are taking a plane to Beijing tomorrow; the flight takes two hours.",
+    "answer": "飞",
+    "options": ["飞", "雨", "桥"],
+    "topics": ["travel"],
+    "tiles": ["我们", "明天", "坐", "飞机", "去", "北京，", "要", "飞", "两个", "小时。"]
   }
 ]

@@ -129,7 +129,7 @@ const PL: Record<string, string> = Object.fromEntries(
   ciemny specjalny szybki zaskoczony ulubiony zazdrosny główny zamknięty bogaty żywy krótki niebieski uroczy
   pusty twardy ogromny zakochany dzisiejszy podobny otwarty zdrowy świeży spokojny zielony fałszywy wygodny
   młodszy nudny gruby ostry głęboki angielski rozczarowany mrożony miły drogi tani
-  kwaśny smaczny`
+  kwaśny smaczny żółty brudny pyszny ciepły szeroki miękki`
     .split(/\s+/)
     .map((m) => [m, m.replace(/(y|(?<=[kg])i)$/, "a").replace(/i$/, "ia")]),
 );
@@ -148,7 +148,16 @@ const packs = [
     matching: esMatching,
     feminine: ES,
     masculineEnding: /o$/,
-    notAdjectives: ["temprano", "pero"],
+    notAdjectives: [
+      "temprano",
+      "pero",
+      "todo",
+      "mucho",
+      "dentro",
+      "debajo",
+      "abajo",
+      "cuánto",
+    ],
   },
   {
     name: "fr-en",

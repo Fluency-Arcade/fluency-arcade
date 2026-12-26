@@ -10201,5 +10201,170 @@
     "base": ["right away", "straight away"],
     "tier": 2,
     "wordType": "other"
+  },
+  {
+    "id": "juntos.together",
+    "kind": "word",
+    "target": "juntos",
+    "targetAlt": ["juntas"],
+    "base": ["together"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "detrás.behind",
+    "kind": "word",
+    "target": "detrás",
+    "base": ["behind"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "debajo.underneath",
+    "kind": "word",
+    "target": "debajo",
+    "base": ["underneath", "under"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "dentro.inside",
+    "kind": "word",
+    "target": "dentro",
+    "base": ["inside"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "fuera.outside",
+    "kind": "word",
+    "target": "fuera",
+    "base": ["outside"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "arriba.upstairs",
+    "kind": "word",
+    "target": "arriba",
+    "base": ["up (above)", "upstairs"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "abajo.downstairs",
+    "kind": "word",
+    "target": "abajo",
+    "base": ["down (below)", "downstairs"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "todo.everything",
+    "kind": "word",
+    "target": "todo",
+    "base": ["everything"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "mucho.a-lot",
+    "kind": "word",
+    "target": "mucho",
+    "base": ["a lot", "much"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "especialmente.especially",
+    "kind": "word",
+    "target": "especialmente",
+    "base": ["especially"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "por-fin.at-last",
+    "kind": "word",
+    "target": "por fin",
+    "base": ["at last", "finally (at last)"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "dónde.where",
+    "kind": "word",
+    "target": "dónde",
+    "base": ["where"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "por-qué.why",
+    "kind": "word",
+    "target": "por qué",
+    "base": ["why"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "cuánto.how-much",
+    "kind": "word",
+    "target": "cuánto",
+    "base": ["how much"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "los-padres.parents",
+    "kind": "word",
+    "target": "los padres",
+    "base": ["parents"],
+    "tier": 1,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-invitado.guest",
+    "kind": "word",
+    "target": "el invitado",
+    "base": ["guest", "invited person"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-conductor.driver",
+    "kind": "word",
+    "target": "el conductor",
+    "base": ["driver", "driver (of a vehicle)"],
+    "tier": 2,
+    "topics": ["travel", "work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-bebida.drink",
+    "kind": "word",
+    "target": "la bebida",
+    "base": ["drink (beverage)", "beverage"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "el-móvil.mobile-phone",
+    "kind": "word",
+    "target": "el móvil",
+    "base": ["mobile phone", "cell phone"],
+    "tier": 1,
+    "wordType": "noun"
+  },
+  {
+    "id": "el-resultado.result",
+    "kind": "word",
+    "target": "el resultado",
+    "base": ["result"],
+    "tier": 2,
+    "wordType": "noun"
   }
 ]

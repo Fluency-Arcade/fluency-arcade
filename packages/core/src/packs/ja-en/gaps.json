@@ -5376,5 +5376,169 @@
     "options": ["終電", "雨", "魚"],
     "topics": ["travel"],
     "tiles": ["終電", "に", "間に合わ", "なくて、", "タクシー", "で", "帰り", "ました。"]
+  },
+  {
+    "id": "gap.knee-hurts-after-running",
+    "kind": "gap",
+    "tests": "膝.knee",
+    "sentence": "走ったあとで、___が痛いです。",
+    "translation": "My knee hurts after running.",
+    "answer": "膝",
+    "options": ["膝", "雨", "犬"],
+    "topics": ["body"],
+    "tiles": ["走った", "あとで、", "膝", "が", "痛い", "です。"]
+  },
+  {
+    "id": "gap.neck-hurts-bought-new-pillow",
+    "kind": "gap",
+    "tests": "枕.pillow",
+    "sentence": "首が痛いので、新しい___を買いました。",
+    "translation": "My neck hurts, so I bought a new pillow.",
+    "answer": "枕",
+    "options": ["枕", "雨", "空"],
+    "topics": ["body", "shopping"],
+    "tiles": ["首", "が", "痛い", "ので、", "新しい", "枕", "を", "買い", "ました。"]
+  },
+  {
+    "id": "gap.back-hurts-go-to-hospital",
+    "kind": "gap",
+    "tests": "背中.back-body",
+    "sentence": "___が痛いので、病院に行きます。",
+    "translation": "My back hurts, so I am going to the hospital.",
+    "answer": "背中",
+    "options": ["背中", "雨", "魚"],
+    "topics": ["body"],
+    "tiles": ["背中", "が", "痛い", "ので、", "病院", "に", "行き", "ます。"]
+  },
+  {
+    "id": "gap.go-to-island-by-ship",
+    "kind": "gap",
+    "tests": "船.ship",
+    "sentence": "島へは___で行きます。",
+    "translation": "I go to the island by ship.",
+    "answer": "船",
+    "options": ["船", "雨", "歯"],
+    "topics": ["travel"],
+    "tiles": ["島", "へは", "船", "で", "行き", "ます。"]
+  },
+  {
+    "id": "gap.take-new-camera-on-trip",
+    "kind": "gap",
+    "tests": "カメラ.camera",
+    "sentence": "旅行に新しい___を持って行きます。",
+    "translation": "I am taking my new camera on the trip.",
+    "answer": "カメラ",
+    "options": ["カメラ", "雨", "歯"],
+    "topics": ["travel"],
+    "tiles": ["旅行", "に", "新しい", "カメラ", "を", "持って", "行き", "ます。"]
+  },
+  {
+    "id": "gap.show-passport-at-airport",
+    "kind": "gap",
+    "tests": "パスポート.passport",
+    "sentence": "空港で___を見せます。",
+    "translation": "I show my passport at the airport.",
+    "answer": "パスポート",
+    "options": ["パスポート", "雨", "魚"],
+    "topics": ["travel"],
+    "tiles": ["空港", "で", "パスポート", "を", "見せ", "ます。"]
+  },
+  {
+    "id": "gap.cinema-near-the-station",
+    "kind": "gap",
+    "tests": "映画館.cinema",
+    "sentence": "駅の近くに___があります。",
+    "translation": "There is a cinema near the station.",
+    "answer": "映画館",
+    "options": ["映画館", "雨", "歯"],
+    "topics": ["town"],
+    "tiles": ["駅", "の", "近く", "に", "映画館", "が", "あり", "ます。"]
+  },
+  {
+    "id": "gap.buy-bread-at-bakery-in-morning",
+    "kind": "gap",
+    "tests": "パン屋.bakery",
+    "sentence": "朝、___でパンを買います。",
+    "translation": "In the morning I buy bread at the bakery.",
+    "answer": "パン屋",
+    "options": ["パン屋", "雨", "歯"],
+    "topics": ["town", "food"],
+    "tiles": ["朝、", "パン屋", "で", "パン", "を", "買い", "ます。"]
+  },
+  {
+    "id": "gap.buy-vegetables-at-market-at-weekend",
+    "kind": "gap",
+    "tests": "市場.market",
+    "sentence": "週末に___で野菜を買います。",
+    "translation": "At the weekend I buy vegetables at the market.",
+    "answer": "市場",
+    "options": ["市場", "雨", "歯"],
+    "topics": ["shopping", "town"],
+    "tiles": ["週末", "に", "市場", "で", "野菜", "を", "買い", "ます。"]
+  },
+  {
+    "id": "gap.send-message-to-friend-by-smartphone",
+    "kind": "gap",
+    "tests": "スマホ.smartphone",
+    "sentence": "友達に___でメッセージを送ります。",
+    "translation": "I send a message to a friend with my smartphone.",
+    "answer": "スマホ",
+    "options": ["スマホ", "雨", "歯"],
+    "topics": ["free-time"],
+    "tiles": ["友達", "に", "スマホ", "で", "メッセージ", "を", "送り", "ます。"]
+  },
+  {
+    "id": "gap.office-computer-broke-cannot-send-email",
+    "kind": "gap",
+    "tests": "パソコン.computer",
+    "sentence": "会社の___が壊れて、メールが送れません。",
+    "translation": "The office computer broke, so I can't send emails.",
+    "answer": "パソコン",
+    "options": ["パソコン", "雨", "魚"],
+    "topics": ["work"],
+    "tiles": ["会社", "の", "パソコン", "が", "壊れて、", "メール", "が", "送れ", "ません。"]
+  },
+  {
+    "id": "gap.beer-after-work",
+    "kind": "gap",
+    "tests": "ビール.beer",
+    "sentence": "仕事のあとで___を一杯飲みます。",
+    "translation": "After work I drink a glass of beer.",
+    "answer": "ビール",
+    "options": ["ビール", "雨", "歯"],
+    "topics": ["food", "work"],
+    "tiles": ["仕事", "の", "あとで", "ビール", "を", "一杯", "飲み", "ます。"]
+  },
+  {
+    "id": "gap.friends-wedding-next-month",
+    "kind": "gap",
+    "tests": "結婚式.wedding",
+    "sentence": "来月、友達の___があります。",
+    "translation": "Next month there is a friend's wedding.",
+    "answer": "結婚式",
+    "options": ["結婚式", "雨", "歯"],
+    "topics": ["people"],
+    "tiles": ["来月、", "友達", "の", "結婚式", "が", "あり", "ます。"]
+  },
+  {
+    "id": "gap.prepare-luggage-for-trip",
+    "kind": "gap",
+    "tests": "準備する.to-prepare",
+    "sentence": "旅行の荷物を___。",
+    "translation": "I prepare my luggage for the trip.",
+    "answer": "準備します",
+    "options": ["準備します", "食べます", "飲みます"],
+    "topics": ["travel"],
+    "tiles": ["旅行", "の", "荷物", "を", "準備します。"]
+  },
+  {
+    "id": "gap.door-pull-not-push",
+    "kind": "gap",
+    "tests": "引く.to-pull",
+    "sentence": "ドアは押さないで、___ください。",
+    "translation": "Please don't push the door; pull it.",
+    "answer": "引いて",
+    "options": ["引いて", "食べて", "飲んで"],
+    "tiles": ["ドア", "は", "押さ", "ないで、", "引いて", "ください。"]
   }
 ]

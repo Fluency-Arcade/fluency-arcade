@@ -755,5 +755,131 @@
       "Can you repeat that, please? (formal)"
     ],
     "tier": 3
+  },
+  {
+    "id": "phrase.can-i-pay-by-card",
+    "kind": "phrase",
+    "target": "Kann ich mit Karte zahlen?",
+    "base": ["Can I pay by card?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ill-pay-in-cash",
+    "kind": "phrase",
+    "target": "Ich zahle bar.",
+    "base": ["I'll pay in cash."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.could-i-have-a-receipt",
+    "kind": "phrase",
+    "target": "Könnte ich eine Quittung bekommen?",
+    "base": ["Could I have a receipt?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.can-i-try-it-on",
+    "kind": "phrase",
+    "target": "Kann ich das anprobieren?",
+    "base": ["Can I try it on?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.do-you-have-a-bigger-size",
+    "kind": "phrase",
+    "target": "Haben Sie das eine Nummer größer?",
+    "base": ["Do you have this in a bigger size? (formal)"],
+    "tier": 3
+  },
+  {
+    "id": "phrase.im-just-looking",
+    "kind": "phrase",
+    "target": "Ich schaue nur.",
+    "base": ["I'm just looking."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.ill-take-this-one",
+    "kind": "phrase",
+    "target": "Das nehme ich.",
+    "base": ["I'll take this one."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-dont-need-a-bag",
+    "kind": "phrase",
+    "target": "Ich brauche keine Tüte.",
+    "base": ["I don't need a bag."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.to-take-away",
+    "kind": "phrase",
+    "target": "Zum Mitnehmen, bitte.",
+    "base": ["To take away, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-do-you-recommend",
+    "kind": "phrase",
+    "target": "Was empfehlen Sie?",
+    "base": ["What do you recommend? (formal)"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-have-an-allergy",
+    "kind": "phrase",
+    "target": "Ich habe eine Allergie.",
+    "base": ["I have an allergy."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.im-lost",
+    "kind": "phrase",
+    "target": "Ich habe mich verlaufen.",
+    "base": ["I'm lost."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.i-dont-feel-well",
+    "kind": "phrase",
+    "target": "Mir geht es nicht gut.",
+    "base": ["I don't feel well."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.how-long-does-it-take",
+    "kind": "phrase",
+    "target": "Wie lange dauert das?",
+    "base": ["How long does it take?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.please-stop-here",
+    "kind": "phrase",
+    "target": "Bitte halten Sie hier an.",
+    "base": ["Please stop here. (formal)"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.whats-the-wifi-password",
+    "kind": "phrase",
+    "target": "Wie ist das WLAN-Passwort?",
+    "base": ["What's the Wi-Fi password?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.nice-to-meet-you",
+    "kind": "phrase",
+    "target": "Freut mich.",
+    "base": ["Nice to meet you."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.help",
+    "kind": "phrase",
+    "target": "Hilfe!",
+    "base": ["Help!"],
+    "tier": 1
   }
 ]
