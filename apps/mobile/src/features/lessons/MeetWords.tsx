@@ -1,19 +1,16 @@
-import { lessonMeanings } from "@fluency-arcade/core/features/lessons/topicLessons";
-import { langText, targetText } from "@fluency-arcade/core/game/types";
 import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
-import { LangText } from "@/components/LangText";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { useSayItems } from "@/features/daily/useSayItems";
 import { lessonStyles } from "@/features/script/lessonStyles";
-import { SayButton } from "@/features/sound/SayButton";
 import { Speaker } from "@/features/sound/Speaker";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
-import { lessonLayout } from "./lessonLayout";
+import { lessonLayout, SHADOW } from "./lessonLayout";
+import { WordRow } from "./WordRow";
 
 /**
  * MEET 5 WORDS (the web's `MeetWords`): the lesson's words as rows, each
@@ -91,43 +88,6 @@ export function MeetWords({
   );
 }
 
-/** One word's row: the word (its reading under it), its meanings, its note where it has one, and its speaker at the end. The row being said is lit. */
-function WordRow({
-  pack,
-  word,
-  note,
-  saying,
-  onSay,
-  last,
-}: {
-  pack: PackShell;
-  word: WordItem;
-  note: string | undefined;
-  saying: boolean;
-  /** Says the word; absent when no voice on the device speaks the language. */
-  onSay?: () => void;
-  /** The panel's last row: no rule under it. */
-  last: boolean;
-}) {
-  const { target, base } = pack.meta;
-
-  return (
-    <View style={[styles.row, saying && styles.rowSaying, last && styles.last]}>
-      <View style={styles.words}>
-        <LangText t={targetText(target, word)} style={styles.word} />
-        <LangText
-          t={langText(base, lessonMeanings(word).join(", "))}
-          style={styles.meaning}
-        />
-        {note != null && (
-          <LangText t={langText(base, note)} style={styles.note} />
-        )}
-      </View>
-      {onSay && <SayButton text={word.target} saying={saying} onSay={onSay} />}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   // The heading and PLAY ALL share the row, each on two lines where its text is long.
   head: {
@@ -136,7 +96,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 10,
     minHeight: 44,
-    marginRight: 8,
+    marginRight: SHADOW,
   },
   heading: {
     flex: 1,
@@ -149,36 +109,11 @@ const styles = StyleSheet.create({
   playAllLabel: { flexShrink: 1, fontSize: 13, letterSpacing: 1 },
   list: {
     // Room for the panel's shadow.
-    marginRight: 8,
+    marginRight: SHADOW,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,
     boxShadow: pixelShadow(8),
-  },
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    minHeight: 76,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderBottomWidth: 3,
-    borderColor: colors.track,
-  },
-  last: { borderBottomWidth: 0 },
-  rowSaying: { backgroundColor: colors.accentPale },
-  words: { flex: 1, gap: 2, minWidth: 0 },
-  word: { fontSize: 21, lineHeight: 26, color: colors.ink },
-  meaning: { fontSize: 15, lineHeight: 19, color: colors.muted },
-  // Marked off in the study area's teal.
-  note: {
-    marginTop: 2,
-    paddingLeft: 8,
-    fontSize: 13,
-    lineHeight: 17,
-    color: colors.ink,
-    borderLeftWidth: 3,
-    borderColor: colors.player,
   },
   start: { minWidth: 150 },
 });

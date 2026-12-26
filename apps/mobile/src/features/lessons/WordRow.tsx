@@ -1,0 +1,97 @@
+import { lessonMeanings } from "@fluency-arcade/core/features/lessons/topicLessons";
+import { langText, targetText } from "@fluency-arcade/core/game/types";
+import type { PackShell, WordItem } from "@fluency-arcade/core/packs/types";
+import { StyleSheet, useWindowDimensions, View } from "react-native";
+
+import { LangText } from "@/components/LangText";
+import { SCREEN_SIDES } from "@/features/script/lessonStyles";
+import { SayButton } from "@/features/sound/SayButton";
+import { pickFont } from "@/lib/pickFont";
+import { BORDER, colors } from "@/theme/theme";
+
+import { SHADOW } from "./lessonLayout";
+
+/** A row's padding at the sides, and its speaker with the gap before it. */
+const ROW_PAD = 12;
+const SPEAKER = 44 + 10;
+/** A word's type sizes: smaller only where a long one would break inside. */
+const WORD = { most: 21, least: 14, height: 3 * 21 * 1.2 } as const;
+
+/** One word's row: the word (its reading under it), its meanings, its note where it has one, and its speaker at the end. The row being said is lit. */
+export function WordRow({
+  pack,
+  word,
+  note,
+  saying,
+  onSay,
+  last,
+}: {
+  pack: PackShell;
+  word: WordItem;
+  note: string | undefined;
+  saying: boolean;
+  /** Says the word; absent when no voice on the device speaks the language. */
+  onSay?: () => void;
+  /** The panel's last row: no rule under it. */
+  last: boolean;
+}) {
+  const { width, fontScale } = useWindowDimensions();
+  const { target, base } = pack.meta;
+  const fontSize = pickFont([word.target], {
+    ...WORD,
+    width:
+      width -
+      SCREEN_SIDES -
+      SHADOW -
+      2 * (BORDER + ROW_PAD) -
+      (onSay ? SPEAKER : 0),
+    fontScale,
+  });
+
+  return (
+    <View style={[styles.row, saying && styles.rowSaying, last && styles.last]}>
+      <View style={styles.words}>
+        <LangText
+          t={targetText(target, word)}
+          style={[styles.word, { fontSize }]}
+        />
+        <LangText
+          t={langText(base, lessonMeanings(word).join(", "))}
+          style={styles.meaning}
+        />
+        {note != null && (
+          <LangText t={langText(base, note)} style={styles.note} />
+        )}
+      </View>
+      {onSay && <SayButton text={word.target} saying={saying} onSay={onSay} />}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 76,
+    paddingHorizontal: ROW_PAD,
+    paddingVertical: 6,
+    borderBottomWidth: 3,
+    borderColor: colors.track,
+  },
+  last: { borderBottomWidth: 0 },
+  rowSaying: { backgroundColor: colors.accentPale },
+  words: { flex: 1, gap: 2, minWidth: 0 },
+  word: { lineHeight: 26, color: colors.ink },
+  meaning: { fontSize: 15, lineHeight: 19, color: colors.muted },
+  // Marked off in the study area's teal.
+  note: {
+    marginTop: 2,
+    paddingLeft: 8,
+    fontSize: 13,
+    lineHeight: 17,
+    color: colors.ink,
+    borderLeftWidth: 3,
+    borderColor: colors.player,
+  },
+});
