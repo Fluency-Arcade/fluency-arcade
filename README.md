@@ -12,10 +12,6 @@
   <a href="https://www.fluencyarcade.com"><strong>Play at fluencyarcade.com</strong></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/maltonapps/fluency-arcade/actions/workflows/checks.yml"><img src="https://github.com/maltonapps/fluency-arcade/actions/workflows/checks.yml/badge.svg?event=merge_group" alt="Checks"></a>
-</p>
-
 ## What it is
 
 Fluency Arcade turns vocabulary practice into short arcade runs. You pick a language, then play against the clock: a right answer keeps you going, a miss breaks one of your pixel hearts.
