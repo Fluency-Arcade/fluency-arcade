@@ -833,7 +833,7 @@
 
 /* A small phone held sideways (667x375): beside the smallest pot a clue is
    narrow, so its meaning takes a third line rather than being cut. */
-@media (600px <= width < 800px) and (orientation: landscape) and (height < 600px) {
+@media (600px <= width < 800px) and (orientation: landscape) {
   .screen {
     --meaning: 13px;
     --meaning-line: 15px;
@@ -845,8 +845,8 @@
   }
 }
 
-/* With the height for them, the clues' meanings are bigger (round 77). */
-@media (width >= 600px) and (orientation: landscape) and (height >= 700px) {
+/* On anything but a phone held sideways the clues' meanings are bigger (round 77): six clues of two lines take no more height than the smallest pot. */
+@media (width >= 800px) and (orientation: landscape) and (height >= 500px) {
   .screen {
     --meaning: calc(19px * var(--s));
     --meaning-line: calc(22px * var(--s));
