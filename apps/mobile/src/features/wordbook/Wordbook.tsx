@@ -10,14 +10,13 @@ import {
   NO_FILTERS,
   type WordbookFilters,
 } from "@fluency-arcade/core/features/wordbook/wordbookFilter";
-import { useRouter } from "expo-router";
 import { Suspense, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useTranslations } from "use-intl";
 
+import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
-import { PixelButton } from "@/components/ui/PixelButton";
-import { goBack } from "@/lib/goBack";
+import { colors } from "@/theme/theme";
 
 import { Book } from "./Book";
 import { useGroupJump } from "./useGroupJump";
@@ -39,7 +38,7 @@ const START: WordbookPlace = {
 };
 
 /**
- * The Wordbook (round 52, option A's app board): BACK and the title strip,
+ * The Wordbook (round 52, option A's app board): BACK and the title in the top bar,
  * then FOCUS TODAY, PROGRESS and the white panel with the search, FILTER and
  * the items of the chosen kind (WORDS or PHRASES) grouped by label, all in
  * one scroll. Until the pack's words and the account's Wordbook are here, a
@@ -49,7 +48,6 @@ const START: WordbookPlace = {
  */
 export function Wordbook({ packId }: { packId: string }) {
   const t = useTranslations();
-  const router = useRouter();
   const [place, setPlace] = useState(START);
   const { scroll, content, ...jump } = useGroupJump();
 
@@ -57,18 +55,13 @@ export function Wordbook({ packId }: { packId: string }) {
     <Screen>
       <ScrollView ref={scroll} keyboardShouldPersistTaps="handled">
         <View ref={content} style={wordbookStyles.page}>
-          <View style={wordbookStyles.bar}>
-            <PixelButton
-              variant="quiet"
-              label="<"
-              accessibilityLabel={t("nav.backAria")}
-              onPress={() => goBack(router, "/study")}
-              style={wordbookStyles.back}
-            />
-          </View>
-          <Text accessibilityRole="header" style={wordbookStyles.title}>
-            {t("wordbook.title")}
-          </Text>
+          <AreaHeader
+            title={t("wordbook.title")}
+            strip={colors.player}
+            inBar
+            back="/study"
+            sound={false}
+          />
           <Suspense fallback={<WordbookSkeleton />}>
             <Book
               packId={packId}

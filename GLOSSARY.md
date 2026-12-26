@@ -353,7 +353,7 @@ The home screen at `/` once a language is chosen: the top bar over its cards: AR
 _Avoid_: Title screen, menu, home page
 
 **Area**:
-A screen the hub opens, such as the ARCADE page, headed by BACK (`< BACK`, on a phone just `<`), which goes back to the hub as Escape does, and a title strip in its colour beside it (on a phone, on its own row under the top bar).
+A screen the hub opens, such as the ARCADE page, headed by BACK (`< BACK`, on a phone just `<`), which goes back to the hub as Escape does, and a title strip in its colour beside it (on a phone a short title stays there, and a longer one, such as a scene's name, takes its own row under the top bar).
 _Avoid_: Mode, section, tab
 
 **Study card**:

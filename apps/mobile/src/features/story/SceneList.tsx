@@ -38,7 +38,7 @@ export function SceneList({
 
   return (
     <Screen>
-      <AreaHeader title={t("story.title")} strip={colors.rival} />
+      <AreaHeader title={t("story.title")} strip={colors.rival} inBar />
       <ScrollView
         accessibilityLabel={t("story.scenesLabel")}
         contentContainerStyle={styles.list}

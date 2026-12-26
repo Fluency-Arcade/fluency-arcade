@@ -71,5 +71,12 @@ const styles = StyleSheet.create({
   },
   // The logo's art is 90 × 32 pixels, drawn at 2 points each.
   logo: { width: 180, height: 64 },
-  content: { gap: 22, paddingTop: 22, paddingRight: 8, paddingBottom: 16 },
+  // At least the screen's height, so the cards have the spare height to share.
+  content: {
+    flexGrow: 1,
+    gap: 22,
+    paddingTop: 22,
+    paddingRight: 8,
+    paddingBottom: 16,
+  },
 });

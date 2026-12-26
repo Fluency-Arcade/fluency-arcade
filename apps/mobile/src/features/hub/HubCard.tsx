@@ -105,7 +105,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 18,
+    // On a tall phone the menu's cards share the spare height (round 77).
+    flexGrow: 1,
     minHeight: 104,
+    maxHeight: 140,
     paddingHorizontal: 20,
     paddingVertical: 18,
     backgroundColor: colors.tile,
