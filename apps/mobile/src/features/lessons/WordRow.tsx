@@ -9,7 +9,7 @@ import { SayButton } from "@/features/sound/SayButton";
 import { pickFont } from "@/lib/pickFont";
 import { BORDER, colors } from "@/theme/theme";
 
-import { SHADOW } from "./lessonLayout";
+import { ROW_HEIGHT, SHADOW } from "./lessonLayout";
 
 /** A row's padding at the sides, and its speaker with the gap before it. */
 const ROW_PAD = 12;
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    minHeight: 76,
+    minHeight: ROW_HEIGHT,
     paddingHorizontal: ROW_PAD,
     paddingVertical: 6,
     borderBottomWidth: 3,

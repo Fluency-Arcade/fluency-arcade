@@ -7,9 +7,9 @@ import { useSayItems } from "@/features/daily/useSayItems";
 import { lessonStyles } from "@/features/script/lessonStyles";
 import { Speaker } from "@/features/sound/Speaker";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
-import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
+import { colors } from "@/theme/theme";
 
-import { lessonLayout, SHADOW } from "./lessonLayout";
+import { lessonLayout } from "./lessonLayout";
 import { WordRow } from "./WordRow";
 
 /**
@@ -44,8 +44,8 @@ export function MeetWords({
         style={lessonLayout.scroll}
         contentContainerStyle={lessonLayout.body}
       >
-        <View style={styles.head}>
-          <Text accessibilityRole="header" style={styles.heading}>
+        <View style={lessonLayout.head}>
+          <Text accessibilityRole="header" style={lessonLayout.heading}>
             {t("lessons.meet", { n: words.length })}
           </Text>
           {canSay && (
@@ -62,7 +62,10 @@ export function MeetWords({
             />
           )}
         </View>
-        <View accessibilityLabel={t("lessons.wordsLabel")} style={styles.list}>
+        <View
+          accessibilityLabel={t("lessons.wordsLabel")}
+          style={lessonLayout.list}
+        >
           {words.map((word, i) => (
             <WordRow
               key={word.id}
@@ -89,31 +92,7 @@ export function MeetWords({
 }
 
 const styles = StyleSheet.create({
-  // The heading and PLAY ALL share the row, each on two lines where its text is long.
-  head: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: 10,
-    minHeight: 44,
-    marginRight: SHADOW,
-  },
-  heading: {
-    flex: 1,
-    fontFamily: fonts.pixelBold,
-    fontSize: 14,
-    letterSpacing: 2,
-    color: colors.board,
-  },
   playAll: { maxWidth: "56%", paddingHorizontal: 10 },
   playAllLabel: { flexShrink: 1, fontSize: 13, letterSpacing: 1 },
-  list: {
-    // Room for the panel's shadow.
-    marginRight: SHADOW,
-    backgroundColor: colors.board,
-    borderWidth: BORDER,
-    borderColor: colors.ink,
-    boxShadow: pixelShadow(8),
-  },
   start: { minWidth: 150 },
 });

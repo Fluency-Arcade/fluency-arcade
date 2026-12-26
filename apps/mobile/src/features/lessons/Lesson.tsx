@@ -52,9 +52,14 @@ export function Lesson({
     }
   };
   const next = () => {
+    if (!leaving.start("leave")) {
+      return;
+    }
+
     if (n >= of) {
-      leave();
-    } else if (leaving.start("leave")) {
+      // ALL TOPICS, also from a lesson a link opened with no topics screen under it.
+      router.dismissTo("/study/lessons");
+    } else {
       router.replace(`/study/lessons/${topic}?n=${String(n + 1)}`);
     }
   };

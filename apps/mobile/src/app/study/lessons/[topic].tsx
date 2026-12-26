@@ -4,8 +4,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Redirect, useLocalSearchParams } from "expo-router";
 import { Suspense } from "react";
 
-import { Screen } from "@/components/Screen";
 import { Lesson } from "@/features/lessons/Lesson";
+import { LessonFallback } from "@/features/lessons/LessonFallback";
 import { topicLessonsQuery } from "@/features/lessons/lessonQueries";
 import { useSettings } from "@/features/settings/SettingsProvider";
 
@@ -28,7 +28,7 @@ export default function LessonPage() {
   }
 
   return (
-    <Suspense fallback={<Screen>{null}</Screen>}>
+    <Suspense fallback={<LessonFallback topic={topic} />}>
       <LessonOf packId={packId} topic={topic} n={params.n ?? ""} />
     </Suspense>
   );
