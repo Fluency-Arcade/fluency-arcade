@@ -452,7 +452,8 @@
   }
 
   /* The button has a long label in some languages (French S'ENTRAÎNER SUR
-     LES MOTS RATÉS): it wraps between words, not past the strip. */
+     LES MOTS RATÉS): it wraps between words, not past the strip. Japanese
+     may break anywhere: even lines keep 練習 whole. */
   .coach.strip .content {
     min-width: 0;
   }
@@ -463,6 +464,7 @@
 
   .coach.strip .action > * {
     text-align: center;
+    text-wrap: balance;
     white-space: normal;
   }
 
