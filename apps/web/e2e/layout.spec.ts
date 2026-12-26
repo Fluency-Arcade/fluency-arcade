@@ -84,6 +84,13 @@ const scrollsSideways = (page: Page) =>
 const hubCoach = (page: Page, line: string = en.coach.firstWords) =>
   page.getByRole("status").filter({ hasText: line }).locator("..");
 
+/** One lesson of the course done in this browser, from the next page load: Stik then asks a guest to sign in (#1343). */
+const seedLesson = (page: Page, pack: string = PACK) =>
+  page.addInitScript(
+    ([key, value]) => localStorage.setItem(key, value),
+    [lessonsDoneKey(pack), JSON.stringify({ food: [1] })],
+  );
+
 /** Starts a Ticket office duel from its ready screen, the answer input ready. */
 async function startNumbers(page: Page) {
   await page.goto("/arcade/ticket-office");
@@ -1274,10 +1281,7 @@ test("Stik sends a guest with no lesson done to LESSONS (#1343)", async ({
 test("after a guest's first lesson, Stik's SIGN IN on the hub's strip opens sign-in", async ({
   page,
 }) => {
-  await page.addInitScript(
-    ([key, value]) => localStorage.setItem(key, value),
-    [lessonsDoneKey(PACK), JSON.stringify({ food: [1] })],
-  );
+  await seedLesson(page);
   await page.goto("/");
   const coach = hubCoach(page, en.coach.guest);
 
@@ -2262,8 +2266,8 @@ const INTERFACE_COURSES: [InterfaceLang, string][] = [
 ];
 
 // Stik's strip on the hub holds its room in the static shell, so a guest's
-// cards don't move when the tip comes, and its button stays inside it on
-// the smallest phone (#1345).
+// cards don't move when the tip comes, with no lesson done (LESSONS) or one
+// (SIGN IN, #1343), and its button stays inside it on the smallest phone (#1345).
 for (const [lang, pack] of INTERFACE_COURSES) {
   test(`the hub's strip for a guest in ${lang} is as tall in its shell as loaded, its button inside it, at 320, 360 and 390`, async ({
     page,
@@ -2287,54 +2291,57 @@ for (const [lang, pack] of INTERFACE_COURSES) {
 
     await context.addCookies([cookie]);
     await still.addCookies([cookie]);
+    await shell.goto("/");
+    await shell.evaluate(() => document.fonts.ready);
 
-    for (const width of [320, 360, 390]) {
-      await page.setViewportSize({ width, height: 844 });
-      await shell.setViewportSize({ width, height: 844 });
+    for (const line of ["coach.firstWords", "coach.guest"] as const) {
+      if (line === "coach.guest") {
+        await seedLesson(page, pack);
+      }
+
       await page.goto("/");
 
-      const strip = page
-        .getByRole("status")
-        .filter({ hasText: text("coach.guest") })
-        .locator("..");
-      const button = strip.getByRole("button", { name: text("coach.signIn") });
+      const strip = hubCoach(page, text(line));
+      const button =
+        line === "coach.guest"
+          ? strip.getByRole("button", { name: text("coach.signIn") })
+          : strip.getByRole("link", { name: text("lessons.title") });
 
       await expect(button).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
 
-      const loaded = await box(strip);
-      const pressed = await box(button);
-      const inset = await strip.evaluate((el) => {
-        const style = getComputedStyle(el);
-
-        return (
-          Number.parseFloat(style.paddingRight) +
-          Number.parseFloat(style.borderRightWidth)
-        );
-      });
-
-      expect(pressed.height, `button at ${String(width)}`).toBe(48);
-      expect(pressed.x, `button at ${String(width)}`).toBeGreaterThanOrEqual(
-        loaded.x,
-      );
-      expect(
-        pressed.x + pressed.width,
-        `button at ${String(width)}`,
-      ).toBeLessThanOrEqual(loaded.x + loaded.width - inset + 0.5);
-
       const classes = (await strip.getAttribute("class")) ?? "";
+      const held = shell
+        .locator(`.${classes.trim().split(/\s+/).join(".")}`)
+        .first();
 
-      await shell.goto("/");
-      await shell.evaluate(() => document.fonts.ready);
+      for (const width of [320, 360, 390]) {
+        const at = `${line} at ${String(width)}`;
 
-      const held = await box(
-        shell.locator(`.${classes.trim().split(/\s+/).join(".")}`).first(),
-      );
+        await page.setViewportSize({ width, height: 844 });
+        await shell.setViewportSize({ width, height: 844 });
 
-      expect(
-        Math.abs(held.height - loaded.height),
-        `strip at ${String(width)}`,
-      ).toBeLessThanOrEqual(1);
+        const loaded = await box(strip);
+        const pressed = await box(button);
+        const inset = await strip.evaluate((el) => {
+          const style = getComputedStyle(el);
+
+          return (
+            Number.parseFloat(style.paddingRight) +
+            Number.parseFloat(style.borderRightWidth)
+          );
+        });
+
+        expect(pressed.height, at).toBe(48);
+        expect(pressed.x, at).toBeGreaterThanOrEqual(loaded.x);
+        expect(pressed.x + pressed.width, at).toBeLessThanOrEqual(
+          loaded.x + loaded.width - inset + 0.5,
+        );
+        expect(
+          Math.abs((await box(held)).height - loaded.height),
+          at,
+        ).toBeLessThanOrEqual(1);
+      }
     }
 
     await still.close();
@@ -2363,10 +2370,16 @@ test("the yellow menu buttons share one size on a phone, the not-found page's wi
     ["/study/lessons/food?n=1", "button", en.lessons.start],
     ["/story/cafe", "link", en.story.start],
     ["/story", "button", en.story.signIn],
-    ["/", "button", en.coach.signIn],
+    ["/", "link", en.lessons.title],
     ["/language", "button", en.nav.continue],
     ["/no-such-page", "link", en.backToMenu],
+    // Last: Stik's SIGN IN comes once a lesson is done.
+    ["/", "button", en.coach.signIn],
   ] as const) {
+    if (name === en.coach.signIn && path === "/") {
+      await seedLesson(page);
+    }
+
     await page.goto(path);
 
     const button = page
