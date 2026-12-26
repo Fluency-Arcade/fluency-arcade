@@ -1,10 +1,16 @@
 import { WORD_LESSON } from "@fluency-arcade/core/config/game";
 import { lessonsDoneKey } from "@fluency-arcade/core/features/lessons/lessonsDone";
 import { topicLessons } from "@fluency-arcade/core/features/lessons/topicLessons";
+import { askedScript } from "@fluency-arcade/core/features/level-check/levelCheck";
 import { mainMeaning } from "@fluency-arcade/core/game/types";
 import { en } from "@fluency-arcade/core/i18n/en";
 import { INTERFACE_LANG_CODES } from "@fluency-arcade/core/i18n/interfaceLangs";
-import { coursesFor, loadPack } from "@fluency-arcade/core/packs/index";
+import {
+  coursesFor,
+  getPackShell,
+  hasScriptLesson,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
 import notes from "@fluency-arcade/core/packs/ko-en/notes.json";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
 import { expect, type Page } from "@playwright/test";
@@ -204,7 +210,8 @@ test("a guest plays a lesson by keyboard: MEET, the drill with a miss that comes
     .getByRole("navigation", { name: en.lessons.topicsLabel })
     .getByRole("link");
 
-  await expect(topics).toHaveCount(Object.keys(en.topics.names).length);
+  // The ten topics, after Korean's learn-to-read tile (#1343).
+  await expect(topics).toHaveCount(Object.keys(en.topics.names).length + 1);
 
   const first = tile(page, 0, all.length);
 
@@ -288,6 +295,59 @@ test("a guest plays a lesson by keyboard: MEET, the drill with a miss that comes
     "href",
     new RegExp(`${TOPIC}\\?n=2$`),
   );
+});
+
+test("LEARN HANGUL is the first tile, across the row above the ten topics, and the arrow keys reach it (#1343)", async ({
+  page,
+}) => {
+  await page.goto(TOPICS_URL);
+
+  const tiles = page
+    .getByRole("navigation", { name: en.lessons.topicsLabel })
+    .getByRole("link");
+  const scriptTile = tiles.first();
+
+  await expect(tiles).toHaveCount(11);
+  await expect(scriptTile).toHaveAccessibleName(en.script.hangul.title);
+  await expect(scriptTile).toHaveAttribute("href", "/read?from=lessons");
+  // Its first five letters, and no count.
+  await expect(scriptTile).toHaveText(`${en.script.hangul.title}ㅏㅓㅗㅜㅡ`);
+  await expectHydrated(tile(page, 0, (await lessons()).length));
+
+  const [scriptBox, firstBox, lastBox] = await Promise.all([
+    scriptTile.boundingBox(),
+    tiles.nth(1).boundingBox(),
+    tiles.last().boundingBox(),
+  ]);
+
+  // Above the topics, from the first tile's left edge to the last one's right.
+  expect(scriptBox?.x).toBeCloseTo(firstBox?.x ?? -1, 0);
+  expect((scriptBox?.x ?? 0) + (scriptBox?.width ?? 0)).toBeCloseTo(
+    (lastBox?.x ?? 0) + (lastBox?.width ?? 0),
+    0,
+  );
+  expect((scriptBox?.y ?? 0) + (scriptBox?.height ?? 0)).toBeLessThanOrEqual(
+    firstBox?.y ?? 0,
+  );
+
+  await tiles.nth(1).focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(scriptTile).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(scriptTile).not.toBeFocused();
+});
+
+test.describe("on a course with no script lesson", () => {
+  test.use({ guestPack: "es-en", voiceLang: "es-ES" });
+
+  test("the topics screen has the ten topics only", async ({ page }) => {
+    await page.goto(TOPICS_URL);
+    await expect(
+      page
+        .getByRole("navigation", { name: en.lessons.topicsLabel })
+        .getByRole("link"),
+    ).toHaveCount(10);
+  });
 });
 
 test("NEXT LESSON opens the next lesson at MEET, the last lesson ends at ALL TOPICS, and AGAIN starts the lesson over", async ({
@@ -463,10 +523,29 @@ for (const lang of INTERFACE_LANG_CODES) {
       await expect(
         topics.getByText(text(`topics.names.${TOPIC}`), { exact: true }),
       ).toBeVisible();
-      await expectHydrated(topics.getByRole("link").first());
+      const first = topics
+        .getByRole("link")
+        .filter({ hasText: text(`topics.names.${TOPIC}`) });
+      const script = askedScript(getPackShell(course.id));
+
+      // A course with a script lesson has its tile first, across the row (#1343).
+      if (script && hasScriptLesson(course.id)) {
+        const scriptTile = topics.getByRole("link").first();
+        const [tileBox, rowBox] = await Promise.all([
+          scriptTile.boundingBox(),
+          topics.boundingBox(),
+        ]);
+
+        await expect(scriptTile).toHaveAccessibleName(
+          text(`script.${script}.title`),
+        );
+        expect(tileBox?.width).toBeGreaterThan((rowBox?.width ?? 0) * 0.9);
+      }
+
+      await expectHydrated(first);
       await fits();
 
-      await topics.getByRole("link").first().click();
+      await first.click();
       await expect(
         page.getByRole("heading", {
           name: text("lessons.meet", { n: WORD_LESSON.words }),

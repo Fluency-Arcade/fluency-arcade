@@ -547,6 +547,7 @@ export const ko = {
     guest: "로그인하면 기록을 남겨 둘게요.",
     signIn: "로그인",
     welcome: "단어를 몇 개 배우면 기록을 시작할게요.",
+    firstWords: "첫 단어 다섯 개를 배워 보세요.",
     play: "플레이",
     missed: "이번 주에 {word}을(를) {n}번 틀렸어요.",
     missedOnce: "이번 주에 {word}을(를) 한 번 틀렸어요.",

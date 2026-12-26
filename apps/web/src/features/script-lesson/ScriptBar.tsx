@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { EscapeBack } from "../../components/EscapeBack";
 import { buttonClass } from "../../components/ui/Button";
+import type { ScriptLeave } from "./scriptLeave";
 
 import n from "../../components/nav.module.css";
 import l from "../level-check/level.module.css";
@@ -26,7 +27,7 @@ export function ScriptBar({
   script: AskedScript;
   group: number | null;
   of: number;
-  leave: "/" | "/arcade";
+  leave: ScriptLeave;
 }) {
   const t = useTranslations();
 

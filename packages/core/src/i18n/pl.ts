@@ -540,6 +540,7 @@ export const pl = {
     guest: "Zaloguj się, a zachowam twoje statystyki.",
     signIn: "ZALOGUJ SIĘ",
     welcome: "Naucz się kilku słów, a zacznę prowadzić twoje statystyki.",
+    firstWords: "Naucz się pierwszych pięciu słów.",
     play: "GRAJ",
     missed: "W tym tygodniu {word} poszło źle {n} razy.",
     missedOnce: "W tym tygodniu {word} poszło źle raz.",

@@ -576,4 +576,6 @@ export const SCRIPT_LESSON = {
   wrongBeatMs: 1_500,
   /** How many of a lesson's characters (no chart) its end shows, the first learnt, as board zh-A-done (#1045). */
   doneSample: 8,
+  /** How many of a lesson's letters, the first learnt, its tile on the topics screen shows (#1343). */
+  tileSample: 5,
 } as const;

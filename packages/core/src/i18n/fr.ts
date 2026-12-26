@@ -556,6 +556,7 @@ export const fr = {
     guest: "Connecte-toi et je garderai tes statistiques.",
     signIn: "SE CONNECTER",
     welcome: "Apprends quelques mots et je commencerai tes statistiques.",
+    firstWords: "Apprends tes cinq premiers mots.",
     play: "JOUER",
     missed: "Tu as raté {word} {n} fois cette semaine.",
     missedOnce: "Tu as raté {word} une fois cette semaine.",

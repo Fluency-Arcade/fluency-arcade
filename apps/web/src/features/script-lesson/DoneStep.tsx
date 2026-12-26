@@ -12,7 +12,9 @@ import { useTranslations } from "next-intl";
 import { useRef } from "react";
 
 import { Button, buttonClass } from "../../components/ui/Button";
+import { TOPICS_PATH } from "../lessons/topicsPath";
 import { ChartStrip } from "./ChartStrip";
+import type { ScriptLeave } from "./scriptLeave";
 import { useFocusIfLost } from "./useFocusIfLost";
 
 import l from "../level-check/level.module.css";
@@ -22,7 +24,8 @@ const DONE = { step: "done" } as const;
 
 /**
  * HANGUL DONE: the whole chart in teal and its letter count, then AGAIN (the
- * first step) or PLAY (leaves as BACK does). A lesson of characters, with no
+ * first step) or PLAY (leaves as BACK does; LESSONS when the topics screen's
+ * tile opened the lesson, #1343). A lesson of characters, with no
  * chart (CHINESE DONE, board zh-A-done, #1045), has its count, tones
  * included, under the heading, over a row of its first characters.
  */
@@ -38,7 +41,7 @@ export function DoneStep({
   letters: readonly ScriptLetter[];
   tones: number;
   language: LanguageInfo;
-  leave: "/" | "/arcade";
+  leave: ScriptLeave;
   onAgain: () => void;
 }) {
   const t = useTranslations();
@@ -105,7 +108,7 @@ export function DoneStep({
           href={leave}
           className={buttonClass(`${l.go} ${s.link}`, "primary")}
         >
-          {t("script.play")}
+          {leave === TOPICS_PATH ? t("lessons.title") : t("script.play")}
         </Link>
       </div>
     </>
