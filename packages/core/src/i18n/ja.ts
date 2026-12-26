@@ -546,6 +546,7 @@ export const ja = {
     guest: "ログインすると、成績を記録しておきます。",
     signIn: "ログイン",
     welcome: "単語をいくつか覚えると、成績の記録を始めます。",
+    firstWords: "最初の5つの単語を覚えましょう。",
     play: "プレイ",
     missed: "今週は{word}を{n}回まちがえました。",
     missedOnce: "今週は{word}を1回まちがえました。",

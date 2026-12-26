@@ -10,6 +10,10 @@ import {
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import type { CoachPart } from "@fluency-arcade/core/features/coach/coachParts";
 import { dayBefore } from "@fluency-arcade/core/features/daily/daily";
+import {
+  anyLessonDone,
+  type LessonsDone,
+} from "@fluency-arcade/core/features/lessons/lessonsDone";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
 import type { Direction } from "@fluency-arcade/core/game/types";
 
@@ -49,6 +53,7 @@ export type HubStats = {
 /** One coach tip: what Stik says, with the numbers it says. */
 export type CoachTip =
   | { kind: "guest" }
+  | { kind: "firstWords" }
   | { kind: "welcome" }
   | ({ kind: "missed"; count: number } & NamedWord)
   | { kind: "streak"; days: number }
@@ -131,6 +136,20 @@ export function hubTip(
 
   return applying[(day + seed) % applying.length] ?? { kind: "nudge" };
 }
+
+/**
+ * What Stik tells a guest (#1343), from the lessons this browser has done in
+ * the chosen course: none sends them to lessons, to learn their first five
+ * words; after their first lesson, sign in. Null until the browser's lessons
+ * are known, when Stik waits.
+ */
+export const guestTip = (lessons: {
+  known: boolean;
+  done: LessonsDone;
+}): CoachTip | null =>
+  lessons.known
+    ? { kind: anyLessonDone(lessons.done) ? "guest" : "firstWords" }
+    : null;
 
 /** One key per tip and its numbers, so a new tip or number plays the arrival again. */
 export const tipKey = (tip: object) => `coach:${JSON.stringify(tip)}`;
