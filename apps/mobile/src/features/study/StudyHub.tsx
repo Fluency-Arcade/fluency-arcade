@@ -75,6 +75,13 @@ export function StudyHub() {
 }
 
 const styles = StyleSheet.create({
-  cards: { gap: 22, paddingTop: 22, paddingRight: 8, paddingBottom: 16 },
+  // At least the screen's height, so the cards have the spare height to share.
+  cards: {
+    flexGrow: 1,
+    gap: 22,
+    paddingTop: 22,
+    paddingRight: 8,
+    paddingBottom: 16,
+  },
   face: { position: "absolute", top: 0, left: 0 },
 });
