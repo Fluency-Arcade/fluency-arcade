@@ -839,6 +839,7 @@ export const ko = {
     pageTitle: "공부",
     hubLabel: "공부 메뉴",
     title: "공부",
+    practise: "연습",
     sessionTitle: "공부 · {set}",
     flashcards: "플래시카드",
     wordbook: "단어장",

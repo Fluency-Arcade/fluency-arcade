@@ -52,7 +52,7 @@ export function StudyHub() {
               </View>
             </View>
           }
-          name={t("nav.study")}
+          name={t("study.practise")}
           edge={colors.player}
           onPress={() => router.push("/study/session")}
         />

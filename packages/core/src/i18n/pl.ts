@@ -836,6 +836,7 @@ export const pl = {
     pageTitle: "Nauka",
     hubLabel: "Menu nauki",
     title: "NAUKA",
+    practise: "ĆWICZENIE",
     sessionTitle: "NAUKA · {set}",
     flashcards: "Fiszki",
     wordbook: "SŁOWNICZEK",

@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The study hub (#1220), the hub's STUDY card: STUDY and WORDBOOK under the
+ * The study hub (#1220), the hub's STUDY card: LESSONS, PRACTISE, WORDBOOK and GALLERY under the
  * shared top bar. It reads no study data, so the fallback is the same cards;
  * only the top bar's corner and the course's language stream in.
  */
