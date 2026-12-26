@@ -49,9 +49,8 @@ function SceneChip({ state }: { state: SceneState }) {
       );
     case "locked":
       return (
-        <span className={`${s.chip} ${s.chipLocked}`}>
+        <span className={s.lock}>
           <LockIcon className={s.glyph} />
-          {t("story.signIn")}
         </span>
       );
 

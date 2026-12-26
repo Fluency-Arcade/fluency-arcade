@@ -656,6 +656,9 @@
 }
 
 .card {
+  /* A card's content width: a quarter of the hub less the gaps, less the
+     card's padding and border. */
+  --card-w: calc((100cqw - 90px * var(--s)) / 4 - 44px * var(--s) - 8px);
   --focus-shadow: calc(10px * var(--s));
 
   position: relative;
@@ -767,7 +770,15 @@
 .cardIcon {
   display: block;
   grid-row: 1;
-  width: calc(72px * var(--s));
+
+  /* Round 77: the picture fills the card, at most three quarters of its
+     width, and smaller in a short window, where the card is short too, so
+     the tallest picture (DAILY's flame) stays clear of the name. */
+  width: min(
+    calc(120px * var(--s)),
+    calc(var(--card-w) * 0.75),
+    max(32px, calc(88vh - 437px))
+  );
   height: auto;
   margin-bottom: calc(24px * var(--s));
   color: var(--icon);
@@ -776,15 +787,39 @@
 .cardName {
   grid-row: 3;
 
-  /* 9% of a card's content width: a quarter of the hub less the gaps, less
-     the card's padding and border. */
+  /* Round 77: 34px at 1280 by 800, growing with the card, or the share of
+     the card's width that fits the longest name (WORDBOOK); the spacing
+     shrinks with the text, so a name that fits one width fits them all. */
   font-size: min(
-    calc(26px * var(--s)),
-    calc(((100cqw - 90px * var(--s)) / 4 - 44px * var(--s) - 8px) * 0.09)
+    calc(27.2px * var(--s)),
+    calc(var(--card-w) * var(--name-share, 0.17))
   );
   font-weight: 700;
-  letter-spacing: calc(4px * var(--s));
+  letter-spacing: min(calc(3.2px * var(--s)), 0.118em);
   white-space: nowrap;
+
+  /* Linux browsers round each letter's width to a whole pixel, up to 9% wider
+     than the share allows; this keeps the letters' true widths. */
+  text-rendering: geometricprecision;
+}
+
+/* The interface languages with a longer name than WORDBOOK get a smaller
+   share: Spanish LECCIONES, then Polish SŁOWNICZEK, then French
+   S'ENTRAÎNER, then German VOKABELHEFT. */
+.cardName:lang(es) {
+  --name-share: 0.16;
+}
+
+.cardName:lang(pl) {
+  --name-share: 0.14;
+}
+
+.cardName:lang(fr) {
+  --name-share: 0.136;
+}
+
+.cardName:lang(de) {
+  --name-share: 0.127;
 }
 
 .cardChevron {
@@ -809,9 +844,10 @@
   }
 
   /* The study hub's rows sit under the top bar: the hub's coach strip is
-     as tall as its tip here, so there is no fixed place to match. */
-  .hubRoomAbove,
-  .hubRoomBelow {
+     as tall as its tip here, so there is no fixed place to match. Under
+     .hubMain to beat .coach's own display, whichever file loads last. */
+  .hubMain .hubRoomAbove,
+  .hubMain .hubRoomBelow {
     display: none;
   }
 
@@ -850,12 +886,14 @@
 
   .cardIcon {
     grid-column: 1;
+    width: calc(72px * var(--s));
   }
 
   .cardName {
     grid-row: 2;
     grid-column: 2;
     font-size: calc(28px * var(--s));
+    letter-spacing: calc(4px * var(--s));
   }
 
   .cardChevron {
