@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   moreButton: {
     alignSelf: "flex-start",
     justifyContent: "center",
-    minHeight: 36,
+    minHeight: 44,
     paddingHorizontal: 12,
     borderWidth: 3,
     borderColor: colors.ink,

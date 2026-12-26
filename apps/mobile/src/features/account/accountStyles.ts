@@ -9,7 +9,7 @@ import { BORDER, colors, fonts } from "@/theme/theme";
  */
 export const accountStyles = StyleSheet.create({
   outlined: {
-    minHeight: 36,
+    minHeight: 44,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderColor: colors.ink,

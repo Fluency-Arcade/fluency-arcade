@@ -68,7 +68,6 @@ export function WordbookTools({
   return (
     <View style={styles.tools}>
       <View style={styles.search}>
-        <PixelArt rows={SEARCH_ROWS} px={2} color={colors.muted} />
         <TextInput
           accessibilityLabel={
             kind === "phrases"
@@ -83,6 +82,9 @@ export function WordbookTools({
           onChangeText={(text) => onFilters({ ...filters, text })}
           style={styles.searchInput}
         />
+        <View pointerEvents="none" style={styles.searchMark}>
+          <PixelArt rows={SEARCH_ROWS} px={2} color={colors.muted} />
+        </View>
       </View>
       <Pressable
         accessibilityRole="button"
@@ -114,24 +116,25 @@ export function WordbookTools({
 
 const styles = StyleSheet.create({
   tools: { flexDirection: "row", gap: 8, padding: 12, paddingBottom: 0 },
-  search: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    height: 40,
-    paddingLeft: 10,
+  search: { flex: 1 },
+  // The whole box is the input, its mark and border included, so a tap anywhere on it types.
+  searchInput: {
+    height: 44,
+    paddingRight: 10,
+    paddingLeft: 34,
     backgroundColor: colors.board,
     borderWidth: 3,
     borderColor: colors.ink,
-  },
-  searchInput: {
-    flex: 1,
-    alignSelf: "stretch",
-    paddingRight: 10,
     fontFamily: fonts.words,
     fontSize: 16,
     color: colors.ink,
+  },
+  searchMark: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 13,
+    justifyContent: "center",
   },
   filter: {
     flexDirection: "row",
@@ -139,7 +142,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     minWidth: 120,
-    height: 40,
+    height: 44,
     paddingHorizontal: 12,
     backgroundColor: colors.board,
     borderWidth: 3,

@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
     color: colors.ink,
   },
-  change: { minHeight: 44, paddingHorizontal: 16 },
+  change: { paddingHorizontal: 16 },
   changeLabel: { fontSize: 14, letterSpacing: 2 },
   // Quiet on purpose: underlined red text under the board, the web's lighter red for the dark grid.
   delete: {

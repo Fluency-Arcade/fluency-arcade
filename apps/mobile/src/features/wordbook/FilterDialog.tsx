@@ -132,6 +132,6 @@ const styles = StyleSheet.create({
   },
   closeMark: { fontFamily: fonts.pixelBold, fontSize: 28, color: colors.ink },
   body: { gap: 18, padding: 16 },
-  clear: { alignSelf: "flex-start", minHeight: 32, borderColor: colors.ink },
+  clear: { alignSelf: "flex-start", borderColor: colors.ink },
   clearLabel: { fontSize: 13, letterSpacing: 2, color: colors.ink },
 });

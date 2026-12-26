@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   option: {
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 40,
+    minHeight: 44,
   },
   // The web's phone step (13px, 6 each side), so 4 SEMAINES fits a third of a 320dp phone; a longer name wraps between its words.
   optionOnGrid: {
