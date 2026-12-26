@@ -803,10 +803,11 @@
   }
 
   /* One row, as tall as the pot or six clues, whichever is taller: the clues
-     start level with the pot's top and share its height (round 77). */
+     start level with the pot's top and share its height (round 77). On a
+     phone held sideways the clues take what the smallest pot leaves. */
   .tableIn {
     display: grid;
-    grid-template-columns: auto var(--clues-w);
+    grid-template-columns: auto minmax(0, var(--clues-w));
     gap: calc(24px * var(--s));
     place-content: safe center;
     align-items: stretch;
@@ -823,10 +824,24 @@
   .clues {
     grid-template-rows: repeat(6, minmax(0, 1fr));
     grid-template-columns: 1fr;
-    width: var(--clues-w);
+    width: auto;
     height: auto;
     min-height: var(--clues-h);
     padding: 0;
+  }
+}
+
+/* A small phone held sideways (667x375): beside the smallest pot a clue is
+   narrow, so its meaning takes a third line rather than being cut. */
+@media (600px <= width < 800px) and (orientation: landscape) and (height < 600px) {
+  .screen {
+    --meaning: 13px;
+    --meaning-line: 15px;
+    --clue-pad: 2px;
+  }
+
+  .clue .meaning {
+    -webkit-line-clamp: 3;
   }
 }
 
