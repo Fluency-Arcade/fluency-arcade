@@ -313,7 +313,7 @@ export const fr = {
       "Un voyageur dit une heure, une date, une somme, un prix ou un nombre, sans les mots écrits",
     appDone: "TERMINÉ",
     appRule:
-      "Les heures acceptent les deux horloges : 3 h 45 de l'après-midi, c'est 03:45 ou 15:45. Les dates acceptent les deux ordres : le 4 décembre, c'est 04/12 ou 12/04. Une somme, un prix ou un nombre est un nombre entier. Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement.",
+      "Les heures acceptent les deux horloges : 3 h 45 de l'après-midi, c'est 03:45 ou 15:45. Les dates acceptent les deux ordres : le 4 décembre, c'est 04/12 ou 12/04. Une somme, un prix ou un nombre est un nombre entier. Tu peux le réécouter, ou l'entendre plus lentement.",
   },
   arcade: {
     stage: "NIVEAU {stage}",
@@ -665,7 +665,7 @@ export const fr = {
         "Écris ses chiffres sur le billet",
         "Une bonne réponse imprime le billet. Une mauvaise réponse ou trop lente brise un cœur",
       ],
-      rule: "Les heures acceptent les deux horloges : 3 h 45 de l'après-midi, c'est 03:45 ou 15:45. Les dates acceptent les deux ordres : le 4 décembre, c'est 04/12 ou 12/04. Une somme, un prix ou un nombre est un nombre entier. Appuie sur RÉÉCOUTER pour l'entendre encore et sur PLUS LENT pour l'entendre plus lentement : Espace le redit tant que le billet est vide, et S le redit toujours plus lentement.",
+      rule: "Les heures acceptent les deux horloges : 3 h 45 de l'après-midi, c'est 03:45 ou 15:45. Les dates acceptent les deux ordres : le 4 décembre, c'est 04/12 ou 12/04. Une somme, un prix ou un nombre est un nombre entier. Tu peux le réécouter, ou l'entendre plus lentement : Espace le redit tant que le billet est vide, et S le redit toujours plus lentement.",
     },
   },
   sharedRules: {

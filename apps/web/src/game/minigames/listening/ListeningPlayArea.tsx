@@ -38,7 +38,7 @@ export function ListeningPlayArea(props: PlayAreaProps) {
 
   return (
     <div
-      className={`${d.floor} ${phase === "gameOver" ? d.floorOver : live ? "" : d.floorReady}`}
+      className={`${d.floor} ${phase === "gameOver" ? `${g.overStrip} ${d.floorOver}` : live ? "" : d.floorReady}`}
     >
       {/* eslint-disable-next-line jsx-a11y/media-has-caption -- a drum loop: no words to caption. */}
       <audio ref={beatRef} src={BEAT_SRC} loop preload="auto" />

@@ -16,6 +16,7 @@ import { Stik } from "../coach/Stik.tsx";
 import { GameOverPanel } from "../duel/GameOverPanel";
 import { LevelNudge } from "../level-check/LevelNudge";
 
+import game from "../duel/game.module.css";
 import o from "../duel/gameOver.module.css";
 import w from "./wordbies.module.css";
 
@@ -90,7 +91,7 @@ export function WordbiesGameOver({
 
   return (
     <>
-      <div className={w.overStrip} aria-hidden="true">
+      <div className={`${game.overStrip} ${w.overStrip}`} aria-hidden="true">
         <Stik pose="miss" className={w.overStik} />
         {Array.from({ length: MOB }, (_, i) => (
           <span

@@ -29,7 +29,7 @@ import { ReadyLayer, StartHeld } from "../duel/ReadyStart";
 import { useGameBack } from "../duel/useGameBack";
 import { useSoloDuelSounds } from "../sound/useSoloDuelSounds";
 import { RoadGameOver } from "./RoadGameOver";
-import { RoadScene } from "./RoadScene";
+import { RoadScene, RoadStrip } from "./RoadScene";
 import { SignAnswers } from "./SignAnswers";
 import { useRoadSigns } from "./useRoadSigns";
 
@@ -138,13 +138,16 @@ function RoadSignsRun({
       <div className={styles.board}>
         <Hud state={state} arcade combo />
         {phase === "gameOver" ? (
-          <RoadGameOver
-            state={state}
-            pack={pack}
-            signedIn={signedIn}
-            onStart={start}
-            onOpenSignIn={onOpenSignIn}
-          />
+          <>
+            <RoadStrip />
+            <RoadGameOver
+              state={state}
+              pack={pack}
+              signedIn={signedIn}
+              onStart={start}
+              onOpenSignIn={onOpenSignIn}
+            />
+          </>
         ) : (
           <>
             <RoadScene state={state} showing={showing} pack={pack} />

@@ -99,11 +99,11 @@ export async function AreaBar({
   const shown = screens(t)[screen];
   const { name, strip } = scene?.name ? { ...shown, name: scene.name } : shown;
   const back = scene ? scene.back : (backTo ?? PARENTS[screen] ?? "/");
-  // A word stats page's BACK names the Wordbook it goes back to.
-  const backLabel =
-    screen === "wordStats"
-      ? { text: t("wordbook.title"), aria: t("wordStats.backAria") }
-      : { text: t("nav.back"), aria: t("nav.backAria") };
+  // Every screen's button reads BACK (#1347); a word stats page's says where to for screen readers.
+  const backLabel = {
+    text: t("nav.back"),
+    aria: screen === "wordStats" ? t("wordStats.backAria") : t("nav.backAria"),
+  };
 
   return (
     <TopBar

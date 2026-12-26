@@ -62,19 +62,6 @@
   min-height: auto;
 }
 
-/* ---------- The HUD ---------- */
-
-.bowlLine {
-  display: flex;
-  gap: calc(10px * var(--s));
-  align-items: center;
-}
-
-.bowlNum {
-  font-weight: 700;
-  color: var(--ink);
-}
-
 /* ---------- The stall ---------- */
 
 /* It takes what the pot and clues leave, from Stik's hat up to the whole
@@ -846,6 +833,18 @@
 
   .rimSlot {
     display: flex;
+  }
+}
+
+/* Game over's strip: the stall at the height every game's strip has, on a
+   short phone too. */
+@media (width < 600px) {
+  .sceneOver {
+    display: block;
+    flex: none;
+    height: var(--over-strip);
+    min-height: 0;
+    max-height: none;
   }
 }
 

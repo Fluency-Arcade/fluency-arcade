@@ -1137,6 +1137,157 @@ test("on a tablet held upright, game over stacks its header: Dance-off's result 
   }
 });
 
+/**
+ * Every arcade game's page: `tip` where PACK's one-time keyboard tip comes
+ * first, and `stepMs` the jumps of the clock that lose its run with no
+ * answer (a bowl of Letter soup takes over a minute).
+ */
+const ARCADE_PAGES = [
+  { path: "/arcade/wordbies", tip: true, stepMs: 1000 },
+  { path: "/arcade/avalanche-run", tip: true, stepMs: 1000 },
+  { path: "/arcade/dance-off", tip: false, stepMs: 1000 },
+  { path: "/arcade/ticket-office", tip: false, stepMs: 1000 },
+  { path: "/arcade/letter-soup", tip: false, stepMs: 30_000 },
+  { path: "/arcade/red-pen", tip: false, stepMs: 1000 },
+  { path: "/arcade/road-signs", tip: false, stepMs: 1000 },
+] as const;
+
+/** Where START's focus corners end under it, from the box that draws them, once the keyboard has the focus on it. */
+async function focusCornersBottom(page: Page, start: Locator) {
+  // Only keyboard focus draws the corners: away from START and back by Tab.
+  await start.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(start).toBeFocused();
+
+  return start.evaluate((button) => {
+    const corners = getComputedStyle(button, "::after");
+
+    // Placed from inside the button's border (`globals.css`).
+    return corners.content === "none"
+      ? null
+      : button.getBoundingClientRect().bottom -
+          parseFloat(getComputedStyle(button).borderBottomWidth) -
+          parseFloat(corners.bottom);
+  });
+}
+
+for (const { path, tip, stepMs } of ARCADE_PAGES) {
+  test(`game over at ${path}: the strip of the scene is the shared height on a phone, START's focus corners stay clear of the link under it, and GAME OVER and START stay in view on a phone held sideways (#1347)`, async ({
+    page,
+  }) => {
+    test.slow();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.clock.install();
+    await page.goto(path);
+    const ready = page.getByRole("button", { name: en.start });
+
+    await expectHydrated(ready);
+    await ready.click();
+
+    if (tip) {
+      await page.getByRole("button", { name: en.keyboardTip.done }).click();
+    }
+
+    // No answer: every heart breaks, or the snow catches Stik.
+    const over = gameOver(page);
+
+    await expect(async () => {
+      await page.clock.fastForward(stepMs);
+      await expect(over).toBeVisible({ timeout: 100 });
+    }).toPass({ intervals: [0], timeout: 60_000 });
+
+    // The picture over the panel is as tall as every game's.
+    const strip = await over.evaluate((panel) => ({
+      height: panel.previousElementSibling?.getBoundingClientRect().height,
+      shared: parseFloat(
+        getComputedStyle(panel).getPropertyValue("--over-strip"),
+      ),
+    }));
+
+    expect(strip.shared).toBeGreaterThan(0);
+    expect(strip.height).toBe(strip.shared);
+
+    const start = over.getByRole("button", { name: en.start });
+    const missed = over.getByRole("link", { name: /^STUDY MISSED \(\d+\)$/ });
+
+    // Ticket office and Avalanche run have no link under START.
+    if ((await missed.count()) > 0) {
+      const corners = await focusCornersBottom(page, start);
+
+      expect(corners).not.toBeNull();
+      expect((await missed.boundingBox())?.y).toBeGreaterThan(corners ?? 0);
+    }
+
+    // Held sideways there is no room for the strip: the result comes first.
+    await page.setViewportSize({ width: 844, height: 390 });
+
+    for (const part of [over.getByText(en.gameOver, { exact: true }), start]) {
+      await expectInView(part, 390);
+    }
+  });
+}
+
+test("every arcade game's frame starts at the same height on a phone (#1347)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const tops: number[] = [];
+
+  for (const { path } of ARCADE_PAGES) {
+    await page.goto(path);
+    const start = page.getByRole("button", { name: en.start });
+
+    await expect(start).toBeVisible();
+    // The frame: the part of the page START is in, under the bar with BACK.
+    tops.push(
+      await start.evaluate((button) => {
+        let frame: Element = button;
+
+        while (frame.parentElement && frame.parentElement.tagName !== "MAIN") {
+          frame = frame.parentElement;
+        }
+
+        return Math.round(frame.getBoundingClientRect().top);
+      }),
+    );
+  }
+
+  expect(tops).toEqual(ARCADE_PAGES.map(() => tops[0]));
+  expect(tops[0]).toBeGreaterThan(0);
+});
+
+test("Ticket office's REPLAY and SLOWER are icon buttons on one row, on a phone and on a desktop (#1347)", async ({
+  page,
+}) => {
+  for (const size of [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(size);
+    await startNumbers(page);
+
+    const replay = page.getByRole("button", {
+      name: new RegExp(`^(${Object.values(en.numbers.replayAria).join("|")})$`),
+    });
+    const slower = page.getByRole("button", {
+      name: en.listening.slowerAria,
+    });
+
+    // Named for a screen reader, with no word on them.
+    await expect(replay).toHaveText("");
+    await expect(slower).toHaveText("");
+
+    const [replayAt, slowerAt] = [await boxOf(replay), await boxOf(slower)];
+
+    expect(sameRow(replayAt, slowerAt), `at ${String(size.width)}px`).toBe(
+      true,
+    );
+    expect(replayAt.width).toBe(slowerAt.width);
+  }
+});
+
 /** The lines a piece of text is laid out on, from its line boxes' tops. */
 const textLines = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => {
@@ -3274,6 +3425,54 @@ signedIn.describe("the ARCADE page in German", () => {
         expect(over, `at ${String(size.width)}px`).toEqual(
           ARCADE_GAMES.map(() => 0),
         );
+        expect(await scrollsSideways(page)).toBe(false);
+      }
+    },
+  );
+
+  // German has the longest line over the score (WELLE 1 · BESTWERT 8888),
+  // and only an account has a BEST; with it the HUD is as tall as without.
+  signedIn(
+    "the line over an arcade game's score, its stage, wave or bowl then the BEST, keeps to one line at 320 (#1347)",
+    async ({ page, signedIn: player }) => {
+      const text = textIn("de");
+      const best = text("best", { score: "8888" });
+      const lines = {
+        "/arcade/wordbies": text("wordbies.wave", { n: 1 }),
+        "/arcade/letter-soup": text("letterSoup.bowl", { n: 1 }),
+        "/arcade/red-pen": text("arcade.stage", { stage: 1 }),
+        "/arcade/road-signs": text("arcade.stage", { stage: 1 }),
+      };
+
+      await page
+        .context()
+        .addCookies([
+          { name: PACK_COOKIE, value: pack, domain: "localhost", path: "/" },
+        ]);
+      await testDb.insert(bestScore).values(
+        ARCADE_GAMES.map((minigameId) => ({
+          userId: player.id,
+          packId: pack,
+          minigameId,
+          score: 8888,
+        })),
+      );
+      await page.setViewportSize({ width: 320, height: 568 });
+
+      for (const [path, name] of Object.entries(lines)) {
+        await page.goto(path);
+        const line = page.getByText(`${name} · ${best}`, { exact: true });
+
+        await expect(line, path).toBeVisible();
+        // One line: no taller than its own text.
+        expect(
+          await line.evaluate(
+            (el) =>
+              el.getBoundingClientRect().height <
+              1.5 * parseFloat(getComputedStyle(el).fontSize),
+          ),
+          path,
+        ).toBe(true);
         expect(await scrollsSideways(page)).toBe(false);
       }
     },

@@ -2,6 +2,7 @@ import { en } from "@fluency-arcade/core/i18n/en";
 import meta from "@fluency-arcade/core/packs/es-en/meta.json";
 import { expect, type Page } from "@playwright/test";
 
+import { isTeal } from "./fixtures/colour";
 import { right, seedHistory, WORDS, wrong } from "./fixtures/history";
 import { test } from "./fixtures/signedIn";
 import { t } from "./fixtures/text";
@@ -168,8 +169,18 @@ test("BACK returns to the Wordbook list MORE was pressed in", async ({
   // The range keeps the list too.
   await page.getByRole("link", { name: en.wordStats.ranges["7d"] }).click();
   await expect(page).toHaveURL(/\?range=7d&list=/);
+  // The picked range is teal, as every picked switch is (#1347).
+  await expect
+    .poll(() =>
+      isTeal(page.getByRole("link", { name: en.wordStats.ranges["7d"] })),
+    )
+    .toBe(true);
 
-  await page.getByRole("link", { name: en.wordStats.backAria }).click();
+  // The way back reads BACK, as on every page (#1347).
+  const back = page.getByRole("link", { name: en.wordStats.backAria });
+
+  await expect(back).toContainText(en.nav.back);
+  await back.click();
 
   await expect(page).toHaveURL(search);
 });

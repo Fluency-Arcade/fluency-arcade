@@ -418,11 +418,12 @@
     gap: calc(4px * var(--s));
   }
 
+  /* A surface short of room sets --heart-w and --heart-h (an arcade game's HUD on the narrowest phones). */
   .heart {
     position: relative;
     display: inline-block;
-    width: 35px;
-    height: calc(30px * var(--s));
+    width: var(--heart-w, 35px);
+    height: var(--heart-h, calc(30px * var(--s)));
   }
 
   .heartSvg {

@@ -127,7 +127,7 @@
   animation: shutterUp 2600ms steps(13) forwards;
 }
 
-/* Game over keeps no rope, and the canopy only on a phone. */
+/* Game over keeps no rope and no canopy. */
 .closed .roof,
 .closed .rope {
   display: none;
@@ -441,7 +441,15 @@
   box-shadow: 4px 4px 0 var(--night);
 }
 
-/* REPLAY beside SLOWER (#867). */
+/* REPLAY beside SLOWER (#867), each a small icon button at every size, as
+   Dance-off's are (#1305, #1347); only a voiceless round's words are wider. */
+.say:not(.words) {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
 .sayings {
   display: flex;
   gap: calc(8px * var(--s));
@@ -868,7 +876,7 @@ button.say:hover:not([aria-disabled="true"]) {
   .closed {
     --floor: 4;
 
-    height: calc(100 * var(--art));
+    height: var(--over-strip);
   }
 
   .clock {
@@ -876,7 +884,6 @@ button.say:hover:not([aria-disabled="true"]) {
   }
 
   .rope,
-  .closed .roof,
   .phoneOnly {
     display: block;
   }
@@ -988,12 +995,6 @@ button.say:hover:not([aria-disabled="true"]) {
     );
   }
 
-  /* The platform is cropped at the right: SLOWER stacks over REPLAY. */
-  .sayings {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-  }
-
   /* A short phone scene, as with the keyboard up (#1217): the floor in front
      is cropped first, the travellers stand at the scene's bottom, and the
      bubble is hung from the scene's top across its width, so it is whole
@@ -1040,7 +1041,6 @@ button.say:hover:not([aria-disabled="true"]) {
     }
 
     .sayings {
-      flex-direction: row;
       grid-row: 1;
     }
 
@@ -1053,14 +1053,6 @@ button.say:hover:not([aria-disabled="true"]) {
       width: 6px;
     }
 
-    .say:not(.words) {
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      padding: 0;
-    }
-
-    .say:not(.words) > span,
     .say::after {
       display: none;
     }

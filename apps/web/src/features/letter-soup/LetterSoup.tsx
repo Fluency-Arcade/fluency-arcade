@@ -73,7 +73,7 @@ export function LetterSoup({
         className={`${styles.board} ${s.board} ${hurtKey ? (hurtKey % 2 ? styles.boardJolt : styles.boardJoltAgain) : ""}`}
       >
         <SoupHud state={state} />
-        <SoupScene state={state}>
+        <SoupScene state={state} over={phase === "gameOver"}>
           <SoupBand state={state} pack={pack} />
         </SoupScene>
         {phase === "gameOver" ? (

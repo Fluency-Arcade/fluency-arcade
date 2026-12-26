@@ -6,6 +6,7 @@ import { padScore } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 
 import { HeartRow } from "../../components/ui/PixelHeart";
+import { StageLine } from "../duel/Hud";
 
 import styles from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
@@ -41,10 +42,7 @@ export function SoupHud({
         />
       </div>
       <div className={styles.scoreBox} aria-live="polite">
-        <span className={`${styles.best} ${s.bowlLine}`}>
-          <span className={s.bowlNum}>{t("letterSoup.bowl", { n: bowl })}</span>
-          {best != null && <span>{t("best", { score: padScore(best) })}</span>}
-        </span>
+        <StageLine name={t("letterSoup.bowl", { n: bowl })} best={best} />
         <span className={styles.scoreRow}>
           <span
             className={styles.score}

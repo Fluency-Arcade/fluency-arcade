@@ -354,7 +354,7 @@ export const en = {
     appDone: "DONE",
     /** The phone app's HOW TO PLAY rule, in place of `minigameInfo.numbers.rule`: the same, with no keys. */
     appRule:
-      "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower.",
+      "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. You can hear it again, or slower.",
   },
   /** An arcade game's HUD (#821): the stage over the score, in the stage bar's place, and Ticket office's combo beside it. */
   arcade: {
@@ -798,7 +798,7 @@ export const en = {
         "Type its digits onto the ticket",
         "Right prints the ticket. Wrong or too slow breaks a heart",
       ],
-      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. Press REPLAY to hear it again and SLOWER to hear it slower: Space says it again while the ticket is empty, and S always says it slower.",
+      rule: "Times take either clock: 3:45 in the afternoon is 03:45 or 15:45. Dates take either order: 4 December is 04/12 or 12/04. A sum, a price or a count is one whole number. You can hear it again, or slower: Space says it again while the ticket is empty, and S always says it slower.",
     },
   } satisfies Record<
     MinigameId,

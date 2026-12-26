@@ -130,8 +130,8 @@
 }
 
 .switchOn {
-  color: var(--board);
-  background: var(--ink);
+  color: var(--ink);
+  background: var(--player);
 }
 
 /* The chip row: one line of one height at every width, on its own row

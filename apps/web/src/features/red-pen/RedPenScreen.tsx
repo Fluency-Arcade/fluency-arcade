@@ -31,7 +31,7 @@ import { useSoloDuelSounds } from "../sound/useSoloDuelSounds";
 import { RedPenAnswer } from "./RedPenAnswer";
 import { RedPenBoard } from "./RedPenBoard";
 import { RedPenGameOver } from "./RedPenGameOver";
-import { RedPenScene } from "./RedPenScene";
+import { RedPenScene, RedPenStrip } from "./RedPenScene";
 import { useRedPen } from "./useRedPen";
 
 import styles from "../duel/game.module.css";
@@ -143,13 +143,16 @@ function RedPenRun({
       <div className={styles.board}>
         <Hud state={state} arcade combo />
         {phase === "gameOver" ? (
-          <RedPenGameOver
-            state={state}
-            pack={pack}
-            signedIn={signedIn}
-            onStart={start}
-            onOpenSignIn={onOpenSignIn}
-          />
+          <>
+            <RedPenStrip />
+            <RedPenGameOver
+              state={state}
+              pack={pack}
+              signedIn={signedIn}
+              onStart={start}
+              onOpenSignIn={onOpenSignIn}
+            />
+          </>
         ) : (
           <>
             <RedPenScene state={state}>

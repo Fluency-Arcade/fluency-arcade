@@ -47,7 +47,7 @@
 /* With the classroom on it, as tall as the chalkboard at least: a short
    screen scrolls the page, never cuts the sentence off. Game over scrolls
    inside the board, as in every game. */
-.screen > div:has(> .scene) {
+.screen > div:has(> .scene:not(.strip)) {
   min-height: auto;
 }
 
@@ -777,6 +777,35 @@ span.count:not([class*="countGo"]) {
       margin-inline-start: 0;
     }
   }
+}
+
+/* ---------- Game over's strip ---------- */
+
+/* The classroom without its board, at the height every game's strip has on
+   a phone: the clock, the window and the floor stay on the shortest one,
+   and Stik stands in the middle with his pen. */
+.strip {
+  display: block;
+  flex: none;
+  height: var(--over-strip, calc(64 * var(--art)));
+  min-height: 0;
+  padding: 0;
+}
+
+.strip .clock,
+.strip .window,
+.strip .teacher {
+  display: block;
+}
+
+.strip .art > .floor {
+  display: block;
+  height: calc(18 * var(--art));
+}
+
+.strip .teacher {
+  bottom: calc(5 * var(--art));
+  left: calc(50% - 22 * var(--art));
 }
 
 @media (prefers-reduced-motion: reduce) {
