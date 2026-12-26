@@ -1,11 +1,14 @@
 import { type ProviderId } from "@fluency-arcade/core/features/account/providers";
 import * as AppleAuthentication from "expo-apple-authentication";
+import { useRouter } from "expo-router";
 import { openBrowserAsync } from "expo-web-browser";
 import { type ReactNode, useState } from "react";
 import { Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { Screen } from "@/components/Screen";
+import { PixelButton } from "@/components/ui/PixelButton";
+import { goBack } from "@/lib/goBack";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
 import { API_URL, authClient } from "./authClient";
@@ -100,8 +103,8 @@ function ProviderButton({
 }
 
 /**
- * Sign-in, the only screen a signed-out player reaches (the app has no
- * guests): one button per OAuth provider (`signInButtons`), a thin "or" line, the email and
+ * Sign-in, which a signed-out player reaches after the language step (the
+ * app has no guests), with BACK to it (#1341): one button per OAuth provider (`signInButtons`), a thin "or" line, the email and
  * password form (`EmailSignIn`) and the consent line. Apple shows
  * here even where the web hides it (`shownProviders`): the release app talks
  * to the live server, which has Apple set up, and a dev build against a local
@@ -115,6 +118,7 @@ function ProviderButton({
  */
 export function SignIn() {
   const t = useTranslations();
+  const router = useRouter();
   const [busy, setBusy] = useState<ProviderId | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -142,6 +146,15 @@ export function SignIn() {
 
   return (
     <Screen>
+      <View style={styles.top}>
+        <PixelButton
+          variant="quiet"
+          label="<"
+          accessibilityLabel={t("nav.backAria")}
+          onPress={() => goBack(router, "/start")}
+          style={styles.back}
+        />
+      </View>
       <ScrollView
         contentContainerStyle={styles.panel}
         keyboardShouldPersistTaps="handled"
@@ -180,6 +193,8 @@ export function SignIn() {
 }
 
 const styles = StyleSheet.create({
+  top: { flexDirection: "row" },
+  back: { paddingHorizontal: 12 },
   // Room for the pixel buttons' shadows.
   panel: { gap: 18, paddingTop: 28, paddingRight: 8, paddingBottom: 24 },
   title: {
