@@ -30,7 +30,7 @@ export function LearnPlay({
     : enterHub.bind(null, packId);
 
   return (
-    <form action={action}>
+    <form action={action} className={l.playForm}>
       <Button
         type="submit"
         className={`${l.play} ${size === "hero" ? l.playHero : l.playClosing}`}

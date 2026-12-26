@@ -213,10 +213,6 @@
   .target {
     font-size: 21px;
   }
-
-  .start {
-    flex: 1 1 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

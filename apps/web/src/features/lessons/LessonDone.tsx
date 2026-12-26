@@ -91,7 +91,7 @@ export function LessonDone({
           href={
             n < of ? `${TOPICS_PATH}/${topic}?n=${String(n + 1)}` : TOPICS_PATH
           }
-          className={buttonClass(`${c.go} ${s.link}`, "primary")}
+          className={buttonClass(`${c.go} ${s.link}`, "primary", "menu")}
           onKeyDown={(e) => {
             // The Enter that moved the last round on, still held, mustn't open the next lesson.
             if (e.repeat) {

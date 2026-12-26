@@ -47,7 +47,7 @@ export async function LessonSkeleton() {
                 </li>
               ))}
             </ul>
-            <span className={`${u.button} ${u.primary} ${c.go}`}>
+            <span className={`${u.button} ${u.primary} ${u.menuSize} ${c.go}`}>
               {t("lessons.start")}
             </span>
           </div>

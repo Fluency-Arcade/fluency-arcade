@@ -48,12 +48,6 @@
   line-height: 1.35;
 }
 
-.noticeButton {
-  min-height: 44px;
-  padding: 0 calc(20px * var(--s));
-  font-size: calc(16px * var(--s));
-}
-
 .scenes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -157,10 +151,6 @@
   font-size: calc(14px * var(--s));
 }
 
-.sceneCountsInline {
-  display: none;
-}
-
 .sceneLocked .sceneNumber,
 .sceneLocked .sceneTarget,
 .sceneLocked .sceneCounts {
@@ -236,13 +226,13 @@
     margin-inline-start: auto;
   }
 
-  .sceneNumber,
-  .sceneCounts {
+  .sceneNumber {
     display: none;
   }
 
-  .sceneCountsInline {
-    display: inline;
+  /* The counts keep a line of their own, never broken in the middle. */
+  .sceneCounts {
+    white-space: nowrap;
   }
 
   .sceneName {
@@ -422,13 +412,7 @@
 }
 
 .startButton {
-  display: inline-flex;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  height: 48px;
-  padding: 0 calc(20px * var(--s));
-  font-size: calc(16px * var(--s));
 }
 
 @media (width < 900px) {
@@ -447,6 +431,11 @@
   .play {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  /* START keeps its own width, at the row's end. */
+  .startButton {
+    align-self: flex-end;
   }
 }
 
