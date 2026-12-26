@@ -5,6 +5,7 @@ import { loadPack } from "@fluency-arcade/core/packs/index";
 import { expect, type Page } from "@playwright/test";
 
 import { seenKey } from "../src/features/gallery/seenPaint";
+import { isGold } from "./fixtures/colour";
 import { PACK, test as guest } from "./fixtures/guest";
 import { right, seedHistory, WORDS } from "./fixtures/history";
 import { expectHydrated } from "./fixtures/hydration";
@@ -91,9 +92,15 @@ test("a picture opens by keyboard with its topic's three counts, and STUDY opens
     `/study/session?topic=${TOPIC}`,
   );
 
+  // The pop-up's STUDY is its main action; the one under each picture is quiet (#1349).
+  expect(await isGold(dialog.getByRole("link", { name: STUDY }))).toBe(true);
+
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(picture).toBeFocused();
+  expect(await isGold(frame(page).getByRole("link", { name: STUDY }))).toBe(
+    false,
+  );
 
   await frame(page).getByRole("link", { name: STUDY }).click();
   // Study mode keeps the topic and takes it out of the address as it opens.
