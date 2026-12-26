@@ -133,6 +133,8 @@ function Screens() {
           <Stack.Screen name="wordbook/progress" />
           <Stack.Screen name="study/index" />
           <Stack.Screen name="study/session" />
+          <Stack.Screen name="study/lessons/index" />
+          <Stack.Screen name="study/lessons/[topic]" />
           <Stack.Screen name="account" />
           <Stack.Screen name="story/index" />
           <Stack.Screen name="story/[sceneId]/index" />

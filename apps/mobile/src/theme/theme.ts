@@ -39,6 +39,8 @@ export const colors = {
   /** An ARCADE tile's edge, its chip's and its badge's, and the tile's shadow (`arcade.module.css`). */
   tileEdge: "#5a4f78",
   tileShadow: "#1b1630",
+  /** A lesson square still to do and a script lesson tile's letter squares (`lessons.module.css`). */
+  squareFaint: "rgba(214, 201, 221, 0.22)",
   /** The dark grid's lines over the screen colour. */
   gridLine: "rgba(255, 255, 255, 0.05)",
   shadow: "#000",

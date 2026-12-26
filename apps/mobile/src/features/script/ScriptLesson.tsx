@@ -29,15 +29,18 @@ import { useScriptLesson } from "./useScriptLesson";
  * A pack with tones opens on them and their drill (Chinese, round 71 option
  * A, #1053), and its characters have no chart strip. `onLeave` is BACK,
  * SKIP and PLAY: back where the level check that opened it would have
- * gone. Suspends until the lesson and the device's voices are known.
+ * gone, or to the topics screen whose tile did (#1342). Suspends until the lesson and the device's voices are known.
  */
 export function ScriptLesson({
   pack,
   script,
+  fromLessons,
   onLeave,
 }: {
   pack: PackShell;
   script: AskedScript;
+  /** The topics screen's tile opened it (#1342), not the level check. */
+  fromLessons: boolean;
   onLeave: () => void;
 }) {
   const language = pack.meta.target;
@@ -92,6 +95,7 @@ export function ScriptLesson({
             letters={letters}
             tones={tones.length}
             language={language}
+            fromLessons={fromLessons}
             onAgain={lesson.again}
             onLeave={onLeave}
           />
