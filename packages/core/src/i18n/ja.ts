@@ -406,9 +406,7 @@ export const ja = {
     noVoice: "この端末には{language}の音声がありません。",
     needsSound: "音が必要です",
     best: "ベスト",
-    bestWpm: "ベストWPM",
     bestUnit: "WPM",
-    play: "プレイ",
     keys: "<k>1–7</k> でゲームを開く・<k>← → ↑ ↓</k> で移動・<k>ENTER</k> で開く。",
   },
   readyChips: {

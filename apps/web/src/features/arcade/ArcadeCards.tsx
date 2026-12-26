@@ -3,6 +3,7 @@ import {
   arcadeBest,
   type ArcadeGame,
 } from "@fluency-arcade/core/features/arcade/arcadeGames";
+import { nameLetters } from "@fluency-arcade/core/features/arcade/nameLetters";
 import { padScore } from "@fluency-arcade/core/game/duel";
 import { modeName } from "@fluency-arcade/core/game/modeName";
 import { getTranslations } from "next-intl/server";
@@ -11,7 +12,6 @@ import type { CSSProperties } from "react";
 import { ARCADE_ART } from "./arcadeArt";
 import { ArcadeCard } from "./ArcadeCard";
 import { ArcadeNav } from "./ArcadeNav";
-import { nameLetters } from "./nameLetters";
 
 import a from "./arcade.module.css";
 
