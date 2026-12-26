@@ -804,15 +804,18 @@
 }
 
 /* The interface languages with a longer name than WORDBOOK get a smaller
-   share: Spanish LECCIONES and French QUOTIDIEN, then Polish SŁOWNICZEK,
-   then German VOKABELHEFT. */
-.cardName:lang(es),
-.cardName:lang(fr) {
+   share: Spanish LECCIONES, then Polish SŁOWNICZEK, then French
+   S'ENTRAÎNER, then German VOKABELHEFT. */
+.cardName:lang(es) {
   --name-share: 0.16;
 }
 
 .cardName:lang(pl) {
   --name-share: 0.14;
+}
+
+.cardName:lang(fr) {
+  --name-share: 0.136;
 }
 
 .cardName:lang(de) {
