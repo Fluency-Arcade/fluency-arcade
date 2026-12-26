@@ -21,7 +21,8 @@ import { WeakestTopic } from "./WeakestTopic";
  * wide PRACTISE N DUE over the DUE items, then the trouble words and the
  * weakest topic (#1056), the way that trips the player up (#1211), and
  * the words mixed up and slow (#1213), each left out when there is none. A new
- * account, with nothing answered: a line and PLAY.
+ * account, with nothing answered: a line and LESSONS, where a word is
+ * shown before it is asked (#1342).
  */
 export function FocusBoard({
   pack,
@@ -55,10 +56,12 @@ export function FocusBoard({
         </>
       ) : (
         <>
-          <Text style={boardStyles.text}>{t("wordbook.focus.nothing")}</Text>
+          <Text style={boardStyles.text}>
+            {t("wordbook.focus.nothingLessons")}
+          </Text>
           <PixelButton
-            label={t("wordbook.play")}
-            onPress={() => router.push("/arcade")}
+            label={t("lessons.title")}
+            onPress={() => router.push("/study/lessons")}
             style={focusStyles.action}
             labelStyle={focusStyles.actionLabel}
           />

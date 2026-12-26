@@ -33,6 +33,7 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     { meta: enKoMeta as Layer["meta"], feedback: enKoFeedback },
     () => import("./en-ko/content.ts"),
     () => import("./en-ko/story.ts"),
+    () => import("./en-ko/notes.ts"),
   ),
   "en-es": englishCourse(
     {
@@ -42,6 +43,7 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-es/content.ts"),
     () => import("./en-es/story.ts"),
+    () => import("./en-es/notes.ts"),
   ),
   "en-fr": englishCourse(
     {
@@ -51,6 +53,7 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-fr/content.ts"),
     () => import("./en-fr/story.ts"),
+    () => import("./en-fr/notes.ts"),
   ),
   "en-pl": englishCourse(
     {
@@ -60,6 +63,7 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-pl/content.ts"),
     () => import("./en-pl/story.ts"),
+    () => import("./en-pl/notes.ts"),
   ),
   "en-ja": englishCourse(
     {
@@ -69,6 +73,7 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-ja/content.ts"),
     () => import("./en-ja/story.ts"),
+    () => import("./en-ja/notes.ts"),
   ),
   "en-de": englishCourse(
     {
@@ -78,6 +83,7 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-de/content.ts"),
     () => import("./en-de/story.ts"),
+    () => import("./en-de/notes.ts"),
   ),
   "en-zh": englishCourse(
     {
@@ -87,5 +93,6 @@ export const ENGLISH_COURSES: Record<string, PackEntry> = {
     },
     () => import("./en-zh/content.ts"),
     () => import("./en-zh/story.ts"),
+    () => import("./en-zh/notes.ts"),
   ),
 };

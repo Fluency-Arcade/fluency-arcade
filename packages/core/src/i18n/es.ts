@@ -1024,8 +1024,6 @@ export const es = {
       title: "ENFOQUE DE HOY",
       kinds: { gap: "Frases con huecos", matching: "Unir parejas" },
       practise: "PRACTICAR",
-      nothing:
-        "Aún no hay nada que practicar. Juega unas partidas y los elementos que valga la pena practicar aparecerán aquí cada día.",
       nothingLessons:
         "Aún no hay nada que practicar. Aprende unas palabras y las que valga la pena practicar aparecerán aquí cada día.",
       dueTitle: "PENDIENTES DE HOY",

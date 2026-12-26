@@ -70,6 +70,7 @@ describe("tileSizes", () => {
       tileSizes({ width, scale: 3, fontScale }).bestInline;
 
     assert.equal(inline(320, 1), true);
+    assert.equal(inline(320, 1.05), false);
     assert.equal(inline(320, 1.3), false);
     assert.equal(inline(390, 1.3), true);
     // Beside the difficulty the number is always over its label.

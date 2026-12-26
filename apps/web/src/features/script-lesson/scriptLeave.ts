@@ -1,11 +1,10 @@
-// Relative imports, so `node --test` can load it (scriptLeave.test.mts).
+import { FROM_LESSONS } from "@fluency-arcade/core/features/script/scriptLesson";
+
+// Relative, so `node --test` can load it (scriptLeave.test.mts).
 import { TOPICS_PATH } from "../lessons/topicsPath.ts";
 
 /** Where the script lesson's BACK, SKIP and last button go. */
 export type ScriptLeave = "/" | "/arcade" | typeof TOPICS_PATH;
-
-/** `/read?from=` on the topics screen's tile (#1343). */
-export const FROM_LESSONS = "lessons";
 
 /**
  * Where the script lesson leaves to, by its `?from=`: the ARCADE page after

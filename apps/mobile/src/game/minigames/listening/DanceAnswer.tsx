@@ -10,11 +10,12 @@ import { useTranslations } from "use-intl";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { WordBank } from "@/game/minigames/sentence-building/WordBank";
 import { ChoiceControls } from "@/game/minigames/shared/ChoiceControls";
+import { pickFont } from "@/lib/pickFont";
 import { useAnswerSizes } from "@/lib/useAnswerSizes";
 import { useTablet } from "@/lib/useTablet";
 import { BORDER } from "@/theme/theme";
 
-import { firstFit, pickFont, STRIP_PAD } from "./answerRoom";
+import { firstFit, PICK_FONT, STRIP_PAD } from "./answerRoom";
 import { DanceBox, Unseen, useFits } from "./DanceBox";
 
 /** A tablet's card is no wider than this inside its edges. */
@@ -106,6 +107,7 @@ function DancePicks({
             width: option - 2 * (6 + BORDER),
             height: height - 2 * BORDER,
             fontScale,
+            ...PICK_FONT,
           }),
         }}
       />

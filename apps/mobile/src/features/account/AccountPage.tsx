@@ -6,6 +6,7 @@ import { AreaHeader } from "@/components/AreaHeader";
 import { Screen } from "@/components/Screen";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { NotificationsRow } from "@/features/reminder/NotificationsRow";
+import { SLOP_44, SLOP_44_ROOM } from "@/lib/tapSlop";
 import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -62,6 +63,7 @@ export function AccountPage() {
                 onPress={() => setDialog("username")}
                 style={[accountStyles.outlined, styles.change]}
                 labelStyle={[accountStyles.outlinedLabel, styles.changeLabel]}
+                hitSlop={SLOP_44}
               />
             </View>
           </View>
@@ -113,7 +115,12 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
     color: colors.muted,
   },
-  usernameLine: { flexDirection: "row", alignItems: "center", gap: 14 },
+  usernameLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    ...SLOP_44_ROOM,
+  },
   username: {
     flex: 1,
     fontFamily: fonts.pixelBold,
@@ -121,7 +128,7 @@ const styles = StyleSheet.create({
     letterSpacing: 3,
     color: colors.ink,
   },
-  change: { minHeight: 44, paddingHorizontal: 16 },
+  change: { paddingHorizontal: 16 },
   changeLabel: { fontSize: 14, letterSpacing: 2 },
   // Quiet on purpose: underlined red text under the board, the web's lighter red for the dark grid.
   delete: {

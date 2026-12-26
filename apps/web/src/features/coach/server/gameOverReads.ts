@@ -1,10 +1,9 @@
 import { HISTORY_LIMITS } from "@fluency-arcade/core/config/game";
 import type { GameOverReads } from "@fluency-arcade/core/features/coach/gameOverReads";
-import { isPackId } from "@fluency-arcade/core/packs/index";
+import { isPackId, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import { and, eq, inArray, sql, sum } from "drizzle-orm";
 import { z } from "zod";
 
-import { readWordNotes } from "../../../server/data/notes";
 import { getDb } from "../../../server/db";
 import { itemStat } from "../../../server/schema";
 
@@ -36,7 +35,7 @@ export async function readGameOverReads(
   }
 
   const unique = [...new Set(ids.data)];
-  const allNotes = await readWordNotes(packId);
+  const allNotes = await loadWordNotes(packId);
   const notes = Object.fromEntries(
     unique.flatMap((id) => {
       const note = allNotes.get(id);

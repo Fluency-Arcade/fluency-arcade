@@ -11,6 +11,7 @@ import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
 import { usePlaySound } from "@/features/sound/usePlaySound";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { FilterDialog } from "./FilterDialog";
@@ -68,7 +69,6 @@ export function WordbookTools({
   return (
     <View style={styles.tools}>
       <View style={styles.search}>
-        <PixelArt rows={SEARCH_ROWS} px={2} color={colors.muted} />
         <TextInput
           accessibilityLabel={
             kind === "phrases"
@@ -83,12 +83,16 @@ export function WordbookTools({
           onChangeText={(text) => onFilters({ ...filters, text })}
           style={styles.searchInput}
         />
+        <View pointerEvents="none" style={styles.searchMark}>
+          <PixelArt rows={SEARCH_ROWS} px={2} color={colors.muted} />
+        </View>
       </View>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={
           on > 0 ? t("wordbook.filterOn", { n: on }) : undefined
         }
+        hitSlop={SLOP_44}
         onPress={() => {
           playSound("click");
           setOpen(true);
@@ -113,25 +117,33 @@ export function WordbookTools({
 }
 
 const styles = StyleSheet.create({
-  tools: { flexDirection: "row", gap: 8, padding: 12, paddingBottom: 0 },
-  search: {
-    flex: 1,
+  // Under the controls, only the room FILTER's touch area needs (Android ignores a text input's hitSlop).
+  tools: {
     flexDirection: "row",
-    alignItems: "center",
     gap: 8,
-    height: 40,
-    paddingLeft: 10,
+    padding: 12,
+    paddingBottom: SLOP_44,
+    marginBottom: -SLOP_44,
+  },
+  search: { flex: 1 },
+  // The whole box is the input, its mark and border included, so a tap anywhere on it types.
+  searchInput: {
+    height: 44,
+    paddingRight: 10,
+    paddingLeft: 34,
     backgroundColor: colors.board,
     borderWidth: 3,
     borderColor: colors.ink,
-  },
-  searchInput: {
-    flex: 1,
-    alignSelf: "stretch",
-    paddingRight: 10,
     fontFamily: fonts.words,
     fontSize: 16,
     color: colors.ink,
+  },
+  searchMark: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 13,
+    justifyContent: "center",
   },
   filter: {
     flexDirection: "row",
@@ -139,7 +151,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     minWidth: 120,
-    height: 40,
+    height: 44,
     paddingHorizontal: 12,
     backgroundColor: colors.board,
     borderWidth: 3,

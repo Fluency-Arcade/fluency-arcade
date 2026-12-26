@@ -1026,8 +1026,6 @@ export const pl = {
       title: "DZIŚ WARTO",
       kinds: { gap: "Zdania z lukami", matching: "Łączenie par" },
       practise: "ĆWICZ",
-      nothing:
-        "Na razie nie ma nic do ćwiczenia. Zagraj kilka gier, a pozycje warte ćwiczenia będą się tu pojawiać każdego dnia.",
       nothingLessons:
         "Na razie nie ma nic do ćwiczenia. Naucz się kilku słów, a te warte ćwiczenia będą się tu pojawiać każdego dnia.",
       dueTitle: "DO POWTÓRKI DZIŚ",

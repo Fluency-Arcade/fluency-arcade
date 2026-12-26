@@ -10,6 +10,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelArt } from "@/components/ui/PixelArt";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { LABEL_COLOR, LabelMeter } from "./LabelMeter";
@@ -125,6 +126,7 @@ function Group({
             <View style={styles.more}>
               <Pressable
                 accessibilityRole="button"
+                hitSlop={SLOP_44}
                 onPress={onMore}
                 style={styles.moreButton}
               >
@@ -175,7 +177,7 @@ const styles = StyleSheet.create({
   moreButton: {
     alignSelf: "flex-start",
     justifyContent: "center",
-    minHeight: 36,
+    minHeight: 44,
     paddingHorizontal: 12,
     borderWidth: 3,
     borderColor: colors.ink,
