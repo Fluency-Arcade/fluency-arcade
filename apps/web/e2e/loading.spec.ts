@@ -398,6 +398,8 @@ signedIn(
           daysAgo,
           rounds: short.map((w) => wrong(w)),
         })),
+        // The last word right since: its row has no LAST n MISSED, and keeps the room.
+        { daysAgo: 0, rounds: [right(short[4])] },
       ],
       "en-de",
     );

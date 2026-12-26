@@ -73,8 +73,16 @@ function TroubleRow({
         <span className={b.troubleRight}>
           {t("wordbook.focus.troubleRight", { right, total })}
         </span>
-        {missedLast >= WORDBOOK.troubleMissedLast && (
+        {missedLast >= WORDBOOK.troubleMissedLast ? (
           <span className={b.troubleMissed}>
+            {t("wordbook.focus.troubleMissed", { n: missedLast })}
+          </span>
+        ) : (
+          // Its room on a desktop, so every row is as tall as the skeleton's.
+          <span
+            className={`${b.troubleMissed} ${b.missedRoom}`}
+            aria-hidden="true"
+          >
             {t("wordbook.focus.troubleMissed", { n: missedLast })}
           </span>
         )}

@@ -78,8 +78,9 @@
 }
 
 /* FOCUS TODAY's smaller buttons: white, as ALL PROGRESS is, so PRACTISE is
-   the board's one gold button (round 77). */
-.action {
+   the board's one gold button (round 77). Named inside its board, so it wins
+   over the gold button's own file whichever loads last. */
+.board .action {
   gap: 10px;
   align-self: flex-start;
   min-height: 44px;
@@ -87,7 +88,7 @@
   background: var(--board);
 }
 
-.action:disabled {
+.board .action:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -237,6 +238,12 @@
   letter-spacing: 1px;
 }
 
+/* The room of a line a row doesn't have: only a desktop holds it. */
+.missedRoom {
+  display: none;
+  visibility: hidden;
+}
+
 .noTrouble {
   padding: 0 18px;
   margin: auto 0;
@@ -278,7 +285,7 @@
   letter-spacing: 1px;
 }
 
-.weakRow .action {
+.board .weakRow .action {
   flex: none;
   align-self: center;
 }
@@ -593,6 +600,10 @@
     margin-inline-start: 4px;
   }
 
+  .missedRoom {
+    display: block;
+  }
+
   /* Close set, so both figures share a line in most languages. */
   .troubleRight,
   .troubleMissed {
@@ -610,7 +621,7 @@
   }
 
   /* More of the row for a name beside its button. */
-  .weakRow .action {
+  .board .weakRow .action {
     padding-inline: 14px;
   }
 
