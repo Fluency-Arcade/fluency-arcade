@@ -2868,73 +2868,73 @@ for (const pack of [PACK, "fr-en"]) {
 }
 
 /**
- * Every ARCADE card's name broken inside a word that would fit on one line
+ * Every card's name broken inside a word that would fit on one line
  * across the card's inside (#1322), as "AVALANCH/E RUN". A word wider than
  * the whole card (BUCHSTABENSUPPE below 1440) may still be hyphenated.
  */
-const brokenNames = (page: Page) =>
-  page
-    .getByRole("main")
-    .getByRole("link")
-    .evaluateAll((cards) =>
-      cards.flatMap((card) => {
-        const name = card.querySelector("[class*='name']");
-        const text = name?.firstChild;
+const brokenNames = (cards: Locator) =>
+  cards.evaluateAll((links) =>
+    links.flatMap((card) => {
+      const name = card.querySelector("[class*='name' i]");
+      const text = name?.firstChild;
 
-        if (name == null || !(text instanceof Text)) {
-          return [];
-        }
+      if (name == null || !(text instanceof Text)) {
+        return [];
+      }
 
-        const style = getComputedStyle(card);
-        const inside =
-          card.clientWidth -
-          parseFloat(style.paddingLeft) -
-          parseFloat(style.paddingRight);
-        const probe = document.createElement("span");
+      const style = getComputedStyle(card);
+      const inside =
+        card.clientWidth -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight);
+      const probe = document.createElement("span");
 
-        // The name's own type on one line, to measure one word.
-        probe.style.cssText = "position: absolute; white-space: nowrap";
-        name.append(probe);
+      // The name's own type on one line, to measure one word.
+      probe.style.cssText = "position: absolute; white-space: nowrap";
+      name.append(probe);
 
-        const range = document.createRange();
-        const top = (i: number) => {
-          range.setStart(text, i);
-          range.setEnd(text, i + 1);
+      const range = document.createRange();
+      const top = (i: number) => {
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
 
-          return Math.round(range.getBoundingClientRect().top);
-        };
-        const value = text.data;
-        const breaks: string[] = [];
+        return Math.round(range.getBoundingClientRect().top);
+      };
+      const value = text.data;
+      const breaks: string[] = [];
 
-        for (let i = 1; i < value.length; i++) {
-          if (/\S\S/.test(value.slice(i - 1, i + 1)) && top(i) !== top(i - 1)) {
-            const start = value.lastIndexOf(" ", i) + 1;
-            const end =
-              value.indexOf(" ", i) < 0 ? value.length : value.indexOf(" ", i);
+      for (let i = 1; i < value.length; i++) {
+        if (/\S\S/.test(value.slice(i - 1, i + 1)) && top(i) !== top(i - 1)) {
+          const start = value.lastIndexOf(" ", i) + 1;
+          const end =
+            value.indexOf(" ", i) < 0 ? value.length : value.indexOf(" ", i);
 
-            probe.textContent = value.slice(start, end);
+          probe.textContent = value.slice(start, end);
 
-            if (probe.getBoundingClientRect().width <= inside) {
-              breaks.push(`${value.slice(start, i)}/${value.slice(i, end)}`);
-            }
+          if (probe.getBoundingClientRect().width <= inside) {
+            breaks.push(`${value.slice(start, i)}/${value.slice(i, end)}`);
           }
         }
+      }
 
-        probe.remove();
+      probe.remove();
 
-        return breaks;
-      }),
-    );
+      return breaks;
+    }),
+  );
 
 // Four cards across put each name in a narrow column beside its picture, so
 // names broke inside a word (#1322). German has the longest names.
+// Each course gets a voice in the language it teaches, so its spoken games'
+// cards are lit and all of them show.
 for (const course of [
-  { language: "English", pack: PACK },
-  { language: "German", pack: "en-de" },
+  { language: "English", pack: PACK, voice: "ko-KR" },
+  { language: "German", pack: "en-de", voice: "en-US" },
 ]) {
   test(`the ARCADE page's game names in ${course.language} break only between words at 1024x768 and 1280x800`, async ({
     page,
   }) => {
+    await page.context().addInitScript(fakeSpeech, course.voice);
     await page.context().addCookies([
       {
         name: PACK_COOKIE,
@@ -2953,7 +2953,50 @@ for (const course of [
       await expect(page.getByRole("main").getByRole("link")).toHaveCount(
         ARCADE_GAMES.length,
       );
-      expect(await brokenNames(page), `at ${String(size.width)}px`).toEqual([]);
+      expect(
+        await brokenNames(page.getByRole("main").getByRole("link")),
+        `at ${String(size.width)}px`,
+      ).toEqual([]);
+    }
+  });
+}
+
+// The Learn page's ARCADE list put all its games in one row, so names broke
+// inside a word on tablets and desktops (#1337). German has the longest names.
+for (const meta of learnCourses().filter((c) =>
+  [PACK, "en-de"].includes(c.id),
+)) {
+  test(`the Learn page's ARCADE cards in ${meta.target.name} for ${meta.base.name} speakers wrap three across at 820x1180 and four at 1280x800, one width each, names breaking only between words`, async ({
+    page,
+  }) => {
+    const cards = page
+      .getByRole("region", {
+        name: textIn(learnLang(meta))("learn.arcadeHeading"),
+      })
+      .getByRole("link");
+
+    for (const { across, ...size } of [
+      { width: 820, height: 1180, across: 3 },
+      { width: 1280, height: 800, across: 4 },
+    ]) {
+      await page.setViewportSize(size);
+      await page.goto(learnPath(meta));
+      // The page is drawn on the server, so its cards come all at once.
+      await expect(cards.first()).toBeVisible();
+
+      const boxes = await cards.evaluateAll((links) =>
+        links.map((link) => link.getBoundingClientRect()),
+      );
+      const at = `at ${String(size.width)}px`;
+
+      // One row of 66 to 136px cards squeezed the names into narrow strips.
+      expect(new Set(boxes.map((b) => Math.round(b.top))).size, at).toBe(
+        Math.ceil(boxes.length / across),
+      );
+      expect(new Set(boxes.map((b) => Math.round(b.width))).size, at).toBe(1);
+      expect(boxes[0]?.width, at).toBeGreaterThanOrEqual(180);
+      expect(await brokenNames(cards), at).toEqual([]);
+      expect(await scrollsSideways(page)).toBe(false);
     }
   });
 }

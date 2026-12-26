@@ -17,25 +17,30 @@ import l from "./level.module.css";
 
 /**
  * The level check's top bar (board Lv59Kit): BACK on a retake only, the
- * FIND YOUR LEVEL strip, the step (of 4 when `scriptAsked`), and SKIP on a first visit until the
- * result.
+ * FIND YOUR LEVEL strip, the step (one more when `scriptAsked`, and one more
+ * where `topicsFollow`, #1339), and SKIP on a first visit until the result.
+ * DONE shows on a result with no TOPICS YOU KNOW? after it.
  */
 export function LevelBar({
   step,
   scriptAsked,
+  topicsFollow,
   place,
   onSkip,
 }: {
   step: LevelCheckState["step"];
   /** Whether the check opens on CAN YOU READ …?, which counts one more step. */
   scriptAsked: boolean;
+  /** Whether TOPICS YOU KNOW? comes after the result, as the check's last step. */
+  topicsFollow: boolean;
   place: LevelPlace;
   onSkip: () => void;
 }) {
   const t = useTranslations();
 
-  const number = stepNumber(step, scriptAsked);
-  const of = stepCount(scriptAsked);
+  const number = stepNumber(step, scriptAsked, topicsFollow);
+  const of = stepCount(scriptAsked, topicsFollow);
+  const ended = step === "result" || step === "topics";
 
   return (
     <header className={`${n.bar} ${l.bar}`}>
@@ -69,7 +74,7 @@ export function LevelBar({
             </>
           )}
         </span>
-        {place === "first" && number !== null && (
+        {place === "first" && !ended && (
           <Button variant="outlined" className={l.skip} onClick={onSkip}>
             {t("levelCheck.skip")}
           </Button>

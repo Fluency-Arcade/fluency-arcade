@@ -131,6 +131,10 @@ test("the daily, learned then played to the end through misses, is kept for the 
   await expect(
     done.getByRole("link", { name: t("studyMissed", { n: 2 }) }),
   ).toHaveAttribute("href", /^\/study\/session\?missed=[^&]+&from=daily$/);
+  // An account's has the book: the padlock is a guest's (#1339).
+  await expect(
+    done.getByRole("img", { name: en.story.lockedAria }),
+  ).toHaveCount(0);
   // Its BACK is named "Back", not "< BACK", and has focus.
   await expect(
     done.getByRole("button", { name: en.nav.backAria, exact: true }),
