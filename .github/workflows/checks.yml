@@ -1,10 +1,9 @@
+# Not on a push to main: every merge goes through the merge queue, which has run these on the very commit that lands.
 name: Checks
 
 on:
   pull_request:
   merge_group:
-  push:
-    branches: [main]
 
 concurrency:
   group: checks-${{ github.event.pull_request.number || github.ref }}

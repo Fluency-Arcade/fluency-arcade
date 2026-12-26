@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/maltonapps/fluency-arcade/actions/workflows/checks.yml"><img src="https://github.com/maltonapps/fluency-arcade/actions/workflows/checks.yml/badge.svg?branch=main" alt="Checks"></a>
+  <a href="https://github.com/maltonapps/fluency-arcade/actions/workflows/checks.yml"><img src="https://github.com/maltonapps/fluency-arcade/actions/workflows/checks.yml/badge.svg?event=merge_group" alt="Checks"></a>
 </p>
 
 ## What it is
@@ -83,6 +83,8 @@ Run commands from the repo root: its scripts run in every workspace (`pnpm lint`
 **Mobile app builds** (`.github/workflows/mobile-builds.yml`) build the mobile app natively, unsigned, on pull requests that touch `apps/mobile/`, `packages/core/`, `pnpm-lock.yaml` or the workflow itself, as two checks: **iPhone app build** (macOS: `expo prebuild --platform ios`, `pod install` with the pods cached between runs, then a Debug build of the arm64 simulator slice only with `xcodebuild`) and **Android app build** (Ubuntu: `expo prebuild --platform android`, then `./gradlew assembleDebug`). The native folders are generated during the run and never committed. These checks aren't required, so web-only pull requests don't wait on them.
 
 **Mobile app update** (`.github/workflows/mobile-update.yml`) runs on every push to `main`, never on pull requests, and publishes an Expo update to the `production` channel (see **Updates** under Mobile app).
+
+**Checks** (`.github/workflows/checks.yml`) run on every pull request and again in the merge queue, on the very commit that lands, so not on `main` as well.
 
 **Browser tests** (`.github/workflows/browser-tests.yml`) run the E2E tests in `apps/web/e2e/` on every pull request as four checks, each browser split into two shards with Playwright's `--shard`: **Browser tests (desktop Chromium, 1 of 2)**, **Browser tests (desktop Chromium, 2 of 2)**, **Browser tests (phone WebKit, 1 of 2)** and **Browser tests (phone WebKit, 2 of 2)**: Playwright plays a production build as a guest or a signed-in player would, against a throwaway Postgres behind Neon's local HTTP proxy, empty and migrated for each run (ADR 0021). Run them locally with Docker running:
 
