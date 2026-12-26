@@ -451,6 +451,21 @@
     --strip-shadow: 6px;
   }
 
+  /* Game over's button has a long label in some languages (German
+     VOKABELHEFT ÖFFNEN): it wraps between words, not past the strip. */
+  .coach.over.strip .content {
+    min-width: 0;
+  }
+
+  .coach.over.strip .action {
+    max-width: 100%;
+  }
+
+  .coach.over.strip .action > * {
+    text-align: center;
+    white-space: normal;
+  }
+
   /* The hub's strip, in its shell and loaded, is as tall as the guest tip
      with its button under it in every interface language from 360px wide
      (#1134): two lines of text, the gap, the 48px button and the padding
@@ -496,6 +511,14 @@
     padding-inline: 8px;
     text-align: center;
     white-space: normal;
+  }
+
+  /* VOKABELHEFT alone is too wide beside the book: a label that doesn't fit
+     on the book's line goes under it. */
+  .coach.over.strip .action > * {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    justify-content: center;
   }
 }
 

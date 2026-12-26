@@ -1608,6 +1608,69 @@ test("Stik's strip at game over keeps the review list in place, and its SIGN IN 
   expect(await top()).toBe(before);
 });
 
+// German's VOKABELHEFT ÖFFNEN is the longest button on Stik's strip: it pushed the tip past the strip's edge (#1386).
+signedIn(
+  "Stik's tip and its Wordbook button stay inside the strip at game over in German, at 320, 360 and 390",
+  async ({ page }) => {
+    const text = textIn("de");
+
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page
+      .context()
+      .addCookies([
+        { name: PACK_COOKIE, value: "en-de", domain: "localhost", path: "/" },
+      ]);
+    await page.goto("/arcade/gap-guard");
+    const start = page.getByRole("button", { name: text("start") });
+
+    await expectHydrated(start);
+    await start.click();
+    // No answer: every heart breaks, so the tip names a missed word.
+    await expect(async () => {
+      await page.clock.fastForward(1000);
+      await expect(gameOver(page)).toBeVisible({ timeout: 100 });
+    }).toPass({ intervals: [0], timeout: 60_000 });
+
+    const button = page.getByRole("link", {
+      name: text("wordbook.gameOverLink"),
+    });
+
+    // It is out of the accessibility tree until the tip has typed in.
+    await expect(button).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+
+      /** How far the tip, the button and its label run past the strip's padding. */
+      const past = await button.evaluate((link) => {
+        const strip = link.closest("[data-phase]")?.parentElement;
+        const tip = strip?.querySelector("p[aria-hidden]");
+
+        if (!strip || !tip) {
+          throw new Error("No strip with a tip around the button");
+        }
+
+        const style = getComputedStyle(strip);
+        const edge =
+          strip.getBoundingClientRect().right -
+          parseFloat(style.borderRightWidth) -
+          parseFloat(style.paddingRight);
+        const label = document.createRange();
+
+        label.selectNodeContents(link);
+
+        return [tip, link, label].map(
+          (part) => part.getBoundingClientRect().right - edge,
+        );
+      });
+
+      expect(Math.max(...past), `at ${String(width)}`).toBeLessThanOrEqual(0.5);
+      expect(await scrollsSideways(page)).toBe(false);
+    }
+  },
+);
+
 test("no screen scrolls sideways", async ({ page }) => {
   await page.goto("/");
   await expect(
