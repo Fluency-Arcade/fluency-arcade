@@ -97,6 +97,8 @@ function lineWith(
   switch (tip.kind) {
     case "guest":
       return { tip, pose: "wave", text: [t("coach.guest")] };
+    case "firstWords":
+      return { tip, pose: "wave", text: [t("coach.firstWords")] };
     case "welcome":
       return { tip, pose: "wave", text: [t("coach.welcome")] };
     case "missed":

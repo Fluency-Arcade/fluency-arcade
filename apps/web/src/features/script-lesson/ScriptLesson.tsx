@@ -20,6 +20,7 @@ import { DoneStep } from "./DoneStep";
 import { DrillStep } from "./DrillStep";
 import { MeetStep } from "./MeetStep";
 import { ScriptBar } from "./ScriptBar";
+import type { ScriptLeave } from "./scriptLeave";
 import { ToneDrillStep } from "./ToneDrillStep";
 import { TonesStep } from "./TonesStep";
 import { useScriptLesson } from "./useScriptLesson";
@@ -50,7 +51,7 @@ export function ScriptLesson({
   letters: ScriptLetter[];
   tones: ScriptTone[];
   syllables: ToneSyllable[];
-  leave: "/" | "/arcade";
+  leave: ScriptLeave;
 }) {
   const language = pack.meta.target;
   const lesson = useScriptLesson(

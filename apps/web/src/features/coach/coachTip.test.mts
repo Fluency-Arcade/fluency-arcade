@@ -8,7 +8,7 @@ import { describe, it } from "node:test";
 
 import { ARCADE_GAMES } from "@fluency-arcade/core/features/arcade/arcadeGames";
 
-import { BEST_TIP_GAMES, type HubStats, hubTip } from "./coachTip.ts";
+import { BEST_TIP_GAMES, guestTip, type HubStats, hubTip } from "./coachTip.ts";
 
 /** Day 20790 since 1970-01-01, a multiple of 2, 3 and 6. */
 const TODAY = "2026-12-03";
@@ -197,5 +197,23 @@ describe("hubTip", () => {
     const two: HubStats = { ...PLAYED, untried: "gap-guard", best: ALL.best };
 
     assert.notEqual(kind(two, TODAY, 7), kind(two, TOMORROW, 7));
+  });
+});
+
+describe("guestTip", () => {
+  it("waits (null) until the browser's done lessons are known", () => {
+    assert.equal(guestTip({ known: false, done: {} }), null);
+  });
+
+  it("sends a guest with no lesson done in the course to lessons", () => {
+    assert.deepEqual(guestTip({ known: true, done: {} }), {
+      kind: "firstWords",
+    });
+  });
+
+  it("asks a guest to sign in after their first lesson", () => {
+    assert.deepEqual(guestTip({ known: true, done: { food: [1] } }), {
+      kind: "guest",
+    });
   });
 });

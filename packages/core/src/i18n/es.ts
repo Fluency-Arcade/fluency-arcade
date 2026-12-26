@@ -537,6 +537,7 @@ export const es = {
     guest: "Inicia sesión y guardaré tus estadísticas.",
     signIn: "INICIAR SESIÓN",
     welcome: "Aprende palabras y empezaré tus estadísticas.",
+    firstWords: "Aprende tus cinco primeras palabras.",
     play: "JUGAR",
     missed: "Has fallado {word} {n} veces esta semana.",
     missedOnce: "Has fallado {word} una vez esta semana.",
