@@ -112,7 +112,7 @@ export function TopicsScreen({ pack }: { pack: PackShell }) {
 }
 
 const styles = StyleSheet.create({
-  // Clear of the title strip's shadow.
+  // Clear of the title's shadow.
   scroll: { marginTop: 8 },
   tiles: {
     flexDirection: "row",
