@@ -12488,7 +12488,7 @@
     "wordType": "adjective",
     "target": "기쁘다",
     "base": [
-      "happy",
+      "happy (glad)",
       "glad",
       "joyful",
       "pleased"
@@ -13245,5 +13245,223 @@
     "target": "직진하다",
     "base": ["to go straight", "to go straight ahead"],
     "tier": 2
+  },
+  {
+    "id": "일하다.work",
+    "kind": "word",
+    "target": "일하다",
+    "base": ["to work"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "공부하다.study",
+    "kind": "word",
+    "target": "공부하다",
+    "base": ["to study"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "요리하다.cook",
+    "kind": "word",
+    "target": "요리하다",
+    "base": ["to cook"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "verb"
+  },
+  {
+    "id": "청소하다.clean",
+    "kind": "word",
+    "target": "청소하다",
+    "base": ["to clean", "to tidy up"],
+    "tier": 1,
+    "topics": ["home"],
+    "wordType": "verb"
+  },
+  {
+    "id": "운동하다.exercise",
+    "kind": "word",
+    "target": "운동하다",
+    "base": ["to exercise", "to work out"],
+    "tier": 1,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "시작하다.start",
+    "kind": "word",
+    "target": "시작하다",
+    "base": ["to start", "to begin"],
+    "tier": 1,
+    "wordType": "verb"
+  },
+  {
+    "id": "도착하다.arrive",
+    "kind": "word",
+    "target": "도착하다",
+    "base": ["to arrive"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "전화하다.phone",
+    "kind": "word",
+    "target": "전화하다",
+    "base": ["to phone", "to call (on the phone)"],
+    "tier": 1,
+    "wordType": "verb"
+  },
+  {
+    "id": "모르다.not-know",
+    "kind": "word",
+    "target": "모르다",
+    "base": ["to not know", "not to know"],
+    "tier": 1,
+    "wordType": "verb"
+  },
+  {
+    "id": "생각하다.think",
+    "kind": "word",
+    "target": "생각하다",
+    "base": ["to think", "to think about"],
+    "tier": 1,
+    "wordType": "verb"
+  },
+  {
+    "id": "넣다.put-in",
+    "kind": "word",
+    "target": "넣다",
+    "base": ["to put in", "to insert", "to add in"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "넓다.spacious",
+    "kind": "word",
+    "target": "넓다",
+    "base": ["spacious", "wide"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "좁다.narrow",
+    "kind": "word",
+    "target": "좁다",
+    "base": ["narrow", "cramped"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "덥다.hot-weather",
+    "kind": "word",
+    "target": "덥다",
+    "base": ["hot (weather)"],
+    "tier": 1,
+    "topics": ["nature"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "차갑다.cold-touch",
+    "kind": "word",
+    "target": "차갑다",
+    "base": ["cold (to the touch)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "낮다.low",
+    "kind": "word",
+    "target": "낮다",
+    "base": ["low (not high)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "가볍다.light-weight",
+    "kind": "word",
+    "target": "가볍다",
+    "base": ["light (not heavy)"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "행복하다.happy-content",
+    "kind": "word",
+    "target": "행복하다",
+    "base": ["happy (content with life)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "친절하다.kind",
+    "kind": "word",
+    "target": "친절하다",
+    "base": ["kind", "friendly (kind)"],
+    "tier": 2,
+    "topics": ["people"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "항상.always",
+    "kind": "word",
+    "target": "항상",
+    "base": ["always"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "자주.often",
+    "kind": "word",
+    "target": "자주",
+    "base": ["often"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "다시.again",
+    "kind": "word",
+    "target": "다시",
+    "base": ["again"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "아직.still",
+    "kind": "word",
+    "target": "아직",
+    "base": ["still", "not yet"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "빨리.quickly",
+    "kind": "word",
+    "target": "빨리",
+    "base": ["quickly", "fast (adverb)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "같이.together",
+    "kind": "word",
+    "target": "같이",
+    "base": ["together", "along with"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "혼자.alone",
+    "kind": "word",
+    "target": "혼자",
+    "base": ["alone", "by oneself"],
+    "tier": 1,
+    "wordType": "other"
   }
 ]

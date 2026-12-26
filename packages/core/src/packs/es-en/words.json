@@ -10023,5 +10023,183 @@
     "tier": 3,
     "topics": ["travel"],
     "wordType": "noun"
+  },
+  {
+    "id": "siempre.always",
+    "kind": "word",
+    "target": "siempre",
+    "base": ["always"],
+    "tier": 1,
+    "everyday": true,
+    "wordType": "other"
+  },
+  {
+    "id": "ahora.now",
+    "kind": "word",
+    "target": "ahora",
+    "base": ["now"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "también.also",
+    "kind": "word",
+    "target": "también",
+    "base": ["also", "too"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "además.besides",
+    "kind": "word",
+    "target": "además",
+    "base": ["besides", "also (in addition)", "what is more"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "pero.but",
+    "kind": "word",
+    "target": "pero",
+    "base": ["but"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "porque.because",
+    "kind": "word",
+    "target": "porque",
+    "base": ["because"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "muy.very",
+    "kind": "word",
+    "target": "muy",
+    "base": ["very"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "ya.already",
+    "kind": "word",
+    "target": "ya",
+    "base": ["already"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "casi.almost",
+    "kind": "word",
+    "target": "casi",
+    "base": ["almost", "nearly"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "hoy.today",
+    "kind": "word",
+    "target": "hoy",
+    "base": ["today"],
+    "tier": 1,
+    "everyday": true,
+    "wordType": "other"
+  },
+  {
+    "id": "ayer.yesterday",
+    "kind": "word",
+    "target": "ayer",
+    "base": ["yesterday"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "mañana.tomorrow",
+    "kind": "word",
+    "target": "mañana",
+    "base": ["tomorrow"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "a-veces.sometimes",
+    "kind": "word",
+    "target": "a veces",
+    "base": ["sometimes"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "antes.before",
+    "kind": "word",
+    "target": "antes",
+    "base": ["before (earlier)", "earlier", "beforehand"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "después.afterwards",
+    "kind": "word",
+    "target": "después",
+    "base": ["afterwards", "after", "later"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "allí.there",
+    "kind": "word",
+    "target": "allí",
+    "base": ["there"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "con.with",
+    "kind": "word",
+    "target": "con",
+    "base": ["with"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "sin.without",
+    "kind": "word",
+    "target": "sin",
+    "base": ["without"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "bien.well",
+    "kind": "word",
+    "target": "bien",
+    "base": ["well", "fine (in a good way)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "quizás.maybe",
+    "kind": "word",
+    "target": "quizás",
+    "base": ["maybe", "perhaps"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "entonces.then",
+    "kind": "word",
+    "target": "entonces",
+    "base": ["then (in that case)", "so (then)"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "tarde.late",
+    "kind": "word",
+    "target": "tarde",
+    "base": ["late"],
+    "tier": 1,
+    "wordType": "other"
   }
 ]

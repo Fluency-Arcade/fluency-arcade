@@ -4935,7 +4935,7 @@
     "id": "zmiana.change",
     "kind": "word",
     "target": "zmiana",
-    "base": ["change", "shift"],
+    "base": ["change (alteration)", "shift"],
     "tier": 2,
     "wordType": "noun"
   },
@@ -9461,5 +9461,95 @@
     "tier": 2,
     "topics": ["food"],
     "wordType": "other"
+  },
+  {
+    "id": "kasa.checkout",
+    "kind": "word",
+    "target": "kasa",
+    "base": ["checkout", "till"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "reszta.change-money-back",
+    "kind": "word",
+    "target": "reszta",
+    "base": ["change (money back)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "promocja.special-offer",
+    "kind": "word",
+    "target": "promocja",
+    "base": ["special offer", "promotion (sale price)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "gardło.throat",
+    "kind": "word",
+    "target": "gardło",
+    "base": ["throat"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "lekarstwo.medicine",
+    "kind": "word",
+    "target": "lekarstwo",
+    "base": ["medicine (a drug)", "medication"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "bagaż.luggage",
+    "kind": "word",
+    "target": "bagaż",
+    "base": ["luggage", "baggage"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "kolejka.queue",
+    "kind": "word",
+    "target": "kolejka",
+    "base": ["queue (of people)", "line (of people)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "koszyk.basket",
+    "kind": "word",
+    "target": "koszyk",
+    "base": ["shopping basket", "basket"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "wyprzedaż.clearance-sale",
+    "kind": "word",
+    "target": "wyprzedaż",
+    "base": ["clearance sale", "sale (reduced prices)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "przymierzalnia.fitting-room",
+    "kind": "word",
+    "target": "przymierzalnia",
+    "base": ["fitting room", "changing room (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
   }
 ]

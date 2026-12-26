@@ -148,7 +148,7 @@ const packs = [
     matching: esMatching,
     feminine: ES,
     masculineEnding: /o$/,
-    notAdjectives: ["temprano"],
+    notAdjectives: ["temprano", "pero"],
   },
   {
     name: "fr-en",

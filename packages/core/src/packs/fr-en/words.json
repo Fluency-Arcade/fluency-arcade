@@ -9790,5 +9790,140 @@
     "tier": 3,
     "topics": ["travel"],
     "wordType": "verb"
+  },
+  {
+    "id": "le-collègue.colleague",
+    "kind": "word",
+    "target": "le collègue",
+    "base": ["colleague", "coworker"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-salaire.salary",
+    "kind": "word",
+    "target": "le salaire",
+    "base": ["salary", "wage"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "embaucher.to-hire",
+    "kind": "word",
+    "target": "embaucher",
+    "base": ["to hire (an employee)", "to take on (an employee)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "démissionner.to-resign",
+    "kind": "word",
+    "target": "démissionner",
+    "base": ["to resign", "to quit (a job)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "l'entretien-d'embauche.job-interview",
+    "kind": "word",
+    "target": "l'entretien d'embauche",
+    "base": ["job interview"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-caisse.checkout",
+    "kind": "word",
+    "target": "la caisse",
+    "base": ["checkout", "till", "cash desk"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "les-soldes.the-sales",
+    "kind": "word",
+    "target": "les soldes",
+    "base": ["the sales (reduced prices)", "sales (reduced prices)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-vendeur.shop-assistant",
+    "kind": "word",
+    "target": "le vendeur",
+    "base": ["shop assistant (man)", "salesman"],
+    "tier": 2,
+    "topics": ["work", "shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-panier.basket",
+    "kind": "word",
+    "target": "le panier",
+    "base": ["basket", "shopping basket"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-file-d'attente.queue",
+    "kind": "word",
+    "target": "la file d'attente",
+    "base": ["queue (of people)", "line (of people)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-cabine-d'essayage.fitting-room",
+    "kind": "word",
+    "target": "la cabine d'essayage",
+    "base": ["fitting room", "changing room (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'augmentation.pay-rise",
+    "kind": "word",
+    "target": "l'augmentation",
+    "base": ["pay rise", "raise (in pay)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "licencier.to-dismiss",
+    "kind": "word",
+    "target": "licencier",
+    "base": ["to dismiss (from a job)", "to lay off", "to make redundant"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "verb"
+  },
+  {
+    "id": "l'étiquette.price-tag",
+    "kind": "word",
+    "target": "l'étiquette",
+    "base": ["price tag", "label (on an item)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-chômage.unemployment",
+    "kind": "word",
+    "target": "le chômage",
+    "base": ["unemployment"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
   }
 ]
