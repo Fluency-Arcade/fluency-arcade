@@ -2,15 +2,12 @@
 # `--shard`, one check per shard. Each job starts its own throwaway
 # Postgres behind Neon's local HTTP proxy, migrates it and throws it away with the job: nothing
 # here talks to Neon's cloud. No retries: a flaky test is fixed or removed (docs/standards/testing.md §9).
-# A push to main runs no tests: it only saves the browsers' cache, as a run restores caches only from
-# its own ref and the default branch's (#1260).
+# The browsers run in Playwright's own Docker image, which has them and their system libraries.
 name: Browser tests
 
 on:
   pull_request:
   merge_group:
-  push:
-    branches: [main]
 
 concurrency:
   group: browser-tests-${{ github.event.pull_request.number || github.ref }}
@@ -20,41 +17,8 @@ permissions:
   contents: read
 
 jobs:
-  browser-cache:
-    name: Browser cache (${{ matrix.browser }})
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, webkit]
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: ./.github/actions/setup
-
-      - name: Playwright version
-        id: playwright
-        run: echo "version=$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      # Same path and key as the tests below. On a miss the action saves the cache when the job ends.
-      - name: Cache the browser
-        id: browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ matrix.browser }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-          lookup-only: true
-
-      - name: Install the browser
-        if: steps.browsers.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm --filter @fluency-arcade/web exec playwright install ${{ matrix.browser }}
-
   browser-tests:
     name: Browser tests (${{ matrix.label }}, ${{ matrix.shard }} of ${{ matrix.total }})
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -66,43 +30,41 @@ jobs:
         project: [desktop, phone]
         include:
           - project: desktop
-            browser: chromium
             label: desktop Chromium
           - project: phone
-            browser: webkit
             label: phone WebKit
     steps:
       - uses: actions/checkout@v5
 
       - uses: ./.github/actions/setup
 
-      - name: Playwright version
-        id: playwright
-        run: echo "version=$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache the browser
-        id: browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ matrix.browser }}-${{ runner.os }}-${{ steps.playwright.outputs.version }}
-
-      - name: Install the browser
-        if: steps.browsers.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: pnpm --filter @fluency-arcade/web exec playwright install --with-deps ${{ matrix.browser }}
-
-      # The browser comes from the cache; its system libraries don't.
-      - name: Install the browser's system libraries
-        if: steps.browsers.outputs.cache-hit == 'true'
-        timeout-minutes: 10
-        run: pnpm --filter @fluency-arcade/web exec playwright install-deps ${{ matrix.browser }}
+      # Playwright's documented remote setup (https://playwright.dev/docs/docker#remote-connection): the tests,
+      # the app and the database stay on the runner. The image's version is the installed Playwright's.
+      - name: Start the browsers
+        run: |
+          image="mcr.microsoft.com/playwright:v$(pnpm --filter @fluency-arcade/web exec playwright --version | awk '{print $2}')-resolute"
+          if ! timeout 180 docker pull --quiet "$image"; then
+            echo "::error::Couldn't download $image within 3 minutes: Microsoft's registry is slow or down, or has no image for this version."
+            exit 1
+          fi
+          if ! docker run --detach --init --ipc=host --network host --name browsers \
+            --volume "$PWD:$PWD" --workdir "$PWD/apps/web" \
+            "$image" node_modules/.bin/playwright run-server --port 3300 --host 127.0.0.1; then
+            echo "::error::Docker couldn't start the browsers' container from $image."
+            exit 1
+          fi
+          if ! timeout 60 sh -c 'until docker logs browsers 2>&1 | grep -q "Listening on"; do sleep 1; done'; then
+            docker logs browsers
+            echo "::error::Playwright's browser server didn't start within a minute."
+            exit 1
+          fi
 
       - name: Browser tests
         run: pnpm test:e2e --project=${{ matrix.project }} --shard=${{ matrix.shard }}/${{ matrix.total }}
-        # A placeholder, not a secret: Better Auth wants a non-default secret, and the signed-in tests sign
-        # their test players' session cookies with it (ADR 0021).
         env:
+          PW_TEST_CONNECT_WS_ENDPOINT: ws://127.0.0.1:3300/
+          # A placeholder, not a secret: Better Auth wants a non-default secret, and the signed-in tests sign
+          # their test players' session cookies with it (ADR 0021).
           BETTER_AUTH_SECRET: ci-placeholder-not-a-secret-0123456789abcdef
 
       - name: Upload traces
