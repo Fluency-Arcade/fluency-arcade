@@ -4,7 +4,11 @@
  * five words to everyone.
  */
 import { WORD_LESSON } from "../../config/game.ts";
-import { sameAnswer } from "../../game/minigames/shared/sameAnswer.ts";
+import {
+  type AnswerKeys,
+  answerKeys,
+  shareAnswer,
+} from "../../game/minigames/shared/sameAnswer.ts";
 import {
   offeredTopics,
   topicWords,
@@ -15,7 +19,7 @@ import type { LanguagePack, WordItem } from "../../packs/types.ts";
 /**
  * The topic's word lessons, in order: its askable words, lowest tier first
  * and then in pack order, five at a time. Two words that are the same answer
- * (`sameAnswer`) never share a lesson: the later one waits for the next. A
+ * (`shareAnswer`) never share a lesson: the later one waits for the next. A
  * lesson left short at the end is filled with the topic's last words, so it
  * is the final five when the count isn't a multiple of five; one that can't
  * be filled is left out, and a topic with fewer than five words has none.
@@ -24,9 +28,18 @@ export function topicLessons(pack: LanguagePack, topic: Topic): WordItem[][] {
   // A copy, sorted: `toSorted` isn't in Hermes. The sort keeps pack order within a tier.
   const words = [...topicWords(pack, topic)].sort((a, b) => a.tier - b.tier);
   const place = new Map(words.map((w, i) => [w, i]));
+  // Each word normalised once, not for every pair: pairs held the app's topics screen for a second (#1342).
+  const keys = new Map<WordItem, AnswerKeys>(
+    words.map((w) => [w, answerKeys(pack, w)]),
+  );
+  const same = (a: WordItem, b: WordItem) => {
+    const [x, y] = [keys.get(a), keys.get(b)];
+
+    return x != null && y != null && shareAnswer(x, y);
+  };
   const fits = (lesson: readonly WordItem[], word: WordItem) =>
     lesson.length < WORD_LESSON.words &&
-    !lesson.some((w) => w === word || sameAnswer(pack, w, word));
+    !lesson.some((w) => w === word || same(w, word));
   const lessons: WordItem[][] = [];
   let waiting = words;
 
