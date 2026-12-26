@@ -7,12 +7,11 @@ import type {
   StoryRead,
 } from "@fluency-arcade/core/features/story/storyRead";
 import { clearedDifficulty } from "@fluency-arcade/core/features/story/storyRecord";
-import { loadScenes } from "@fluency-arcade/core/packs/index";
+import { loadScenes, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import type { Scene } from "@fluency-arcade/core/packs/types";
 import { and, eq } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { readWordNotes } from "../../../../server/data/notes";
 import { getDb } from "../../../../server/db";
 import { duel } from "../../../../server/schema";
 
@@ -86,7 +85,7 @@ export async function readStory(
   const scenes = await loadScenes(packId);
   const [cleared, notes] = await Promise.all([
     readStoryProgress(userId, packId, scenes),
-    readWordNotes(packId),
+    loadWordNotes(packId),
   ]);
   const words = new Set(scenes.flatMap(sceneWordIds));
 

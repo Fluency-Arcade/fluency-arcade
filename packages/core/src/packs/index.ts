@@ -37,6 +37,7 @@ import type {
   ScriptLetter,
   ScriptTones,
   WordItem,
+  WordNote,
 } from "./types.ts";
 import zhEnFeedback from "./zh-en/feedback.json" with { type: "json" };
 import zhEnMatching from "./zh-en/matching.json" with { type: "json" };
@@ -59,6 +60,8 @@ import { spellNumber as spellChinese } from "./zh-en/numberWords.ts";
 export type PackEntry = {
   shell: PackShell;
   loadContent: () => Promise<PackContent>;
+  /** The pack's word notes (`<id>/notes.json`), said by Stik and shown on a flashcard and in a word lesson; a pack without any has none. */
+  loadNotes?: () => Promise<WordNote[]>;
   /** Story mode's scenes (`<id>/scenes.json`, #594); a pack without any has none. */
   loadScenes?: () => Promise<Scene[]>;
   /** The level check's made-up words (`<id>/madeUp.json`, #769); a pack without any has no level check. */
@@ -79,6 +82,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: koEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./ko-en/content.ts")).content,
+    loadNotes: async () => (await import("./ko-en/notes.ts")).notes,
     loadScenes: async () => (await import("./ko-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ko-en/story.ts")).story.madeUp,
     loadScriptLetters: async () =>
@@ -92,6 +96,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: esEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./es-en/content.ts")).content,
+    loadNotes: async () => (await import("./es-en/notes.ts")).notes,
     loadScenes: async () => (await import("./es-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./es-en/madeUp.ts")).madeUp,
     spellNumber: spellSpanish,
@@ -103,6 +108,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: frEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./fr-en/content.ts")).content,
+    loadNotes: async () => (await import("./fr-en/notes.ts")).notes,
     loadScenes: async () => (await import("./fr-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./fr-en/madeUp.ts")).madeUp,
     spellNumber: spellFrench,
@@ -114,6 +120,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: plEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./pl-en/content.ts")).content,
+    loadNotes: async () => (await import("./pl-en/notes.ts")).notes,
     loadScenes: async () => (await import("./pl-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./pl-en/madeUp.ts")).madeUp,
     spellNumber: spellPolish,
@@ -125,6 +132,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: jaEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./ja-en/content.ts")).content,
+    loadNotes: async () => (await import("./ja-en/notes.ts")).notes,
     loadScenes: async () => (await import("./ja-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./ja-en/madeUp.ts")).madeUp,
     loadScriptLetters: async () =>
@@ -138,6 +146,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: zhEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./zh-en/content.ts")).content,
+    loadNotes: async () => (await import("./zh-en/notes.ts")).notes,
     loadScenes: async () => (await import("./zh-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./zh-en/madeUp.ts")).madeUp,
     loadScriptLetters: async () =>
@@ -153,6 +162,7 @@ const PACKS: Record<string, PackEntry> = {
       matching: deEnMatching as MatchingSettings,
     },
     loadContent: async () => (await import("./de-en/content.ts")).content,
+    loadNotes: async () => (await import("./de-en/notes.ts")).notes,
     loadScenes: async () => (await import("./de-en/story.ts")).story.scenes,
     loadMadeUp: async () => (await import("./de-en/madeUp.ts")).madeUp,
     spellNumber: spellGerman,
@@ -181,6 +191,15 @@ function packEntry(id: string): PackEntry {
   }
 
   return entry;
+}
+
+/** The pack's word notes by item id; empty for a pack without any. Throws for an unknown id. */
+export async function loadWordNotes(
+  id: string,
+): Promise<ReadonlyMap<string, string>> {
+  const notes = (await packEntry(id).loadNotes?.()) ?? [];
+
+  return new Map(notes.map((n) => [n.itemId, n.note]));
 }
 
 /** The pack's story mode scenes, in order; none for a pack without any. Throws for an unknown id. */

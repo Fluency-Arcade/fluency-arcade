@@ -4,7 +4,7 @@ import { COACH } from "@fluency-arcade/core/config/game";
 import { arcadeMinigamesDealt } from "@fluency-arcade/core/features/arcade/arcadeGames";
 import { utcDay } from "@fluency-arcade/core/features/daily/daily";
 import type { MinigameId } from "@fluency-arcade/core/game/minigames/shared/ids";
-import { loadPack } from "@fluency-arcade/core/packs/index";
+import { loadPack, loadWordNotes } from "@fluency-arcade/core/packs/index";
 import {
   and,
   count,
@@ -34,7 +34,6 @@ import {
 } from "@/features/hub/hubRules";
 
 import { BESTS_TAG } from "../../../../server/data/bests";
-import { readWordNotes } from "../../../../server/data/notes";
 import { getDb } from "../../../../server/db";
 import {
   bestScore,
@@ -265,7 +264,7 @@ export async function loadHubTip(
 
   const [stats, notes] = await Promise.all([
     hubStats(userId, packId),
-    readWordNotes(packId),
+    loadWordNotes(packId),
   ]);
 
   return hubTip(stats, today, notes, rotationSeed(userId));

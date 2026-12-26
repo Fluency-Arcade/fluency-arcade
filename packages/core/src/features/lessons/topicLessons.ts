@@ -59,6 +59,22 @@ export function topicLessons(pack: LanguagePack, topic: Topic): WordItem[][] {
   return lessons;
 }
 
+/** The topics a pack offers, in their order, each with how many word lessons it has: the topics screen's tiles. */
+export const topicCounts = (
+  pack: LanguagePack,
+): { topic: Topic; lessons: number }[] =>
+  offeredTopics(pack, "words").map((topic) => ({
+    topic,
+    lessons: topicLessons(pack, topic).length,
+  }));
+
+/** A topic's word lessons, in order; none for a topic the pack doesn't offer. */
+export const offeredLessons = (
+  pack: LanguagePack,
+  topic: Topic,
+): WordItem[][] =>
+  offeredTopics(pack, "words").includes(topic) ? topicLessons(pack, topic) : [];
+
 /** The meanings MEET 5 WORDS shows for a word: its main one and the next two. The rest are other ways to type the same answers. */
 export const lessonMeanings = (word: WordItem): string[] =>
   word.base.slice(0, WORD_LESSON.meaningsShown);
