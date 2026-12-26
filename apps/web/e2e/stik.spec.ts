@@ -62,7 +62,7 @@ test("on a desktop the hub's bubble is as wide as its tip and button, from the f
   const done = await region.boundingBox();
   const row = await region.locator("..").boundingBox();
   const button = await region
-    .getByRole("button", { name: en.coach.signIn })
+    .getByRole("link", { name: en.lessons.title })
     .boundingBox();
 
   expect(done?.width).toBe(typing?.width);

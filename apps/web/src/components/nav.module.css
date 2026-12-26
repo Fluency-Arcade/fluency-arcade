@@ -797,6 +797,10 @@
   font-weight: 700;
   letter-spacing: min(calc(3.2px * var(--s)), 0.118em);
   white-space: nowrap;
+
+  /* Linux browsers round each letter's width to a whole pixel, up to 9% wider
+     than the share allows; this keeps the letters' true widths. */
+  text-rendering: geometricprecision;
 }
 
 /* The interface languages with a longer name than WORDBOOK get a smaller
@@ -837,9 +841,10 @@
   }
 
   /* The study hub's rows sit under the top bar: the hub's coach strip is
-     as tall as its tip here, so there is no fixed place to match. */
-  .hubRoomAbove,
-  .hubRoomBelow {
+     as tall as its tip here, so there is no fixed place to match. Under
+     .hubMain to beat .coach's own display, whichever file loads last. */
+  .hubMain .hubRoomAbove,
+  .hubMain .hubRoomBelow {
     display: none;
   }
 
