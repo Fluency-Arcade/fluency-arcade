@@ -397,9 +397,7 @@ export const es = {
     noVoice: "Este dispositivo no tiene voz en {language}.",
     needsSound: "Necesita sonido",
     best: "MEJOR",
-    bestWpm: "MEJOR PPM",
     bestUnit: "PPM",
-    play: "JUGAR",
     keys: "<k>1–7</k> abren un juego · <k>← → ↑ ↓</k> mover · <k>ENTER</k> lo abre.",
   },
   readyChips: {

@@ -36,6 +36,9 @@ export const colors = {
   strip: "#efe6f2",
   /** A language tile that isn't picked. */
   tile: "#332c4e",
+  /** An ARCADE tile's edge, its chip's and its badge's, and the tile's shadow (`arcade.module.css`). */
+  tileEdge: "#5a4f78",
+  tileShadow: "#1b1630",
   /** The dark grid's lines over the screen colour. */
   gridLine: "rgba(255, 255, 255, 0.05)",
   shadow: "#000",
