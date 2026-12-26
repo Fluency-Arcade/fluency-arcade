@@ -159,7 +159,7 @@ export const en = {
     /** The link to take the check again. */
     findMyLevel: "FIND MY LEVEL",
   },
-  /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check. */
+  /** The script lesson at `/read` (#995, round 71 option D), opened by NOT YET on the level check and by the topics screen's first tile (#1343). */
   script: {
     pageTitle: "Learn to read",
     group: "GROUP {n} OF {of}",
@@ -681,6 +681,8 @@ export const en = {
     guest: "Sign in and I'll keep your stats.",
     signIn: "SIGN IN",
     welcome: "Learn a few words and I'll start your stats.",
+    /** To a guest with no lesson done in the course (#1343): no stats promised, as a guest keeps none. */
+    firstWords: "Learn your first five words.",
     play: "PLAY",
     missed: "You've missed {word} {n} times this week.",
     missedOnce: "You've missed {word} once this week.",

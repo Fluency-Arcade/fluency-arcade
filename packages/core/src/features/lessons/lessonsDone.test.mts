@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  anyLessonDone,
   doneIn,
   lessonsDoneKey,
   lessonSquares,
@@ -118,5 +119,16 @@ describe("the storage key", () => {
     assert.equal(lessonsDoneKey("ko-en"), "word-duel:lessons:ko-en");
     assert.notEqual(lessonsDoneKey("ja-en"), lessonsDoneKey("ko-en"));
     assert.equal(lessonsDoneKey.length, 1);
+  });
+});
+
+describe("whether any lesson is done", () => {
+  it("is false with none kept, and with a topic kept empty", () => {
+    assert.equal(anyLessonDone({}), false);
+    assert.equal(anyLessonDone({ food: [] }), false);
+  });
+
+  it("is true once one lesson of any topic is done", () => {
+    assert.equal(anyLessonDone({ food: [], travel: [2] }), true);
   });
 });

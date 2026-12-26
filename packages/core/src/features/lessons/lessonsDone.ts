@@ -61,6 +61,10 @@ export function withLessonDone(
   };
 }
 
+/** Whether any lesson of any topic is done: false for a player new to the pack's lessons. */
+export const anyLessonDone = (done: LessonsDone): boolean =>
+  Object.values(done).some((numbers) => numbers.length > 0);
+
 /** How many of a topic's `count` lessons are done; stored numbers past them (the topic's words changed) don't count. */
 export const doneIn = (
   done: readonly number[] | undefined,

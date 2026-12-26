@@ -541,6 +541,7 @@ export const zh = {
     guest: "登录后我会帮你记录成绩。",
     signIn: "登录",
     welcome: "学几个单词，我就开始记录你的成绩。",
+    firstWords: "来学你的前五个单词吧。",
     play: "开始玩",
     missed: "这周你已经答错 {word} {n} 次了。",
     missedOnce: "这周你答错过 {word} 一次。",

@@ -542,6 +542,7 @@ export const de = {
     guest: "Melde dich an, dann merke ich mir deine Statistik.",
     signIn: "ANMELDEN",
     welcome: "Lerne ein paar Wörter, dann starte ich deine Statistik.",
+    firstWords: "Lerne deine ersten fünf Wörter.",
     play: "SPIELEN",
     missed: "Du hast {word} diese Woche {n} Mal verpasst.",
     missedOnce: "Du hast {word} diese Woche einmal verpasst.",

@@ -8,12 +8,13 @@ import { useTranslations } from "next-intl";
 import { type ReactNode, useLayoutEffect, useState } from "react";
 
 import { useSoloSettings } from "@/features/arcade/soloSettings";
-import type { CoachTip } from "@/features/coach/coachTip";
+import { type CoachTip, guestTip } from "@/features/coach/coachTip";
 import type { Translator } from "@/i18n/translator";
 
 import { useMenuScreen } from "../../components/MenuScreen";
 import { Button, buttonClass } from "../../components/ui/Button";
 import { CoachBubble } from "../coach/CoachBubble";
+import { useLessonsDone } from "../lessons/useLessonsDone";
 import { lineFor, reserveFor } from "./hubCoachLine";
 
 import c from "../coach/coach.module.css";
@@ -81,7 +82,8 @@ function tipAction(
     // "Can you beat it?": that game, at its ready screen.
     case "best":
       return link(gameHref(tip.minigameId), t("coach.play"));
-    // Word lessons show a word before a game asks it (#1325).
+    // Word lessons show a word before a game asks it (#1325, a guest's #1343).
+    case "firstWords":
     case "welcome":
       return link("/study/lessons", t("lessons.title"));
     case "slow":
@@ -99,7 +101,7 @@ function tipAction(
 export function HubCoach({
   tip,
 }: {
-  /** Read with the page, from the account's stats (or the guest tip). */
+  /** Read with the page, from the account's stats (or the guest tip, chosen here). */
   tip: CoachTip;
 }) {
   const t = useTranslations();
@@ -113,10 +115,15 @@ export function HubCoach({
   // The hub is kept (hidden) while the practice duel it opened plays: come
   // back to it with the chooser closed.
   useLayoutEffect(() => () => setPractising(false), []);
-  const line = lineFor(tip, content, t);
+  // A guest's tip is chosen here, from the lessons this browser has done
+  // in the course (#1343); Stik waits until they are known.
+  const lessons = useLessonsDone(shell.meta.id);
+  const mine = tip.kind === "guest" ? guestTip(lessons) : tip;
+  const line = mine && lineFor(mine, content, t);
   // A word tip waits for the pack's words; until then its strip and button
   // are laid out unseen with a stand-in word, so nothing moves when it comes.
-  const shown = line ?? reserveFor(tip, shell, t);
+  // A guest's waits as the new guest's line, the usual one.
+  const shown = line ?? reserveFor(mine ?? { kind: "firstWords" }, shell, t);
   const action = tipAction(shown?.tip, t, {
     signIn: openSignIn,
     practise: () => setPractising(true),
