@@ -7,6 +7,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
 import { LangSpan } from "@/components/LangSpan";
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
 import { FeedbackBand } from "../duel/FeedbackBand";
 import { Sign } from "./Sign";
@@ -162,14 +163,7 @@ export function RoadScene({
         <Rider ride={rideOf(state)} fxKey={fxKey} />
         <OutcomeCard state={state} />
         <div className={game.countdownLive} role="status" aria-live="assertive">
-          {phase === "countdown" && (
-            <span
-              key={count}
-              className={`${count > 0 ? game.countNumber : game.countGo} ${r.count}`}
-            >
-              {count > 0 ? count : t("countdownGo")}
-            </span>
-          )}
+          {phase === "countdown" && <ArcadeCountdown count={count} />}
         </div>
         {/* The card names a right or wrong sign; the band is for the stage it clears. */}
         <div className={r.band}>

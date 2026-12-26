@@ -3,6 +3,7 @@
 import { avalancheView } from "@fluency-arcade/core/game/minigames/typing-race/avalancheView";
 import { answerLang } from "@fluency-arcade/core/game/types";
 
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 import { DuelModeBar } from "@/features/duel/DuelModeBar";
 import { KeyboardTip } from "@/features/duel/KeyboardTip.tsx";
 import { ReadyLayer } from "@/features/duel/ReadyStart";
@@ -71,7 +72,18 @@ export function RaceScreen({
               now={now}
               secondsSurvived={secondsSurvived}
             />
-            <AvalancheScene {...avalanche} still={phase !== "playing"} />
+            <AvalancheScene {...avalanche} still={phase !== "playing"}>
+              {/* 3 · 2 · 1 over the mountain, as in every arcade game. */}
+              <div
+                className={styles.countdownLive}
+                role="status"
+                aria-live="assertive"
+              >
+                {phase === "countdown" && (
+                  <ArcadeCountdown count={state.count} />
+                )}
+              </div>
+            </AvalancheScene>
           </>
         )}
         {phase === "idle" ? (

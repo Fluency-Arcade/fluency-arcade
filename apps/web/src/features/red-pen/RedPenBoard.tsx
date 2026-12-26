@@ -6,6 +6,8 @@ import { missesOf } from "@fluency-arcade/core/game/duel";
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
+
 import { LangSpan } from "../../components/LangSpan";
 import { PenTiles } from "./PenTiles";
 
@@ -98,14 +100,7 @@ export function RedPenBoard({
       />
       {missed && <span key={fxKey} className={p.dust} aria-hidden="true" />}
       <div className={game.countdownLive} role="status" aria-live="assertive">
-        {phase === "countdown" && (
-          <span
-            key={count}
-            className={`${count > 0 ? game.countNumber : game.countGo} ${p.count}`}
-          >
-            {count > 0 ? count : t("countdownGo")}
-          </span>
-        )}
+        {phase === "countdown" && <ArcadeCountdown count={count} />}
       </div>
       <span className={p.tray} aria-hidden="true" />
     </div>

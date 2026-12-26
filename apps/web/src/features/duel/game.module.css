@@ -646,6 +646,35 @@
   box-shadow: 6px 6px 0 var(--ink);
 }
 
+/* An arcade game's countdown (round 77): the gold box in every game, numbers
+   too, centred over the scene it is put in. */
+.arcadeCount {
+  position: absolute;
+  inset: 0;
+  z-index: 13;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* As wide as the widest digit and its letter spacing, so the box keeps its
+   width from 3 to 1. */
+.arcadeNumber {
+  box-sizing: content-box;
+  min-width: calc(0.61em + 6px * var(--s));
+  text-align: center;
+}
+
+/* GO is a word (Polish START!): smaller than the numbers, in a box as tall
+   as theirs, so the longest language's fits the narrowest phone's scene. */
+.arcadeGo {
+  padding-inline: calc(20px * var(--s));
+  font-size: clamp(48px, 16vw, calc(84px * var(--s)));
+  line-height: clamp(calc(76px * var(--s)), 22vw, calc(140px * var(--s)));
+  white-space: nowrap;
+}
+
 @keyframes countBeat {
   from {
     transform: scale(1.5);
@@ -1364,6 +1393,11 @@
   .countGo {
     padding: calc(6px * var(--s)) calc(20px * var(--s));
     font-size: calc(56px * var(--s));
+  }
+
+  .arcadeGo {
+    font-size: calc(44px * var(--s));
+    line-height: calc(56px * var(--s));
   }
 
   .ready .startButton {

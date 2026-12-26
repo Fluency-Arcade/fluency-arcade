@@ -5,6 +5,7 @@ import { ChevronIcon } from "../../components/icons/ChevronIcon";
 import { Bar } from "../../components/Skeleton";
 import { DueBlock } from "./DuePractice";
 import { LABEL_CLASS, LabelMeter } from "./GroupHead";
+import { ProgressChartsSkeleton } from "./ProgressCharts";
 
 import b from "./boards.module.css";
 import w from "./wordbook.module.css";
@@ -18,8 +19,10 @@ const ROWS = [
   [56, 190],
 ] as const;
 
-/** The trouble words' box: a row of flat blocks per word, its meaning and its stats. */
-function TroubleBoxSkeleton() {
+/** The trouble words' box: a row per word, flat blocks for it and its meaning, and its figures' own text unseen, so they take the lines the language needs. */
+async function TroubleBoxSkeleton() {
+  const t = await getTranslations();
+
   return (
     <div className={b.troubleBox}>
       {ROWS.map(([word, meaning]) => (
@@ -34,7 +37,14 @@ function TroubleBoxSkeleton() {
               style={{ width: meaning }}
             />
           </span>
-          <span className={`${b.block} ${b.statBlock}`} />
+          <span className={b.troubleStat}>
+            <span className={`${b.troubleRight} ${b.block} ${b.unseen}`}>
+              {t("wordbook.focus.troubleRight", { right: 0, total: 0 })}
+            </span>
+            <span className={`${b.troubleMissed} ${b.block} ${b.unseen}`}>
+              {t("wordbook.focus.troubleMissed", { n: 0 })}
+            </span>
+          </span>
         </span>
       ))}
     </div>
@@ -65,22 +75,17 @@ function NamePart({
   );
 }
 
-/**
- * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
- * their headings and labels in place, flat blocks where the numbers, bars,
- * PRACTISE, the trouble words, the weakest topic, TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW go, in the boards' own classes so nothing moves when they
- * arrive. Inside the Wordbook's inert skeleton.
- */
-export async function BoardsSkeleton() {
+/** FOCUS TODAY while it loads: its two groups, as `FocusBoard` lays them out. */
+async function FocusSkeleton() {
   const t = await getTranslations();
   const play = t("wordbook.play");
 
   return (
-    <div className={b.band}>
-      <section className={`${b.board} ${b.focus}`}>
-        <div className={b.boardHead}>
-          <h2 className={b.title}>{t("wordbook.focus.title")}</h2>
-        </div>
+    <section className={`${b.board} ${b.focus}`}>
+      <div className={b.boardHead}>
+        <h2 className={b.title}>{t("wordbook.focus.title")}</h2>
+      </div>
+      <div className={b.focusMain}>
         <div className={b.due}>
           <span className={`${b.caption} ${b.partTitle}`}>
             {t("wordbook.focus.dueTitle")}
@@ -93,6 +98,8 @@ export async function BoardsSkeleton() {
           </span>
           <TroubleBoxSkeleton />
         </div>
+      </div>
+      <div className={b.focusSide}>
         <NamePart
           caption={t("wordbook.focus.weakTopicTitle")}
           action={t("study.study")}
@@ -107,7 +114,23 @@ export async function BoardsSkeleton() {
           caption={t("wordbook.focus.slowTitle")}
           action={t("study.study")}
         />
-      </section>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * FOCUS TODAY and PROGRESS while they load (rounds 52 and 56, loading):
+ * their headings and labels in place, flat blocks where the numbers, bars,
+ * PRACTISE, the trouble words, the weakest topic, TRIPS YOU UP, MIXED UP and RIGHT BUT SLOW go, in the boards' own classes so nothing moves when they
+ * arrive. Inside the Wordbook's inert skeleton.
+ */
+export async function BoardsSkeleton() {
+  const t = await getTranslations();
+
+  return (
+    <div className={b.band}>
+      <FocusSkeleton />
       <section className={`${b.board} ${b.progress}`}>
         <div className={b.boardHead}>
           <h2 className={b.title}>{t("wordbook.progress.title")}</h2>
@@ -131,19 +154,7 @@ export async function BoardsSkeleton() {
             </span>
           ))}
         </div>
-        <div className={b.charts}>
-          {(["solid", "right"] as const).map((chart) => (
-            <div key={chart} className={b.chart}>
-              <span className={b.figcaption}>
-                <span className={b.caption}>
-                  {t(`wordbook.progress.${chart}`)}
-                </span>
-                <span className={`${b.block} ${b.valueBlock}`} />
-              </span>
-              <span className={`${b.block} ${b.chartBlock}`} />
-            </div>
-          ))}
-        </div>
+        <ProgressChartsSkeleton />
         <span className={b.allProgress}>
           {t("wordbook.progress.allProgress")}
           <ChevronIcon className={b.allProgressIcon} />

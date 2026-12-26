@@ -506,20 +506,6 @@
   background: var(--rival);
 }
 
-/* 3, 2, 1, GO! in chalk on the clean board. */
-.count {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  width: fit-content;
-  height: fit-content;
-  margin: auto;
-}
-
-span.count:not([class*="countGo"]) {
-  color: var(--chalk);
-}
-
 /* ---------- The answer row ---------- */
 
 /* One height at every difficulty and step: ALL GOOD, only as wide as it needs, or HARD's three options. */

@@ -5,7 +5,6 @@ import {
   pipsWarn,
 } from "@fluency-arcade/core/game/minigames/listening/danceOff";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
 
 import { DanceLane } from "./DanceLane";
 import { DanceOutcome, nextBeat } from "./DanceOutcome";
@@ -99,20 +98,18 @@ function Chips({ state }: { state: DuelState }) {
  * Dance-off's disco floor (round 62, option A, board Dn62F*): Boom the
  * boombox on the right calls the word, and the note hops along the lane of
  * beat pips to Stik on the left. At game over it is the short picture over
- * the panel, the two dancing. `overlay` sits over it: START or the countdown.
+ * the panel, the two dancing.
  */
 export function DanceScene({
   state,
   calling = false,
   fuseLit = FUSE_SEGMENTS,
-  overlay,
 }: {
   state: DuelState;
   /** Boom is saying the word. */
   calling?: boolean;
   /** The round's fuse segments left: in its last quarter the last pips flash. */
   fuseLit?: number;
-  overlay?: ReactNode;
 }) {
   const beatMs = state.fuseMs / DANCE_OFF.roundBeats;
   const over = state.phase === "gameOver";
@@ -129,7 +126,6 @@ export function DanceScene({
       <DanceSprite sheet={d.stik} {...STIK} pose={stikPose(state, beatMs)} />
       {!over && <Chips state={state} />}
       {round && <DanceOutcome state={state} />}
-      {overlay}
     </div>
   );
 }

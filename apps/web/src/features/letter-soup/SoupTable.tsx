@@ -4,12 +4,12 @@ import { LETTER_SOUP } from "@fluency-arcade/core/config/letterSoup";
 import type { SoupState } from "@fluency-arcade/core/features/letter-soup/soupRun";
 import type { Difficulty } from "@fluency-arcade/core/game/types";
 import type { PackShell } from "@fluency-arcade/core/packs/types";
-import { useTranslations } from "next-intl";
+
+import { ArcadeCountdown } from "@/features/duel/ArcadeCountdown";
 
 import { SoupClues } from "./SoupClues";
 import { SoupPot } from "./SoupPot";
 
-import styles from "../duel/game.module.css";
 import s from "./letterSoup.module.css";
 
 /**
@@ -29,8 +29,6 @@ export function SoupTable({
   difficulty: Difficulty;
   onPress: (cell: number) => void;
 }) {
-  const t = useTranslations();
-
   const { phase, count } = state;
   const { side, words } = LETTER_SOUP.pots[difficulty];
 
@@ -40,14 +38,7 @@ export function SoupTable({
         <div className={s.potSlot}>
           <SoupPot state={state} pack={pack} side={side} onPress={onPress} />
           <div className={s.count} role="status" aria-live="assertive">
-            {phase === "countdown" && (
-              <span
-                key={count}
-                className={count > 0 ? styles.countNumber : styles.countGo}
-              >
-                {count > 0 ? count : t("countdownGo")}
-              </span>
-            )}
+            {phase === "countdown" && <ArcadeCountdown count={count} />}
           </div>
         </div>
         <SoupClues state={state} words={words} />

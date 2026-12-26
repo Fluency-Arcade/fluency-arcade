@@ -339,16 +339,12 @@
   letter-spacing: 0.1em;
 }
 
-/* START and the countdown, over the floor. */
+/* The countdown, in the scene's place but outside its clip: on a phone held
+   sideways the scene is lower than the box. */
 .overlay {
-  position: absolute;
-  inset: 0;
+  position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: calc(16px * var(--s));
-  align-items: center;
-  justify-content: center;
+  grid-area: scene;
 }
 
 /* ---------- The controls strip ---------- */

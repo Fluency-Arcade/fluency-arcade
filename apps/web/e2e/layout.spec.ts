@@ -1258,6 +1258,119 @@ test("every arcade game's frame starts at the same height on a phone (#1347)", a
   expect(tops[0]).toBeGreaterThan(0);
 });
 
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 844, height: 390 },
+  { width: 1280, height: 800 },
+]) {
+  test(`3, 2 and 1 are one box, the same size in every arcade game and never cut off, at ${String(size.width)}x${String(size.height)} (#1349)`, async ({
+    page,
+  }) => {
+    test.slow();
+    await page.setViewportSize(size);
+    await page.clock.install();
+
+    // The keyboard tip was read before: its dialog loads on a timer, which the paused clock would hold.
+    await page.addInitScript(() => {
+      localStorage.setItem("keyboardTip.ko", "1");
+    });
+
+    const boxes: string[] = [];
+
+    for (const { path } of ARCADE_PAGES) {
+      await page.goto(path);
+      const ready = page.getByRole("button", { name: en.start });
+
+      await expectHydrated(ready);
+      // From here the clock only moves when the test moves it, so each number waits to be read.
+      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 60_000));
+      await ready.click();
+
+      // The number is announced from the game's live region.
+      const live = page.locator('[aria-live="assertive"]');
+
+      for (const n of ["3", "2", "1"]) {
+        const number = live.getByText(n, { exact: true });
+
+        await expect(async () => {
+          if (!(await number.isVisible())) {
+            await page.clock.fastForward(100);
+          }
+
+          await expect(number).toBeVisible({ timeout: 100 });
+        }).toPass({ intervals: [0], timeout: 20_000 });
+        // Whole inside the scene once its beat has settled.
+        await expect(number).toBeInViewport({ ratio: 1 });
+        boxes.push(
+          await number.evaluate(
+            (el) =>
+              `${String((el as HTMLElement).offsetWidth)}x${String((el as HTMLElement).offsetHeight)}`,
+          ),
+        );
+      }
+
+      await page.clock.resume();
+    }
+
+    expect(new Set(boxes).size).toBe(1);
+  });
+}
+
+// GO is a word, as long as its language makes it (Polish START!): in Letter
+// soup, whose pot is narrower than the screen, and Road signs' scene.
+for (const lang of ["fr", "de", "pl"] as const) {
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 1280, height: 800 },
+  ]) {
+    test(`GO is whole inside the screen at ${String(size.width)}x${String(size.height)} in ${lang} (#1349)`, async ({
+      page,
+      context,
+    }) => {
+      const words = textIn(lang);
+
+      await context.addCookies([
+        {
+          name: PACK_COOKIE,
+          value: `en-${lang}`,
+          domain: "localhost",
+          path: "/",
+        },
+      ]);
+      await page.setViewportSize(size);
+      await page.clock.install();
+
+      for (const path of ["/arcade/letter-soup", "/arcade/road-signs"]) {
+        await page.goto(path);
+        const ready = page.getByRole("button", {
+          name: words("start"),
+          exact: true,
+        });
+
+        await expectHydrated(ready);
+        await page.clock.pauseAt(
+          await page.evaluate(() => Date.now() + 60_000),
+        );
+        await ready.click();
+
+        const go = page
+          .locator('[aria-live="assertive"]')
+          .getByText(words("countdownGo"), { exact: true });
+
+        await expect(async () => {
+          if (!(await go.isVisible())) {
+            await page.clock.fastForward(100);
+          }
+
+          await expect(go).toBeVisible({ timeout: 100 });
+        }).toPass({ intervals: [0], timeout: 20_000 });
+        await expect(go).toBeInViewport({ ratio: 1 });
+        await page.clock.resume();
+      }
+    });
+  }
+}
+
 test("Ticket office's REPLAY and SLOWER are icon buttons on one row, on a phone and on a desktop (#1347)", async ({
   page,
 }) => {
@@ -3166,6 +3279,51 @@ for (const phone of [
       await cells.first().evaluate((el) => el.getBoundingClientRect().top),
     );
     expect(await below(clues)).toBeLessThanOrEqual(0);
+  });
+}
+
+// Round 77 (#1349): beside the pot the clues share its height, and a phone held
+// sideways gives them the width the pot leaves, never more.
+for (const size of [
+  { width: 1280, height: 800 },
+  { width: 1366, height: 625 },
+  { width: 844, height: 390 },
+  { width: 667, height: 375 },
+]) {
+  test(`Letter soup's six clues start level with the pot and stay on the board at ${String(size.width)}x${String(size.height)} (#1349)`, async ({
+    page,
+  }) => {
+    const { side, words } = LETTER_SOUP.pots.hard;
+    const pot = page.getByRole("group", {
+      name: t("letterSoup.potAria", { side }),
+    });
+    const clues = page.getByRole("list", { name: en.letterSoup.cluesLabel });
+
+    await page.setViewportSize(size);
+    await page.clock.install();
+    await page.goto("/arcade/letter-soup");
+    await setChip(page, en.difficulty.label, en.difficulty.names.hard);
+    await page.getByRole("button", { name: en.start }).click();
+    await fastForwardTo(page, pot.getByRole("button").first());
+    await expect(clues.getByRole("listitem")).toHaveCount(words);
+
+    const letters = await pot.boundingBox();
+    const list = await clues.boundingBox();
+    const boardRight = await clues.evaluate(
+      (el) => el.parentElement?.getBoundingClientRect().right ?? 0,
+    );
+
+    expect(letters).not.toBeNull();
+    expect(list).not.toBeNull();
+
+    if (letters && list) {
+      expect(list.x).toBeGreaterThan(letters.x + letters.width);
+      expect(list.y).toBeLessThanOrEqual(letters.y);
+      expect(list.y + list.height).toBeGreaterThanOrEqual(
+        letters.y + letters.height,
+      );
+      expect(list.x + list.width).toBeLessThanOrEqual(boardRight);
+    }
   });
 }
 

@@ -19,7 +19,7 @@ import r from "./race.module.css";
  * The page of text (board A): the words wrap over a fixed number of lines,
  * and finished lines scroll up a line at a time so the current word stays on
  * the first or second line. One visually hidden input owns the keyboard; a
- * tap on the text focuses it. The countdown shows in the text's place.
+ * tap on the text focuses it. The text's place is empty for the countdown.
  */
 export function RaceBoard({
   state,
@@ -62,9 +62,8 @@ export function RaceBoard({
         <span id={textId} className={styles.srOnly}>
           {t("race.textLabel")}
         </span>
-        {phase === "countdown" ? (
-          <Countdown count={state.count} />
-        ) : (
+        {/* Empty for 3 · 2 · 1, which counts down over the scene: the text comes at GO. */}
+        {phase !== "countdown" && (
           <span
             ref={linesRef}
             className={r.lines}
@@ -95,22 +94,6 @@ export function RaceBoard({
         {caught > 0 && t("switchKeyboard", { language: target.name })}
       </p>
     </div>
-  );
-}
-
-/** 3, 2, 1, GO in the text's place, as every duel counts down. */
-function Countdown({ count }: { count: number }) {
-  const t = useTranslations();
-
-  return (
-    <span className={styles.countdownLive} role="status" aria-live="assertive">
-      <span
-        key={count}
-        className={count > 0 ? styles.countNumber : styles.countGo}
-      >
-        {count > 0 ? count : t("countdownGo")}
-      </span>
-    </span>
   );
 }
 
