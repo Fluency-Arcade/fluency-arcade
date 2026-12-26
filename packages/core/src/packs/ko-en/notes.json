@@ -1057,5 +1057,93 @@
   {
     "itemId": "문.door",
     "note": "문 is a door or a gate: 문을 열다 is to open it. A window is 창문."
+  },
+  {
+    "itemId": "기분.mood",
+    "note": "기분 is your mood, how you feel now: 기분이 좋아요. 마음 is the heart, inner feelings."
+  },
+  {
+    "itemId": "생각.thought",
+    "note": "생각 is a thought or idea: 좋은 생각이에요. The verb 생각하다 is to think."
+  },
+  {
+    "itemId": "의사.doctor",
+    "note": "의사 is the job. To address a doctor, say 의사 선생님 or 선생님."
+  },
+  {
+    "itemId": "방법.method",
+    "note": "방법 is a way of doing something: 만드는 방법. A road or path is 길."
+  },
+  {
+    "itemId": "결과.result",
+    "note": "결과 is a result or outcome: 시험 결과. The cause behind it is 원인."
+  },
+  {
+    "itemId": "변화.change",
+    "note": "변화 is the noun, change over time. The verb is 변하다."
+  },
+  {
+    "itemId": "차이.difference",
+    "note": "차이 is a difference between things: 차이가 있어요. The adjective is 다르다."
+  },
+  {
+    "itemId": "관심.interest",
+    "note": "관심 is interest in something: 한국에 관심이 있어요. Fun or interesting is 재미있다."
+  },
+  {
+    "itemId": "관계.relationship",
+    "note": "관계 is a relationship or link of any kind: 친구 관계. Not 관심, interest."
+  },
+  {
+    "itemId": "표현.expression",
+    "note": "표현 is an expression of words or feelings. A face's expression is 표정."
+  },
+  {
+    "itemId": "주장.claim",
+    "note": "주장 is a claim you insist on: 의견을 주장하다. In sport it is the team captain."
+  },
+  {
+    "itemId": "주인.owner",
+    "note": "주인 is an owner or host: 집주인 is a landlord. Not 주장, a claim."
+  },
+  {
+    "itemId": "발전.development",
+    "note": "발전 is development or progress: 경제 발전. 발전소 is a power plant."
+  },
+  {
+    "itemId": "습관.habit",
+    "note": "습관 is a habit: 좋은 습관. The customs of a people are 관습."
+  },
+  {
+    "itemId": "현상.phenomenon",
+    "note": "현상 is a phenomenon you can observe: 자연 현상. Not 현재, the present."
+  },
+  {
+    "itemId": "벗다.take-off",
+    "note": "벗다 takes off clothes, shoes or glasses. Putting on is 입다, 신다 or 쓰다."
+  },
+  {
+    "itemId": "모르다.not-know",
+    "note": "모르다 is not to know: 몰라요. Its stem changes: 모르 + 아요 becomes 몰라요."
+  },
+  {
+    "itemId": "괜찮다.okay",
+    "note": "괜찮다 is fine or okay. 괜찮아요 is also a polite 'no, thanks'."
+  },
+  {
+    "itemId": "덥다.hot-weather",
+    "note": "덥다 is hot weather or a hot room. Hot to the touch, food or drink is 뜨겁다."
+  },
+  {
+    "itemId": "차갑다.cold-touch",
+    "note": "차갑다 is cold to the touch: 차가운 물. Cold weather is 춥다."
+  },
+  {
+    "itemId": "이모.aunt",
+    "note": "이모 is your mother's sister. Your father's sister is 고모."
+  },
+  {
+    "itemId": "열.fever",
+    "note": "열 is a fever: 열이 나요. It is also the native number ten."
   }
 ]

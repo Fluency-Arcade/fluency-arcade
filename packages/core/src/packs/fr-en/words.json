@@ -10140,5 +10140,223 @@
     "base": ["where"],
     "tier": 1,
     "wordType": "other"
+  },
+  {
+    "id": "avec.with",
+    "kind": "word",
+    "target": "avec",
+    "base": ["with"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "quand.when-joining-two-parts-of-a-sentence",
+    "kind": "word",
+    "target": "quand",
+    "base": ["when (joining two parts of a sentence)"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "parce-que.because",
+    "kind": "word",
+    "target": "parce que",
+    "base": ["because"],
+    "tier": 1,
+    "wordType": "other"
+  },
+  {
+    "id": "bien-que.although",
+    "kind": "word",
+    "target": "bien que",
+    "base": ["although"],
+    "tier": 3,
+    "wordType": "other"
+  },
+  {
+    "id": "soudain.suddenly",
+    "kind": "word",
+    "target": "soudain",
+    "base": ["suddenly"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "probablement.probably",
+    "kind": "word",
+    "target": "probablement",
+    "base": ["probably"],
+    "tier": 2,
+    "wordType": "other"
+  },
+  {
+    "id": "confortable.comfortable",
+    "kind": "word",
+    "target": "confortable",
+    "base": ["comfortable"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "surpris.surprised",
+    "kind": "word",
+    "target": "surpris",
+    "targetAlt": ["surprise"],
+    "base": ["surprised"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "étroit.narrow",
+    "kind": "word",
+    "target": "étroit",
+    "targetAlt": ["étroite"],
+    "base": ["narrow"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "épais.thick",
+    "kind": "word",
+    "target": "épais",
+    "targetAlt": ["épaisse"],
+    "base": ["thick"],
+    "tier": 2,
+    "wordType": "adjective"
+  },
+  {
+    "id": "mince.slim",
+    "kind": "word",
+    "target": "mince",
+    "base": ["slim", "thin"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "bon-marché.cheap-low-in-price",
+    "kind": "word",
+    "target": "bon marché",
+    "base": ["cheap (low in price)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "adjective"
+  },
+  {
+    "id": "dessiner.to-draw-a-picture",
+    "kind": "word",
+    "target": "dessiner",
+    "base": ["to draw (a picture)"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "s'amuser.to-have-fun",
+    "kind": "word",
+    "target": "s'amuser",
+    "base": ["to have fun", "to enjoy oneself"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "verb"
+  },
+  {
+    "id": "abandonner.to-give-up",
+    "kind": "word",
+    "target": "abandonner",
+    "base": ["to give up", "to abandon"],
+    "tier": 2,
+    "wordType": "verb"
+  },
+  {
+    "id": "tousser.to-cough",
+    "kind": "word",
+    "target": "tousser",
+    "base": ["to cough"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "verb"
+  },
+  {
+    "id": "la-tasse.cup",
+    "kind": "word",
+    "target": "la tasse",
+    "base": ["cup"],
+    "tier": 1,
+    "topics": ["food", "home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-crayon.pencil",
+    "kind": "word",
+    "target": "le crayon",
+    "base": ["pencil"],
+    "tier": 1,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-piscine.swimming-pool",
+    "kind": "word",
+    "target": "la piscine",
+    "base": ["swimming pool"],
+    "tier": 2,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-machine-à-laver.washing-machine",
+    "kind": "word",
+    "target": "la machine à laver",
+    "base": ["washing machine"],
+    "tier": 2,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "l'arrêt-de-bus.bus-stop",
+    "kind": "word",
+    "target": "l'arrêt de bus",
+    "base": ["bus stop"],
+    "tier": 2,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-costume.suit-clothing",
+    "kind": "word",
+    "target": "le costume",
+    "base": ["suit (clothing)"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "la-blessure.injury",
+    "kind": "word",
+    "target": "la blessure",
+    "base": ["injury"],
+    "tier": 2,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-lac.lake",
+    "kind": "word",
+    "target": "le lac",
+    "base": ["lake"],
+    "tier": 2,
+    "topics": ["nature"],
+    "wordType": "noun"
+  },
+  {
+    "id": "le-jus.juice",
+    "kind": "word",
+    "target": "le jus",
+    "base": ["juice"],
+    "tier": 1,
+    "topics": ["food"],
+    "wordType": "noun"
   }
 ]

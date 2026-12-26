@@ -5064,5 +5064,105 @@
     "answer": "sueldo",
     "options": ["sueldo", "cuello", "hombro"],
     "topics": ["work"]
+  },
+  {
+    "id": "gap.my-computer-on-desk-office",
+    "kind": "gap",
+    "tests": "el-escritorio.desk",
+    "sentence": "Mi ordenador está sobre el ___ de la oficina.",
+    "translation": "My computer is on the desk in the office.",
+    "answer": "escritorio",
+    "options": ["escritorio", "río", "mar"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.read-magazine-while-wait-for-train-station",
+    "kind": "gap",
+    "tests": "la-revista.magazine",
+    "sentence": "Leo una ___ mientras espero el tren en la estación.",
+    "translation": "I read a magazine while I wait for the train at the station.",
+    "answer": "revista",
+    "options": ["revista", "cebolla", "ventana"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.today-s-temperature-twenty-degrees",
+    "kind": "gap",
+    "tests": "la-temperatura.temperature",
+    "sentence": "La ___ de hoy es de veinte grados.",
+    "translation": "Today's temperature is twenty degrees.",
+    "answer": "temperatura",
+    "options": ["temperatura", "cocina", "escuela"],
+    "topics": ["nature"]
+  },
+  {
+    "id": "gap.it-sunny-so-put-cap-on-my-head",
+    "kind": "gap",
+    "tests": "la-gorra.cap-with-a-peak",
+    "sentence": "Hace sol, así que me pongo la ___ en la cabeza.",
+    "translation": "It is sunny, so I put the cap on my head.",
+    "answer": "gorra",
+    "options": ["gorra", "botella", "puerta"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.it-cold-going-put-on-my-coat",
+    "kind": "gap",
+    "tests": "ponerse.to-put-on-clothes",
+    "sentence": "Hace frío, voy a ___ el abrigo.",
+    "translation": "It is cold, I am going to put on my coat.",
+    "topics": ["shopping"],
+    "answer": "ponerme",
+    "options": ["ponerme", "divertirme", "sentarme"]
+  },
+  {
+    "id": "gap.tomorrow-have-interview-need-new-suit",
+    "kind": "gap",
+    "tests": "el-traje.suit-clothing",
+    "sentence": "Mañana tengo una entrevista y necesito un ___ nuevo.",
+    "translation": "Tomorrow I have an interview and I need a new suit.",
+    "answer": "traje",
+    "options": ["traje", "hueso", "puente"],
+    "topics": ["work", "shopping"]
+  },
+  {
+    "id": "gap.train-leaves-soon-hurry-up",
+    "kind": "gap",
+    "tests": "pronto.soon",
+    "sentence": "El tren sale ___, date prisa.",
+    "translation": "The train leaves soon, hurry up.",
+    "answer": "pronto",
+    "options": ["pronto", "ayer", "nunca"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.call-me-when-you-get-airport",
+    "kind": "gap",
+    "tests": "cuando.when-joining-two-parts-of-a-sentence",
+    "sentence": "Llámame ___ llegues al aeropuerto.",
+    "translation": "Call me when you get to the airport.",
+    "answer": "cuando",
+    "options": ["cuando", "contra", "pronto"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.team-plays-against-barcelona-on-saturday",
+    "kind": "gap",
+    "tests": "contra.against",
+    "sentence": "El equipo juega ___ el Barcelona el sábado.",
+    "translation": "The team plays against Barcelona on Saturday.",
+    "answer": "contra",
+    "options": ["contra", "cuando", "pronto"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.my-brother-very-slim-he-hardly-eats-weighs-little",
+    "kind": "gap",
+    "tests": "delgado.slim",
+    "sentence": "Mi hermano es muy ___: casi no come y pesa poco.",
+    "translation": "My brother is very slim: he hardly eats and weighs little.",
+    "answer": "delgado",
+    "options": ["delgado", "estrecho", "vacío"],
+    "topics": ["body", "people"]
   }
 ]

@@ -1322,5 +1322,65 @@
   {
     "itemId": "der-fremde.stranger",
     "note": "A stranger: the adjective fremd is foreign or unfamiliar."
+  },
+  {
+    "itemId": "der-zufall.coincidence",
+    "note": "Der Zufall is chance or coincidence. Not der Unfall, which is an accident."
+  },
+  {
+    "itemId": "verpassen.to-miss",
+    "note": "Verpassen is missing a train or a chance. Missing a person is vermissen."
+  },
+  {
+    "itemId": "leihen.to-lend",
+    "note": "Leihen is both lend and borrow: jemandem etwas leihen; sich etwas leihen."
+  },
+  {
+    "itemId": "der-strom.electricity",
+    "note": "Der Strom is electricity, and also a big river. A normal river is der Fluss."
+  },
+  {
+    "itemId": "der-schatten.shadow",
+    "note": "Der Schatten is a shadow, and shade too: im Schatten sitzen."
+  },
+  {
+    "itemId": "bequem.comfortable",
+    "note": "Bequem is comfortable (a chair, shoes). Of a person it can mean lazy."
+  },
+  {
+    "itemId": "dünn.thin",
+    "note": "Dünn is thin, for things and people. Slim, in a nice way, is schlank."
+  },
+  {
+    "itemId": "sich-setzen.to-sit-down",
+    "note": "Sich setzen is to sit down (the movement). Sitzen is to be sitting."
+  },
+  {
+    "itemId": "aufgeben.to-give-up",
+    "note": "Aufgeben is to give up. It also means to post a letter or place an order."
+  },
+  {
+    "itemId": "die-Krankenschwester.nurse",
+    "note": "Die Krankenschwester is a nurse. A male nurse is der Krankenpfleger."
+  },
+  {
+    "itemId": "der-Flug.flight",
+    "note": "Der Flug is a flight, from fliegen. The plane itself is das Flugzeug."
+  },
+  {
+    "itemId": "der-Bleistift.pencil",
+    "note": "Der Bleistift is a pencil. Der Stift is any pen, pencil or marker."
+  },
+  {
+    "itemId": "der-Bahnsteig.platform-at-a-station",
+    "note": "Der Bahnsteig is the platform. Announcements give its track number: Gleis 5."
+  },
+  {
+    "itemId": "die-Abfahrt.departure",
+    "note": "Die Abfahrt is a departure by vehicle, from abfahren. Arrival is die Ankunft."
+  },
+  {
+    "itemId": "der-Anwalt.lawyer",
+    "note": "Der Anwalt is a male lawyer; a female lawyer is die Anwältin."
   }
 ]

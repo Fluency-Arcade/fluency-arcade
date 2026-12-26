@@ -1184,5 +1184,69 @@
   {
     "itemId": "付.to-pay",
     "note": "付钱 is to pay; 付现金 is to pay in cash."
+  },
+  {
+    "itemId": "意思.meaning",
+    "note": "意思 is a meaning: 这是什么意思? A thought or idea you have is 想法."
+  },
+  {
+    "itemId": "发现.to-discover",
+    "note": "发现 is to discover or notice something new. Finding a lost thing is 找到."
+  },
+  {
+    "itemId": "发生.to-happen",
+    "note": "发生 is for events that come about: 发生了什么? A planned event is 举行."
+  },
+  {
+    "itemId": "变化.change",
+    "note": "变化 is change that happens by itself: 天气变化. Changing it on purpose is 改变."
+  },
+  {
+    "itemId": "改变.to-change",
+    "note": "改变 is to change on purpose: 改变计划. Change that happens by itself is 变化."
+  },
+  {
+    "itemId": "关心.to-care-about",
+    "note": "关心 is to care about someone with warmth. To worry is 担心, not 关心."
+  },
+  {
+    "itemId": "着急.worried",
+    "note": "着急 is anxious because time is short: 别着急. Worry about an outcome is 担心."
+  },
+  {
+    "itemId": "马上.at-once",
+    "note": "马上 is at once: 我马上来. It literally means 'on horseback'."
+  },
+  {
+    "itemId": "以前.before",
+    "note": "以前 is before or ago, said after the time: 三年以前. The opposite is 以后."
+  },
+  {
+    "itemId": "叔叔.uncle-father-s-younger-brother",
+    "note": "叔叔 is father's younger brother. Mother's brother is 舅舅."
+  },
+  {
+    "itemId": "教室.classroom",
+    "note": "教室 is the room. The teacher is 教师, or 老师 when you speak to one."
+  },
+  {
+    "itemId": "技术.technology",
+    "note": "技术 is technology or a skill, a craft. The science behind it is 科学."
+  },
+  {
+    "itemId": "成功.success",
+    "note": "成功 is success or to succeed: 成功了. Its opposite is 失败."
+  },
+  {
+    "itemId": "钟.clock",
+    "note": "钟 is a clock on the wall. A watch is 手表. Three o'clock is 三点钟."
+  },
+  {
+    "itemId": "空.empty",
+    "note": "空 is empty (kōng): 空瓶子. In 有空 it is read kòng and means free time."
+  },
+  {
+    "itemId": "笔.pen",
+    "note": "笔 is any writing tool: pen, pencil or brush. A ballpoint is 圆珠笔."
   }
 ]

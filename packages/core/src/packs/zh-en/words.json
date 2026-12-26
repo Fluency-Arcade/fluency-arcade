@@ -11684,5 +11684,249 @@
     "base": ["to fly"],
     "tier": 2,
     "wordType": "verb"
+  },
+  {
+    "id": "笔.pen",
+    "kind": "word",
+    "target": "笔",
+    "reading": "bǐ",
+    "base": ["pen"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "卡.card",
+    "kind": "word",
+    "target": "卡",
+    "reading": "kǎ",
+    "base": ["card"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "歌.song",
+    "kind": "word",
+    "target": "歌",
+    "reading": "gē",
+    "base": ["song"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "球.ball",
+    "kind": "word",
+    "target": "球",
+    "reading": "qiú",
+    "base": ["ball"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "钟.clock",
+    "kind": "word",
+    "target": "钟",
+    "reading": "zhōng",
+    "base": ["clock"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "叉子.fork",
+    "kind": "word",
+    "target": "叉子",
+    "reading": "chāzi",
+    "base": ["fork"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "毯子.blanket",
+    "kind": "word",
+    "target": "毯子",
+    "reading": "tǎnzi",
+    "base": ["blanket"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "抽屉.drawer",
+    "kind": "word",
+    "target": "抽屉",
+    "reading": "chōuti",
+    "base": ["drawer"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "玩具.toy",
+    "kind": "word",
+    "target": "玩具",
+    "reading": "wánjù",
+    "base": ["toy"],
+    "tier": 3,
+    "topics": ["free-time"],
+    "wordType": "noun"
+  },
+  {
+    "id": "领带.tie-clothing",
+    "kind": "word",
+    "target": "领带",
+    "reading": "lǐngdài",
+    "base": ["tie (clothing)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "奶酪.cheese",
+    "kind": "word",
+    "target": "奶酪",
+    "reading": "nǎilào",
+    "base": ["cheese"],
+    "tier": 3,
+    "topics": ["food"],
+    "wordType": "noun"
+  },
+  {
+    "id": "海滩.beach",
+    "kind": "word",
+    "target": "海滩",
+    "reading": "hǎitān",
+    "base": ["beach"],
+    "tier": 3,
+    "topics": ["nature", "travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "屋顶.roof",
+    "kind": "word",
+    "target": "屋顶",
+    "reading": "wūdǐng",
+    "base": ["roof"],
+    "tier": 3,
+    "topics": ["home"],
+    "wordType": "noun"
+  },
+  {
+    "id": "公交车站.bus-stop",
+    "kind": "word",
+    "target": "公交车站",
+    "reading": "gōngjiāochēzhàn",
+    "base": ["bus stop"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "广场.square-in-a-town",
+    "kind": "word",
+    "target": "广场",
+    "reading": "guǎngchǎng",
+    "base": ["square (in a town)"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "试衣间.fitting-room",
+    "kind": "word",
+    "target": "试衣间",
+    "reading": "shìyījiān",
+    "base": ["fitting room"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "小偷.thief",
+    "kind": "word",
+    "target": "小偷",
+    "reading": "xiǎotōu",
+    "base": ["thief"],
+    "tier": 3,
+    "topics": ["people", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "聚会.party-a-get-together",
+    "kind": "word",
+    "target": "聚会",
+    "reading": "jùhuì",
+    "base": ["party (a get-together)"],
+    "tier": 3,
+    "topics": ["free-time", "people"],
+    "wordType": "noun"
+  },
+  {
+    "id": "跳.to-jump",
+    "kind": "word",
+    "target": "跳",
+    "reading": "tiào",
+    "base": ["to jump"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "偷.to-steal",
+    "kind": "word",
+    "target": "偷",
+    "reading": "tōu",
+    "base": ["to steal"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "排队.to-queue",
+    "kind": "word",
+    "target": "排队",
+    "reading": "páiduì",
+    "base": ["to queue"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "verb"
+  },
+  {
+    "id": "分享.to-share-with-others",
+    "kind": "word",
+    "target": "分享",
+    "reading": "fēnxiǎng",
+    "base": ["to share (with others)"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "打架.to-fight-physically",
+    "kind": "word",
+    "target": "打架",
+    "reading": "dǎjià",
+    "base": ["to fight (physically)"],
+    "tier": 3,
+    "wordType": "verb"
+  },
+  {
+    "id": "空.empty",
+    "kind": "word",
+    "target": "空",
+    "reading": "kōng",
+    "base": ["empty"],
+    "tier": 3,
+    "wordType": "adjective"
+  },
+  {
+    "id": "完美.perfect",
+    "kind": "word",
+    "target": "完美",
+    "reading": "wánměi",
+    "base": ["perfect"],
+    "tier": 3,
+    "wordType": "adjective"
   }
 ]

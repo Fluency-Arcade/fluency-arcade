@@ -881,5 +881,61 @@
     "target": "Hilfe!",
     "base": ["Help!"],
     "tier": 1
+  },
+  {
+    "id": "phrase.it-s-too-expensive",
+    "kind": "phrase",
+    "target": "Das ist zu teuer.",
+    "base": ["It's too expensive."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.i-d-like-a-refund-please",
+    "kind": "phrase",
+    "target": "Ich möchte mein Geld zurück, bitte.",
+    "base": ["I'd like a refund, please.", "I'd like my money back, please."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.where-s-the-exit",
+    "kind": "phrase",
+    "target": "Wo ist der Ausgang?",
+    "base": ["Where's the exit?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.please-call-the-police",
+    "kind": "phrase",
+    "target": "Rufen Sie bitte die Polizei.",
+    "base": ["Please call the police."],
+    "tier": 2
+  },
+  {
+    "id": "phrase.could-you-take-a-photo-for-me",
+    "kind": "phrase",
+    "target": "Können Sie bitte ein Foto von mir machen?",
+    "base": ["Could you take a photo of me?"],
+    "tier": 2
+  },
+  {
+    "id": "phrase.what-is-this",
+    "kind": "phrase",
+    "target": "Was ist das?",
+    "base": ["What is this?", "What is that?"],
+    "tier": 1
+  },
+  {
+    "id": "phrase.i-ll-eat-here",
+    "kind": "phrase",
+    "target": "Ich esse hier.",
+    "base": ["I'll eat here."],
+    "tier": 1
+  },
+  {
+    "id": "phrase.no-ice-please",
+    "kind": "phrase",
+    "target": "Ohne Eis, bitte.",
+    "base": ["No ice, please."],
+    "tier": 1
   }
 ]
