@@ -9,9 +9,10 @@ import { type DuelMeta, saveDuel, saveStory } from "./accountSaves";
  * Sends the account's solo game (a duel, a Typing race run or a
  * Wordbies run) to the server once, at game over or when the player leaves
  * it mid-game (ADR 0008), through `save` (`saveDuel`, `saveRace` or
- * `saveWordbies`). A game with no round played sends nothing. `kept` answers whether the game on screen was sent: undefined until its
- * send has finished (and for a game never sent), false when it failed
- * (offline).
+ * `saveWordbies`). A game with nothing to keep (`played` false: no round, nor
+ * a best to offer) sends nothing. `kept` answers whether the game on screen
+ * was sent: undefined until its send has finished (and for a game never
+ * sent), false when it failed (offline).
  */
 export function useSaveGame(
   game: { startedAt: number; played: boolean; over: boolean },

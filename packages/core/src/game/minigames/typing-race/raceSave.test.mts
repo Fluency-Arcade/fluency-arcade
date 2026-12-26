@@ -17,6 +17,12 @@ const word = (id: string, text: string): RacePiece => ({
   words: [text],
 });
 
+/** A gap sentence of four words, then one more. */
+const SENTENCES: RacePiece[] = [
+  { itemId: "s1", promptId: "g1", words: ["el", "gato", "come", "pez"] },
+  { itemId: "s2", promptId: "g2", words: ["la", "casa"] },
+];
+
 const WORDS = [
   word("w1", "gato"),
   word("w2", "perro"),
@@ -24,8 +30,13 @@ const WORDS = [
   word("w4", "casa"),
 ];
 
-/** A run on WORDS against this best, the player typing `typed` in it. */
-function run(best: number | null, typed: string, ...end: RaceAction[]) {
+/** A run on `pieces` against this best, the player typing `typed` in it. */
+function runOn(
+  pieces: RacePiece[],
+  best: number | null,
+  typed: string,
+  ...end: RaceAction[]
+) {
   const ticks = Array.from({ length: RULES.countdownFrom }, (): RaceAction => ({
     type: "tick",
   }));
@@ -34,13 +45,16 @@ function run(best: number | null, typed: string, ...end: RaceAction[]) {
     { type: "loadBest", best },
     { type: "countdown" },
     ...ticks,
-    { type: "start", pieces: WORDS, at: 1000 },
+    { type: "start", pieces, at: 1000 },
     { type: "input", value: typed, composing: "", at: 2000 },
     ...end,
   ];
 
   return actions.reduce(raceReducer, initialRace());
 }
+
+const run = (best: number | null, typed: string, ...end: RaceAction[]) =>
+  runOn(WORDS, best, typed, ...end);
 
 /** The snow catches Stik a minute in, then game over. */
 const caught: RaceAction[] = [{ type: "stop", at: 61_000 }, { type: "timeUp" }];
@@ -74,6 +88,47 @@ describe("raceSave", () => {
     assert.deepEqual(raceSave(run(null, "gato pero ")), {
       readFirst: [],
       offerBest: false,
+      hasRounds: true,
+    });
+  });
+
+  it("only offers the best of a run caught before its first whole sentence", () => {
+    for (const best of [null, 0, 1]) {
+      assert.deepEqual(
+        raceSave(runOn(SENTENCES, best, "el gato come ", ...caught)),
+        { readFirst: [], offerBest: true, hasRounds: false },
+      );
+    }
+  });
+
+  it("sends nothing of a run with no right word and no whole sentence", () => {
+    assert.deepEqual(raceSave(runOn(SENTENCES, null, "la ", ...caught)), {
+      readFirst: [],
+      offerBest: false,
+      hasRounds: false,
+    });
+  });
+
+  it("sends nothing of a run left before its first whole sentence", () => {
+    assert.deepEqual(raceSave(runOn(SENTENCES, null, "el gato ")), {
+      readFirst: [],
+      offerBest: false,
+      hasRounds: false,
+    });
+  });
+
+  it("keeps a run with a whole sentence in word history, a new best or not", () => {
+    const typed = "el gato come pez la ";
+
+    assert.deepEqual(raceSave(runOn(SENTENCES, 1, typed, ...caught)), {
+      readFirst: [],
+      offerBest: true,
+      hasRounds: true,
+    });
+    assert.deepEqual(raceSave(runOn(SENTENCES, 50, typed, ...caught)), {
+      readFirst: [],
+      offerBest: false,
+      hasRounds: true,
     });
   });
 });

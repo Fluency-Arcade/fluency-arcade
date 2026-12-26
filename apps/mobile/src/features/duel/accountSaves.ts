@@ -136,7 +136,7 @@ type GameSave = {
   score: number;
   readFirst: readonly string[];
   offerBest: boolean;
-  /** Null for a game that keeps no word history (Ticket office): only its best is sent. */
+  /** Null for a game that keeps no word history (Ticket office, an Avalanche run with no whole sentence): only its best is sent. */
   record:
     | ReturnType<typeof duelRecordOf>
     | ReturnType<typeof raceRecord>
@@ -253,23 +253,32 @@ export const saveDuel = (
   );
 };
 
-/** The account's finished or abandoned Typing race run, scored by its WPM. */
+/**
+ * The account's finished or abandoned Typing race run, scored by its WPM.
+ * One caught before its first whole sentence has no rounds: only its best is
+ * sent (#1383).
+ */
 export const saveRace = (
   queryClient: QueryClient,
   packId: string,
   state: RaceState,
   endedAt: number,
-) =>
-  saveGame(
+) => {
+  const { hasRounds, ...save } = raceSave(state);
+
+  return saveGame(
     queryClient,
     { packId, minigameId: "typing-race" },
     {
-      ...raceSave(state),
+      ...save,
       startedAt: state.startedAt,
       score: raceScore(state).wpm,
-      record: raceRecord(randomUUID(), packId, state, endedAt),
+      record: hasRounds
+        ? raceRecord(randomUUID(), packId, state, endedAt)
+        : null,
     },
   );
+};
 
 /**
  * The account's finished or abandoned Wordbies run: its rounds as a
