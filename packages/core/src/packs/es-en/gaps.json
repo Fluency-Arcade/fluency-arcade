@@ -2153,7 +2153,7 @@
     "sentence": "Este regalo es ___ ti.",
     "translation": "This gift is for you.",
     "answer": "para",
-    "options": ["para", "por", "en"]
+    "options": ["para", "hasta", "en"]
   },
   {
     "id": "gap.thanks-help",
@@ -2249,7 +2249,7 @@
     "sentence": "Salgo ___ la puerta.",
     "translation": "I go out through the door.",
     "answer": "por",
-    "options": ["por", "para", "en"]
+    "options": ["por", "con", "en"]
   },
   {
     "id": "gap.go-market-buy-bread",
@@ -4741,7 +4741,7 @@
     "sentence": "Salgo ___ el aeropuerto a las ocho.",
     "translation": "I leave for the airport at eight.",
     "answer": "para",
-    "options": ["para", "por", "en"],
+    "options": ["para", "con", "en"],
     "orders": ["A las ocho salgo para el aeropuerto."],
     "topics": ["travel"]
   },
@@ -4864,5 +4864,105 @@
     "answer": "cajero",
     "options": ["cajero", "tren", "parque"],
     "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.father-always-coffee",
+    "kind": "gap",
+    "tests": "siempre.always",
+    "sentence": "Mi padre ___ bebe café por la mañana.",
+    "translation": "My father always drinks coffee in the morning.",
+    "answer": "siempre",
+    "options": ["siempre", "porque", "sin"],
+    "topics": ["food", "people"]
+  },
+  {
+    "id": "gap.i-want-ice-cream-too",
+    "kind": "gap",
+    "tests": "también.also",
+    "sentence": "Yo ___ quiero un helado.",
+    "translation": "I want an ice cream too.",
+    "answer": "también",
+    "options": ["también", "porque", "sin"],
+    "topics": ["food"]
+  },
+  {
+    "id": "gap.cinema-but-no-money",
+    "kind": "gap",
+    "tests": "pero.but",
+    "sentence": "Quiero ir al cine, ___ no tengo dinero.",
+    "translation": "I want to go to the cinema, but I have no money.",
+    "answer": "pero",
+    "options": ["pero", "muy", "sin"],
+    "topics": ["free-time"]
+  },
+  {
+    "id": "gap.market-with-grandmother-yesterday",
+    "kind": "gap",
+    "tests": "ayer.yesterday",
+    "sentence": "___ fuimos al mercado con mi abuela.",
+    "translation": "Yesterday we went to the market with my grandmother.",
+    "answer": "Ayer",
+    "options": ["Ayer", "Muy", "Sin"],
+    "topics": ["shopping", "people"]
+  },
+  {
+    "id": "gap.bus-almost-full",
+    "kind": "gap",
+    "tests": "casi.almost",
+    "sentence": "El autobús está ___ lleno.",
+    "translation": "The bus is almost full.",
+    "answer": "casi",
+    "options": ["casi", "con", "ayer"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.maybe-doctor-tomorrow",
+    "kind": "gap",
+    "tests": "quizás.maybe",
+    "sentence": "___ voy al médico mañana.",
+    "translation": "Maybe I will go to the doctor tomorrow.",
+    "answer": "Quizás",
+    "options": ["Quizás", "Sin", "Con"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.head-hurts-since-morning",
+    "kind": "gap",
+    "tests": "la-cabeza.head",
+    "sentence": "Me duele la ___ desde esta mañana.",
+    "translation": "My head has hurt since this morning.",
+    "answer": "cabeza",
+    "options": ["cabeza", "maleta", "oficina"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.stomach-hurts-after-eating",
+    "kind": "gap",
+    "tests": "el-estómago.stomach",
+    "sentence": "Después de comer me duele el ___.",
+    "translation": "After eating, my stomach hurts.",
+    "answer": "estómago",
+    "options": ["estómago", "pasaporte", "jefe"],
+    "topics": ["body", "food"]
+  },
+  {
+    "id": "gap.boss-in-the-office",
+    "kind": "gap",
+    "tests": "el-jefe.boss",
+    "sentence": "Mi ___ trabaja en la oficina del tercer piso.",
+    "translation": "My boss works in the office on the third floor.",
+    "answer": "jefe",
+    "options": ["jefe", "pasaporte", "dolor"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.show-passport-at-border",
+    "kind": "gap",
+    "tests": "el-pasaporte.passport",
+    "sentence": "En el aeropuerto tengo que enseñar el ___.",
+    "translation": "At the airport I have to show my passport.",
+    "answer": "pasaporte",
+    "options": ["pasaporte", "estómago", "jefe"],
+    "topics": ["travel"]
   }
 ]
