@@ -264,7 +264,7 @@ export const saveRace = (
   state: RaceState,
   endedAt: number,
 ) => {
-  const { keepsHistory, ...save } = raceSave(state);
+  const { hasRounds, ...save } = raceSave(state);
 
   return saveGame(
     queryClient,
@@ -273,7 +273,7 @@ export const saveRace = (
       ...save,
       startedAt: state.startedAt,
       score: raceScore(state).wpm,
-      record: keepsHistory
+      record: hasRounds
         ? raceRecord(randomUUID(), packId, state, endedAt)
         : null,
     },

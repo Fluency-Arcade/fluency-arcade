@@ -57,11 +57,11 @@ export function useRace(
     dispatch({ type: "loadBest", best });
   }, [best]);
 
-  const { keepsHistory, offerBest } = raceSave(state);
+  const { hasRounds, offerBest } = raceSave(state);
   const { leave } = useSaveGame(
     {
       startedAt,
-      played: keepsHistory || offerBest,
+      played: hasRounds || offerBest,
       over: phase === "gameOver",
     },
     (queryClient, endedAt) => saveRace(queryClient, packId, state, endedAt),

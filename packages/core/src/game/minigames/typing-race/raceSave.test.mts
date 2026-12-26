@@ -88,7 +88,7 @@ describe("raceSave", () => {
     assert.deepEqual(raceSave(run(null, "gato pero ")), {
       readFirst: [],
       offerBest: false,
-      keepsHistory: true,
+      hasRounds: true,
     });
   });
 
@@ -96,7 +96,7 @@ describe("raceSave", () => {
     for (const best of [null, 0, 1]) {
       assert.deepEqual(
         raceSave(runOn(SENTENCES, best, "el gato come ", ...caught)),
-        { readFirst: [], offerBest: true, keepsHistory: false },
+        { readFirst: [], offerBest: true, hasRounds: false },
       );
     }
   });
@@ -105,7 +105,7 @@ describe("raceSave", () => {
     assert.deepEqual(raceSave(runOn(SENTENCES, null, "la ", ...caught)), {
       readFirst: [],
       offerBest: false,
-      keepsHistory: false,
+      hasRounds: false,
     });
   });
 
@@ -113,7 +113,7 @@ describe("raceSave", () => {
     assert.deepEqual(raceSave(runOn(SENTENCES, null, "el gato ")), {
       readFirst: [],
       offerBest: false,
-      keepsHistory: false,
+      hasRounds: false,
     });
   });
 
@@ -123,12 +123,12 @@ describe("raceSave", () => {
     assert.deepEqual(raceSave(runOn(SENTENCES, 1, typed, ...caught)), {
       readFirst: [],
       offerBest: true,
-      keepsHistory: true,
+      hasRounds: true,
     });
     assert.deepEqual(raceSave(runOn(SENTENCES, 50, typed, ...caught)), {
       readFirst: [],
       offerBest: false,
-      keepsHistory: true,
+      hasRounds: true,
     });
   });
 });
