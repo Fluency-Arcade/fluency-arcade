@@ -222,12 +222,12 @@ async function expectInView(locator: Locator, visible: number) {
 }
 
 for (const phone of KEYBOARD_PHONES) {
-  test(`Ticket office keeps the written prompt, REPLAY, SLOWER, the patience and the whole ticket, and a miss's IT WAS, above the keyboard at ${String(phone.width)}x${String(phone.height)}, for every kind of number`, async ({
-    page,
-  }) => {
-    await page.setViewportSize(phone);
+  for (const [kind, pick] of KIND_PICKS) {
+    test(`Ticket office keeps the written prompt, REPLAY, SLOWER, the patience and the whole ticket, and a miss's IT WAS, above the keyboard at ${String(phone.width)}x${String(phone.height)}, for a ${kind}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(phone);
 
-    for (const [kind, pick] of KIND_PICKS) {
       await page.goto("/arcade/ticket-office");
       await page.evaluate((p) => {
         Math.random = () => p;
@@ -259,8 +259,8 @@ for (const phone of KEYBOARD_PHONES) {
       await page.getByRole("textbox").fill("9999");
       await page.getByRole("textbox").press("Enter");
       await expectInView(main.getByText(/^IT WAS/), phone.visible);
-    }
-  });
+    });
+  }
 }
 
 /** The page's `Math.random` once `pickableRandom` runs: the picks a test deals from, in turn and over and over, while it has any. */
@@ -2161,10 +2161,8 @@ signedIn(
   },
 );
 
-/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the page's own streamed skeleton set beside them. */
-async function figureHeights(page: Page) {
-  const html = await (await page.request.get("/wordbook/progress")).text();
-
+/** The heights of the Progress page's head, figures card and lanes row: the loaded ones, then those of the skeleton streamed in `html`, the page's own source, set beside them. */
+async function figureHeights(page: Page, html: string) {
   return page.evaluate((source) => {
     const main = document.querySelector("main");
     const live = [...(main?.children ?? [])].slice(0, 3);
@@ -2217,11 +2215,13 @@ signedIn(
     const sizes = async () => {
       await page.goto("/wordbook/progress");
       await expect(page.locator("main [inert]")).toHaveCount(0);
+      // Read once for every layout: read again at each, it took most of the test's 30s on a slow runner.
+      const html = await (await page.request.get("/wordbook/progress")).text();
       const all = [];
 
       for (const [width, height] of PROGRESS_SIZES) {
         await page.setViewportSize({ width, height });
-        all.push(await figureHeights(page));
+        all.push(await figureHeights(page, html));
         await page.locator("main [data-skeleton]").evaluate((el) => {
           el.remove();
         });
