@@ -1,4 +1,7 @@
-import { lineOfPrompt } from "@fluency-arcade/core/features/story/scenes";
+import {
+  lineOfPrompt,
+  youLineNumber,
+} from "@fluency-arcade/core/features/story/scenes";
 import { type DuelState, missesOf } from "@fluency-arcade/core/game/duel";
 import { langText } from "@fluency-arcade/core/game/types";
 import type { LanguagePack, Scene } from "@fluency-arcade/core/packs/types";
@@ -32,13 +35,14 @@ export function StoryReview({
         {t("story.over.toReview")}
       </Text>
       {misses.map((miss) => {
-        const at = lineOfPrompt(miss.round.promptId);
-        const line = scene.lines[at];
+        const line = scene.lines[lineOfPrompt(miss.round.promptId)];
 
         return (
           <View key={miss.round.promptId} style={styles.row}>
             <Text style={styles.label}>
-              {t("story.over.line", { n: at + 1 })}
+              {t("story.over.line", {
+                n: youLineNumber(scene, miss.round.promptId),
+              })}
             </Text>
             <LangText t={langText(target, line.target)} style={styles.target} />
             <Text style={styles.base}>{line.base}</Text>
