@@ -319,6 +319,9 @@ const clueLayout = (page: Page) =>
       const box = list.getBoundingClientRect();
       const board = list.closest("main > div")?.getBoundingClientRect();
       const px = Math.round;
+      const landscape = matchMedia(
+        "(width >= 600px) and (orientation: landscape)",
+      ).matches;
 
       return {
         list: [
@@ -349,7 +352,8 @@ const clueLayout = (page: Page) =>
 
           return [
             px(at.left - box.left),
-            px(at.top - box.top),
+            // Beside its word in a landscape box a meaning may take a second line, which moves its top.
+            landscape ? null : px(at.top - box.top),
             getComputedStyle(text).fontSize,
           ];
         }),
