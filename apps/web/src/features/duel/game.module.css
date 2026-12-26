@@ -658,6 +658,14 @@
   pointer-events: none;
 }
 
+/* As wide as the widest digit and its letter spacing, so the box keeps its
+   width from 3 to 1. */
+.arcadeNumber {
+  box-sizing: content-box;
+  min-width: calc(0.61em + 6px * var(--s));
+  text-align: center;
+}
+
 @keyframes countBeat {
   from {
     transform: scale(1.5);

@@ -47,10 +47,8 @@ export function ListeningPlayArea(props: PlayAreaProps) {
         <DanceRound key={roundNo} {...props} onCalling={setCalling} />
       ) : (
         <>
-          <DanceScene
-            state={state}
-            overlay={phase === "countdown" && <DanceOverlay state={state} />}
-          />
+          <DanceScene state={state} />
+          {phase === "countdown" && <DanceOverlay state={state} />}
           {phase !== "gameOver" && <ReadyControls state={state} />}
         </>
       )}
