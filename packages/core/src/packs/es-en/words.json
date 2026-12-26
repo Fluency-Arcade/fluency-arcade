@@ -10115,10 +10115,10 @@
     "wordType": "other"
   },
   {
-    "id": "mañana.tomorrow",
+    "id": "otra-vez.again",
     "kind": "word",
-    "target": "mañana",
-    "base": ["tomorrow"],
+    "target": "otra vez",
+    "base": ["again"],
     "tier": 1,
     "wordType": "other"
   },
@@ -10195,11 +10195,11 @@
     "wordType": "other"
   },
   {
-    "id": "tarde.late",
+    "id": "enseguida.right-away",
     "kind": "word",
-    "target": "tarde",
-    "base": ["late"],
-    "tier": 1,
+    "target": "enseguida",
+    "base": ["right away", "straight away"],
+    "tier": 2,
     "wordType": "other"
   }
 ]
