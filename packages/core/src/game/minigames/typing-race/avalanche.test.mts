@@ -17,10 +17,10 @@ import {
   streakOf,
 } from "./avalanche.ts";
 
-/** A run that started at 1000 ms with these words finished. */
-const run = (done: { right: boolean; endedAt: number }[] = []) => ({
+/** A run that started at 1000 ms with these words counted. */
+const run = (words: { right: boolean; endedAt: number }[] = []) => ({
   startedAt: 1000,
-  done: done.map((d) => ({ ...d, typed: "", startedAt: d.endedAt })),
+  counted: words.map((w, word) => ({ ...w, word, part: 0 })),
 });
 
 describe("avalancheAt", () => {
@@ -165,10 +165,12 @@ describe("sledPose", () => {
   ) => ({
     race: {
       ...run(done),
-      words: [
-        { text: "sol", piece: 0 },
-        { text: "reloj", piece: 1 },
-      ],
+      done: done.map((d) => ({ ...d, typed: "", startedAt: d.endedAt })),
+      words: ["sol", "reloj"].map((text, piece) => ({
+        text,
+        parts: [text],
+        piece,
+      })),
       typed,
       composing: "",
     },
