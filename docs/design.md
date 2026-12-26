@@ -150,7 +150,7 @@ When a design round is agreed and built, add its row here: link the round's arti
 
 Each design round is one self-contained interactive HTML page, shared to Matt as an Orca artifact. Agents can't reach claude.ai canvases, so new rounds don't use them.
 
-1. Make the page in the round's folder outside the repo (`~/orca/design/<issue>-<topic>/`). It shows two to four options as tabs. Each option renders at every device size: phone 390×844, tablet portrait 820×1180, tablet landscape 1180×820 and desktop 1280×800, plus an ALL view with them side by side.
+1. Make the page in the round's folder outside the repo (`~/orca/design/<issue>-<topic>/`). It shows two to four options as tabs. Each option renders at every device size: phone 390×844, tablet portrait 820×1180, tablet landscape 1180×820 and desktop 1280×800, plus an ALL view with them side by side. A round for a tablet layout also draws 768×1024: a layout agreed only at 820×1180 left Letter soup's letters a third smaller there (#1377).
 2. Give it sliders for the values that are a matter of taste (sizes, gaps, radius, an accent's hue, animation speed, a timer's length) and toggles for states (long text, empty, skeleton).
 3. Share it with Matt as an Orca artifact and link it from the issue. Matt tunes it and copies the page's picks line: the option and its slider values, also as a URL hash that reopens the page as picked.
 4. Put the agreed option, its slider values and the artifact link in the spec's Decisions, and attach PNGs of the agreed option at each size to the issue. Builders and reviewers check the build against those.
