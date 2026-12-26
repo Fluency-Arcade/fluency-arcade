@@ -10,7 +10,11 @@ import {
   type InterfaceLang,
 } from "@fluency-arcade/core/i18n/interfaceLangs";
 import { ko } from "@fluency-arcade/core/i18n/ko";
-import { coursesFor } from "@fluency-arcade/core/packs/index";
+import {
+  askableWords,
+  coursesFor,
+  loadPack,
+} from "@fluency-arcade/core/packs/index";
 import {
   type Browser,
   expect,
@@ -18,6 +22,7 @@ import {
   type Page,
 } from "@playwright/test";
 
+import { PACK_COOKIE } from "../src/features/language/packCookie";
 import { test as guest } from "./fixtures/guest";
 import {
   LONGEST,
@@ -369,6 +374,64 @@ for (const size of [
     },
   );
 }
+
+// German wraps TROUBLE WORDS' figures there: its skeleton takes the same lines (#1349).
+signedIn(
+  "Wordbook in German at 1280: the boards and the list under them don't move",
+  async ({ page, browser, context, baseURL, signedIn: player }) => {
+    const words = textIn("de");
+    // Ordinary short words, each on one line with its meaning.
+    const short = askableWords(await loadPack("en-de"))
+      .filter((w) => w.target.length <= 6 && w.base[0].length <= 6)
+      .slice(0, 5);
+
+    expect(short).toHaveLength(5);
+    await context.addCookies([
+      { name: PACK_COOKIE, value: "en-de", url: baseURL },
+    ]);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await seedHistory(
+      player.id,
+      [
+        { daysAgo: 20, rounds: short.map((w) => right(w)) },
+        ...[4, 3, 2, 1].map((daysAgo) => ({
+          daysAgo,
+          rounds: short.map((w) => wrong(w)),
+        })),
+      ],
+      "en-de",
+    );
+    await page.goto("/wordbook");
+
+    const search = page.getByRole("searchbox", {
+      name: words("wordbook.search"),
+    });
+
+    await expectHydrated(search);
+
+    const focus = page.getByRole("region", {
+      name: words("wordbook.focus.title"),
+    });
+    const sides = ["x", "y", "width", "height"] as const;
+
+    await expect(focus.getByRole("listitem")).toHaveCount(short.length);
+    await expectNoShift(
+      page,
+      browser,
+      "/wordbook",
+      [
+        { at: focus, sides },
+        {
+          at: page.getByRole("region", {
+            name: words("wordbook.progress.title"),
+          }),
+          sides,
+        },
+      ],
+      { status: false },
+    );
+  },
+);
 
 signedIn(
   "Daily: BACK, the heading and START QUIZ don't move",

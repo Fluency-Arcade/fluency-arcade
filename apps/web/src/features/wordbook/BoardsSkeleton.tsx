@@ -19,8 +19,10 @@ const ROWS = [
   [56, 190],
 ] as const;
 
-/** The trouble words' box: a row of flat blocks per word, its meaning and its stats. */
-function TroubleBoxSkeleton() {
+/** The trouble words' box: a row per word, flat blocks for it and its meaning, and its figures' own text unseen, so they take the lines the language needs. */
+async function TroubleBoxSkeleton() {
+  const t = await getTranslations();
+
   return (
     <div className={b.troubleBox}>
       {ROWS.map(([word, meaning]) => (
@@ -35,7 +37,14 @@ function TroubleBoxSkeleton() {
               style={{ width: meaning }}
             />
           </span>
-          <span className={`${b.block} ${b.statBlock}`} />
+          <span className={b.troubleStat}>
+            <span className={`${b.troubleRight} ${b.block} ${b.unseen}`}>
+              {t("wordbook.focus.troubleRight", { right: 0, total: 0 })}
+            </span>
+            <span className={`${b.troubleMissed} ${b.block} ${b.unseen}`}>
+              {t("wordbook.focus.troubleMissed", { n: 0 })}
+            </span>
+          </span>
         </span>
       ))}
     </div>

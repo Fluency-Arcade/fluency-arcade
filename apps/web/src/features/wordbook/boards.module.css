@@ -503,12 +503,6 @@
   height: calc(12px * var(--s));
 }
 
-.statBlock {
-  flex: none;
-  width: 90px;
-  height: calc(13px * var(--s));
-}
-
 /* ---------- Desktop: side by side, PROGRESS on the left ---------- */
 
 /* Breakpoint from the layouts in globals.css. */
@@ -576,6 +570,9 @@
     display: block;
     flex: none;
     width: 100%;
+
+    /* One line's height, so the skeleton's blocks take as much as words. */
+    min-height: calc(22px * var(--s));
     line-height: 1.2;
   }
 
