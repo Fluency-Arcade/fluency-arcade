@@ -6284,5 +6284,105 @@
       "우유"
     ],
     "topics": ["travel"]
+  },
+  {
+    "id": "gap.work-as-doctor-hospital",
+    "kind": "gap",
+    "tests": "일하다.work",
+    "sentence": "저는 병원에서 의사로 ___.",
+    "translation": "I work as a doctor at a hospital.",
+    "answer": "일해요",
+    "options": ["일해요", "마셔요", "입어요"],
+    "topics": ["work", "body"]
+  },
+  {
+    "id": "gap.exercise-every-day-for-health",
+    "kind": "gap",
+    "tests": "운동하다.exercise",
+    "sentence": "건강을 위해서 매일 ___.",
+    "translation": "I exercise every day for my health.",
+    "answer": "운동해요",
+    "options": ["운동해요", "맑아요", "매워요"],
+    "topics": ["body", "free-time"]
+  },
+  {
+    "id": "gap.stomachache-went-quickly-hospital",
+    "kind": "gap",
+    "tests": "빨리.quickly",
+    "sentence": "배가 아파서 ___ 병원에 갔어요.",
+    "translation": "My stomach hurt, so I went to the hospital quickly.",
+    "answer": "빨리",
+    "options": ["빨리", "얼마", "몇"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.sore-throat-no-cold-water",
+    "kind": "gap",
+    "tests": "차갑다.cold-touch",
+    "sentence": "목이 아파서 ___ 물을 마시면 안 돼요.",
+    "translation": "My throat hurts, so I must not drink cold water.",
+    "answer": "차가운",
+    "options": ["차가운", "넓은", "친절한"],
+    "topics": ["body", "food"]
+  },
+  {
+    "id": "gap.doctor-is-very-kind",
+    "kind": "gap",
+    "tests": "친절하다.kind",
+    "sentence": "병원의 의사 선생님이 아주 ___.",
+    "translation": "The doctor at the hospital is very kind.",
+    "answer": "친절해요",
+    "options": ["친절해요", "넓어요", "좁아요"],
+    "topics": ["body", "people"]
+  },
+  {
+    "id": "gap.headache-phone-hospital",
+    "kind": "gap",
+    "tests": "전화하다.phone",
+    "sentence": "머리가 아파서 병원에 ___.",
+    "translation": "My head hurts, so I phone the hospital.",
+    "answer": "전화해요",
+    "options": ["전화해요", "마셔요", "입어요"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.this-bag-is-light",
+    "kind": "gap",
+    "tests": "가볍다.light-weight",
+    "sentence": "이 가방은 아주 ___.",
+    "translation": "This bag is very light.",
+    "answer": "가벼워요",
+    "options": ["가벼워요", "매워요", "맑아요"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.clean-house-at-weekend",
+    "kind": "gap",
+    "tests": "청소하다.clean",
+    "sentence": "주말에 집을 ___.",
+    "translation": "I clean the house at the weekend.",
+    "answer": "청소해요",
+    "options": ["청소해요", "마셔요", "입어요"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.new-apartment-room-spacious",
+    "kind": "gap",
+    "tests": "넓다.spacious",
+    "sentence": "새 아파트는 방이 아주 ___.",
+    "translation": "The rooms in the new flat are very spacious.",
+    "answer": "넓어요",
+    "options": ["넓어요", "달아요", "맑아요"],
+    "topics": ["home"]
+  },
+  {
+    "id": "gap.summer-weather-too-hot",
+    "kind": "gap",
+    "tests": "덥다.hot-weather",
+    "sentence": "여름에는 날씨가 너무 ___.",
+    "translation": "In summer the weather is too hot.",
+    "answer": "더워요",
+    "options": ["더워요", "매워요", "달아요"],
+    "topics": ["nature"]
   }
 ]

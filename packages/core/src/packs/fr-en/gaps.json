@@ -1334,7 +1334,7 @@
     "sentence": "Le chat est ___ la table.",
     "translation": "The cat is on the table.",
     "answer": "sur",
-    "options": ["sur", "sous", "dans"]
+    "options": ["sur", "contre", "dans"]
   },
   {
     "id": "gap.dog-sleeping-under-bed",
@@ -1343,7 +1343,7 @@
     "sentence": "Le chien dort ___ le lit.",
     "translation": "The dog is sleeping under the bed.",
     "answer": "sous",
-    "options": ["sous", "sur", "avec"]
+    "options": ["sous", "contre", "avec"]
   },
   {
     "id": "gap.keys-my-bag",
@@ -1352,7 +1352,7 @@
     "sentence": "Les clés sont ___ mon sac.",
     "translation": "The keys are in my bag.",
     "answer": "dans",
-    "options": ["dans", "sur", "pour"],
+    "options": ["dans", "chez", "pour"],
     "topics": ["home"]
   },
   {
@@ -1392,7 +1392,7 @@
     "sentence": "Il parle ___ son frère.",
     "translation": "He is talking with his brother.",
     "answer": "avec",
-    "options": ["avec", "pour", "sous"],
+    "options": ["avec", "chez", "sous"],
     "topics": ["people"]
   },
   {
@@ -1475,7 +1475,7 @@
     "sentence": "Je vais ___ le médecin.",
     "translation": "I'm going to the doctor's.",
     "answer": "chez",
-    "options": ["chez", "sur", "avec"],
+    "options": ["chez", "sur", "sous"],
     "topics": ["body"]
   },
   {
@@ -1495,7 +1495,7 @@
     "sentence": "Le film commence ___ huit heures.",
     "translation": "The film starts at eight o'clock.",
     "answer": "à",
-    "options": ["à", "en", "dans"],
+    "options": ["à", "en", "sur"],
     "topics": ["free-time"]
   },
   {
@@ -4116,7 +4116,7 @@
     "sentence": "Le parapluie est ___ la porte.",
     "translation": "The umbrella is behind the door.",
     "answer": "derrière",
-    "options": ["derrière", "devant", "sur"],
+    "options": ["derrière", "chez", "avec"],
     "topics": ["home"]
   },
   {
@@ -4434,5 +4434,155 @@
     "answer": "distributeur",
     "options": ["distributeur", "restaurant", "cinéma"],
     "topics": ["town", "shopping"]
+  },
+  {
+    "id": "gap.pay-at-supermarket-checkout",
+    "kind": "gap",
+    "tests": "la-caisse.checkout",
+    "sentence": "Je paie à la ___ du supermarché.",
+    "translation": "I pay at the supermarket checkout.",
+    "answer": "caisse",
+    "options": ["caisse", "montagne", "forêt"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.january-the-sales-begin",
+    "kind": "gap",
+    "tests": "les-soldes.the-sales",
+    "sentence": "En janvier, les ___ commencent dans tous les magasins.",
+    "translation": "In January the sales begin in all the shops.",
+    "answer": "soldes",
+    "options": ["soldes", "fenêtres", "plages"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.my-office-colleague-is-paul",
+    "kind": "gap",
+    "tests": "le-collègue.colleague",
+    "sentence": "Mon ___ de bureau s'appelle Paul.",
+    "translation": "My office colleague is called Paul.",
+    "answer": "collègue",
+    "options": ["collègue", "fromage", "jardin"],
+    "topics": ["work", "people"]
+  },
+  {
+    "id": "gap.end-of-month-i-get-my-salary",
+    "kind": "gap",
+    "tests": "le-salaire.salary",
+    "sentence": "À la fin du mois, je reçois mon ___.",
+    "translation": "At the end of the month I get my salary.",
+    "answer": "salaire",
+    "options": ["salaire", "nuage", "fromage"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.company-wants-to-hire-three",
+    "kind": "gap",
+    "tests": "embaucher.to-hire",
+    "sentence": "L'entreprise veut ___ trois nouveaux employés.",
+    "translation": "The company wants to hire three new employees.",
+    "answer": "embaucher",
+    "options": ["embaucher", "courir", "dormir"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.colleague-will-resign-better-job",
+    "kind": "gap",
+    "tests": "démissionner.to-resign",
+    "sentence": "Mon collègue va ___ parce qu'il a trouvé un meilleur poste.",
+    "translation": "My colleague is going to resign because he has found a better job.",
+    "answer": "démissionner",
+    "options": ["démissionner", "déjeuner", "dormir"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.tomorrow-job-interview-at-ten",
+    "kind": "gap",
+    "tests": "l'entretien-d'embauche.job-interview",
+    "sentence": "Demain, j'ai un ___ d'embauche à dix heures.",
+    "translation": "Tomorrow I have a job interview at ten o'clock.",
+    "answer": "entretien",
+    "options": ["entretien", "nuage", "jardin"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.meeting-with-boss-at-nine",
+    "kind": "gap",
+    "tests": "la-réunion.meeting",
+    "sentence": "La ___ avec le patron commence à neuf heures.",
+    "translation": "The meeting with the boss starts at nine o'clock.",
+    "answer": "réunion",
+    "options": ["réunion", "plage", "fenêtre"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.she-does-internship-big-company",
+    "kind": "gap",
+    "tests": "le-stage.internship",
+    "sentence": "Elle fait un ___ dans une grande entreprise.",
+    "translation": "She is doing an internship at a big company.",
+    "answer": "stage",
+    "options": ["stage", "nuage", "orage"],
+    "topics": ["work"]
+  },
+  {
+    "id": "gap.keep-receipt-to-return-item",
+    "kind": "gap",
+    "tests": "le-reçu.receipt",
+    "sentence": "Gardez le ___ si vous voulez rendre cet article.",
+    "translation": "Keep the receipt if you want to return this item.",
+    "answer": "reçu",
+    "options": ["reçu", "nuage", "orage"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.have-change-for-twenty-euro-note",
+    "kind": "gap",
+    "tests": "la-monnaie.change",
+    "sentence": "Vous avez de la ___ pour un billet de vingt euros ?",
+    "translation": "Do you have change for a twenty-euro note?",
+    "answer": "monnaie",
+    "options": ["monnaie", "plage", "montagne"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.what-size-do-you-take",
+    "kind": "gap",
+    "tests": "la-taille.size",
+    "sentence": "Quelle ___ faites-vous ?",
+    "translation": "What size are you?",
+    "answer": "taille",
+    "options": ["taille", "plage", "forêt"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.shop-assistant-helps-choose-jacket",
+    "kind": "gap",
+    "tests": "le-vendeur.shop-assistant",
+    "sentence": "Le ___ m'aide à choisir une veste.",
+    "translation": "The shop assistant helps me choose a jacket.",
+    "answer": "vendeur",
+    "options": ["vendeur", "nuage", "orage"],
+    "topics": ["shopping", "work"]
+  },
+  {
+    "id": "gap.fitting-rooms-at-back-of-shop",
+    "kind": "gap",
+    "tests": "la-cabine-d'essayage.fitting-room",
+    "sentence": "Les ___ d'essayage sont au fond du magasin.",
+    "translation": "The fitting rooms are at the back of the shop.",
+    "answer": "cabines",
+    "options": ["cabines", "plages", "forêts"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.customer-waits-at-checkout-with-basket",
+    "kind": "gap",
+    "tests": "le-client.customer",
+    "sentence": "Le ___ attend à la caisse avec son panier.",
+    "translation": "The customer waits at the checkout with his basket.",
+    "answer": "client",
+    "options": ["client", "nuage", "orage"],
+    "topics": ["shopping"]
   }
 ]

@@ -11348,5 +11348,85 @@
     "tier": 3,
     "topics": ["food"],
     "wordType": "noun"
+  },
+  {
+    "id": "行李.luggage",
+    "kind": "word",
+    "target": "行李",
+    "reading": "xíngli",
+    "base": ["luggage", "baggage"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "机票.plane-ticket",
+    "kind": "word",
+    "target": "机票",
+    "reading": "jīpiào",
+    "base": ["plane ticket", "air ticket"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "换乘.to-change-lines",
+    "kind": "word",
+    "target": "换乘",
+    "reading": "huànchéng",
+    "base": ["to change (trains or lines)", "to transfer (trains or lines)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "verb"
+  },
+  {
+    "id": "嗓子.throat",
+    "kind": "word",
+    "target": "嗓子",
+    "reading": "sǎngzi",
+    "base": ["throat"],
+    "tier": 3,
+    "topics": ["body"],
+    "wordType": "noun"
+  },
+  {
+    "id": "登机牌.boarding-pass",
+    "kind": "word",
+    "target": "登机牌",
+    "reading": "dēngjīpái",
+    "base": ["boarding pass"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "站台.platform",
+    "kind": "word",
+    "target": "站台",
+    "reading": "zhàntái",
+    "base": ["platform (station)"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "售票处.ticket-office",
+    "kind": "word",
+    "target": "售票处",
+    "reading": "shòupiàochù",
+    "base": ["ticket office", "ticket counter"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "安检.security-check",
+    "kind": "word",
+    "target": "安检",
+    "reading": "ānjiǎn",
+    "base": ["security check", "security screening"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
   }
 ]

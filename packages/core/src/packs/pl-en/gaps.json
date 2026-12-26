@@ -4954,5 +4954,205 @@
     "answer": "samolotem",
     "options": ["samolotem", "nożem", "rowerem"],
     "topics": ["travel"]
+  },
+  {
+    "id": "gap.get-receipt-after-shopping",
+    "kind": "gap",
+    "tests": "paragon.receipt",
+    "sentence": "Po zakupach dostaję w sklepie ___.",
+    "translation": "After shopping I get a receipt in the shop.",
+    "answer": "paragon",
+    "options": ["paragon", "dach", "deszcz"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.shirt-too-small-bigger-size",
+    "kind": "gap",
+    "tests": "rozmiar.size",
+    "sentence": "Ta koszula jest za mała, potrzebuję większy ___.",
+    "translation": "This shirt is too small, I need a bigger size.",
+    "answer": "rozmiar",
+    "options": ["rozmiar", "ser", "deszcz"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.pay-at-the-checkout",
+    "kind": "gap",
+    "tests": "kasa.checkout",
+    "sentence": "Zapłacę przy ___.",
+    "translation": "I will pay at the checkout.",
+    "answer": "kasie",
+    "options": ["kasie", "głosie", "szyi"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.cashier-gives-change",
+    "kind": "gap",
+    "tests": "reszta.change-money-back",
+    "sentence": "Płacę banknotem, a sprzedawczyni wydaje mi ___.",
+    "translation": "I pay with a banknote and the shop assistant gives me my change.",
+    "answer": "resztę",
+    "options": ["resztę", "głowę", "pogodę"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.shop-has-special-offer-on-shoes",
+    "kind": "gap",
+    "tests": "promocja.special-offer",
+    "sentence": "W sklepie jest dziś ___ na buty.",
+    "translation": "There is a special offer on shoes in the shop today.",
+    "answer": "promocja",
+    "options": ["promocja", "głowa", "szyja"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.put-apples-in-basket",
+    "kind": "gap",
+    "tests": "koszyk.basket",
+    "sentence": "Wkładam jabłka do ___.",
+    "translation": "I put the apples in the basket.",
+    "answer": "koszyka",
+    "options": ["koszyka", "okna", "ucha"],
+    "topics": ["shopping", "food"]
+  },
+  {
+    "id": "gap.standing-in-long-queue",
+    "kind": "gap",
+    "tests": "kolejka.queue",
+    "sentence": "W sklepie stoimy w długiej ___.",
+    "translation": "In the shop we stand in a long queue.",
+    "answer": "kolejce",
+    "options": ["kolejce", "głowie", "szyi"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.bought-jacket-in-the-sale",
+    "kind": "gap",
+    "tests": "wyprzedaż.clearance-sale",
+    "sentence": "Kupiłam tę kurtkę na ___.",
+    "translation": "I bought this jacket in the sale.",
+    "answer": "wyprzedaży",
+    "options": ["wyprzedaży", "szyi", "głowie"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.can-i-pay-by-card",
+    "kind": "gap",
+    "tests": "karta.card",
+    "sentence": "Czy mogę zapłacić ___?",
+    "translation": "Can I pay by card?",
+    "answer": "kartą",
+    "options": ["kartą", "nogą", "szyją"],
+    "topics": ["shopping"]
+  },
+  {
+    "id": "gap.throat-hurts-and-fever",
+    "kind": "gap",
+    "tests": "gardło.throat",
+    "sentence": "Boli mnie ___ i mam gorączkę.",
+    "translation": "My throat hurts and I have a fever.",
+    "answer": "gardło",
+    "options": ["gardło", "okno", "drzewo"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.ill-have-fever-and-cough",
+    "kind": "gap",
+    "tests": "gorączka.fever",
+    "sentence": "Jestem chory, mam ___ i kaszel.",
+    "translation": "I am ill, I have a fever and a cough.",
+    "answer": "gorączkę",
+    "options": ["gorączkę", "torbę", "kuchnię"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.back-hurts-after-computer",
+    "kind": "gap",
+    "tests": "plecy.back-body",
+    "sentence": "Po całym dniu przy komputerze bolą mnie ___.",
+    "translation": "After a whole day at the computer my back hurts.",
+    "answer": "plecy",
+    "options": ["plecy", "okna", "drzewa"],
+    "topics": ["body", "work"]
+  },
+  {
+    "id": "gap.doctor-gives-medicine-for-cough",
+    "kind": "gap",
+    "tests": "lekarstwo.medicine",
+    "sentence": "Lekarz daje mi ___ na kaszel.",
+    "translation": "The doctor gives me medicine for my cough.",
+    "answer": "lekarstwo",
+    "options": ["lekarstwo", "okno", "drzewo"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.fell-right-shoulder-hurts",
+    "kind": "gap",
+    "tests": "ramię.shoulder",
+    "sentence": "Upadłem i boli mnie prawe ___.",
+    "translation": "I fell and my right shoulder hurts.",
+    "answer": "ramię",
+    "options": ["ramię", "okno", "drzewo"],
+    "topics": ["body"]
+  },
+  {
+    "id": "gap.belly-hurts-after-dinner",
+    "kind": "gap",
+    "tests": "brzuch.belly",
+    "sentence": "Po obiedzie boli mnie ___.",
+    "translation": "After dinner my stomach hurts.",
+    "answer": "brzuch",
+    "options": ["brzuch", "dach", "deszcz"],
+    "topics": ["body", "food"]
+  },
+  {
+    "id": "gap.taxi-goes-to-airport",
+    "kind": "gap",
+    "tests": "lotnisko.airport",
+    "sentence": "Taksówka jedzie na ___.",
+    "translation": "The taxi is going to the airport.",
+    "answer": "lotnisko",
+    "options": ["lotnisko", "okno", "ucho"],
+    "topics": ["travel", "town"]
+  },
+  {
+    "id": "gap.collect-luggage-at-airport",
+    "kind": "gap",
+    "tests": "bagaż.luggage",
+    "sentence": "Na lotnisku odbieram swój ___.",
+    "translation": "At the airport I collect my luggage.",
+    "answer": "bagaż",
+    "options": ["bagaż", "deszcz", "dach"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.clothes-in-the-suitcase",
+    "kind": "gap",
+    "tests": "walizka.suitcase",
+    "sentence": "W ___ mam ubrania.",
+    "translation": "I have my clothes in the suitcase.",
+    "answer": "walizce",
+    "options": ["walizce", "głosie", "szyi"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.like-long-train-journey",
+    "kind": "gap",
+    "tests": "podróż.journey",
+    "sentence": "Lubię długą ___ pociągiem.",
+    "translation": "I like a long journey by train.",
+    "answer": "podróż",
+    "options": ["podróż", "głowę", "szyję"],
+    "topics": ["travel"]
+  },
+  {
+    "id": "gap.buy-train-ticket-at-checkout-window",
+    "kind": "gap",
+    "tests": "bilet.ticket",
+    "sentence": "Kupuję w kasie ___ na pociąg.",
+    "translation": "I buy a train ticket at the ticket office.",
+    "answer": "bilet",
+    "options": ["bilet", "dach", "deszcz"],
+    "topics": ["travel", "shopping"]
   }
 ]

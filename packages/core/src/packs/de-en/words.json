@@ -12732,5 +12732,140 @@
       "to doubt"
     ],
     "tier": 3
+  },
+  {
+    "id": "die-quittung.receipt",
+    "kind": "word",
+    "target": "die Quittung",
+    "base": ["receipt"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "umtauschen.to-exchange",
+    "kind": "word",
+    "target": "umtauschen",
+    "base": ["to exchange (a purchase)", "to swap (a purchase)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "anprobieren.to-try-on",
+    "kind": "word",
+    "target": "anprobieren",
+    "base": ["to try on (clothes)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "verb"
+  },
+  {
+    "id": "die-größe.size",
+    "kind": "word",
+    "target": "die Größe",
+    "base": ["size", "height"],
+    "tier": 2,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-vorstellungsgespräch.job-interview",
+    "kind": "word",
+    "target": "das Vorstellungsgespräch",
+    "base": ["job interview"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-gehalt.salary",
+    "kind": "word",
+    "target": "das Gehalt",
+    "base": ["salary"],
+    "tier": 2,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-überstunden.overtime",
+    "kind": "word",
+    "target": "die Überstunden",
+    "base": ["overtime"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-kreuzung.crossroads",
+    "kind": "word",
+    "target": "die Kreuzung",
+    "base": ["crossroads", "junction"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-rathaus.town-hall",
+    "kind": "word",
+    "target": "das Rathaus",
+    "base": ["town hall"],
+    "tier": 2,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-bürgersteig.pavement",
+    "kind": "word",
+    "target": "der Bürgersteig",
+    "base": ["pavement", "sidewalk"],
+    "tier": 3,
+    "topics": ["town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-umkleidekabine.fitting-room",
+    "kind": "word",
+    "target": "die Umkleidekabine",
+    "base": ["fitting room", "changing room (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-warteschlange.queue",
+    "kind": "word",
+    "target": "die Warteschlange",
+    "base": ["queue (of people)", "line (of people)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "das-schaufenster.shop-window",
+    "kind": "word",
+    "target": "das Schaufenster",
+    "base": ["shop window"],
+    "tier": 3,
+    "topics": ["shopping", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "der-einkaufskorb.shopping-basket",
+    "kind": "word",
+    "target": "der Einkaufskorb",
+    "base": ["shopping basket", "basket (shop)"],
+    "tier": 3,
+    "topics": ["shopping"],
+    "wordType": "noun"
+  },
+  {
+    "id": "die-gehaltserhöhung.pay-rise",
+    "kind": "word",
+    "target": "die Gehaltserhöhung",
+    "base": ["pay rise", "raise (in pay)"],
+    "tier": 3,
+    "topics": ["work"],
+    "wordType": "noun"
   }
 ]

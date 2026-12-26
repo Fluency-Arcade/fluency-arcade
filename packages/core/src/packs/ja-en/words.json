@@ -10655,5 +10655,104 @@
     "base": ["straight", "straight ahead"],
     "tier": 2,
     "wordType": "other"
+  },
+  {
+    "id": "観光.sightseeing",
+    "kind": "word",
+    "target": "観光",
+    "reading": "かんこう",
+    "base": ["sightseeing"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "予約.booking",
+    "kind": "word",
+    "target": "予約",
+    "reading": "よやく",
+    "base": ["booking (reservation)", "reservation"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "出発.departure",
+    "kind": "word",
+    "target": "出発",
+    "reading": "しゅっぱつ",
+    "base": ["departure"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "到着.arrival",
+    "kind": "word",
+    "target": "到着",
+    "reading": "とうちゃく",
+    "base": ["arrival"],
+    "tier": 2,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "乗り換え.transfer",
+    "kind": "word",
+    "target": "乗り換え",
+    "reading": "のりかえ",
+    "base": ["transfer (between trains)", "change (of trains)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "時刻表.timetable",
+    "kind": "word",
+    "target": "時刻表",
+    "reading": "じこくひょう",
+    "base": ["timetable", "schedule (train)"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "改札.ticket-gate",
+    "kind": "word",
+    "target": "改札",
+    "reading": "かいさつ",
+    "base": ["ticket gate", "ticket barrier"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
+  },
+  {
+    "id": "終電.last-train",
+    "kind": "word",
+    "target": "終電",
+    "reading": "しゅうでん",
+    "base": ["last train"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "運賃.fare",
+    "kind": "word",
+    "target": "運賃",
+    "reading": "うんちん",
+    "base": ["fare"],
+    "tier": 3,
+    "topics": ["travel"],
+    "wordType": "noun"
+  },
+  {
+    "id": "ホーム.platform",
+    "kind": "word",
+    "target": "ホーム",
+    "base": ["platform (station)"],
+    "tier": 3,
+    "topics": ["travel", "town"],
+    "wordType": "noun"
   }
 ]
