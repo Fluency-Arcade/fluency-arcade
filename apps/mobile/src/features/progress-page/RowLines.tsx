@@ -180,21 +180,28 @@ export function useRowLines(spoken: string, row: BreakdownRow | null) {
 }
 
 const styles = StyleSheet.create({
+  // Wraps where a long name leaves the figures no room (Polish on a 320dp phone).
   line: {
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 6,
+    columnGap: 6,
     minHeight: LINE_H,
   },
   lineEnd: { justifyContent: "flex-end" },
   label: {
     fontFamily: fonts.pixel,
-    fontSize: 10,
-    letterSpacing: 2,
+    fontSize: 12,
+    letterSpacing: 0.5,
     color: colors.muted,
   },
-  figures: { flexDirection: "row", alignItems: "center", gap: 6 },
+  figures: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    marginLeft: "auto",
+  },
   lineBlock: { width: 50, height: 18 },
   value: { fontFamily: fonts.pixelBold, fontSize: 14, color: colors.ink },
   labelValue: { flexDirection: "row", alignItems: "center", gap: 6 },

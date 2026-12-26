@@ -5,6 +5,9 @@ import { BORDER, colors, fonts, pixelShadow } from "@/theme/theme";
 /** The screen's margins on both sides (`Screen`'s), which a row of tiles fits between. */
 export const SCREEN_SIDES = 32;
 
+/** The light panel's padding at the sides. */
+export const PANEL_PAD = 14;
+
 /** The parts the lesson's steps share, at the web's phone sizes (`script.module.css`). */
 export const lessonStyles = StyleSheet.create({
   heading: {
@@ -23,7 +26,7 @@ export const lessonStyles = StyleSheet.create({
     gap: 16,
     marginRight: 8,
     paddingVertical: 18,
-    paddingHorizontal: 14,
+    paddingHorizontal: PANEL_PAD,
     backgroundColor: colors.board,
     borderWidth: BORDER,
     borderColor: colors.ink,

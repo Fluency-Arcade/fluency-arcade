@@ -15,6 +15,9 @@ import { INSET, LaneLine, LaneMisses, type LaneSeries } from "./LaneLine";
 const BIG = 200;
 const MINI = 72;
 const BIG_PAD = { top: 8, bottom: 6 };
+
+/** The room at the TYPICAL SPEED chart's right for its lanes' names, the longest of every interface language (LANGSAM). */
+export const LANE_NAMES = 60;
 /** Under a BY GAME row's plot, its misses' row. */
 const MINI_PAD = { top: 8, bottom: 20 };
 
@@ -137,7 +140,7 @@ const styles = StyleSheet.create({
   big: {
     height: BIG,
     paddingTop: BIG_PAD.top,
-    paddingRight: 30,
+    paddingRight: LANE_NAMES,
     paddingBottom: BIG_PAD.bottom,
   },
   mini: {
@@ -151,11 +154,11 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: "50%",
     left: "100%",
-    marginTop: -6,
+    marginTop: -7,
     marginLeft: 4,
     fontFamily: fonts.pixel,
-    fontSize: 10,
-    lineHeight: 12,
+    fontSize: 12,
+    lineHeight: 14,
     letterSpacing: 1,
     color: colors.muted,
   },

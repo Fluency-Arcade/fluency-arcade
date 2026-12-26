@@ -1054,8 +1054,6 @@ export const fr = {
         matching: "Paires à associer",
       },
       practise: "S'ENTRAÎNER",
-      nothing:
-        "Rien à travailler pour l'instant. Joue quelques parties et les éléments qui valent la peine d'être travaillés apparaîtront ici chaque jour.",
       nothingLessons:
         "Rien à travailler pour l'instant. Apprends quelques mots et ceux qui valent la peine d'être travaillés apparaîtront ici chaque jour.",
       dueTitle: "À REVOIR AUJOURD'HUI",

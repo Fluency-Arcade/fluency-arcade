@@ -3,10 +3,10 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { usePlaySound } from "@/features/sound/usePlaySound";
 import { BORDER, colors, fonts } from "@/theme/theme";
 
-/** The options in rows of `cols`, the last row's gaps left empty. */
-function rowsOf<T>(options: readonly T[], cols: number): (T | null)[][] {
+/** The options in rows of `cols`, the last row with what is left. */
+function rowsOf<T>(options: readonly T[], cols: number): T[][] {
   return Array.from({ length: Math.ceil(options.length / cols) }, (_, r) =>
-    Array.from({ length: cols }, (_, c) => options.at(r * cols + c) ?? null),
+    options.slice(r * cols, (r + 1) * cols),
   );
 }
 
@@ -23,7 +23,7 @@ type ToggleOption<T> = {
  * (or teal). Choosing another ticks (ADR 0016). An `off` option doesn't
  * apply now: it stays in place, greyed, and can't be chosen. With `cols`
  * the options wrap into rows of that many, joined by ink lines, as the
- * Wordbook's filters; a name too long for its cell takes a second line
+ * Wordbook's filters, a last row with fewer filling the line; a name too long for its cell takes a second line
  * (TOPIC's on a narrow phone) rather than being cut short.
  */
 export function ToggleRow<T extends string>({
@@ -58,11 +58,7 @@ export function ToggleRow<T extends string>({
       {/* Index keys: the rows are fixed while shown. */}
       {rowsOf(options, cols ?? options.length).map((row, r) => (
         <View key={r} style={grid ? styles.gridRow : styles.line}>
-          {row.map((option, c) => {
-            if (option == null) {
-              return <View key={`gap${c}`} style={styles.gap} />;
-            }
-
+          {row.map((option) => {
             const on = option.value === value;
 
             return (
@@ -126,7 +122,6 @@ const styles = StyleSheet.create({
     borderColor: colors.ink,
   },
   gridRow: { flexDirection: "row", gap: 3 },
-  gap: { flex: 1 },
   option: {
     flex: 1,
     alignItems: "center",

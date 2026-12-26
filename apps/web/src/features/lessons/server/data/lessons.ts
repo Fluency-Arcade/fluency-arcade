@@ -1,5 +1,7 @@
-import { topicLessons } from "@fluency-arcade/core/features/lessons/topicLessons";
-import { offeredTopics } from "@fluency-arcade/core/game/minigames/shared/topicWords";
+import {
+  offeredLessons,
+  topicCounts,
+} from "@fluency-arcade/core/features/lessons/topicLessons";
 import { loadPack } from "@fluency-arcade/core/packs/index";
 import type { Topic } from "@fluency-arcade/core/packs/topics";
 import type { WordItem } from "@fluency-arcade/core/packs/types";
@@ -16,12 +18,7 @@ export async function loadTopicCounts(
 ): Promise<{ topic: Topic; lessons: number }[]> {
   "use cache";
 
-  const pack = await loadPack(packId);
-
-  return offeredTopics(pack, "words").map((topic) => ({
-    topic,
-    lessons: topicLessons(pack, topic).length,
-  }));
+  return topicCounts(await loadPack(packId));
 }
 
 /** A topic's word lessons in a pack, in order; none for a topic the pack doesn't offer. The same for every player, so cached by pack and topic. */
@@ -31,9 +28,5 @@ export async function loadTopicLessons(
 ): Promise<WordItem[][]> {
   "use cache";
 
-  const pack = await loadPack(packId);
-
-  return offeredTopics(pack, "words").includes(topic)
-    ? topicLessons(pack, topic)
-    : [];
+  return offeredLessons(await loadPack(packId), topic);
 }

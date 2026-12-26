@@ -1243,8 +1243,6 @@ export const en = {
       /** A prompt kind as players see it, where it isn't a direction ("Korean to English"). */
       kinds: { gap: "Gap sentences", matching: "Matching pairs" },
       practise: "PRACTISE",
-      nothing:
-        "Nothing to practise yet. Play a few games and the items worth practising show up here each day.",
       nothingLessons:
         "Nothing to practise yet. Learn a few words and the ones worth practising show up here each day.",
       /** DUE TODAY (board Wb56F): one button over the DUE items. */

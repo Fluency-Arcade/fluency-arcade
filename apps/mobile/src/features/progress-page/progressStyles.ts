@@ -37,9 +37,9 @@ export const progressStyles = StyleSheet.create({
   // Under a ring's figure: SOLID's OF n, a tier's solid share.
   under: {
     fontFamily: fonts.pixel,
-    fontSize: 11,
-    lineHeight: 13,
-    letterSpacing: 1,
+    fontSize: 12,
+    lineHeight: 14,
+    letterSpacing: 0.5,
     color: colors.muted,
   },
   chip: {
@@ -82,7 +82,7 @@ export const progressStyles = StyleSheet.create({
   },
   dateText: {
     fontFamily: fonts.pixel,
-    fontSize: 11,
+    fontSize: 12,
     lineHeight: DATES_H,
     letterSpacing: 1,
     color: colors.muted,

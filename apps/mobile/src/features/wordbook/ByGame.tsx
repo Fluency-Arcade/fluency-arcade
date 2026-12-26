@@ -109,8 +109,8 @@ const styles = StyleSheet.create({
   },
   typicalLabel: {
     fontFamily: fonts.pixelBold,
-    fontSize: 11,
-    letterSpacing: 2,
+    fontSize: 12,
+    letterSpacing: 1,
     color: colors.muted,
   },
 });

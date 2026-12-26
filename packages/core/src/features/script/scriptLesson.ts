@@ -3,6 +3,9 @@ import { seededRandom, shuffle } from "../../lib/random.ts";
 import type { ScriptLetter } from "../../packs/types.ts";
 import { toneDrillRounds, type ToneSyllable } from "./tones.ts";
 
+/** `/read?from=` when the topics screen's tile opened the lesson (#1343), in both apps: its last button then goes back there. */
+export const FROM_LESSONS = "lessons";
+
 /** What a letter's drill asks for: its meaning where it has one (a Chinese character, #1045), else its sound. */
 export const answerOf = (letter: ScriptLetter): string =>
   letter.meaning ?? letter.sound;

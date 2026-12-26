@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 
 import { PixelButton } from "@/components/ui/PixelButton";
+import { SLOP_44 } from "@/lib/tapSlop";
 import { colors, fonts } from "@/theme/theme";
 
 import { accountStyles } from "./accountStyles";
@@ -87,6 +88,7 @@ export function MethodButton({
       disabled={disabled}
       onPress={onPress}
       style={accountStyles.outlined}
+      hitSlop={SLOP_44}
       labelStyle={accountStyles.outlinedLabel}
     />
   );
@@ -131,6 +133,7 @@ export function LoadFailedLine({ onRetry }: { onRetry: () => void }) {
           label={t("wordbook.retry")}
           onPress={onRetry}
           style={accountStyles.outlined}
+          hitSlop={SLOP_44}
           labelStyle={accountStyles.outlinedLabel}
         />
       </View>

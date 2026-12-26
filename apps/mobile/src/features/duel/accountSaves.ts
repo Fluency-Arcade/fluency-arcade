@@ -5,6 +5,7 @@ import {
 } from "@fluency-arcade/core/features/coach/gameOverReads";
 import { duelRecordOf } from "@fluency-arcade/core/features/duel/duelRecord";
 import { duelSave } from "@fluency-arcade/core/features/duel/duelSave";
+import type { lessonRecordOf } from "@fluency-arcade/core/features/lessons/lessonRecord";
 import type { knownRecordOf } from "@fluency-arcade/core/features/level-check/topicCheck";
 import { storyRecordOf } from "@fluency-arcade/core/features/story/storyRecord";
 import type { StoryDifficulty } from "@fluency-arcade/core/features/story/storyRounds";
@@ -142,6 +143,7 @@ type GameSave = {
     | ReturnType<typeof storyRecordOf>
     | ReturnType<typeof studyRecordOf>
     | ReturnType<typeof knownRecordOf>
+    | ReturnType<typeof lessonRecordOf>
     | null;
 };
 

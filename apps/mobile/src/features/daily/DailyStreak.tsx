@@ -133,8 +133,8 @@ const styles = StyleSheet.create({
   offline: {
     marginTop: 6,
     fontFamily: fonts.pixelBold,
-    fontSize: 11,
-    letterSpacing: 1.5,
+    fontSize: 12,
+    letterSpacing: 0.5,
     color: colors.muted,
   },
   note: {
